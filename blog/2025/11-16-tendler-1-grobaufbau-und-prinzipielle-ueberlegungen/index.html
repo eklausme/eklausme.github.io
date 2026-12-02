@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<link href="data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbklEQVQ4T2OUn/2+loGRoZqR4T87AwngPwPjT4b/DK2M8nPe/yBVM8wekCGMCnPe/SfBYgylKAYk67AzMCEp2ff4N4O+KAvDtz//GXY8+M1gKcnCoCHEzDD/6k+4KhQD7iQKMDAyMjD8h7qp6OBXhgx9DoZX3/4zJOz8wrDMk4eBn52RwXvDZ9wGgExvPfUdrmBbIC/YgKojXxkOhvEzzLz0g6Hn7A/SDPj48z/Dz7//GcwlWBmc1nxkeP4VEWwYXgB6l+EnkJh75QfDpAs/GUAu0BRiYfgH9FfZoa8Ma+/8RglIDAMuvfnLcPTZb4aTz/8wHHn2B8WAEqAB6wkZgC0MQF74/ZeBwUSChcFp9UeGF8AwgQEMF+AKxNpjXxn2h/AzTAcGYi++QMQXjSu8eBh42fBEY7ouOzgdwMDeR78ZDKAJaev93wzWUiwMWsCENPsKjoRETpKmPDOBsjPQ2dXABExSdmYA5kRg0mgFAI5W3Y01yGITAAAAAElFTkSuQmCC" rel="icon" type="image/x-icon">
+
+	<link rel="canonical" href="https://eklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">
+	<link rel="alternate" type="application/rss+xml" title="RSS" href="https://eklausmeier.goip.de/feed.xml">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Noto+Sans+Mono:wght@100..900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<script>
+	var disableGoogleFonts = localStorage.getItem('disableGoogleFonts');
+	if (disableGoogleFonts == 1) {
+		var links = document.querySelectorAll('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]');
+		for (var i=0; i<links.length; i++) links[i].parentNode.removeChild(links[i]);
+	}
+</script>
+
+	<meta name="author" content="Elmar Klausmeier">
+	<meta name="copyright" content="Elmar Klausmeier">
+	<meta name="generator" content="Simplified Saaze">
+	<meta name="twitter:site" content="@eklausmeier">
+	<meta name="twitter:creator" content="@eklausmeier">
+
+
+
+	<title>TENDLER: 1. Grobaufbau und prinzipielle Überlegungen - Elmar Klausmeier's Blog on Computers, Programming, and Mathematics</title>
+
+	<link href="/jscss/prism.css" rel=stylesheet>
+<style>
+/* CSS for Elmar Klausmeier's blog
+   09-Aug-2021: Initial revision
+   25-Aug-2021: Added transformed anchor a
+   27-Jun-2022: dark/light switcher, see https://ihuoma.hashnode.dev/darklight-mode-switcher
+   11-Jul-2022: p+ul+ol same font
+   09-Aug-2022: fixed <a...> on tablets, removed commented-out stuff
+   28-May-2023: centered content, added background color
+   16-Oct-2023: added Google fonts
+   23-Oct-2023: added pagefind dark mode
+   16-Nov-2023: added kbd
+   04-Nov-2024: centered tables, aside on the left side
+   04-Sep-2026: added pagefind placeholder from Grok AI
+*/
+
+/*@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Mono:wght@400;700&family=UnifrakturMaguntia&display=swap");*/
+
+:root { --bgSurrounding:#fffff6; --bgAcolor:white; color:black; --h1Color:DarkBlue; --liMarker:Navy; --thColor:LightBlue; --asideColor:moccasin;  --nthChild:#f2f2f2; --klmwidth:46rem;
+	--pagefind-ui-scale: 1;
+	--pagefind-ui-primary: #034ad8;
+	--pagefind-ui-text: #393939;
+	--pagefind-ui-background: #ffffff;
+	--pagefind-ui-border: #eeeeee;
+	--pagefind-ui-border-width: 2px;
+	--pagefind-ui-border-radius: 8px;
+	--pagefind-ui-font: sans-serif;
+}
+.dark-mode { --bgSurrounding:#22160B; color:white; --bgAcolor:black; --h1Color:LightBlue; --liMarker:Linen; --thColor:DarkBlue; --asideColor:Chocolate; --nthChild:#935116;
+	--pagefind-ui-primary: #eeeeee; --pagefind-ui-text: #eeeeee; --pagefind-ui-background: #152028; --pagefind-ui-border: #152028; --pagefind-ui-tag: #152028;
+}
+body {
+	background-color: var(--bgSurrounding);
+	font-family:Merriweather,Georgia,"Times New Roman",ui-serif,Cambria,Times,serif;
+	/*font-display:optional;*/
+	/*font-size: 28px;  font-weight: 400;*/
+	margin: auto;
+	width:var(--klmwidth)
+}
+h1::first-letter, h2::first-letter { font-family:UnifrakturMaguntia; color:brown }
+h1 { margin-block:0 }
+li::marker { color:var(--liMarker) }
+article { background-color: var(--bgAcolor); border-radius:8px }
+aside { background-color:var(--asideColor); border-radius:8px }
+
+a { color:inherit }
+a:hover { background-color:sandybrown }
+strong { font-weight:900 }
+.symbols { font-family:'Noto Sans Symbols 2'; font-size:36px }
+
+
+img[alt=Photo] { width:var(--klmwidth) }
+
+table { margin-left:auto; margin-right:auto }
+img { border-radius:8px; margin-left:auto; margin-right:auto; display:block }
+blockquote { font-style:italic; padding-left:0.4rem; border-left:2px solid #ccc }
+td { border:1px solid Black; border-collapse:collapse; padding:0.3rem 0.5rem 0.3rem 0.5rem }
+th { border:1px solid Black; background-color:var(--thColor); padding:0.3rem 0.5rem 0.3rem 0.5rem; position:sticky; top:0; border-radius:0.4em }
+tr:nth-child(even) { background-color:var(--nthChild); }
+
+kbd {   /* https://www.rgagnon.com/jsdetails/js-nice-effect-the-KBD-tag.html */
+	margin: 0px 0.1em;
+	padding: 0.1em 0.6em;
+	border-radius: 3px;
+	border: 1px solid rgb(204, 204, 204);
+	color: rgb(51, 51, 51);
+	line-height: 1.4;
+	font-family: Arial,Helvetica,sans-serif;
+	font-size: 16px;
+	display: inline-block;
+	box-shadow: 0px 1px 0px rgba(0,0,0,0.2), inset 0px 0px 0px 2px #ffffff;
+	background-color: rgb(247, 247, 247);
+	/*
+	-moz-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-webkit-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	*/
+	text-shadow: 0 1px 0 #fff;
+}
+
+.admonition-title { font-weight:900; text-transform:capitalize }
+.admonition-note {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Olive
+}
+.admonition-tip {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:yellow; background-color:silver
+}
+.admonition-important {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:black; background-color:yellow
+}
+.admonition-warning {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:red
+}
+.admonition-caution {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Purple
+}
+
+@media screen and (min-width:50rem) {
+	main, aside { max-width:46rem }
+	h1 { font-size:3em; color:var(--h1Color) }
+	h2 { font-size:2.7em; color:var(--h1Color) }
+	h3 { font-size:2.2em; color:var(--h1Color) }
+	h4 { font-size:2em; color:var(--h1Color) }
+	p { line-height:1.7; font-size:1.3rem }
+	blockquote { line-height:1.5; font-size:1.3rem }
+	ul, ol { line-height:1.5; font-size:1.3rem }
+	li { margin-bottom:0.6rem }
+	pre { border-radius:0.4rem; overflow-x:auto; padding:1.4rem }
+	pre code { line-height:1.8; font-size:1.1rem; font-weight:400; }
+	code[class*="language-"], pre[class*="language-"] { line-height:1.5; font-size:1.15rem }
+}
+@media screen and (max-width:50rem) {
+	main, aside, header, footer { max-width:46rem; margin-left:0.3rem; margin-right:0.3rem }
+	/*body { width:100% }*/
+	h1 { font-size:2.2em; color:var(--h1Color) }
+	h2 { font-size:1.7em; color:var(--h1Color) }
+	h3 { font-size:1.4em; color:var(--h1Color) }
+	h4 { font-size:1.2em; color:var(--h1Color) }
+	p { line-height:1.5; font-size:1.0rem }
+	ul, ol { line-height:1.4; font-size:1.0rem }
+	li { margin-bottom:0.4rem }
+	pre { border-radius:0.4rem; overflow-x:auto }
+	pre code { line-height:1.3; font-size:1em }
+}
+@media screen and (max-width:46rem) {
+	body, main, aside, header, footer { max-width:45rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:34rem) {
+	body, main, aside, header, footer { max-width:33rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:24rem) {
+	body, main, aside, header, footer { max-width:23rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:20rem) {
+	body, main, aside, header, footer { max-width:19rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+
+.dimmedColor { color:Gray }
+footer { font-family:sans-serif; color:Gray }
+.chartarea { height:600px; width:600px }
+.chartareaBig { height:1200px; width:1200px }
+
+/* Adapted from TailwindCSS 2.0 typography.min.css
+code::before { content:"`" }
+code::after { content:"`" }
+*/
+pre { background-color:#2d3748 }
+pre, code { color:#e2e8f0; font-family:"Noto Sans Mono","Courier New",monospace }
+code { color:inherit; font-weight:700; font-size:inherit }
+pre > code { font-weight:400 }
+pre code::before { content:"" }
+pre code::after{ content:"" }
+
+
+nav { border-radius:8px }
+/* Copied from W.S.Toh: https://code-boxx.com/simple-responsive-pure-css-hamburger-menu */
+#hamnav {	/* [ON BIG SCREENS] (A) WRAPPER */
+	/*width: var(--klmwidth);*/
+	background: Lightgray;
+	/* Optional */
+	position: sticky;
+	top: 0;
+}
+
+#hamitems { display:flex }	/* (B) HORIZONTAL MENU ITEMS */
+#hamitems a {
+	flex-grow: 2;
+	/*flex-basis: 0;*/
+	padding: 6px;
+	/*color: white;*/
+	text-decoration: none;
+	margin-left: 0rem;
+	text-align: left;
+	font-size:1.6rem;
+}
+/*#hamitems a:hover { background:Sandybrown }*/
+
+#hamnav label, #hamburger { display:none }	/* (C) HIDE HAMBURGER */
+
+.grid-container {	/* Holy Grail Layout */
+	display:grid;
+	grid-template-areas:
+		'header'
+		'main'
+		'aside'
+		'footer';
+	gap: 0.1rem;
+	justify-content:center;
+	text-wrap:wrap;
+	text-align:left;
+}
+
+header { grid-area:header }
+main { grid-area:main }
+aside { grid-area:aside }
+footer { grid-area:footer }
+
+@media screen and (min-width:95rem) {
+	.grid-container {
+		display: grid;
+		width: 100%;
+		grid-template-columns: 40rem 47rem;
+		grid-template-areas:
+			'header header'
+			'aside main'
+			'footer footer';
+		gap: 2rem 4rem;
+		background-color: var(--bgSurrounding);
+		padding: 0.8rem;
+	}
+}
+
+@media screen and (max-width: 50rem) {	/* [ON SMALL SCREENS] */
+	#hamitems a {	/* (A) BREAK INTO VERTICAL MENU */
+		box-sizing: border-box;
+		display: block;
+		/*width: 100%;*/
+		border-top: 1px solid #333;
+	}
+	#hamnav label {	/* (B) SHOW HAMBURGER ICON */
+		display: inline-block;
+		color: white;
+		background: DarkGreen;	/*#a02620;*/
+		font-style: normal;
+		font-size: 1.2em;
+		padding: 10px;
+	}
+	#hamitems { display:none }	/* (C) TOGGLE SHOW/HIDE MENU */
+	#hamnav input:checked ~ #hamitems { display:block }
+}
+
+
+
+#search-placeholder {
+	height: calc(56px * var(--pagefind-ui-scale));
+	padding: 0 calc(70px * var(--pagefind-ui-scale)) 0 calc(54px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-background);
+	border: var(--pagefind-ui-border-width) solid var(--pagefind-ui-border);
+	border-radius: var(--pagefind-ui-border-radius);
+	font-size: calc(17px * var(--pagefind-ui-scale));
+	font-weight: 500;
+	font-family: var(--pagefind-ui-font);
+	color: var(--pagefind-ui-text);
+	width: 100%;
+	box-sizing: border-box;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+#search-placeholder::placeholder { opacity: 0.2; color: var(--pagefind-ui-text); }
+
+#search-wrapper { position: relative; }
+#search-wrapper::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: calc(20px * var(--pagefind-ui-scale));
+	transform: translateY(-50%);
+	width: calc(18px * var(--pagefind-ui-scale));
+	height: calc(18px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-text);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+	z-index: 1;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body class=grid-container>
+
+<svg style="display:none">
+	<symbol id="homeIcon">
+		<g><path class="st0" d="M61.44,0L0,60.18l14.99,7.87L61.04,19.7l46.85,48.36l14.99-7.87L61.44,0L61.44,0z M18.26,69.63L18.26,69.63 L61.5,26.38l43.11,43.25h0v0v42.43H73.12V82.09H49.49v29.97H18.26V69.63L18.26,69.63L18.26,69.63z"/></g>
+	</symbol>
+	<symbol id="musicIcon" viewBox="0 0 104.23 122.88">
+		<g><path class="st0" d="M87.9,78.04c2.74-0.48,5.33-0.4,7.6,0.13V24.82L39.05,41.03v61.95c0.03,0.34,0.05,0.69,0.05,1.03 c0,0,0,0.01,0,0.01c0,8.34-8.75,16.62-19.55,18.49C8.76,124.37,0,119.12,0,110.77c0-8.34,8.76-16.62,19.55-18.48 c4.06-0.7,7.84-0.39,10.97,0.71l0-76.26h0.47L104.04,0v85.92c0.13,0.63,0.2,1.27,0.2,1.91c0,0,0,0,0,0.01 c0,6.97-7.32,13.89-16.33,15.44c-9.02,1.56-16.33-2.83-16.33-9.8C71.57,86.51,78.88,79.59,87.9,78.04L87.9,78.04L87.9,78.04z"/></g>
+	</symbol>
+	<symbol id="galleryIcon" viewBox="0 0 122.88 90.78">
+		<g><path class="st0" d="M46.86,0.05h43.63l9.94,17.7h20.48c1.09,0,1.98,0.92,1.98,1.98v69.08c0,1.06-0.91,1.98-1.98,1.98H1.98 C0.92,90.78,0,89.89,0,88.81l0-69.08c0-1.09,0.89-1.98,1.98-1.98h9.21V11.4h11.38v6.35h12.36c2.57-5.08,5.14-10.15,7.71-15.23 C44.2-0.57,43.34,0.05,46.86,0.05L46.86,0.05z M110.07,26.5c3.26,0,5.9,2.64,5.9,5.9c0,3.26-2.64,5.9-5.9,5.9 c-3.26,0-5.9-2.64-5.9-5.9C104.18,29.14,106.82,26.5,110.07,26.5L110.07,26.5L110.07,26.5z M66.64,33.37 c9.87,0,17.88,8.01,17.88,17.88c0,9.87-8.01,17.88-17.88,17.88c-9.87,0-17.88-8.01-17.88-17.88 C48.76,41.38,56.77,33.37,66.64,33.37L66.64,33.37z M66.64,21.73c16.31,0,29.53,13.22,29.53,29.53c0,16.3-13.22,29.53-29.53,29.53 c-16.3,0-29.53-13.23-29.53-29.53C37.12,34.95,50.34,21.73,66.64,21.73L66.64,21.73z"/></g>
+	</symbol>
+	<symbol id="yearOverviewIcon" viewBox="0 0 122.88 121">
+		<path class="cls-1" d="M11.52,6.67h99.84a11.57,11.57,0,0,1,11.52,11.52V44.94H0V18.19A11.56,11.56,0,0,1,11.52,6.67Zm24.79,9.75A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Zm49.79,0a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-2" d="M111.36,121H11.52A11.57,11.57,0,0,1,0,109.48V40H122.88v69.46A11.56,11.56,0,0,1,111.36,121Z"/><path class="cls-3" d="M12.75,117.31h97.38a9.1,9.1,0,0,0,9.06-9.06V40H3.69v68.23a9.09,9.09,0,0,0,9.06,9.06Z"/><path class="cls-4" d="M39.54,100.77V66H32.29V58.42l8.6-3.69H51.47v46Zm19.46,0V91.31L73.2,76.8a28.28,28.28,0,0,0,2.27-2.52A11.27,11.27,0,0,0,76.91,72a5.21,5.21,0,0,0,.53-2.27A4.18,4.18,0,0,0,77,67.61a2.82,2.82,0,0,0-1.51-1.2A7.94,7.94,0,0,0,72.83,66H59.73V56.58q3-.69,6.73-1.26a56.19,56.19,0,0,1,8.64-.59,20.11,20.11,0,0,1,8.52,1.48A8.86,8.86,0,0,1,88,60.57a17,17,0,0,1,1.32,7.07,16.89,16.89,0,0,1-3.1,10.08A31.85,31.85,0,0,1,82.6,82l-7.87,8.06H90.59v10.69Z"/><path class="cls-5" d="M86.1,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.06,11.06,0,0,1,7.74-3.16Zm0,1.79a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-5" d="M36.31,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.08,11.08,0,0,1,7.74-3.16Zm0,1.79A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-4" d="M80.54,4.56C80.54,2,83,0,86.1,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/><path class="cls-4" d="M30.75,4.56C30.75,2,33.24,0,36.31,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/>
+	</symbol>
+	<symbol id="moonIcon">
+		<g><path d="M49.06,1.27c2.17-0.45,4.34-0.77,6.48-0.98c2.2-0.21,4.38-0.31,6.53-0.29c1.21,0.01,2.18,1,2.17,2.21 c-0.01,0.93-0.6,1.72-1.42,2.03c-9.15,3.6-16.47,10.31-20.96,18.62c-4.42,8.17-6.1,17.88-4.09,27.68l0.01,0.07 c2.29,11.06,8.83,20.15,17.58,25.91c8.74,5.76,19.67,8.18,30.73,5.92l0.07-0.01c7.96-1.65,14.89-5.49,20.3-10.78 c5.6-5.47,9.56-12.48,11.33-20.16c0.27-1.18,1.45-1.91,2.62-1.64c0.89,0.21,1.53,0.93,1.67,1.78c2.64,16.2-1.35,32.07-10.06,44.71 c-8.67,12.58-22.03,21.97-38.18,25.29c-16.62,3.42-33.05-0.22-46.18-8.86C14.52,104.1,4.69,90.45,1.27,73.83 C-2.07,57.6,1.32,41.55,9.53,28.58C17.78,15.57,30.88,5.64,46.91,1.75c0.31-0.08,0.67-0.16,1.06-0.25l0.01,0l0,0L49.06,1.27 L49.06,1.27z"/></g>
+	</symbol>
+	<symbol id="brightSunIcon" viewBox="0 0 233 233">
+		<g><path d="M58.57,25.81c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8l9.88,17.1c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8L58.57,25.81L58.57,25.81z M120,51.17c19.01,0,36.21,7.7,48.67,20.16 C181.12,83.79,188.83,101,188.83,120c0,19.01-7.7,36.21-20.16,48.67c-12.46,12.46-29.66,20.16-48.67,20.16 c-19.01,0-36.21-7.7-48.67-20.16C58.88,156.21,51.17,139.01,51.17,120c0-19.01,7.7-36.21,20.16-48.67 C83.79,58.88,101,51.17,120,51.17L120,51.17z M158.27,81.73c-9.79-9.79-23.32-15.85-38.27-15.85c-14.95,0-28.48,6.06-38.27,15.85 c-9.79,9.79-15.85,23.32-15.85,38.27c0,14.95,6.06,28.48,15.85,38.27c9.79,9.79,23.32,15.85,38.27,15.85 c14.95,0,28.48-6.06,38.27-15.85c9.79-9.79,15.85-23.32,15.85-38.27C174.12,105.05,168.06,91.52,158.27,81.73L158.27,81.73z M113.88,7.71c0-4.26,3.45-7.71,7.71-7.71c4.26,0,7.71,3.45,7.71,7.71v19.75c0,4.26-3.45,7.71-7.71,7.71 c-4.26,0-7.71-3.45-7.71-7.71V7.71L113.88,7.71z M170.87,19.72c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48 l-9.88,17.1c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48L170.87,19.72L170.87,19.72z M214.19,58.57 c3.67-2.13,8.38-0.87,10.51,2.8c2.13,3.67,0.88,8.38-2.8,10.51l-17.1,9.88c-3.67,2.13-8.38,0.87-10.51-2.8 c-2.13-3.67-0.88-8.38,2.8-10.51L214.19,58.57L214.19,58.57z M232.29,113.88c4.26,0,7.71,3.45,7.71,7.71 c0,4.26-3.45,7.71-7.71,7.71h-19.75c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71H232.29L232.29,113.88z M220.28,170.87 c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83l-17.1-9.88c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83L220.28,170.87L220.28,170.87z M181.43,214.19c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8l-9.88-17.1c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8L181.43,214.19 L181.43,214.19z M126.12,232.29c0,4.26-3.45,7.71-7.71,7.71c-4.26,0-7.71-3.45-7.71-7.71v-19.75c0-4.26,3.45-7.71,7.71-7.71 c4.26,0,7.71,3.45,7.71,7.71V232.29L126.12,232.29z M69.13,220.28c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48 l9.88-17.1c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48L69.13,220.28L69.13,220.28z M25.81,181.43 c-3.67,2.13-8.38,0.87-10.51-2.8c-2.13-3.67-0.88-8.38,2.8-10.51l17.1-9.88c3.67-2.13,8.38-0.87,10.51,2.8 c2.13,3.67,0.88,8.38-2.8,10.51L25.81,181.43L25.81,181.43z M7.71,126.12c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71 h19.75c4.26,0,7.71,3.45,7.71,7.71c0,4.26-3.45,7.71-7.71,7.71H7.71L7.71,126.12z M19.72,69.13c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83l17.1,9.88c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83L19.72,69.13L19.72,69.13z"/></g>
+	</symbol>
+	<symbol id="inkPenIcon" viewBox="0 0 315 512.196">
+	<!-- shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" -->
+		<path fill="#FFCD4F" d="M315 240.051l-63.896 108.307H65.033L0 240.051 146.464 0v207.997c-18.346 6.865-22.853 30.982-8.287 45.549 10.821 10.82 28.373 10.82 39.2-.006 14.328-14.329 7.909-40.198-9.72-46.299V0L315 240.051z"/>
+		<path fill="#F5C555" d="M264.767 325.199l-13.663 23.159H65.033l-13.905-23.159z"/>
+		<path fill="#495059" d="M255.143 401.613V508.73c0 1.9-1.568 3.466-3.467 3.466H63.325a3.48 3.48 0 01-3.467-3.466V401.613h195.285z"/>
+		<path fill="#424851" d="M255.143 401.613v21.104H59.858v-21.104z"/>
+		<path fill="#495059" d="M47.965 348.358h219.071c3.724 0 6.77 3.049 6.77 6.769v39.717c0 3.72-3.05 6.769-6.77 6.769H47.965c-3.719 0-6.77-3.044-6.77-6.769v-39.717c0-3.724 3.046-6.769 6.77-6.769z"/>
+	</symbol>
+	<symbol id="ballpointPenIcon" viewBox="0 0 507 512.006">
+		  <path fill="black" d="M473.388 6.154l27.459 27.459c8.204,8.204 8.204,21.74 0,29.944l-21.574 21.574 12.092 12.092c8.36,8.36 12.54,19.373 12.54,30.381 0,11.008 -4.181,22.022 -12.54,30.382l-116.752 116.751c-2.377,2.377 -6.233,2.377 -8.61,0 -0.392,-0.392 -0.719,-0.825 -0.982,-1.285l-12.344 -12.345c-2.377,-2.377 -2.377,-6.232 0,-8.609l6.335 -6.336c2.931,-2.931 6.789,-4.397 10.641,-4.397 3.851,0 7.708,1.466 10.64,4.397l2.838 2.838 99.625 -99.623c5.981,-5.982 8.972,-13.876 8.972,-21.773 0,-7.897 -2.991,-15.79 -8.972,-21.772l-4.754 -4.753 -0.025 0.038 -0.107 0.16 -0.109 0.159 -0.111 0.158 -0.113 0.157 -0.116 0.155 -0.118 0.155 -0.12 0.153 -0.122 0.152 -0.125 0.151 -0.127 0.15 -0.129 0.148 -0.131 0.147 -0.133 0.146 -0.136 0.145 -0.138 0.143 -0.139 0.141 -355.775 355.775c-0.63,0.63 -1.362,1.093 -2.146,1.388l-105.519 50.449c-2.34,1.395 -5.413,1.087 -7.427,-0.927l-3.364 -3.364 0.009 -0.008c-1.7,-1.703 -2.293,-4.33 -1.294,-6.68l46.784 -110.042c0.292,-0.848 0.776,-1.644 1.453,-2.32l0.153 -0.148 320.186 -320.186 0.022 -0.023 35.416 -35.415c3.009,-3.009 6.97,-4.515 10.925,-4.515 1.903,0 3.806,0.349 5.605,1.045l22.412 -22.412c8.205,-8.205 21.741,-8.205 29.945,0zm-4.304 7.133l24.63 24.63c5.866,5.866 5.865,15.471 0,21.336l-20.074 20.072 -45.874 -45.875 -0.092 -0.09 20.074 -20.073c5.867,-5.867 15.47,-5.865 21.336,0zm-38.521 124.251l-310.333 310.333 -60.063 -60.063 310.333 -310.332 60.063 60.062 0 0zm-316.054 316.055l-60.064 -60.063 -34.672 81.553c1.493,0.634 14.964,13.548 16.171,16.07l0 0.001 78.565 -37.561z"/>
+	</symbol>
+	<symbol id="usesIcon" viewBox="0 0 1024 1024">
+		<path d="M864 128l-704 0C140.8 128 128 140.8 128 160l0 512C128 691.2 140.8 704 160 704l236.8 0 0 128L256 832l0 64 512 0 0-64L627.2 832l0-128 236.8 0c19.2 0 32-12.8 32-32l0-512C896 140.8 883.2 128 864 128zM864 640c0 19.2-12.8 32-32 32L192 672c-19.2 0-32-12.8-32-32L160 192c0-19.2 12.8-32 32-32l640 0c19.2 0 32 12.8 32 32L864 640z"/>
+	</symbol>
+	<symbol id="blogrollIcon">
+		<g><path d="M455.482,198.184L326.829,326.832c-35.535,35.54-93.108,35.54-128.646,0l-42.881-42.886l42.881-42.876l42.884,42.876
+			c11.845,11.822,31.064,11.846,42.886,0l128.644-128.643c11.816-11.831,11.816-31.066,0-42.9l-42.881-42.881
+			c-11.822-11.814-31.064-11.814-42.887,0l-45.928,45.936c-21.292-12.531-45.491-17.905-69.449-16.291l72.501-72.526
+			c35.535-35.521,93.136-35.521,128.644,0l42.886,42.881C491.018,105.045,491.018,162.663,455.482,198.184z M201.206,366.698
+			l-45.903,45.9c-11.845,11.846-31.064,11.817-42.881,0l-42.884-42.881c-11.845-11.821-11.845-31.041,0-42.886l128.646-128.648
+			c11.819-11.814,31.069-11.814,42.884,0l42.886,42.886l42.876-42.886l-42.876-42.881c-35.54-35.521-93.113-35.521-128.65,0
+			L26.655,283.946c-35.538,35.545-35.538,93.146,0,128.652l42.883,42.882c35.51,35.54,93.11,35.54,128.646,0l72.496-72.499
+			C246.724,384.578,222.588,379.197,201.206,366.698z"/></g>
+	</symbol>
+	<symbol id="sitemapIcon">
+		<path class="cls-2" d="M1.78,4,.18,7.55H44.23L42.61,4H23a1.17,1.17,0,0,1-1.18-1.17V0H5.05V2.81A1.17,1.17,0,0,1,3.87,4Zm67.7,95.21,2.88,22.22a1.49,1.49,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77L69.66,97h44l-1.62-3.57H92.44a1.17,1.17,0,0,1-1.18-1.17V89.44H74.52v2.81a1.17,1.17,0,0,1-1.17,1.17ZM66.87,55.49l2.89,22.22a1.48,1.48,0,0,0,1.35,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77-1.6,3.57H111.1l-1.62-3.57H89.83a1.17,1.17,0,0,1-1.17-1.18v-2.8H71.92v2.81a1.18,1.18,0,0,1-1.18,1.17ZM25.18,62.65H58.7v6H25.18v42H58.37v6H19.18V37.71h6V62.65ZM0,9.75,2.88,32a1.5,1.5,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5L44.36,9.75Z"/>
+	</symbol>
+	<symbol id="categoriesIcon">
+		<g><path class="st0" d="M53.79,29.73c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78S51,34.05,51,32.52S52.25,29.73,53.79,29.73 L53.79,29.73z M58.1,118.65l0.06,0h0.31c0.48-0.01,0.57-0.06,0.94-0.3l0.36-0.23c4.77-3.01,7.04-7.46,7.57-12.92 c0.56-5.8-0.8-12.77-3.26-20.4l0,0c-0.01-0.03-0.02-0.06-0.03-0.09L57.9,62.32c-0.6,0.26-1.19,0.51-1.79,0.75 c-2.35,0.98-4.77,1.71-7.24,2.22c-2.66,0.57-5.33,0.88-8.01,0.93c-5.72,0.09-11.44-1.04-17.17-3.4l-3.65,14.36 c-0.7,2.74-1.28,5.17-1.76,7.36c-0.51,2.32-0.97,4.58-1.39,6.88c-0.21,1.13-0.33,1.75-0.45,2.38c-1.33,6.85-2.74,14.15,1.09,19.9 c1.09,1.64,2.5,2.85,4.2,3.66c1.74,0.82,3.8,1.25,6.16,1.31c0.05,0,0.09,0,0.14,0h2.79V95.37c0-1.18,0.96-2.14,2.14-2.14 c1.18,0,2.14,0.96,2.14,2.14v23.28h11.49V95.37c0-1.18,0.96-2.14,2.14-2.14c1.18,0,2.14,0.96,2.14,2.14v23.28H58.1L58.1,118.65z M14.21,1.45l8.09,7.7c6-2.42,12.05-3.72,18.15-3.78c6.12-0.05,12.26,1.16,18.43,3.77l9.05-8.46c0.86-0.8,2.2-0.76,3,0.1 c0.38,0.41,0.57,0.93,0.57,1.44h0l0.11,18.06c2.46,4.3,3.92,8.31,4.53,12.07l3.63-1.18c1.12-0.36,2.32,0.25,2.69,1.37 c0.36,1.12-0.25,2.32-1.37,2.69l-4.61,1.5c0,0.1,0,0.2-0.01,0.29c-0.08,3.19-0.8,6.16-2.04,8.95l2.92,0.39 c1.17,0.15,1.99,1.22,1.84,2.39c-0.15,1.17-1.22,1.99-2.39,1.84l-4.59-0.61c-0.29,0.44-0.6,0.87-0.92,1.3 c-2.73,3.67-5.99,6.62-9.57,8.89l6.42,23.33h0c2.62,8.14,4.06,15.66,3.44,22.1c-0.49,5.13-2.25,9.56-5.69,13.05h10.46h0.11v0.01 c6.98,0,12.4,0,17.7-5.14c3.08-2.98,4.37-6.8,4.26-10.6c-0.06-2.08-0.55-4.17-1.39-6.13c-0.85-1.97-2.05-3.79-3.54-5.33 c-2.92-3.01-6.97-4.97-11.68-4.83c-1.17,0.03-2.15-0.89-2.19-2.07c-0.03-1.17,0.89-2.15,2.07-2.19c6-0.18,11.15,2.29,14.85,6.11 c1.87,1.93,3.36,4.19,4.4,6.62c1.04,2.43,1.65,5.06,1.72,7.7c0.15,4.93-1.53,9.88-5.54,13.77c-6.55,6.34-12.71,6.34-20.67,6.34 v0.01h-0.11H58.56l-0.2,0h-9.12c-0.17,0.04-0.35,0.07-0.53,0.07c-0.18,0-0.36-0.02-0.53-0.07h-14.7c-0.17,0.04-0.35,0.07-0.53,0.07 c-0.18,0-0.36-0.02-0.53-0.07h-4.4c-0.08,0-0.15,0-0.23-0.01c-2.97-0.07-5.61-0.63-7.89-1.71c-2.41-1.14-4.4-2.85-5.94-5.16 c-4.79-7.2-3.21-15.37-1.72-23.05c0.19-0.96,0.37-1.91,0.45-2.34c0.42-2.3,0.89-4.61,1.43-7.03c0.56-2.54,1.15-5.01,1.78-7.49 l3.91-15.37c-4.32-2.53-7.98-5.91-10.53-10.02C9.14,50.51,9,50.28,8.87,50.06l-3.45,0.43c-1.17,0.14-2.23-0.69-2.38-1.86 c-0.14-1.17,0.69-2.23,1.86-2.38l2.05-0.25c-1.08-2.92-1.64-6.11-1.59-9.53l-3.78-1.23c-1.12-0.36-1.73-1.57-1.37-2.69 c0.36-1.12,1.57-1.73,2.69-1.37l2.85,0.93c0.6-3.71,1.9-7.65,4.02-11.8l0.84-17.41c0.06-1.17,1.05-2.08,2.23-2.03 C13.38,0.89,13.85,1.11,14.21,1.45L14.21,1.45L14.21,1.45z M20.37,13.2l-5.73-5.45l-0.64,13.21l0,0c-0.01,0.3-0.09,0.6-0.24,0.88 c-2.16,4.13-3.41,8.01-3.89,11.6l13.38,4.34c1.12,0.36,1.73,1.57,1.37,2.69c-0.36,1.12-1.57,1.73-2.69,1.37L9.66,37.85 c0.11,2.74,0.7,5.28,1.67,7.59l11.01-1.37c1.17-0.14,2.23,0.69,2.38,1.86c0.14,1.17-0.69,2.24-1.86,2.38l-9.3,1.16 c2.23,3.2,5.31,5.85,8.89,7.87c4.01,2.26,8.65,3.72,13.5,4.28c4.29,0.5,8.72,0.28,12.99-0.71c1.64-0.4,3.28-0.91,4.92-1.53 c5.15-2.03,9.86-5.33,13.55-10.06l-7.62-1.02c-1.17-0.15-1.99-1.22-1.84-2.39c0.15-1.17,1.22-1.99,2.39-1.84l9.64,1.29 c1.18-2.28,1.93-4.68,2.16-7.24l-11.42,3.7c-1.12,0.36-2.32-0.25-2.69-1.37c-0.36-1.12,0.25-2.32,1.37-2.69l12.63-4.1 c-0.47-3.57-1.88-7.47-4.38-11.75h0c-0.18-0.31-0.29-0.68-0.29-1.07L67.28,7.11l-6.43,6.02c-0.61,0.64-1.58,0.85-2.43,0.47 c-6.02-2.74-12-4.01-17.94-3.96c-5.94,0.05-11.87,1.43-17.8,3.98l0,0C21.92,13.94,21.01,13.8,20.37,13.2L20.37,13.2z M37.54,39.46 c-1.18,0-2.14-0.96-2.14-2.14s0.96-2.14,2.14-2.14h6.61c1.18,0,2.14,0.96,2.14,2.14s-0.96,2.14-2.14,2.14h-1.2 c0.08,1.25,0.3,2.35,0.63,3.28c0.49,1.4,1.23,2.42,2.12,3.07c0.87,0.64,1.91,0.97,3.03,0.99c0.86,0.02,1.77-0.14,2.71-0.47 c1.11-0.39,2.33,0.19,2.72,1.3c0.39,1.11-0.19,2.33-1.3,2.72c-1.41,0.5-2.83,0.74-4.22,0.71c-2-0.04-3.87-0.63-5.46-1.81 c-0.79-0.59-1.51-1.31-2.13-2.17c-0.55,0.89-1.2,1.59-1.95,2.15c-2.49,1.85-5.65,1.86-9.07,1.38c-1.17-0.16-1.98-1.24-1.82-2.4 c0.16-1.17,1.24-1.98,2.4-1.82c2.44,0.34,4.61,0.41,5.93-0.58c1.2-0.9,1.98-2.8,2.09-6.35H37.54L37.54,39.46z M28.12,29.73 c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78c-1.54,0-2.78-1.25-2.78-2.78S26.58,29.73,28.12,29.73L28.12,29.73z"/></g>
+	</symbol>
+	<symbol id="privacyPolicyIcon">
+		<path d="M162.62 21.9c-5.49 5.43-10.63 12.02-15.42 19.71-17.37 27.82-30.33 69.99-39.92 123.16-56.3 10.64-91.06 34.14-89.9 58.14 1.04 21.74 28.46 38.41 69.67 49.92-2.71 8.38-2.07 9.82 1.6 20.13-30.78 12.98-62.94 52.4-88.65 86.93l100.03 67.61-35.32 64.85h384.41l-37.26-64.85L511 378.63c-29.08-40.85-64.19-75.56-86.12-84.98 4.63-12.02 5.44-14.12 1.56-20.79 41.21-11.72 68.23-28.84 68.17-51.47-.06-24.68-35.5-48.38-88.31-56.62-12.64-53.5-25.22-95.62-41.23-123.27-2.91-5.02-5.93-9.57-9.09-13.62-47.66-61.12-64.36-2.69-98.14-2.76-39.17-.08-44.15-53.69-95.22-3.22zm67.12 398.37c-3.57 0-6.47-2.9-6.47-6.47s2.9-6.47 6.47-6.47h10.52c1.38 0 2.66.44 3.7 1.17 3.77 2.1 7.46 3.33 11.01 3.42 3.54.09 7.14-.96 10.8-3.45a6.515 6.515 0 0 1 3.61-1.11l12.78-.03c3.57 0 6.46 2.9 6.46 6.47s-2.89 6.47-6.46 6.47h-10.95c-5.46 3.27-10.98 4.67-16.54 4.53-5.44-.14-10.78-1.77-16.01-4.53h-8.92zm-69.12-140.78c60.43 21.74 120.87 21.38 181.3 1.83-58.45 4.75-122.79 3.62-181.3-1.83zm208.37-.86c20.89 70.63-68.53 106.5-101.95 27.98h-22.11c-34.12 78.28-122.14 44.17-102.16-28.94-7.31-.8-14.51-1.68-21.56-2.62l-.32 1.88-.59 3.56-3.48 20.87c-30.39-6.72-13.36 71.77 14.26 64.87 4.22 12.18 7.69 22.62 11.26 32.19 36.81 98.83 190.88 104.81 226.95 6.36 3.78-10.32 6.85-21.64 11.24-35.39 25.44 4.06 46.35-73.31 15.34-67.63l-3.19-21.05-.55-3.65-.23-1.54c-7.47 1.16-15.12 2.2-22.91 3.11zM123.7 176.34l7.43-25.43c48.16 40.42 214.59 34.09 250.87 0l6.26 25.43c-42.31 44.75-219.33 38.67-264.56 0z"/>
+	</symbol>
+	<symbol id="greenCircle">
+		<circle cx="16" cy="16" r="14" fill="green"/>
+	</symbol>
+	<symbol id="rssIcon" viewBox="0 -960 960 960">
+		<path d="M200-120q-33 0-56.5-23.5T120-200q0-33 23.5-56.5T200-280q33 0 56.5 23.5T280-200q0 33-23.5 56.5T200-120Zm480 0q0-117-44-218.5T516-516q-76-76-177.5-120T120-680v-120q142 0 265 53t216 146q93 93 146 216t53 265H680Zm-240 0q0-67-25-124.5T346-346q-44-44-101.5-69T120-440v-120q92 0 171.5 34.5T431-431q60 60 94.5 139.5T560-120H440Z"/>
+	</symbol>
+</svg>
+
+	<header> 
+		<nav id=hamnav>	<!-- (A) MENU WRAPPER -->
+		<label for=hamburger>&#9776;</label><!-- (B) THE HAMBURGER -->
+			<input type=checkbox id=hamburger>
+		<div id=hamitems>	<!-- (C) MENU ITEMS -->
+			<a href="/blog" title="Home page of blog"><svg width=32 height=32 x=0 y=0 viewBox="0 0 122.88 112.07" style="enable-background:new 0 0 122.88 112.07"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#homeIcon"></use></svg></a>
+			<a href="/aux/about" title="About this blog">About</a>
+			<a href="/music" title="Music"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 104.23 122.88; fill:Navy" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#musicIcon"></use></svg></a>
+			<a href="/gallery" title="Gallery"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 122.88 90.78; fill:black" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#galleryIcon"></use></svg></a>
+			<a href="/aux/yearOverview" title="Year Overview"><svg height=32 width=32><defs><style>.cls-1{fill:#ef4136;}.cls-1,.cls-3,.cls-5{fill-rule:evenodd;}.cls-2{fill:gray;}.cls-3{fill:#e6e6e6;}.cls-4{fill:#1a1a1a;}.cls-5{fill:#c72b20;}</style></defs><title>Year Overview</title><use href="#yearOverviewIcon"></use></svg></a>
+			<a onclick="return darkLightToggle()" title="Switch between light and dark mode"><svg id="darkLightIcon" height="32" width="32" x="0px" y="0px" viewBox="0 0 122.8 122.8" style="enable-background:new 0 0 240 240"><use href="#moonIcon"></use></svg></a>
+			<a href="/aux/uses" title="Uses"><svg width=34 height=34 viewBox="0 0 122.88 121" style="vertical-align:middle; fill:DarkGreen; overflow:hidden"><use href="#usesIcon"></use></svg></a>
+			<a href="/aux/blogroll" title="Blogroll"><svg x=0 y=0 width=32 height=32 viewBox="0 0 482.136 482.135" style="enable-background:new 0 0 482.136 482.135; fill:Navy"><use href="#blogrollIcon"></use></svg></a>
+			<a href="/sitemap.html" title="Sitemap"><svg data-name="Layer 1" height=32 width=32 viewBox="0 0 113.84 122.88"><defs><style>.cls-2{fill-rule:evenodd;}</style></defs><title>Sitemap</title><use href="#sitemapIcon"></use></svg></a>
+			<a href="/aux/categories" title="Categories"><svg height=32 width=32 x="0px" y="0px" viewBox="0 0 102.78 123.1" style="enable-background:new 0 0 102.78 123.1"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;stroke:#000000;stroke-width:0.216;stroke-miterlimit:2.6131;}</style><use href="#categoriesIcon"></use></svg></a>
+			<a href="/aux/privacy-policy" title="Privacy Policy"><svg height=32 width=32 viewBox="0 0 511 512.35" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"><use href="#privacyPolicyIcon"></use></svg></a>
+			<a onclick="return googleFontToggle()" title="Disable or enable Google fonts"><svg id="GoogleFont" width=32 height=32><use href="#ballpointPenIcon"></use></svg></a>
+			<a href="https://hetrixtools.com/report/uptime/fd05b0a2d6d5494045844c9fc63c822c/" title="Uptime"><svg height=32 width=32><use href="#greenCircle"></use></svg></a>
+			<a href="/feed.xml" title="RSS Feed"><svg height=32 width=32 style="background-color:orange; fill:white"><use href="#rssIcon"></use></svg></a>
+		</div>
+		</nav>
+	</header>
+
+	<main>
+
+<div id="search">
+	<div id="search-wrapper">
+	<input type="search"
+		id="search-placeholder"
+		class="pagefind-ui__search-input"
+		placeholder="Search"
+		autocomplete="off"
+		autocapitalize="none"
+		enterkeyhint="search">
+	</div>
+</div>
+
+<script>
+let pfLoaded = false;
+
+function loadPagefindUI() {
+	if (pfLoaded) return;
+	pfLoaded = true;
+
+	const link = document.createElement("link");	// 1. Load the CSS dynamically
+	link.rel = "stylesheet";
+	link.href = "/pagefind/pagefind-ui.css";
+	document.head.appendChild(link);
+
+	const script = document.createElement("script");	// Load the JS
+	script.src = "/pagefind/pagefind-ui.js";
+	script.onload = () => {
+		const container = document.getElementById("search");
+		container.innerHTML = "";	// this removes the placeholder
+		new PagefindUI({ element: "#search", showSubResults: true, autofocus: true });
+	};
+	document.head.appendChild(script);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+	const placeholder = document.getElementById("search-placeholder");
+	if (placeholder) {
+		placeholder.addEventListener("focus", loadPagefindUI, { once: true });
+		placeholder.addEventListener("click", loadPagefindUI, { once: true });
+	}
+});
+</script>
+
+
+
+	<article>
+	<p class=dimmedColor><time datetime="2025-11-16 14:00:00">16th November 2025</time>, 26 min read</p>
+<h1>TENDLER: 1. Grobaufbau und prinzipielle Überlegungen</h1>
+<p>Original post is here <a href="https://eklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">eklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen</a>.</p>
+<br>
+<p>TENDLER Programmbeschreibung.</p>
+<ol>
+<li><a href="/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">TENDLER: 1. Grobaufbau und prinzipielle Überlegungen</a></li>
+<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">TENDLER: 2. Benutzung des Programmes</a></li>
+<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">TENDLER: 3. Der Prädiktor</a></li>
+<li><a href="/blog/2025/11-30-tendler-4-die-korrektoriteration">TENDLER: 4. Die Korrektoriteration</a></li>
+<li><a href="/blog/2026/03-10-tendler-5-die-fehlerkontrolle">TENDLER: 5. Die Fehlerkontrolle</a></li>
+<li><a href="/blog/2026/04-04-tendler-6-die-schrittweiten-und-ordnungssteuerung">TENDLER: 6. Die Schrittweiten- und Ordnungssteuerung</a></li>
+<li><a href="/blog/2026/04-07-tendler-7-start-statistiken-und-schalten">TENDLER: 7. Start, Statistiken und Schalten</a></li>
+<li><a href="/blog/2026/04-25-tendler-8-ausblick">TENDLER: 8. Ausblick</a></li>
+</ol>
+<hr>
+<ul>
+<li><a href="#SpracheC">1. Die Sprache C</a></li>
+<li><a href="#OOProgrammierung">2. Objektorientierte Programmierung</a></li>
+<li><a href="#Evolution">3. Evolution von Differentialgleichungslösern</a></li>
+<li><a href="#Organisation">4. Statische und dynamische Organisation des Programmes TENDLER</a></li>
+<li><a href="#Programmrealisierungen">5. Programmrealisierungen von Mehrschrittformeln</a></li>
+<li><a href="#Speicherplatz">6. Speicherplatzaufwand bei Mehrschrittformeln</a></li>
+</ul>
+<hr>
+<blockquote>
+<p>In the late 1960&#x27;s we witnessed a “software crisis”, which many
+people thought was paradoxical because programming was supposed to be
+so easy.
+As a result, people are now beginning to renounce every feature of
+programming that has become guilty by association with difficulties;
+not only <em>goto</em> statements are being questioned, but we also hear
+complaints about floating-point calculations, global variables,
+semaphores, pointer variables, even assignment statements.
+Soon we might be restricted to only a dozen or so programs that
+are sufficiently simple as to be allowable; then we will be
+almost certain that these programs cannot lead us into trouble,
+but of course we won&#x27;t be able to solve many problems.
+$\ldots$ and I do consider assignment statements and pointer
+variables to be among computer science&#x27;s “most valuable treasures”.</p>
+<p><a href="https://dl.acm.org/doi/pdf/10.1145/356635.356640">D.E. Knuth (1974)</a></p>
+</blockquote>
+<blockquote>
+<p>C procides the infinitely abusable goto statement, and labels
+to branch to. Formally, the <code>goto</code> is never necessary, and in
+practise it is almost easy to write code without it.
+We have not used <code>goto</code> in this book.</p>
+<p><a href="https://www.cs.sfu.ca/~ashriram/Courses/CS295/assets/books/C_Book_2nd.pdf">B.W. Kernighan, D.M. Ritchie (1978)</a></p>
+</blockquote>
+<p>Hier werden zuerst einige Eigenschaften der Sprache C in tabellarischer
+Form aufgelistet um das Verständnis weiterer Abschnitte zu erleichtern.
+Auch ein sehr kurzer Überlick über den Entstehungsverlauf moderner
+Löser für gewöhnliche Differentialgleichungen wird angegeben.
+Anschliessend wird der grundsätzliche Aufbau des Programmes
+TENDLER beschrieben, welches auf zyklischen Formeln basiert.
+Der hier gegebene Überblick ist lediglich kursorisch, da erst in den
+folgenden Abschnitten genauer auf die Einzelheiten der verschiedenen
+Segmente eingegangen wird.
+Schließlich werden Analogien zu Regelsystemen aufgezeigt.</p>
+<p>Differentialgleichungslöser benötigen nicht unerheblichen Speicherplatz
+zur Erfüllung der ihnen aufgetragenen Aufgaben.
+An dieser Stelle soll genauer aufgeschlüsselt werden wie sich der
+Speicherplatzbedarf ändert in Abhängigkeit von der Höchstordnung und
+der Anzahl der Stufen innerhalb eines Zykluses.
+Zugleich wirken die verschiedenen Datenorganisationen zurück auf die
+Effizienz mit der gewisse Operationen, die notgedrungen bei einer
+vollautomatischen Lösung anfallen, wie z.B. Interpolation, durchgeführt
+werden können.
+Zahlreiche Differentialgleichungslöser haben sich zu umfangreichen
+Programmpaketen entwickelt.
+Diese Entwicklung geschah nicht auf einen Schlag, sondern die Programme
+entwickelten sich immer stückchenweise weiter.
+Es ist aus diesem Grunde von Interesse zu beleuchten wie sich verschiedene
+Versionen eines Programmes unterscheiden.</p>
+<p>Biographpisch.</p>
+<ol>
+<li><a href="https://en.wikipedia.org/wiki/Donald_Knuth">Donald Ervin Knuth</a> (*1938)</li>
+<li><a href="https://en.wikipedia.org/wiki/Brian_Kernighan">Brian Wilson Kernighan</a> (*1942)</li>
+<li><a href="https://en.wikipedia.org/wiki/Dennis_Ritchie">Dennis Mike Ritchie</a> (1941–2011)</li>
+<li><a href="https://en.wikipedia.org/wiki/Bjarne_Stroustrup">Bjarne Stroustrup</a> (*1950)</li>
+</ol>
+<h2>1. Die Sprache C<a id=SpracheC></a></h2>
+<blockquote>
+<p>C was chosen as the base language for C++ because it</p>
+<ol>
+<li>is versatile, terse, and relatively low-level;</li>
+<li>is adequate for most system programming tasks;</li>
+<li>runs everywhere and on everything; and</li>
+<li>fits into the UNIX programming environment.</li>
+</ol>
+<p>B. Stroustrup (1986)</p>
+</blockquote>
+<blockquote>
+<p>There are several morals to this story.
+First don&#x27;t pick the most complex language to add
+nonstandard arithmetic to.
+Secondly, don&#x27;t depend on compiler writers.
+Thirdly, develop the package so it can be adapted to other
+systems as easily as possible.</p>
+<p>C.B. Dunham (1971)</p>
+</blockquote>
+<p>Entwicklungssprache des Programmes TENDLER ist C.</p>
+<p>Konzeptionell wurden jedoch zahlreiche Funktionen von der Sprache C++
+beeinflußt.</p>
+<p>Für die Sprache ist das Buch “The C Programming Language” von <a href="https://www.cs.sfu.ca/~ashriram/Courses/CS295/assets/books/C_Book_2nd.pdf">Kernighan/Ritchie (1988)</a> maßgeblich.
+Die Sprache C++ wird beschrieben in dem Buch von <a href="https://chenweixiang.github.io/docs/The_C++_Programming_Language_4th_Edition_Bjarne_Stroustrup.pdf">Stroustrup (2013)</a>, erste Auflage von 1986.</p>
+<p>Eine vergleichsweise ausführliche Bibliographie über UNIX und die Sprache C
+findet man in dem Übersichtsaufsatz von <a href="https://doi.org/10.1007/BF01086178">A.N. Maslov (1987)</a>.</p>
+<p>Die Liste der reservierten Schlüsselwörter in der Sprache C und C++ lautet:</p>
+<pre class="line-numbers"><code class="language-cpp">asm          auto       break        case        char
+class(2)     const(1)   continue     default     delete(2)
+do           double     else         enum(1)     extern
+float        for        friend(2)    goto        if
+inline(2)    int        long         new(2)      operator(2)
+overload(2)  public(2)  register     return      short
+sizeof       static     struct       switch      this(2)
+typedef      union      unsigned     virtual(2)  void(1)
+while
+
+(1) nicht in oldstyle C
+(2) nur in C++
+</code></pre>
+<p>Die Schlüsselwörter <code>signed</code> und <code>volatile</code> sind in C++ für spätere
+Versionen reserviert, sind aber augenblicklich undefiniert.
+Das Schlüsselwort <code>entry</code> wurde von oldstyle C für spätere Versionen
+reserviert, ist aber nicht benutzt.
+<code>fortran</code> ist bei einigen Übersetzern ebenfalls reserviert.
+<code>asm</code> ist in C++ reserviert, in C allerdings lediglich potentiell reserviert.
+In C ist u.U. <code>noalias</code> ebenfalls als Schlüsselwort reserviert.
+<code>volatile</code> ist in C reserviert, nicht jedoch in oldstyle C.</p>
+<p>Gewisse nicht-graphische Zeichen können durch die folgenden
+Ersatzsymbolfolgen dargestellt werden.</p>
+<table>
+<thead>
+<tr>
+<th>Zeichen</th>
+<th>Abk.</th>
+<th>C code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zeilenvorschub</td>
+<td>NL (LF)</td>
+<td><code>\n</code></td>
+</tr>
+<tr>
+<td>Horizontaler Tabulator</td>
+<td>HT</td>
+<td><code>\t</code></td>
+</tr>
+<tr>
+<td>Vertikaler Tabulator</td>
+<td>VT</td>
+<td><code>\v</code></td>
+</tr>
+<tr>
+<td>Zeichen zurück</td>
+<td>BS</td>
+<td><code>\b</code></td>
+</tr>
+<tr>
+<td>Zeilenvorschub</td>
+<td>CR</td>
+<td><code>\r</code></td>
+</tr>
+<tr>
+<td>Seitenvorschub</td>
+<td>FF</td>
+<td><code>\f</code></td>
+</tr>
+<tr>
+<td>akustische Meldung</td>
+<td>BEL</td>
+<td><code>\a</code></td>
+</tr>
+<tr>
+<td>umgekehrter Schrägstrich</td>
+<td><code>\</code></td>
+<td><code>\\</code></td>
+</tr>
+<tr>
+<td>Fragezeichen</td>
+<td><code>?</code></td>
+<td><code>\?</code></td>
+</tr>
+<tr>
+<td>Hochkomma</td>
+<td>&#x27;</td>
+<td><code>\&#x27;</code></td>
+</tr>
+<tr>
+<td>Anführungsstriche</td>
+<td><code>&quot;</code></td>
+<td><code>\&quot;</code></td>
+</tr>
+<tr>
+<td>Bitmuster (oktal)</td>
+<td><code>0ddd</code></td>
+<td><code>\</code><em>ddd</em></td>
+</tr>
+<tr>
+<td>Bitmuster (sedezimal)</td>
+<td><code>0xddd</code></td>
+<td><code>\x</code><em>ddd</em></td>
+</tr>
+</tbody>
+</table>
+<p>Hiervon wird in sehr eingeschränktem Maße bei den Statistiken Gebrauch
+gemacht.</p>
+<p>Wichtig ist ferner die Operatorenreihenfolge.
+Hierbei gilt: Unäre Operatoren und Zuweisungsoperatoren sind
+rechts-assoziativ, alle anderen sind links-assoziativ.
+D.h. <code>a=b=c</code> bedeutet <code>a=(b=c)</code>, <code>a+b+c</code> bedeutet <code>(a+b)+c</code>,
+und <code>*p++</code> bedeutet <code>*(p++)</code>, keinesfalls <code>(*p)++</code>.</p>
+<p>Die Vorrangregeln und die Reihenfolgen des Auswertens lauten wie nachstehend.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Assoziativität</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>()</code>     <code>[]</code>     <code>-&gt;</code>     <code>.</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>!</code>     <code> </code>     <code>++</code>     <code>--</code>     <code>-</code>     <em>(Typ)</em>     <code>*</code>     <code>&amp;</code>     <code>sizeof</code></td>
+<td>rechts nach links</td>
+</tr>
+<tr>
+<td><code>*</code>     <code>/</code>     <code>%</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>+</code>     <code>-</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code>     <code>&gt;&gt;</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>&lt;</code>     <code>&lt;=</code>     <code>&gt;</code>     <code>&gt;=</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>==</code>     <code>!=</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>||</code></td>
+<td>links nach rechts</td>
+</tr>
+<tr>
+<td><code>?:</code></td>
+<td>rechts nach links</td>
+</tr>
+<tr>
+<td><code>=</code>     <code>+=</code>     <code>-=</code>      etc.</td>
+<td>rechts nach links</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>links nach rechts</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Objektorientierte Programmierung<a id=OOProgrammierung></a></h2>
+<blockquote>
+<p>The crew was about to go into this dump sequence when all four of our
+flight computer machines locked up and went “catatonic.”
+Had this been the real thing, the Shuttle would probably have had
+difficulty landing. $\ldots$ but there it was: Our machines all stopped.
+Our greatest fear had materialized---a generic software problem.</p>
+<p><a href="https://dl.acm.org/doi/pdf/10.1145/358234.358246">Jack F. Clemons (1984)</a></p>
+</blockquote>
+<p><strong>1.</strong> Nicht nur bei interaktiven Programmen, häufig unter Umgebungen mit
+graphischer Oberfläche, sondern auch bei anderen komplizierteren
+Software-Systemen ist das Prinzip der objektorientierten Programmierung
+sehr nützlich.
+Als Beispiel sei das Programm TENDLER angeführt.
+Hier gibt es eine Fülle von Anwendungsmöglichkeiten, von denen hier
+einige genannt werden sollen.
+Von Funktionszeigern wird schon jetzt sehr stark Gebrauch gemacht,
+nämlich bei der Auswahl der Iterationsarten, bei der Steuerung des
+Hauptprogrammes und natürlich bei den Aufrufen der Funktion und der
+Jacobimatrix.</p>
+<p>Die objektorientierte Sichtweise für die Korrektoriteration:</p>
+<ol>
+<li>Daten: Jacobimatrix $J$, Iterationsmatrix $W$, Startiterationswert $y^0$</li>
+<li>Operation: Lieferung einer Näherung $y^\nu$ für $y^*$, mit $y^*=h\gamma f(y^*)+\psi$</li>
+<li>Nebenindikatoren: Versagen, fehlerhafte Eingaben, Schaltinformation</li>
+</ol>
+<p>Ausführung in Pseudo-C++.
+Drei Punkte “<code>...</code>” heißt in diesem Falle nicht variable Anzahl an
+Argumenten, sondern deutet hier lediglich nicht weiter interessierende
+Programmteile an.</p>
+<pre class="line-numbers"><code class="language-cpp">class correct {
+    real *rw,   // Iterationsmatrix $W=I-h\gamma J$
+         *rj;   // Jacobimatrix $J$
+    index* intpivot;
+    friend ecfunc(...);  // ...
+    // ...
+public:
+    iwtype setconv(...,itr);
+    virtual itfunc(...,real tau);
+    // ...
+    correct(...);   // Konstruktor
+    ~correct(...);  // Destruktor
+};
+</code></pre>
+<p>Zu beachten ist, daß ein anderer Programmierstil die Probleme nicht
+selbstständig löst, mag der Programmierstil auch noch so neumodisch klingen.
+Ein neues Programmierparadigma ermöglicht jedoch u.U. eine bessere und
+leichtverständlichere Gliederung des Programmes.
+Bei der objektorientierten Programmierung geht es maßgeblich um
+eine Gliederung und das Verdeutlichen einer übergreifenden Ordnung.
+Nicht selten jedoch werden die Programme auch erheblich kürzer.</p>
+<p>Objektorientierte Sichweise für die Fehlerkontrolle und die
+Schrittweiten- und Ordnungssteuerung:</p>
+<ol>
+<li>Daten: Differenzentabelle (Differenzenmatrix)
+$(\nabla^0 y,{\mskip 3mu}\ldots,\nabla^{p+2}y)$ in unmodifizierter Darstellung
+oder modifizierte Darstellung in der Form
+$(\phi_1,{\mskip 3mu}\ldots,\phi_{p+2})$</li>
+<li>Operationen: Aktualisierung der Differenzentabelle,
+Bereitstellen von Schätzwerten für die Ableitungen der Ordnung $p-1$,
+$p$ und $p+1$, Interpolation</li>
+<li>Nebenindikatoren: Versagen, fehlerhafte Eingabe</li>
+</ol>
+<p>Problem: Berücksichtigung von Statistiken.
+Zum einen könnte man sie als globale Variablen auffassen, oder aber besser
+man deklariert sie als <code>friend</code> aller wichtigen Klassen.</p>
+<p>Ein alternativer Realisierungsvorschlag für die Korrektoriteration
+wäre beispielsweise:</p>
+<pre class="line-numbers"><code class="language-cpp">class correct {
+    friend ecfunc(...);  // ...
+    // ...
+public:
+    iwtype setconv(..., int itr);
+    // ...
+    virtual itfunc(...);
+    correct(...);
+     correct(...);
+};
+</code></pre>
+<p>Die abgeleitete Klasse kontrolliert den Zugriff auf $J$ und $W$,
+beispielsweise</p>
+<pre class="line-numbers"><code class="language-cpp">class mni: public correct {
+    real *rw, *rj;
+    index* intpivot;
+    // ...
+public:
+    itfunc(..., real tau);
+    // ...
+    mni(...);   // Konstruktor für mni
+    ~mni(...);  // Destruktor für mni
+}
+</code></pre>
+<p><strong>2.</strong> Siehe <a href="https://chenweixiang.github.io/docs/The_C++_Programming_Language_4th_Edition_Bjarne_Stroustrup.pdf">Bjarne Stroustrup (2013)</a>.
+Worin besteht nun der Unterschied zwischen einer Klasse und einem Modul?
+Das Unsichtbarmachen von Daten und Operationen, und eine gegliederte
+Benutzerschnittstelle erhält man auch durch Module (in C und C++: files as
+module technique; in Modula: <code>MODULE</code>).</p>
+<p>Eine Klasse ist ein Datentyp, im abstrakten Sinne.
+Um eine Klasse zu benutzen muß man eine <em>Inkarnation</em> der Klasse schaffen,
+also Objekte dieser Klasse erzeugen, sogenannte Instanzen.
+Man kann hierbei beliebig viele Objekte dieser Klasse erzeugen.</p>
+<p>Im Gegensatz hierzu ist ein Modul selbst ein Objekt.
+Um ein Modul zu benutzen ist es lediglich zu initialisieren, allerdings
+gibt es dann auch nur ein einziges Objekt.</p>
+<p>Durch Klassen wird eine Vielzweckverwendbarkeit erreicht, wie man sie
+mit Modulen nicht erreichen kann.</p>
+<p>Z.B. in einem Übersetzer, in dem man sich eine Klasse deklariert hat,
+welche eine Symboltabelle implementiert, kann man sich danach beliebig
+viele Symboltabellen durch Definition erzeugen: eine für globale Variablen,
+eine für Schlüsselwörter, eine für lokale Variablen, u.s.f.
+Die ringzyklische Liste für $(\nabla^iy)_i$ und für $z=hf$ ließen
+sich gut als abgeleitete Klasse einer generischen, zyklischen Ringliste
+darstellen.
+Dies als primitives Beispiel.</p>
+<p><strong>3.</strong> Ein weiteres Beispiel für Klassen, abgeleitete Klassen und <code>virtual</code>
+functions bei interaktiven graphischen Arbeiten folgt im weiteren,
+man vgl. auch <a href="https://chenweixiang.github.io/docs/The_C++_Programming_Language_4th_Edition_Bjarne_Stroustrup.pdf">Stroustrup (2013)</a>.
+Es soll ein Programm geschrieben werden, welches geometrische Figuren
+auf dem Bildschirm darstellt.
+Die gemeinsamen Eigenschaften aller Figuren seien repräsentiert durch
+eine Klasse <code>shape</code>, und die den einzelnen Figuren inhärenten
+Eigenschaften sind in abgeleiteten Klassen abgelegt.</p>
+<pre class="line-numbers"><code class="language-cpp">class shape {
+    point center;
+    color col;
+    // ...
+public:
+    void move(point to) { center=to; draw(); }
+    point where() { return center; }
+    virtual void draw();
+    virtual void rotate(int);
+    // ...
+};
+</code></pre>
+<p>Funktionen, welche keinen besonderen Bezug auf die speziellen Eigenschaften
+der Figuren nehmen, können jetzt wie üblich deklariert werden.
+Der Rest wird als <code>virtual</code> deklariert, d.h. die eigentliche
+Definition erfolgt in einer abgeleiteten Klasse.
+Beispielsweise für einen Kreis</p>
+<pre class="line-numbers"><code class="language-cpp">class circle: public shape {
+    int radius;
+public:
+    void draw();
+    void rotate(int i); { /* do nothing */ }
+    // ...
+};
+</code></pre>
+<p>Wenn nun <code>shape_vec[]</code> ein Vektor von Figuren ist, so kann man wie folgt
+vorgehen, um sämtliche Figuren auf dem Schirm um $45^\circ$ zu drehen.</p>
+<pre class="line-numbers"><code class="language-C">for (int i=0; i&lt;no_of_shapes; ++i)
+    shape_vec[i].rotate(45);
+</code></pre>
+<p>Die typische Operation, die ein Benutzer vollzieht, ist, daß er auf ein
+Objekt zeigt und fragt was es ist und dieses Objekt sich entprechend
+verhalten soll, ohne daß man jedes Detail genauer spezifizert und ohne daß
+man Typusinformationen beisteuert.
+Das Programm muß diese selber ausfindig machen.</p>
+<p><strong>4.</strong> <a href="https://doi.org/10.5555/90482.90491">Jerrell (1990)</a> hat eine sehr elegante
+Möglichkeit vorgeschlagen, in der Sprache C++ automatisch zu differenzieren,
+ohne Rückgriff auf numerische Verfahren oder Formelmanipulationssprachen.
+Zwei Eigenschaften machen diese Realisierung in C++ ggü. anderen Sprachen
+besonders vorteilhaft: einmal das Operator <code>overload</code>ing und das
+<code>class</code>-Konzept.
+Die grundsätzliche Idee ist hierbei einfach: Funktionen wie $\sin$, $\cos$,
+etc., und Operatoren $\pm$, u.s.w., werden einfach überladen.
+Genauer:</p>
+<pre class="line-numbers"><code class="language-cpp">overload log, exp, sin, cos;
+
+class ad {                       // class for automatic differentiation
+    double value;                // $f(x)$
+    double gradient[NVAR];       // $\nabla f$
+    double hessian[NVAR][NVAR];  // $\mathop{\rm Hess}f=(\partial^2f/\partial x_i\partial y_j)_{ij}$
+public
+    ad (double, int);     // Initialisierung der Variablen
+    ...
+    friend ad operator + (ad, ad);
+    friend ad operator + (double, ad);
+    friend ad operator + (ad, double);
+    ...
+    double log (double);
+    friend ad log (ad);
+    ...
+}
+</code></pre>
+<p>Für die automatische Differentiation von $f(x_1,x_2)=x_1+x_2+\ln x_1x_2$
+an der Stelle $(x_1,x_2)=(1.0,2.0)$ schriebe man einfach</p>
+<pre class="line-numbers"><code class="language-C">#define  NVAR  2
+#include &quot;ad.hpp&quot;
+int main (void) {
+    ad x1(1.0, 1),  x2(2.0, 2);
+    ad z = x1 + x2 + log(x1 * x2);
+    ...
+}
+</code></pre>
+<p>Für $f(x_1,x_2)=\exp(x_1^2+x_2^2)$ schriebe man ganz entsprechend</p>
+<pre class="line-numbers"><code class="language-C">ad z = exp (x1^2 + x2^2);
+</code></pre>
+<p>Diese automatische Erzeugung der Ableitungen hat viele Vorteile:</p>
+<ol>
+<li>sie ist i.a. wesentlich genauer als die numerische Differentiation,</li>
+<li>i.d.R. leichter zu programmieren und</li>
+<li>fehlerunanfälliger für den Anwender.</li>
+</ol>
+<p>Wird $f$ korrekt ausgewertet, so wird gleichzeitig auch $f&#x27;$ und $f&#x27;&#x27;$
+korrekt ausgewertet.</p>
+<p>Für das Programm TENDLER wären offensichtliche Modifikationen nötig, um zum
+einem nicht ständig bei jeder Funktionsauswertung eine Jacobimatrixauswertung
+zu veranlassen und zum anderen werden die zweiten Ableitungen bei den
+zyklischen Formeln von J.M. Tendler grundsätzlich nicht benötigt.
+Diese Modifikationen sind völlig problemlos zu realisieren,
+genauso einfach wie die notwendige variable Dimensionierung.</p>
+<p>Die grundsätzlichen Ideen lassen sich auch für die Programmiersprachen C,
+Pascal und Fortran übernehmen, allerdings müssen gewisse Umwege in Kauf
+genommen werden, siehe <a href="https://dl.acm.org/doi/pdf/10.1145/1057967.1057968">Jerrell (1989)</a>.</p>
+<p>Die grundsätzliche Idee des obigen Ansatzes ist schon älter und in der
+Literatur mehrfach wiederentdeckt worden.
+Bei obiger Klasse <code>ad</code> ist <code>hessian[][]</code> eine quadratische Matrix.
+Wenn $f\colon\mathbb{R}^n\to\mathbb{R}$ zweimal stetig differenzierbar ist (es genügen
+aber auch leicht schwächere Voraussetzungen), so ist $\mathop{\rm Hess} f$
+eine symmetrische Matrix.
+Es werden daher nur, wenn es darauf ankommt, nur $(n+1)n/2$ Speicherstellen
+benötigt.</p>
+<p>Biographisch:</p>
+<ol>
+<li><a href="https://www.legacy.com/us/obituaries/azdailysun/name/max-jerrell-obituary?id=34816064">Max E. Jerrel</a>, <a href="https://www.researchgate.net/scientific-contributions/Max-E-Jerrell-27928833">ResearchGate</a></li>
+</ol>
+<h2>3. Evolution von Differentialgleichungslösern<a id=Evolution></a></h2>
+<blockquote>
+<p>Although there are a few limitations of computers such as the amount
+of memory and processor speed, these limitations do not matter for
+a large collection of programs.
+Instead, the limitations encountered in programming are most often
+related to our own, very human capabilities: The principal limitations
+on the programs we write are often imposed by our inability to
+comprehend the design — not by physical capabilities of computers.</p>
+<p>W.A. Wulf, M. Shaw, P.N. Hilfinger (1981)</p>
+</blockquote>
+<p>Der Übergang vom Programm <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362573">DIFSUB</a>, zum Programm <a href="https://computing.llnl.gov/sites/default/files/dlsode.f">LSODE</a> geschah nicht ruckartig
+und plötzlich, sondern vollzog sich in einzelnen Zwischenschritten, wobei das
+Programm GEAR einen Zwischenschritt markiert.
+Das Programm GEAR ist allerdings nicht in irgend einer Form lediglich ein
+Zwischenprodukt, sondern selbst universell einsetzbar.</p>
+<p>Der Übergang von <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362573">DIFSUB</a> zu GEAR ist maßgeblich gekennzeichnet durch die
+folgenden Stichworte:</p>
+<ol>
+<li>Die variable Dimensionierung im Programm DIFSUB wurde aufgegeben
+zugunsten einer statischen Dimensionierung in <code>common</code>-Blöcken.
+Eine Differentialgleichungsdimension von größer als 20 erfordert eine
+völlige Neuübersetzung des Programmes GEAR.
+Dies ist nicht so wesentlich, wie man vermuten könnte, da zum einen das
+Programm GEAR vergleichsweise kurz ist und zum anderen, da eine neue
+Funktion ohnehin eine Übersetzung dieser (einzelnen) Funktion benötigt.
+Im letzteren Falle können dann auch im <code>common</code> Block einige Konstanten
+gesetzt werden und gleich das gesamte Programm GEAR mitübersetzt werden.</li>
+<li>Veränderte heuristische Parameter beim Korrektor-Konvergenztest
+(Hindmarsh-Test) und bei der Fehlerkontrolle.</li>
+<li>Kein anfängliches Abspeichern in <code>save</code>.
+Dies wurde so im Programm DIFSUB gemacht, was natürlich relativ schnell
+geht (Datentransport, keine Rechnung).
+Bei einem Konvergenztestversagen oder einem Fehlertestversagen ist dann
+lediglich eine Kopie dieses <code>save</code> Bereiches zurückzuspeichern.
+Im Programm GEAR werden die alten Werte in der Nordsieck-Darstellung
+zurückberechnet.
+Der Vorteil liegt hierbei darin, daß weniger Speicher benötigt wird.
+Der Nachteil ist darin zu suchen, daß durch zusätzliche Rechnung zum
+einen die Werte im Nordsieck-Vektor weiter verfälscht werden und
+zum anderen damit ein Versagen etwas aufwendiger wird.
+Doch ist es gerade die Aufgabe der Schrittweiten- und Ordnungssteuerung
+dies zu vermeiden.
+Auf Vektorrechnern hätte das Programm DIFSUB aufgrund seiner gewählten
+Datenorganisation ggü. dem Programm LSODE stellenweise prinzipielle,
+leichte Vorteile.
+Natürlich wird das Programm LSODE auf einer Cray erheblich schneller
+ablaufen als das Programm DIFSUB.
+Zum einen weil das Programm LSODE Compiler-Direktiven für die Cray
+enthält und zum anderen weil die Unterprogrammsammlung LINPACK
+vektorisiert auf der Cray zur Verfügung steht.
+(LSODE verwendet LINPACK.)</li>
+<li>$LU$-Zerlegung anstatt Matrixinvertierung bei steifen Verfahren.</li>
+</ol>
+<p>Der Übergang von GEAR zu LSODE.
+Gelegentlich wird von Benutzern dieser beiden Programme berichtet, daß sich
+die Ergebnisse beider Löser fast überhaupt nicht unterscheiden.
+Hierzu <a href="https://www.researchgate.net/publication/223520135_Remarks_on_the_choice_of_a_stiff_ordinary_differential_equation_solver">Skip Thompson (1986)</a>:</p>
+<blockquote>
+<p>There is no real reason to switch solvers in programs using the
+older codes, however.</p>
+</blockquote>
+<p>Innerlich unterscheiden sich diese beiden Programme jedoch enorm.
+U.a. ist das Programm LSODE erheblich umfangreicher als das
+Programm GEAR.</p>
+<ol>
+<li>Erweiterte Fehlerabprüfungen und Fehlerbehandlungen.
+Allgemein erweitertes “user-interface”.
+Numerisch wird jedoch genau das gleiche Verfahren verwendet.</li>
+<li>Geringfügig veränderte heuristische Parameter, wie
+Anfangskonvergenzrate, Strategiefaktoren bei der Fehlerkontrolle und
+bei der Schrittweiten- und Ordnungssteuerung.</li>
+<li>Benutzung von LINPACK-Routinen anstatt optimierter,
+“selbstgemachter” $LU$-Zerlegungen.</li>
+<li>Stärkere Untergliederung in Unterprogramme und
+Funktionsunterprogramme.</li>
+</ol>
+<p>Der Übergang von dem Programm STINT zu dem Programm TENDLER ist in
+gewisser Hinsicht wesentlich markanter.
+Hauptentwicklungsziel war neben einem schaltfähigen Programm, ein
+leicht zu veränderndes Programm.
+Dies ist u.a. interessant bei dem Vergleich neuerer Versuche, Taktiken,
+etc., bei der Programmierung zyklischer linearer Mehrschrittformeln.</p>
+<ol>
+<li>Das ganze Programm ist in der Programmiersprache C programmiert,
+anstatt in Fortran.</li>
+</ol>
+<ol>
+<li>Starke Einkapselung von Aufgaben und entsprechende Kommentierung.
+Data hiding.
+Profiling und statistics.</li>
+<li>Statt einer Triade (Hypermatrix) wird eine ringzyklische
+Liste als zentrale Datenstruktur verwendet.
+Dadurch wird ein Fehlschlag der Korrektoriteration oder der
+Fehlerkontrolle etwas einfacher zu behandeln.</li>
+<li>Der Benutzer erhält wesentlich mehr Informationen zurück.</li>
+<li>Bequemere Benutzung durch eine Vielzahl von Treibern.
+Die Parameterlisten zum Aufruf von Treibern sind kurz.
+Irgendeine Einschränkung bei der Dimension der Differentialgleichung
+besteht allerdings keineswegs, wie etwa bei dem Programm GEAR.
+Rigorose Kontrolle von Eingabedaten.</li>
+<li>Portabel: Übersetzer-spezifische Details (wie <code>NULL</code>, <code>size_t</code>, etc.)
+sind in einer Header-Datei zentral zusammengefaßt.</li>
+<li>Über 78 statistische Zähler inklusive einer Auswertung der
+hierduch gewonnenen Daten.</li>
+<li>Es können nun beliebig viele Differentialgleichungen gleichzeitig
+gelöst werden.</li>
+<li>Das Programm TENDLER ist <em>type-insensitive</em>.</li>
+<li>Vollständige Vektorisierung.</li>
+<li>5 verschiedene Korrektorarten in einem Programm.
+Hinzufügung weiterer Iterationsarten einfach: Funktionszeiger.</li>
+<li>1000 Zeilen $\longrightarrow$ 10000 Zeilen.</li>
+</ol>
+<p>Wie das Programm LSODE und die entsprechenden Modifikationen dieses
+Programmes, z.B. LSODAR, so hat auch das Programm TENDLER von den
+beiden Vorgängerprogrammen DIFJMT, siehe <a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">Tendler (1973)</a>, und STINT,
+siehe Tendler/Bickart/Picel (1976), siehe <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">Tendler/Bickart/Picel (1978)</a>,
+als auch von weiteren Programmen, Ideen und Konzepte übernommen, erweitert
+und verfeinert.</p>
+<p>Bibliographisch:</p>
+<ol>
+<li><a href="https://www.researchgate.net/profile/Joel-Tendler/research">Joel Marvin Tendler</a>: “<a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">A Stiffly Stable Integration Process Using Cyclic Composite Methods</a>”, Ph.D. Diss., Syracuse University, Syracuse, New York, 26-Feb-1973</li>
+<li>Tendler, Joel Marvin und Bickart, Theodore A. und Picel, Zdenek:
+“STINT: STiff ordinary differential equations INTegrator. Program and User Manual”,
+Electrical and Computer Engineering Department, Syracuse University,
+Syracuse, New York 13210, USA, and Department of Electrical Engineering,
+Delft University of Technology, Delft, The Netherlands,
+Technical Report TR-76-12, December 1976, <em>ii</em>+85 pages</li>
+<li>Tendler/Bickart/Picel (1978): <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+</ol>
+<p>Der <a href="https://sundials.readthedocs.io/en/v5.8.0/introduction/History.html">Entstehungsbaum</a> für die beiden Programme LSODE und TENDLER ist in untenstehendem Diagramm angegeben.</p>
+<div class=mermaid>
+flowchart TD
+    DIFSUB(DIFSUB, 1971)
+    DIFBDF(DIFBDF)
+    DIFJMT(DIFJMT, 1973)
+    STINT(STINT, 1976)
+    TENDLER(TENDLER V1, 1990)
+    TENDLER2(TENDLER V2, 2026)
+    GEAR(GEAR, GEARB, GEARS, GEARBI, GEARBIL, GEARIB, GEARV, GEARST, 1976)
+    LSODE(LSODE, LSODA, LSODAR, LSODES, 1980)
+    VODE(VODE, 1989)
+    CVODE(CVODE, 1995)
+    IDA(IDA, 1999)
+%% Dependencies
+    DIFSUB --> TendlerPhD
+    TendlerPhD --> STINT
+    STINT --> TENDLER
+    TENDLER --> TENDLER2
+    subgraph TendlerPhD
+        direction LR
+        DIFBDF --> DIFJMT
+    end
+    DIFSUB --> GEAR
+    GEAR --> LSODE --> VODE --> CVODE --> IDA
+</div>
+<p>Die Jahresangaben in Klammern geben nicht notwendigerweise das
+Entstehungsjahr der Erstversion an.</p>
+<h2>4. Statische und dynamische Organisation des Programmes TENDLER<a id=Organisation></a></h2>
+<blockquote>
+<p>The program consists of a number of small, essentially unconnected
+modules for code generation, a simple lexical analyzer, a canned parser
+which we did not have to write, and some miscellany associated with
+input files and the macro facility.
+There are only about 15 global variables.
+The program is currently about 1000 lines of C.
+About 20 percent of these lines are “print” statements, generating the
+output code.
+To our everlasting shame, there are two GOTOs in the program.</p>
+<p>B.W. Kernighan, L.L. Cherry (1976)</p>
+</blockquote>
+<p>Der statische, programmmässige Aufbau ist</p>
+<ol>
+<li>Prädiktor,</li>
+<li>Korrektor,</li>
+<li>Fehlerkontrolle und</li>
+<li>Schrittweiten- und Ordnungssteuerung.</li>
+</ol>
+<p>Jeder dieser vier Segmente wird im weiteren ausführlicher beschrieben.</p>
+<p>Der dynamische Aufbau ist jetzt für ein vierstufiges Verfahren</p>
+<ol>
+<li>$P(EC)^{i_1}$,</li>
+<li>$P(EC)^{i_2}$, Fehlerkontrolle,</li>
+<li>$P(EC)^{i_3}$, Fehlerkontrolle,</li>
+<li>$P(EC)^{i_4}$, Fehlerkontrolle und
+Schrittweiten- und Ordnungssteuerung,</li>
+</ol>
+<p>mit</p>
+<div class=math>
+$$
+    1 \le i_k \le \mathtt{MAX}\alpha\mathtt{ITERAT}, \quad \alpha\in\{\mathtt{mni}, \mathtt{fix}\},
+    \qquad k=1,\ldots,4.
+$$
+</div>
+<p>In welcher Stufe eine Fehlerkontrolle durchgeführt werden soll, kann ebenfalls
+gezielt gesteuert werden.
+In diesem Falle wird deutlich, daß die erste Stufe anders behandelt wird als
+die restlichen.
+Der $P(EC)^{i_k}$-Modus ist lediglich illustrativ.
+Ebenso gut hätte hier <em>PECE</em> stehen können.
+Der Benutzer des Programmes TENDLER kann entscheiden, <em>welcher</em> Modus
+verwendet werden soll, oder aber kann diese Entscheidung dem Programm
+selber überlassen.</p>
+<p>Der Start spielt hierbei eine Sonderrolle.
+Die Statistiken überwachen das gesamte Geschehen, bleiben aber selbst stets
+inaktiv, werden also nicht zu Entscheidungen mit hinzugezogen.
+Der Schaltteil erkennt Steifheit, reagiert auf Steifheit, antwortet auf
+Veränderungen und zwar in potentiell jedem Schritt.</p>
+<p>Der Vergleich mit einem Regelkreis liegt sehr nahe.
+Dieser Gedanke wird sogar auch fruchtbar angewendet und zwar bei den
+Arbeiten von <a href="https://doi.org/10.1007/BF01418332">Deuflhard (1983)</a> und bei
+<a href="https://lucris.lub.lu.se/ws/files/47936558/7358.pdf">Gustafsson/Lundh/Söderling (1988)</a>.
+Siehe auch das Buch “<a href="https://link.springer.com/book/10.1007/978-0-387-21582-2">Scientific Computing with Ordinary Differential Equations</a>” von <a href="https://link.springer.com/book/10.1007/978-0-387-21582-2">Deuflhard/Bornemann (2002)</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Terminologie Regelkreis</th>
+<th>Löser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regelgröße/Zustandsgröße</td>
+<td>vom Programm berechnete Näherungswerte</td>
+</tr>
+<tr>
+<td>Führungsgröße</td>
+<td>exakte Lösung</td>
+</tr>
+<tr>
+<td>Stellgrößen</td>
+<td>Schrittweite, Ordnung, Iterationsarten</td>
+</tr>
+<tr>
+<td>Latenzzeit/Totzeit</td>
+<td>1–8 Stufen</td>
+</tr>
+<tr>
+<td>Hilfsstellgrößen/Hilfsregelgrößen</td>
+<td>Fehlerkontrolle</td>
+</tr>
+</tbody>
+</table>
+<p>Wie üblich ist die exakte Lösung i.a. nicht verfügbar.
+Es sei bemerkt, daß sich <a href="https://de.wikipedia.org/wiki/Schweinezyklus">Schweinezyklen</a> bzgl. des Schaltens im Programm
+TENDLER gut beobachten lassen.</p>
+<p>Biographisch:</p>
+<ol>
+<li><a href="https://de.wikipedia.org/wiki/Peter_Deuflhard">Deuflhard, Peter Jochen</a> (1944 – 2019)</li>
+<li><a href="https://www.researchgate.net/scientific-contributions/Kjell-Gustafsson-2037529642">Gustafsson, Kjell</a></li>
+<li><a href="https://www.researchgate.net/scientific-contributions/Michael-Lundh-77706462">Lundh, Michael</a></li>
+<li><a href="https://www.researchgate.net/profile/Gustaf-Soederlind">Söderling, Gustaf</a></li>
+</ol>
+<h2>5. Programmrealisierungen von Mehrschrittformeln<a id=Programmrealisierungen></a></h2>
+<blockquote>
+<p>Es gilt das Gesetz von der Erhaltung der Mühsal.</p>
+<p><a href="https://de.wikipedia.org/wiki/Joachim_Treusch">Prof. Dr. Joachim Treusch</a> (1984)</p>
+</blockquote>
+<p>Neben den verschiedenen Formeln, welche lineare Mehrschrittverfahren in
+zahlreiche Lager trennt, erfolgt eine weitere Untergliederung durch die
+Art und Weise der Programmrealisierung.
+Hier sei vorwiegend an die Darstellung der Lösung gedacht.
+Maßgeblich sind hier die Darstellung in Form klassischer
+rückwärtsgenommener Differenzen, modifizierten rückwärtsgenommenen
+Differenzen und die Nordsieck-Darstellung.
+Jeder dieser Darstellungen entfaltet in gewissen Situationen seine
+ganz besonderen Vorzüge.
+Jedoch hat auch jede Darstellung seine Nachteile.
+Anhand ganz konkreter Programme, wie TENDLER, DIFSUB und DE/STEP, sollen
+die benötigte Anzahl gewisser signifikanter Rechenoperationen verglichen
+werden.</p>
+<p>VOP heiße im folgenden <em>Vektoroperation</em>.</p>
+<p><strong>1. Aktualisierungsaufwand pro Schritt/Stufe.</strong>
+Zur Pflege und Erhaltung benötigt jede Darstellung der Lösung einen
+gewissen Verwaltungsaufwand.
+Dieser berücksichtigt das Fortschreiten der Lösung in der Zeit.
+Im einzelnen fallen hier jeweils an:</p>
+<p><strong>TENDLER:</strong>
+$\nabla^{i+1}y_1=\nabla^iy_1-\nabla^iy_0$, für $i=1,\ldots,p$.
+Insgesamt also $p$ VOPs.</p>
+<p><strong>DE/STEP:</strong>
+Hier sind stets $p+2$ VOPs durchzuführen und zwar</p>
+<div class=math>
+$$
+    \varphi_{p+1} \gets \mathtt{yp}-\varphi_{p+2},\quad
+    \varphi_{p+2} \gets \varphi_{p+1}-\varphi_{p+2},\qquad
+    \varphi_i \mathrel{\mathtt{+=}} \varphi_{p+1},\quad i=1,\ldots,p.
+$$
+</div>
+<p><strong>DIFSUB:</strong>
+Hier sind $p-2$ VOPs durchzuführen und zwar</p>
+<div class=math>
+$$
+    y_i\gets y_i+a_i{\mskip 3mu}\mathtt{error}_i, \qquad i=3,\ldots,p+1.
+$$
+</div>
+<p><strong>2. Prädiktorbildung.</strong>
+Zur Berechnung eines Startwertes für die Picard- oder
+Newton-Kantorovich Iteration wird ein explizites Mehrschrittverfahren
+benutzt, genannt Prädiktor.</p>
+<p><strong>TENDLER:</strong> Hier sind $2p+4$ VOPs nötig.</p>
+<p><strong>DE/STEP:</strong> Ebenfalls $2p+4$ VOPs.</p>
+<p><strong>DIFSUB:</strong> Es sind hier am meisten Rechenoperationen nötig, nämlich $(p+1)p/2$ VOPs.
+Berechnet wird</p>
+<div class=math>
+$$
+    \left(y_{p+j-j_1} \mathrel{\mathtt{+=}} y_{p+j-j_1+1},\quad j_1=j,\ldots,p+1\right)
+    \qquad j=2,\ldots,p+1.
+$$
+</div>
+<p><strong>3. Korrektoriteration.</strong>
+Die eigentliche Iteration erfordert ebenfalls gewissen Rechenaufwand, neben
+der Auswertung der Funktion.
+Zur Vereinfachung sei zuerst hier lediglich der Fall der
+$P(EC)E$-Picard Iteration betrachtet.</p>
+<p><strong>TENDLER:</strong> 3 VOPs, für $y^{\nu+1}\gets y^\nu+\gamma(hf(y^\nu)-z^\nu)$</p>
+<p><strong>DE/STEP:</strong> 3 VOPs, für $x\gets y+\lambda(z-u)$.</p>
+<p><strong>DIFSUB:</strong> ca. 4 VOPs, für</p>
+<div class=math>
+$$
+    \mathtt{save}_9 \gets y_2-h{\mskip 3mu} \mathtt{save}_{10},\quad
+    y_1 \mathrel{\mathtt{+=}} a_1{\mskip 3mu} \mathtt{save}_9,\quad
+    y_2\mathrel{\mathtt{-=}} \mathtt{save}_9,\quad
+    \mathtt{error} \mathrel{\mathtt{+=}} \mathtt{save}_9
+$$
+</div>
+<p><strong>4. Neue, veränderte Schrittweite nach erfolgreichem Schritt.</strong>
+Nach erfolgreichem Durchlaufen eines Schrittes oder eines gesamten
+Zykluses, kann die Schrittweiten- und Ordnungssteuerung vorschlagen,
+daß die Schrittweite und die Ordnung geändert werden sollen.
+Hierfür sind dann jedoch Startwerte auf einem anderen Gitter nötig, oder
+die Formel muß sich ändern.
+Erneut geschieht diese Änderung nicht kostenfrei, sondern erfordert
+gewisse Rechenschritte.</p>
+<p><strong>TENDLER:</strong>
+Das Programm TENDLER berechnet die neuen benötigten Startwerte durch
+Interpolation.
+Es ist hierbei $p-1$ mal zu interpolieren, wobei $p$ die neue Ordnung ist.
+Nachdem die neuen zurückliegenden Werte durch Interpolation bestimmt
+wurden, ist die Differenzentabelle neu aufzubauen.
+$y_{m\ell}$ ist schon bekannt, darum muß man nur $(p-1)$-mal interpolieren,
+anstatt $p$-mal.
+Hierzu wird $p-1$ mal die Funktion <code>newtform()</code> aufgerufen, welche
+jeweils $p+1$ VOPs benötigt.
+Die Neugenerierung der Differenzentabelle in der Funktion <code>formbackdiff()</code>
+benötigt $(p+1)p/2$ VOPs.
+Schließlich ist für den nächsten Prädiktorschritt noch $z=hf$ auf die
+neue Schrittweite anzupassen: Die Funktion <code>adapthz()</code> benötigt genau eine
+VOP.
+Insgesamt also</p>
+<div class=math>
+$$
+    (p-1)(p+1)+{(p+1)p\over2}+1 = {3\over2}p^2+{1\over2}p.
+$$
+</div>
+<p><strong>DE/STEP:</strong>
+Sei $s$ die Anzahl der Schritte mit konstanter Schrittweite $h$.
+Falls $p&gt;s$, dann $p-(s+1)$ VOPs, wegen</p>
+<div class=math>
+$$
+    \bigl(\varphi_{s+1},{\mskip 3mu}\ldots,{\mskip 3mu}\varphi_p\bigr)\cdot
+        \mathop{\rm diag}\left(\beta_{s+1},\ldots,\beta_p\right).
+$$
+</div>
+<p>Im Grenzfalle hat man also</p>
+<div class=math>
+$$
+    (p-2)+(p-3)+\cdots+2+1={(p-2)(p-1)\over2}={\cal O}\left(p^2\over2\right).
+$$
+</div>
+<p><strong>DIFSUB:</strong>
+Die Nordsieck-Darstellung zeigt hier <em>deutliche</em> Vorteile.
+Stets sind $p$ VOPs nötig, wegen</p>
+<div class=math>
+$$
+    \bigl(y_2,{\mskip 3mu}\ldots,{\mskip 3mu}y_{p+1}\bigr)\cdot
+        \mathop{\rm diag}\left(\omega,\omega^2,\ldots,\omega^p\right)
+$$
+</div>
+<p><strong>5. Zurückgewiesener Schritt.</strong>
+Wird ein Schritt von der Fehlerkontrolle, oder im Falle von steifen
+Differentialgleichungen von der Newton-Kantorovich-Korrektor Iteration,
+zurückgewiesen, so ist eine neue Schrittweite und ggf. eine neue
+Ordnung zu wählen.
+Ähnlich wie bei einem akzeptierten Schritt mit einer von der Schrittweiten-
+und Ordnungssteuerung vorgeschlagenen Schrittweite und Ordnung, sind jetzt
+ebenfalls neue Startwerte zu besorgen.
+In diesem Falle ist nicht nur die theoretische Darstellung von Interesse,
+sondern zusätzlich die Art der Speicherung, also die Speicherorganisation.</p>
+<p><strong>TENDLER:</strong>
+Gleiche Anzahl wie bei neuer, veränderter Schrittweiter nach erfolgreichem
+Schritt, also insgesamt ${\cal O}(3p^2/2)$ VOPs.</p>
+<p><strong>DE/STEP:</strong>
+Genau wie bei dem Programm TENDLER, also ${\cal O}(3p^2/2)$, im ungünstigsten (!) Falle.</p>
+<p><strong>DIFSUB:</strong> Hier sind lediglich $(p+1)$ VOPs nötig und zwar lediglich eine Umspeicherung einer Matrix.</p>
+<p><strong>GEAR:</strong>
+Obwohl das Programm GEAR die gleichen Formeln und die gleiche
+Darstellungsform wählt, sind hier aufgrund eines kompakteren
+Speicherschematas, nun in diesem Falle <em>mehr</em> VOPs nötig.
+Zu berechnen ist jetzt</p>
+<div class=math>
+$$
+    \left(y_{p+j_1-j_2} \mathrel{\mathtt{-=}}y_{p+j_1-j_2+1},
+        \quad j_2=j_1,\ldots,p\right)
+    \quad j_1=1,\ldots,p.
+$$
+</div>
+<p>Dies wird auch genau so in dem Programm LSODE und seinen Varianten
+vollzogen.
+Der Vorteil ist hierbei, daß weniger Speicher benötigt wird, als in dem
+Program DIFSUB.
+Der Nachteil ist, daß durch diese zusätzlichen Rechnungen Rundungsfehler
+eingeschleppt werden und es natürlich mehr Rechenarbeit kostet.
+Jedoch sind zurückgewiesene Schritte eher selten.
+Wären sie auffallend häufig, so wäre dies ein deutliches Indiz dafür, daß
+die Schrittweiten- und Ordnungssteuerung nicht zur vollen Zufriedenheit
+arbeitet.</p>
+<h2>6. Speicherplatzaufwand bei Mehrschrittformeln<a id=Speicherplatz></a></h2>
+<p>Jede verschiedene Programmausführung eines linearen Mehrschrittverfahrens,
+oder eine zyklische Kombination eines solchen Verfahrens, benötigt zur
+Verwaltung der interenen Abläufe, wie Fehlerkontrolle und
+Korrektoriteration beispielsweise, einen gewissen Speicherraum.
+Dieser benötigte Speicherbedarf ist sogar bei Programmen, die die gleichen
+Formeln benutzen, unterschiedlich.
+Maßgeblich wird der Speicherplatzaufwand von der Darstellungsart der
+Lösung beeinflußt.
+Bei der numerischen Lösung steifer gewöhnlicher Differentialgleichungen
+überwiegt natürlich der Speicherplatzbedarf zur Speicherung der
+Iterationsmatrizen und ggf. noch der Jacobimatrix.</p>
+<p>Es ist $n$ stets die Dimension der Differentialgleichung, $p$ bezeichnet
+immer die Ordnung, $p_\max$ ist die maximal mögliche Ordnung,
+$\ell$ ist die Anzahl der Stufen innerhalb eines Zykluses und $\ell_\max$ ist
+die Höchstanzahl der Stufen innerhalb eines Zykluses über alle Ordnungen
+betrachtet, die zugelassen sind.
+Bei einem Programm basierend auf den BDF ist die maximal mögliche Ordnung
+immer durch 6 nach oben beschränkt, da oberhalb der Ordnung 6, die BDF
+nicht mehr nullstabil sind, also erst recht nicht mehr steif-stabil sind.
+Die meisten Programme, die auf den BDF basieren, begrenzen sogar die
+Höchstordnung auf 5, da die BDF6 einen sehr kleinen Widlund-Winkel besitzt.</p>
+<p><strong>1. Der Speicherplatzbedarf in Abhängigkeit von $p$ und $\ell$.</strong>
+Durch Wahl entsprechender Eingabeargumente kann der Benutzer die
+Höchstordnung $p_\max$ und damit einhergehend ggf. die Höchstanzahl der
+Stufen $\ell_\max$ begrenzen.
+Der Speicherplatzbedarf hängt direkt von diesen beiden Größen ab.</p>
+<p><strong>TENDLER:</strong> Maximal werden $2n^2+52n$ Speicherzellen benötigt, falls
+$p=p_\max=7$ und $\ell=\ell_\max=4$.
+Hierbei ist</p>
+<div class=math>
+$$
+    \ell=3+\left\lfloor p\over5\right\rfloor=\cases{
+        3,&falls $p\le4$,\cr
+        4,&falls $p\ge5$,\cr
+    }\qquad p\le p_\max=7.
+$$
+</div>
+<p>Im einzelnen schlüsselt sich der Speicherplatzbedarf wie folgt auf:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Speicherbedarf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rw</code></td>
+<td>$n^2$</td>
+</tr>
+<tr>
+<td><code>rj</code></td>
+<td>$n^2$</td>
+</tr>
+<tr>
+<td><code>yr</code></td>
+<td>$(p+2)(\ell+1)n$</td>
+</tr>
+<tr>
+<td><code>hfr</code></td>
+<td>$(\ell+1)n$</td>
+</tr>
+<tr>
+<td><code>intpivot</code></td>
+<td>$n$</td>
+</tr>
+<tr>
+<td><code>ymax</code></td>
+<td>$n$</td>
+</tr>
+</tbody>
+</table>
+<p>Dies macht zusammen dann also
+$2n^2+\bigl[(\ell+1)(p+3)+2\bigr]n$.</p>
+<p><strong>DIFSUB:</strong> Im Höchstfalle werden $n^2+23n$ Speicherzellen benötigt.
+Dies schlüsselt sich auf in</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Speicherbedarf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pw</code></td>
+<td>$n^2$</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>$n$</td>
+</tr>
+<tr>
+<td><code>y</code></td>
+<td>$(p+1)n$</td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td>$[(p+1)+4]n$</td>
+</tr>
+<tr>
+<td><code>ipiv</code></td>
+<td>$n$</td>
+</tr>
+<tr>
+<td><code>ymax</code></td>
+<td>$n$</td>
+</tr>
+</tbody>
+</table>
+<p>Insgesamt ergibt dies $n^2+\bigl[2(p+1)+7\bigr]n$.</p>
+<p>In dem ursprünglichen Programm DIFSUB wurde aus vermeintlichen
+Effizienzgründen keine $LU$-Zerlegung durchgeführt, sondern explizit
+die Inverse der Iterationsmatrix bestimmt und dann das
+Matrix-Vektor-Produkt inline berechnet.
+Der besseren Vergleichbarkeit wegen wurde deshalb ein Indizesvektor <code>ipiv</code>
+hinzugefügt, welcher die Permutationsindices der $LU$-Zerlegung
+enthält.</p>
+<p><strong>STINT:</strong> Im Höchstfalle werden $2n^2+51n$ Speicherzellen benötigt.
+Es ist $p_\max=7$ und $\ell_\max=4$.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Speicherbedarf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rw</code></td>
+<td>$n^2$</td>
+</tr>
+<tr>
+<td><code>rj</code></td>
+<td>$n^2$</td>
+</tr>
+<tr>
+<td><code>y</code></td>
+<td>$(p+1)\ell n$</td>
+</tr>
+<tr>
+<td><code>dy</code></td>
+<td>$\ell n$</td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td>$[(p+1)+3+2]n$</td>
+</tr>
+<tr>
+<td><code>ipivot</code></td>
+<td>$n$</td>
+</tr>
+<tr>
+<td><code>ymax</code></td>
+<td>$n$</td>
+</tr>
+</tbody>
+</table>
+<p>Dies summiert sich zu $2n^2+\bigl[(\ell+1)(p+1)+\ell+7\bigr]n$.</p>
+<p><strong>DE/STEP:</strong> Es ist bei diesem Programm <em>nicht</em> vorgesehen, daß der Benutzer den
+Speicherplatzbedarf der Höchstordnung anpasst.
+Benötigt werden $22n$ Speicherzellen.
+Es ist $p_\max=12$.
+Die Aufschlüsselung des Speicherbedarfs ist</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Speicherbedarf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y</code>, <code>yy</code>, <code>wt</code>, <code>p</code>, <code>yp</code>, <code>ypout</code></td>
+<td>$n$</td>
+</tr>
+<tr>
+<td><code>phi</code></td>
+<td>$(p+4)n$</td>
+</tr>
+</tbody>
+</table>
+<p>Also insgesamt $(p+10)n$.
+Nur <code>de()</code> ruft <code>intrp()</code> auf.</p>
+<p><strong>LSODAR:</strong> Im Höchstfalle werden $4n_g+18n+n^2$ Speicherzellen benötigt.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Speicherbedarf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y</code>, <code>iwork</code></td>
+<td>$n$</td>
+</tr>
+<tr>
+<td><code>jroot</code></td>
+<td>$n_g$</td>
+</tr>
+<tr>
+<td><code>rwork</code></td>
+<td>$\displaystyle{ \max(16,n+9)n+3n_g=\cases{ (p+4)n+3n_g,&amp;falls Adams\cr (p+4)n+n^2+3n_g,&amp;falls BDF\cr } }$</td>
+</tr>
+</tbody>
+</table>
+<p>Der Speicherplatz kann sich um $2n$ Speicherzellen erhöhen, wenn man für
+jede Komponente der Lösung getrennte relative (<code>rtol</code>) und absolute (<code>atol</code>)
+Genauigkeitsbedingungen stellt.</p>
+<p><strong>DDASSL:</strong> Im Höchstfalle werden $n^2+12n$ Speicherzellen benötigt.
+Es ist $p_\max=5$.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Speicherbedarf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y</code></td>
+<td>$n$</td>
+</tr>
+<tr>
+<td><code>yprime</code></td>
+<td>$n$</td>
+</tr>
+<tr>
+<td><code>rwork</code></td>
+<td>$(p+4)n+n^2$</td>
+</tr>
+<tr>
+<td><code>iwork</code></td>
+<td>$n$</td>
+</tr>
+</tbody>
+</table>
+<p>Dies summiert sich auf zu $n^2+(p+7)n$.
+Auch hier ggf. ein Mehr von $2n$ Zellen bei besonderen
+Genauigkeitsforderungen.</p>
+<p><strong>2. Der temporäre Speicherplatzbedarf.</strong>
+Zwischen den Aufrufen wird ein Teil des angeforderten Speichers wieder frei.
+Dieser temporäre Speicherraum eignet sich daher maßgeblich nur für
+Zwischenrechnungen, welche zwischen den Aufrufen des Lösers anfallen.
+Insbesondere beim Programm TENDLER liegen im vermeintlich temporären
+Speicher Nutzinformationen vor.
+Jedoch kann der Benutzer diese Nutzinformationen überschreiben, ohne die
+Fortsetzbarkeit der Integration zu behindern.</p>
+<p><strong>TENDLER:</strong> Insgesamt $13n$ Speicherzellen werden frei.
+Von <code>yr</code> werden $(p+2)n$ und von <code>hfr</code> werden $\ell n$ Speicherzellen frei.
+Insgesamt also $(\ell+p+2)n$ Speicherzellen.</p>
+<p><strong>DIFSUB:</strong> Hier werden $12n$ Zellen frei, wegen <code>save</code>, mit seinen
+$[(p+1)+4]n$ Zellen.</p>
+<p><strong>STINT:</strong> Hier werden $16n$ Zellen frei, wegen <code>dy</code> mit $(\ell-1)n$ Zellen und
+<code>save</code> mit $(p+6)n$ Zellen.</p>
+<p><strong>DE/STEP:</strong> Insgesamt $3n$ Speicherzellen, wegen <code>y</code>, <code>yp</code>, $\varphi_{15}$ und
+$\varphi_{16}$ mit jeweils $n$ Zellen.</p>
+<p><strong>LSODAR:</strong> $n+n_g$ Zellen werden frei, wegen <code>y</code> mit $n$ und <code>jroot</code> mit
+$n_g$ Zellen.</p>
+	</article>
+	</main>
+
+	<br><br>
+	<aside>
+	<p>Share via
+	<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen" title="Post on Facebook" target=_blank>Facebook</a>,
+	<a href="https://twitter.com/intent/tweet?text=TENDLER%3A+1.+Grobaufbau+und+prinzipielle+%C3%9Cberlegungen%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen" title="Post on Twitter" target=_blank>Twitter/&Xopf;</a>,
+	<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen" title="Post on LinkedIn" target=_blank>LinkedIn</a>,
+	<a href="https://www.xing.com/spi/shares/new?url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen" title="Post on Xing" target=_blank>Xing</a>,
+	<a href="https://share.flipboard.com/bookmarklet/popout?v=2&amp;title=TENDLER%3A+1.+Grobaufbau+und+prinzipielle+%C3%9Cberlegungen&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen" title="Post on Flipboard" target=_blank>Flipboard</a>,
+	<a href="https://reddit.com/submit?&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen&amp;title=TENDLER%3A+1.+Grobaufbau+und+prinzipielle+%C3%9Cberlegungen" title="Post on Reddit" target=_blank>Reddit</a>,
+	<a href="mailto:?subject=TENDLER%3A+1.+Grobaufbau+und+prinzipielle+%C3%9Cberlegungen&amp;body=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen" title="Send via e-mail">e-mail</a>,
+	<a href="whatsapp://send?text=TENDLER%3A+1.+Grobaufbau+und+prinzipielle+%C3%9Cberlegungen%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen" title="Post on WhatsApp">WhatsApp</a>
+	</p>
+
+	<p>
+	<br><strong><a href=/aux/categories>Categories</a>: </strong><a href=/aux/categories/#mathematics>mathematics</a>, <a href=/aux/categories/#C+%2F+C%2B%2B>C / C++</a>
+	<br><strong><a href=/aux/tags>Tags</a>: </strong><a href=/aux/tags/#TENDLER>TENDLER</a>, <a href=/aux/tags/#gew%C3%B6hnliche+Differentialgleichungen>gewöhnliche Differentialgleichungen</a>
+	<br><strong>Author: </strong>Elmar Klausmeier
+	</p>
+	<p><a href="/blog/2025">Index for the year 2025.</a></p>
+	<p>Blog posts with the same categories.</p>
+	<p><i>mathematics:</i></p>
+	<ol>
+		<li><a href="/blog/2011/08-14-mainframe-rehosting">2011-08-14: Mainframe Rehosting</a></li>
+		<li><a href="/blog/2013/01-07-number-of-combinations-for-german-tax-id">2013-01-07: Number of Combinations for German Tax Id</a></li>
+		<li><a href="/blog/2013/04-30-0x5f3759df-calculating-inverse-square-root">2013-04-30: 0x5f3759df - calculating inverse square root</a></li>
+		<li><a href="/blog/2013/06-01-vasily-volkov-uc-berkeley-unrolling-parallel-loops">2013-06-01: Vasily Volkov (UC Berkeley): Unrolling parallel loops</a></li>
+		<li><a href="/blog/2013/07-27-sundials-suite-of-nonlinear-and-differentialalgebraic-equation-solvers">2013-07-27: SUNDIALS (SUite of Nonlinear and DIfferential/ALgebraic equation Solvers)</a></li>
+		<li><a href="/blog/2013/08-11-design-notes-on-system-for-the-analysis-of-order-and-stepsize-changes-for-cyclic-composite-multistep-methods">2013-08-11: Design Notes on System for the Analysis of Order- and Stepsize Changes for Cyclic Composite Multistep Methods</a></li>
+		<li><a href="/blog/2013/08-21-average-size-of-web-pages-plus-prediction">2013-08-21: Average Size of Web Pages plus Prediction</a></li>
+		<li><a href="/blog/2013/09-13-torricellis-trumpet-infinite-surface-area-but-finite-volume">2013-09-13: Torricelli's Trumpet: Infinite Surface Area but Finite Volume</a></li>
+		<li><a href="/blog/2013/09-16-line-integral-of-a-vector-field">2013-09-16: Line Integral of a Vector Field</a></li>
+		<li><a href="/blog/2013/09-27-gil-kalai-on-zhangs-breakthrough-in-number-theory">2013-09-27: Gil Kalai on Zhang's Breakthrough in Number Theory</a></li>
+		<li><a href="/blog/2013/09-30-electronic-mathematical-journals">2013-09-30: Electronic Mathematical Journals</a></li>
+		<li><a href="/blog/2014/01-02-effort-estimation-using-learning-curves">2014-01-02: Effort Estimation Using Learning Curves</a></li>
+		<li><a href="/blog/2014/05-10-simple-exercises-for-a-c-programming-language-course">2014-05-10: Simple Exercises for a C Programming Language Course</a></li>
+		<li><a href="/blog/2014/07-16-day-1-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-16: Day 1, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/07-17-day-2-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-17: Day 2, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2015/02-07-announcement-11th-international-conference-on-parallel-programming-and-applied-mathematics">2015-02-07: Announcement: 11th International Conference on Parallel Programming and Applied Mathematics</a></li>
+		<li><a href="/blog/2015/03-15-on-differential-forms-2">2015-03-15: On Differential Forms</a></li>
+		<li><a href="/blog/2015/06-13-methods-of-proof-diagonalization">2015-06-13: Methods of Proof — Diagonalization</a></li>
+		<li><a href="/blog/2016/10-08-why-does-deep-and-cheap-learning-work-so-well">2016-10-08: Why does deep and cheap learning work so well?</a></li>
+		<li><a href="/blog/2017/06-05-five-value-theorem-of-nevanlinna">2017-06-05: Five-Value Theorem of Nevanlinna</a></li>
+		<li><a href="/blog/2017/11-30-optimal-product-portfolio">2017-11-30: Optimal Product Portfolio</a></li>
+		<li><a href="/blog/2020/06-30-reply-to-neural-network-back-propagation-revisited-with-ordinary-differential-equations">2020-06-30: Reply to: Neural Network Back-Propagation Revisited with Ordinary Differential Equations</a></li>
+		<li><a href="/blog/2020/10-15-online-dial-a-ride">2020-10-15: Online Dial-A-Ride</a></li>
+		<li><a href="/blog/2021/02-09-poisson-log-normal-distributed-random-numbers">2021-02-09: Poisson Log-Normal Distributed Random Numbers</a></li>
+		<li><a href="/blog/2021/07-25-diagonal-of-squared-jacobian">2021-07-25: Diagonal of Squared Jacobian</a></li>
+		<li><a href="/blog/2023/01-29-price-s-law">2023-01-29: Price's Law</a></li>
+		<li><a href="/blog/2023/06-06-theorem-of-stein-rosenberg">2023-06-06: Theorem of Stein and Rosenberg</a></li>
+		<li><a href="/blog/2023/06-07-neural-networking-training-using-stiff-ode-solvers">2023-06-07: Neural Network Training using Stiff ODE Solvers</a></li>
+		<li><a href="/blog/2023/07-01-steve-jobs-on-bicycles">2023-07-01: Steve Jobs on Bicycles</a></li>
+		<li><a href="/blog/2023/08-03-a-parsec-scale-galactic-3d-dust-map-out-to-1-25-kpc-from-the-sun">2023-08-03: A Parsec-Scale Galactic 3D Dust Map out to 1.25 kpc from the Sun</a></li>
+		<li><a href="/blog/2024/01-23-matrixpolynome">2024-01-23: Matrixpolynome</a></li>
+		<li><a href="/blog/2024/01-29-aeusseres-produkt-und-determinanten">2024-01-30: Das äußere Produkt und Determinanten</a></li>
+		<li><a href="/blog/2024/01-31-elementarsymmetrische-polynome">2024-01-31: Elementarsymmetrische Polynome</a></li>
+		<li><a href="/blog/2024/02-03-hermitesche-unitaere-und-normale-matrizen">2024-02-03: Hermitesche, unitäre und normale Matrizen</a></li>
+		<li><a href="/blog/2024/02-04-die-spur-einer-matrix">2024-02-04: Die Spur einer Matrix</a></li>
+		<li><a href="/blog/2024/02-05-stetigkeit-der-eigenwerte-in-abhaengigkeit-der-matrixkomponenten">2024-02-05: Stetigkeit der Eigenwerte in Abhängigkeit der Matrixkomponenten</a></li>
+		<li><a href="/blog/2024/02-06-holomorphe-matrixfunktionen">2024-02-06: Holomorphe Matrixfunktionen</a></li>
+		<li><a href="/blog/2024/02-07-differentiation-von-matrizen-und-determinanten">2024-02-07: Differentiation von Matrizen und Determinanten</a></li>
+		<li><a href="/blog/2024/02-08-taylorformel-fuer-vektorfunktionen">2024-02-08: Taylorformel für Vektorfunktionen</a></li>
+		<li><a href="/blog/2024/02-09-formel-von-faa-di-bruno">2024-02-09: Die Formel von Faà di Bruno</a></li>
+		<li><a href="/blog/2024/02-10-stabilitaet-und-polynome">2024-02-10: Stabilität und Polynome</a></li>
+		<li><a href="/blog/2024/06-09-projektionsmatrix-eines-raumes">2024-06-09: Projektionsmatrix eines Raumes</a></li>
+		<li><a href="/blog/2024/06-10-loesung-linearer-gleichungssysteme">2024-06-10: Lösung linearer Gleichungssysteme</a></li>
+		<li><a href="/blog/2024/06-11-konvergenzresultate-fuer-feste-schrittweiten">2024-06-11: Konvergenzresultate für feste Schrittweiten</a></li>
+		<li><a href="/blog/2024/06-17-divergenz-und-korrektoriteration-theorie-und-experimente">2024-06-17: Divergenz der Korrektoriteration: Theorie und Experimente</a></li>
+		<li><a href="/blog/2024/06-18-stabilitaetsfunktionale-und-semistabilitaetsfunktionale">2024-06-18: Stabilitätsfunktionale und Semistabilitätsfunktionale</a></li>
+		<li><a href="/blog/2024/07-01-das-fehlerverhalten-zusammengesetzter-linearer-mehrschrittformeln">2024-07-01: Das Fehlerverhalten zusammengesetzer linearer Mehrschrittformeln</a></li>
+		<li><a href="/blog/2024/08-13-recursive-generation-of-runge-kutta-formulas">2024-08-13: Recursive Generation of Runge-Kutta Formulas</a></li>
+		<li><a href="/blog/2024/09-03-directed-st-connectivity-with-few-paths-is-in-quantum-logspace">2024-09-03: Direct st-connectivity with few paths is in quantum logspace</a></li>
+		<li><a href="/blog/2024/10-08-on-the-stability-of-the-solar-system">2024-10-08: On The Stability Of The Solar System</a></li>
+		<li><a href="/blog/2025/01-07-praktische-gewinnung-zyklischer-steif-stabiler-verfahren">2025-01-07: Praktische Gewinnung zyklischer, steif-stabiler Verfahren</a></li>
+		<li><a href="/blog/2025/03-09-stiffness-in-neural-networks">2025-03-09: Stiffness in Neural Networks</a></li>
+		<li><a href="/blog/2025/03-17-difjmt-history">2025-03-17: DIFJTM history</a></li>
+		<li><a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">2025-03-24: Die verwendeten zyklischen Formeln im Programm TENDLER</a></li>
+		<li><a href="/blog/2025/04-03-a-stability-and-composite-multistep-methods">2025-04-03: A-Stability and Composite Multistep Methods</a></li>
+		<li><a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/04-04-text-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: Text: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/05-20-computing-generalized-eigenvalues-with-lapack">2025-05-20: Computing Generalized Eigenvalues with LAPACK</a></li>
+		<li><a href="/blog/2025/06-01-stability-regions-for-bdf-and-tendlers-formulas">2025-06-01: Stability Regions for BDF and Tendler's Formulas</a></li>
+		<li><a href="/blog/2025/06-19-stability-regions-for-tischers-formulas">2025-06-19: Stability Regions for Tischer's Formulas</a></li>
+		<li><a href="/blog/2025/07-06-stability-regions-for-mihelcics-formulas">2025-07-06: Stability Regions for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-09-stability-regions-for-donelson-hansen-formulas">2025-07-09: Stability Regions for Donelson and Hansen Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf1">2025-07-14: Stability Mountains for BDF1</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf2">2025-07-14: Stability Mountains for BDF2</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf3">2025-07-14: Stability Mountains for BDF3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf4">2025-07-14: Stability Mountains for BDF4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf5">2025-07-14: Stability Mountains for BDF5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf6">2025-07-14: Stability Mountains for BDF6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-donelson-hansen1-6">2025-07-14: Stability Mountains for Donelson &amp; Hansen 1-6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-mihelcics-formulas">2025-07-14: Stability Mountains for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler3">2025-07-14: Stability Mountains for Tendler3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler4">2025-07-14: Stability Mountains for Tendler4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler5">2025-07-14: Stability Mountains for Tendler5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler6">2025-07-14: Stability Mountains for Tendler6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler7">2025-07-14: Stability Mountains for Tendler7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer3">2025-07-14: Stability Mountains for Tischer3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer4">2025-07-14: Stability Mountains for Tischer4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer5">2025-07-14: Stability Mountains for Tischer5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer6">2025-07-14: Stability Mountains for Tischer6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer7">2025-07-14: Stability Mountains for Tischer7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer8">2025-07-14: Stability Mountains for Tischer8</a></li>
+		<li><a href="/blog/2025/10-06-readings-in-quantum-computing">2025-10-06: Readings in Quantum Computing</a></li>
+		<li><a href="/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren">2025-10-26: Weitere zyklische und blockimplizite lineare Mehrschritt-Verfahren</a></li>
+		<li><a href="/blog/2025/10-28-praediktor-korrektor-verfahren-und-verallgemeinerungen">2025-10-28: Prädiktor-Korrektor-Verfahren und Verallgemeinerungen</a></li>
+		<li><a href="/blog/2025/11-03-erfahrungsmaterial-mit-bisherigen-loesern">2025-11-03: Erfahrungsmaterial mit bisherigen Lösern</a></li>
+		<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">2025-11-17: TENDLER: 2. Benutzung des Programmes</a></li>
+		<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">2025-11-18: TENDLER: 3. Der Prädiktor</a></li>
+		<li><a href="/blog/2025/11-30-tendler-4-die-korrektoriteration">2025-11-30: TENDLER: 4. Die Korrektoriteration</a></li>
+		<li><a href="/blog/2025/12-05-parasitic-roots-of-bdf-and-tendlers-formulas">2025-12-05: Parasitic roots of BDF and Tendler's formulas</a></li>
+		<li><a href="/blog/2025/12-06-parasitic-roots-of-various-cyclic-linear-multistep-methods">2025-12-06: Parasitic roots of various cyclic linear multistep methods</a></li>
+		<li><a href="/blog/2025/12-14-searching-for-tendler-like-formulas">2025-12-14: Searching for Tendler-like formulas</a></li>
+		<li><a href="/blog/2025/12-17-comparing-bdf-vs-tendler-vs-tischer">2025-12-17: Comparing BDF vs. Tendler vs. Tischer formulas</a></li>
+		<li><a href="/blog/2025/12-28-stability-regions-for-etendler-formulas">2025-12-28: Stability Regions for eTendler Formulas</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler3">2025-12-29: Stability Mountain for eTendler3</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler4">2025-12-29: Stability Mountain for eTendler4</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler5">2025-12-29: Stability Mountain for eTendler5</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler6">2025-12-29: Stability Mountain for eTendler6</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler7">2025-12-29: Stability Mountain for eTendler7</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler8">2025-12-29: Stability Mountain for eTendler8</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler9">2025-12-29: Stability Mountain for eTendler9</a></li>
+		<li><a href="/blog/2026/01-11-comparing-bdf-vs-tendler-vs-tischer-p2">2026-01-11: Comparing BDF vs. Tendler vs. Tischer formulas, #2</a></li>
+		<li><a href="/blog/2026/01-18-converting-markdown-to-springer-nature-latex-format">2026-01-18: Converting Markdown to Springer Nature LaTeX Format</a></li>
+		<li><a href="/blog/2026/01-19-computing-error-constants-in-high-precision">2026-01-19: Computing Error Constants in High Precision</a></li>
+		<li><a href="/blog/2026/01-20-tendler-like-formulas-for-stiff-odes">2026-01-20: Tendler-like Formulas for Stiff ODEs</a></li>
+		<li><a href="/blog/2026/02-01-rubin-4-th-order-method-is-neither-a-stable-nor-d-stable">2026-02-01: Rubin's 4-th Order Method is Neither A-stable Nor D-stable</a></li>
+		<li><a href="/blog/2026/02-07-searching-for-tendler-like-formulas-p2">2026-02-07: Searching for Tendler-like formulas, #2</a></li>
+		<li><a href="/blog/2026/02-17-searching-for-tendler-like-formulas-p3">2026-02-17: Searching for Tendler-like formulas, #3</a></li>
+		<li><a href="/blog/2026/02-18-stability-mountain-for-majid-suleiman-omar">2026-02-18: Stability Mountain for Majid/Suleiman/Omar</a></li>
+		<li><a href="/blog/2026/03-10-tendler-5-die-fehlerkontrolle">2026-03-10: TENDLER: 5. Die Fehlerkontrolle</a></li>
+		<li><a href="/blog/2026/04-04-tendler-6-die-schrittweiten-und-ordnungssteuerung">2026-04-04: TENDLER: 6. Die Schrittweiten- und Ordnungssteuerung</a></li>
+		<li><a href="/blog/2026/04-07-tendler-7-start-statistiken-und-schalten">2026-04-07: TENDLER: 7. Start, Statistiken und Schalten</a></li>
+		<li><a href="/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen">2026-04-12: Häufig vorkommende Test-Differentialgleichungen</a></li>
+		<li><a href="/blog/2026/04-14-das-schalten-im-programm-lsoda">2026-04-14: Das Schalten im Programm LSODA</a></li>
+		<li><a href="/blog/2026/04-15-das-schalten-im-programm-deasy">2026-04-15: Das Schalten im Programm DEASY</a></li>
+		<li><a href="/blog/2026/04-21-das-schalten-im-programm-rkf4rw">2026-04-21: Das Schalten im Programm RKF4RW</a></li>
+		<li><a href="/blog/2026/04-22-das-schalten-im-programm-nti-simple">2026-04-22: Das Schalten im Programm NTI/SIMPLE</a></li>
+		<li><a href="/blog/2026/04-23-das-schalten-im-programm-pai4">2026-04-23: Das Schalten im Programm PAI4</a></li>
+		<li><a href="/blog/2026/04-25-tendler-8-ausblick">2026-04-25: TENDLER: 8. Ausblick</a></li>
+		<li><a href="/blog/2026/04-26-texts-on-machine-learning">2026-04-26: Texts on Machine Learning</a></li>
+		<li><a href="/blog/2026/05-09-cyclic-combination-of-bdf">2026-05-09: Cyclic Combination of BDF</a></li>
+		<li><a href="/blog/2026/06-01-stability-mountain-for-runge-kutta-4">2026-06-01: Stability Mountain for Runge-Kutta 4</a></li>
+		<li><a href="/blog/2026/06-09-stability-mountain-for-fredebeul">2026-06-09: Stability Mountains for Fredebeul's Formulas</a></li>
+		<li><a href="/blog/2026/06-16-stability-mountain-for-hansen">2026-06-16: Stability Mountains for Hansen's Formulas</a></li>
+		<li><a href="/blog/2026/06-23-computing-generalized-eigenvalues-using-guptri">2026-06-23: Computing Generalized Eigenvalues using GUPTRI</a></li>
+		<li><a href="/blog/2026/10-11-stability-mountain-for-cryer">2026-10-11: Stability Mountain for Cryer's Formula</a></li>
+		<li><a href="/blog/2026/10-12-stability-regions-for-varahs-formulas">2026-10-12: Stability Regions for Varah's Formulas</a></li>
+		<li><a href="/blog/2026/10-13-stability-mountains-for-varah">2026-10-13: Stability Mountains for Varah 7-12</a></li>
+		<li><a href="/blog/2026/10-30-the-cyclic-use-of-linear-multistep-formulas-for-the-solution-of-stiff-differential-equations">2026-10-30: The Cyclic Use of Linear Multistep Formulas for the Solution of Stiff Differential Equations</a></li>
+		<li><a href="/blog/2026/11-03-stability-mountain-for-tendler-rubin-formula">2026-11-03: Stability Mountain for Tendler-Rubin's Formula</a></li>
+		<li><a href="/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator">2026-11-06: STINT: STiff ordinary differential equations INTegrator &mdash; Program and User Manual</a></li>
+		<li><a href="/blog/2026/11-28-metodos-de-discretizacao">2026-11-28: Metodos de Discretizacao</a></li>
+		<li><a href="/blog/2026/11-29-interationsverfahren-fuer-lineare-systeme-mit-anwendungen">2026-11-29: Iterationsverfahren für lineare Systeme mit Anwendungen</a></li>
+		<li><a href="/blog/2026/12-01-stability-mountain-for-explicit-implicit-euler-cycle">2026-12-01: Stability Mountain for Explicit-Implicit Euler Cycle</a></li>
+	</ol>
+	<p><i>C / C++:</i></p>
+	<ol>
+		<li><a href="/blog/2013/01-07-number-of-combinations-for-german-tax-id">2013-01-07: Number of Combinations for German Tax Id</a></li>
+		<li><a href="/blog/2013/01-11-opengl-program-earth-with-moon-rotating-around-sun">2013-01-11: OpenGL Program: Earth with Moon Rotating around Sun</a></li>
+		<li><a href="/blog/2013/04-30-0x5f3759df-calculating-inverse-square-root">2013-04-30: 0x5f3759df - calculating inverse square root</a></li>
+		<li><a href="/blog/2013/06-22-memory-limitations-with-ibm-enterprise-cobol-compiler">2013-06-22: Memory Limitations with IBM Enterprise COBOL Compiler</a></li>
+		<li><a href="/blog/2013/06-29-gnu-c-extensions-to-the-c-language-family">2013-06-29: GNU C: Extensions to the C Language Family</a></li>
+		<li><a href="/blog/2013/06-29-hash-functions-an-empirical-comparison-article-by-peter-kankowski">2013-06-29: Hash functions: An empirical comparison -- article by Peter Kankowski</a></li>
+		<li><a href="/blog/2013/06-30-hashing-just-numbers">2013-06-30: Hashing Just Random Numbers</a></li>
+		<li><a href="/blog/2013/06-30-very-simple-sha1-test-program-written-in-c">2013-06-30: Very simple SHA1 test program written in C</a></li>
+		<li><a href="/blog/2013/07-27-sundials-suite-of-nonlinear-and-differentialalgebraic-equation-solvers">2013-07-27: SUNDIALS (SUite of Nonlinear and DIfferential/ALgebraic equation Solvers)</a></li>
+		<li><a href="/blog/2013/09-21-georg-hagers-blog-intel-vs-gcc-for-the-openmp-vector-triad-barrier-shootout">2013-09-21: Georg Hager's Blog: Intel vs. GCC for the OpenMP vector triad: Barrier shootout!</a></li>
+		<li><a href="/blog/2013/11-30-working-with-system-v-ipc-queues">2013-11-30: Working with System V IPC queues</a></li>
+		<li><a href="/blog/2013/12-01-output-from-devicequery-for-nvidia-gtx-560">2013-12-01: Output from deviceQuery for NVidia GTX 560</a></li>
+		<li><a href="/blog/2013/12-30-performance-of-dalvik-versus-native-c-compilation">2013-12-30: Performance of Dalvik versus native C compilation</a></li>
+		<li><a href="/blog/2014/01-13-changing-euid-effective-user-id">2014-01-13: Changing euid (effective user ID)</a></li>
+		<li><a href="/blog/2014/05-10-simple-exercises-for-a-c-programming-language-course">2014-05-10: Simple Exercises for a C Programming Language Course</a></li>
+		<li><a href="/blog/2014/05-15-patching-faulty-edid-information">2014-05-15: Patching Faulty EDID Information</a></li>
+		<li><a href="/blog/2014/07-05-splitting-large-files-on-microsoft-windows">2014-07-05: Splitting Large Files on Microsoft Windows</a></li>
+		<li><a href="/blog/2014/07-16-day-1-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-16: Day 1, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/07-17-day-2-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-17: Day 2, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/10-27-effect-of-optimizer-in-gcc-on-intelamd-and-power8">2014-10-27: Effect of Optimizer in gcc on Intel/AMD and Power8</a></li>
+		<li><a href="/blog/2015/02-12-download-boost-library">2015-02-12: Downloading Binary Data, for example Boost C++ Library</a></li>
+		<li><a href="/blog/2015/05-14-speeding-up-software-builds-parallelizing-make-and-compiler-cache">2015-05-14: Speeding-Up Software Builds: Parallelizing Make and Compiler Cache</a></li>
+		<li><a href="/blog/2016/02-03-performance-comparison-mmap-versus-read-versus-fread">2016-02-03: Performance Comparison of mmap() versus read() versus fread()</a></li>
+		<li><a href="/blog/2016/03-23-slides-on-openmp-by-christian-terboven">2016-03-23: Slides on OpenMP by Christian Terboven & Dirk Schmidl</a></li>
+		<li><a href="/blog/2016/04-05-performance-comparison-c-vs-lua-vs-luajit-vs-java">2016-04-05: Performance Comparison C vs. Lua vs. LuaJIT vs. Java</a></li>
+		<li><a href="/blog/2016/05-23-convert-ascii-to-hex-and-vice-versa-in-c-and-excel-vba">2016-05-23: Convert ASCII to Hex and vice versa in C and Excel VBA</a></li>
+		<li><a href="/blog/2016/05-30-gcc-6-1-compiler-optimization-level-benchmarks">2016-05-30: GCC 6.1 Compiler Optimization Level Benchmarks</a></li>
+		<li><a href="/blog/2016/11-22-operation-costs-measured-in-cpu-clock-cycles">2016-11-22: Operation Costs Measured in CPU Clock Cycles</a></li>
+		<li><a href="/blog/2017/06-26-text-analysis-using-concordance">2017-06-26: Text Analysis using Concordance</a></li>
+		<li><a href="/blog/2017/07-17-c-pointer-surprises">2017-07-17: C Pointer Surprises</a></li>
+		<li><a href="/blog/2018/01-23-hashing-with-iterator-in-c">2018-01-23: Hashing with Iterator in C</a></li>
+		<li><a href="/blog/2018/01-30-rewriting-perl-to-plain-c">2018-01-30: Rewriting Perl to plain C</a></li>
+		<li><a href="/blog/2018/02-06-parallelization-and-cpu-cache-overflow">2018-02-06: Parallelization and CPU Cache Overflow</a></li>
+		<li><a href="/blog/2020/04-29-j-pilot-plugin-for-sqlite-export">2020-04-29: J-Pilot Plugin For SQLite Export</a></li>
+		<li><a href="/blog/2020/05-05-performance-comparison-in-computing-exponential-function">2020-05-05: Performance Comparison in Computing Exponential Function</a></li>
+		<li><a href="/blog/2020/05-14-performance-comparison-pallene-vs-lua-5-1-5-2-5-3-5-4-vs-c">2020-05-14: Performance Comparison Pallene vs. Lua 5.1, 5.2, 5.3, 5.4 vs. C</a></li>
+		<li><a href="/blog/2020/06-23-calling-c-from-julia">2020-06-23: Calling C from Julia</a></li>
+		<li><a href="/blog/2021/02-01-performance-comparison-ryzen-vs-intel-vs-bulldozer-vs-arm">2021-02-01: Performance comparison Ryzen vs. Intel vs. Bulldozer vs. ARM</a></li>
+		<li><a href="/blog/2022/01-23-ims-dc-mfs-to-php">2022-01-23: IMS/DC MFS To PHP</a></li>
+		<li><a href="/blog/2022/11-13-fixed-block-files">2022-11-13: Fixed Block Files</a></li>
+		<li><a href="/blog/2022/11-19-introduction-to-hashing">2022-11-19: Introduction to Hashing</a></li>
+		<li><a href="/blog/2023/03-25-performance-comparison-c-vs-java-vs-javascript-vs-php-vs-python-vs-cobol-dart">2023-03-25: Performance Comparison C vs. Java vs. Javascript vs. PHP vs. Python vs. Cobol vs. Dart</a></li>
+		<li><a href="/blog/2024/02-24-md4c-php-extension">2024-02-24: MD4C PHP Extension</a></li>
+		<li><a href="/blog/2024/03-18-is-binary-compiled-with-frame-pointer-support">2024-03-18: Is Binary Compiled with Frame Pointer Support?</a></li>
+		<li><a href="/blog/2025/05-20-computing-generalized-eigenvalues-with-lapack">2025-05-20: Computing Generalized Eigenvalues with LAPACK</a></li>
+		<li><a href="/blog/2025/05-25-filtering-lines-with-specific-length">2025-05-25: Filtering Lines with Specific Length</a></li>
+		<li><a href="/blog/2025/06-01-stability-regions-for-bdf-and-tendlers-formulas">2025-06-01: Stability Regions for BDF and Tendler's Formulas</a></li>
+		<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">2025-11-17: TENDLER: 2. Benutzung des Programmes</a></li>
+		<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">2025-11-18: TENDLER: 3. Der Prädiktor</a></li>
+		<li><a href="/blog/2025/11-30-tendler-4-die-korrektoriteration">2025-11-30: TENDLER: 4. Die Korrektoriteration</a></li>
+		<li><a href="/blog/2025/12-13-loops-over-loops">2025-12-13: Loops Over Loops</a></li>
+		<li><a href="/blog/2025/12-28-stability-regions-for-etendler-formulas">2025-12-28: Stability Regions for eTendler Formulas</a></li>
+		<li><a href="/blog/2026/06-23-computing-generalized-eigenvalues-using-guptri">2026-06-23: Computing Generalized Eigenvalues using GUPTRI</a></li>
+	</ol>
+	</aside>
+
+
+	<footer>
+		<p><br><br>Generated 02-Dec-26 11:55 CET (Europe/Berlin) using <a href="/blog/2021/10-31-simplified-saaze">Simplified Saaze</a><br><br>
+		</p>
+	</footer>
+
+
+<script>
+const darkLightIcon = document.querySelector("#darkLightIcon");
+function darkLightToggle(setLocal=1) {
+	if (setLocal) {
+		let dts = localStorage.getItem("dark-theme") ?? 0;
+		if (dts != 1 && dts != 0) dts = 0;	// in case the user has tampered with localStorage
+		localStorage.setItem("dark-theme", 1 - dts);
+	}
+	document.body.classList.toggle("dark-mode");
+	darkLightIcon.innerHTML = document.body.classList.contains("dark-mode") ?
+		'<use href="#brightSunIcon"></use>' : '<use href="#moonIcon"></use>';
+}
+
+const googleFontIcon = document.querySelector("#GoogleFont");
+function googleFontToggle(setLocal=1) {
+	if (setLocal) {
+		disableGoogleFonts = (disableGoogleFonts == 1) ? 0 : 1;
+		localStorage.setItem('disableGoogleFonts', disableGoogleFonts);
+		window.location.reload();
+		return;
+	}
+	googleFontIcon.innerHTML = (disableGoogleFonts == 1) ?
+		'<use href="#inkPenIcon"></use>' : '<use href="#ballpointPenIcon"></use>';
+}
+
+addEventListener('load', (event) => {
+	googleFontToggle(0);
+	let dst = localStorage.getItem("dark-theme");
+	if (dst == 1	// explicit user request
+	|| (dst == null && window.matchMedia('(prefers-color-scheme: dark)').matches )) { // as per Browser setting
+		darkLightToggle(0);
+	} else {
+		document.body.classList.remove('dark-mode');
+	}
+});
+</script>
+
+	<script>
+		window.MathJax = {
+			tex: {
+				inlineMath: {'[+]': [['$', '$']]}
+			},
+			options: {
+				// 1. Shut down the rendering hooks
+				enableEnrichment: false,
+				enableExplorer: false,
+				enableSpeech: false,
+				
+				// 2. Shut down the menu engine's permission to boot the worker
+				menuOptions: {
+					settings: {
+						enrich: false
+					}
+				}
+			}
+		};
+	</script>
+	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+	<script>mermaid.initialize({startOnLoad:true});</script>
+	<script src="/jscss/prism.js"></script>
+
+
+</body>
+</html>

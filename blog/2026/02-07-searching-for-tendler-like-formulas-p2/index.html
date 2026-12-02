@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<link href="data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbklEQVQ4T2OUn/2+loGRoZqR4T87AwngPwPjT4b/DK2M8nPe/yBVM8wekCGMCnPe/SfBYgylKAYk67AzMCEp2ff4N4O+KAvDtz//GXY8+M1gKcnCoCHEzDD/6k+4KhQD7iQKMDAyMjD8h7qp6OBXhgx9DoZX3/4zJOz8wrDMk4eBn52RwXvDZ9wGgExvPfUdrmBbIC/YgKojXxkOhvEzzLz0g6Hn7A/SDPj48z/Dz7//GcwlWBmc1nxkeP4VEWwYXgB6l+EnkJh75QfDpAs/GUAu0BRiYfgH9FfZoa8Ma+/8RglIDAMuvfnLcPTZb4aTz/8wHHn2B8WAEqAB6wkZgC0MQF74/ZeBwUSChcFp9UeGF8AwgQEMF+AKxNpjXxn2h/AzTAcGYi++QMQXjSu8eBh42fBEY7ouOzgdwMDeR78ZDKAJaev93wzWUiwMWsCENPsKjoRETpKmPDOBsjPQ2dXABExSdmYA5kRg0mgFAI5W3Y01yGITAAAAAElFTkSuQmCC" rel="icon" type="image/x-icon">
+
+	<link rel="canonical" href="https://eklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2">
+	<link rel="alternate" type="application/rss+xml" title="RSS" href="https://eklausmeier.goip.de/feed.xml">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Noto+Sans+Mono:wght@100..900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<script>
+	var disableGoogleFonts = localStorage.getItem('disableGoogleFonts');
+	if (disableGoogleFonts == 1) {
+		var links = document.querySelectorAll('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]');
+		for (var i=0; i<links.length; i++) links[i].parentNode.removeChild(links[i]);
+	}
+</script>
+
+	<meta name="author" content="Elmar Klausmeier">
+	<meta name="copyright" content="Elmar Klausmeier">
+	<meta name="generator" content="Simplified Saaze">
+	<meta name="twitter:site" content="@eklausmeier">
+	<meta name="twitter:creator" content="@eklausmeier">
+
+
+
+	<title>Searching for Tendler-like formulas, #2 - Elmar Klausmeier's Blog on Computers, Programming, and Mathematics</title>
+
+	<link href="/jscss/prism.css" rel=stylesheet>
+<style>
+/* CSS for Elmar Klausmeier's blog
+   09-Aug-2021: Initial revision
+   25-Aug-2021: Added transformed anchor a
+   27-Jun-2022: dark/light switcher, see https://ihuoma.hashnode.dev/darklight-mode-switcher
+   11-Jul-2022: p+ul+ol same font
+   09-Aug-2022: fixed <a...> on tablets, removed commented-out stuff
+   28-May-2023: centered content, added background color
+   16-Oct-2023: added Google fonts
+   23-Oct-2023: added pagefind dark mode
+   16-Nov-2023: added kbd
+   04-Nov-2024: centered tables, aside on the left side
+   04-Sep-2026: added pagefind placeholder from Grok AI
+*/
+
+/*@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Mono:wght@400;700&family=UnifrakturMaguntia&display=swap");*/
+
+:root { --bgSurrounding:#fffff6; --bgAcolor:white; color:black; --h1Color:DarkBlue; --liMarker:Navy; --thColor:LightBlue; --asideColor:moccasin;  --nthChild:#f2f2f2; --klmwidth:46rem;
+	--pagefind-ui-scale: 1;
+	--pagefind-ui-primary: #034ad8;
+	--pagefind-ui-text: #393939;
+	--pagefind-ui-background: #ffffff;
+	--pagefind-ui-border: #eeeeee;
+	--pagefind-ui-border-width: 2px;
+	--pagefind-ui-border-radius: 8px;
+	--pagefind-ui-font: sans-serif;
+}
+.dark-mode { --bgSurrounding:#22160B; color:white; --bgAcolor:black; --h1Color:LightBlue; --liMarker:Linen; --thColor:DarkBlue; --asideColor:Chocolate; --nthChild:#935116;
+	--pagefind-ui-primary: #eeeeee; --pagefind-ui-text: #eeeeee; --pagefind-ui-background: #152028; --pagefind-ui-border: #152028; --pagefind-ui-tag: #152028;
+}
+body {
+	background-color: var(--bgSurrounding);
+	font-family:Merriweather,Georgia,"Times New Roman",ui-serif,Cambria,Times,serif;
+	/*font-display:optional;*/
+	/*font-size: 28px;  font-weight: 400;*/
+	margin: auto;
+	width:var(--klmwidth)
+}
+h1::first-letter, h2::first-letter { font-family:UnifrakturMaguntia; color:brown }
+h1 { margin-block:0 }
+li::marker { color:var(--liMarker) }
+article { background-color: var(--bgAcolor); border-radius:8px }
+aside { background-color:var(--asideColor); border-radius:8px }
+
+a { color:inherit }
+a:hover { background-color:sandybrown }
+strong { font-weight:900 }
+.symbols { font-family:'Noto Sans Symbols 2'; font-size:36px }
+
+
+img[alt=Photo] { width:var(--klmwidth) }
+
+table { margin-left:auto; margin-right:auto }
+img { border-radius:8px; margin-left:auto; margin-right:auto; display:block }
+blockquote { font-style:italic; padding-left:0.4rem; border-left:2px solid #ccc }
+td { border:1px solid Black; border-collapse:collapse; padding:0.3rem 0.5rem 0.3rem 0.5rem }
+th { border:1px solid Black; background-color:var(--thColor); padding:0.3rem 0.5rem 0.3rem 0.5rem; position:sticky; top:0; border-radius:0.4em }
+tr:nth-child(even) { background-color:var(--nthChild); }
+
+kbd {   /* https://www.rgagnon.com/jsdetails/js-nice-effect-the-KBD-tag.html */
+	margin: 0px 0.1em;
+	padding: 0.1em 0.6em;
+	border-radius: 3px;
+	border: 1px solid rgb(204, 204, 204);
+	color: rgb(51, 51, 51);
+	line-height: 1.4;
+	font-family: Arial,Helvetica,sans-serif;
+	font-size: 16px;
+	display: inline-block;
+	box-shadow: 0px 1px 0px rgba(0,0,0,0.2), inset 0px 0px 0px 2px #ffffff;
+	background-color: rgb(247, 247, 247);
+	/*
+	-moz-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-webkit-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	*/
+	text-shadow: 0 1px 0 #fff;
+}
+
+.admonition-title { font-weight:900; text-transform:capitalize }
+.admonition-note {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Olive
+}
+.admonition-tip {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:yellow; background-color:silver
+}
+.admonition-important {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:black; background-color:yellow
+}
+.admonition-warning {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:red
+}
+.admonition-caution {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Purple
+}
+
+@media screen and (min-width:50rem) {
+	main, aside { max-width:46rem }
+	h1 { font-size:3em; color:var(--h1Color) }
+	h2 { font-size:2.7em; color:var(--h1Color) }
+	h3 { font-size:2.2em; color:var(--h1Color) }
+	h4 { font-size:2em; color:var(--h1Color) }
+	p { line-height:1.7; font-size:1.3rem }
+	blockquote { line-height:1.5; font-size:1.3rem }
+	ul, ol { line-height:1.5; font-size:1.3rem }
+	li { margin-bottom:0.6rem }
+	pre { border-radius:0.4rem; overflow-x:auto; padding:1.4rem }
+	pre code { line-height:1.8; font-size:1.1rem; font-weight:400; }
+	code[class*="language-"], pre[class*="language-"] { line-height:1.5; font-size:1.15rem }
+}
+@media screen and (max-width:50rem) {
+	main, aside, header, footer { max-width:46rem; margin-left:0.3rem; margin-right:0.3rem }
+	/*body { width:100% }*/
+	h1 { font-size:2.2em; color:var(--h1Color) }
+	h2 { font-size:1.7em; color:var(--h1Color) }
+	h3 { font-size:1.4em; color:var(--h1Color) }
+	h4 { font-size:1.2em; color:var(--h1Color) }
+	p { line-height:1.5; font-size:1.0rem }
+	ul, ol { line-height:1.4; font-size:1.0rem }
+	li { margin-bottom:0.4rem }
+	pre { border-radius:0.4rem; overflow-x:auto }
+	pre code { line-height:1.3; font-size:1em }
+}
+@media screen and (max-width:46rem) {
+	body, main, aside, header, footer { max-width:45rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:34rem) {
+	body, main, aside, header, footer { max-width:33rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:24rem) {
+	body, main, aside, header, footer { max-width:23rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:20rem) {
+	body, main, aside, header, footer { max-width:19rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+
+.dimmedColor { color:Gray }
+footer { font-family:sans-serif; color:Gray }
+.chartarea { height:600px; width:600px }
+.chartareaBig { height:1200px; width:1200px }
+
+/* Adapted from TailwindCSS 2.0 typography.min.css
+code::before { content:"`" }
+code::after { content:"`" }
+*/
+pre { background-color:#2d3748 }
+pre, code { color:#e2e8f0; font-family:"Noto Sans Mono","Courier New",monospace }
+code { color:inherit; font-weight:700; font-size:inherit }
+pre > code { font-weight:400 }
+pre code::before { content:"" }
+pre code::after{ content:"" }
+
+
+nav { border-radius:8px }
+/* Copied from W.S.Toh: https://code-boxx.com/simple-responsive-pure-css-hamburger-menu */
+#hamnav {	/* [ON BIG SCREENS] (A) WRAPPER */
+	/*width: var(--klmwidth);*/
+	background: Lightgray;
+	/* Optional */
+	position: sticky;
+	top: 0;
+}
+
+#hamitems { display:flex }	/* (B) HORIZONTAL MENU ITEMS */
+#hamitems a {
+	flex-grow: 2;
+	/*flex-basis: 0;*/
+	padding: 6px;
+	/*color: white;*/
+	text-decoration: none;
+	margin-left: 0rem;
+	text-align: left;
+	font-size:1.6rem;
+}
+/*#hamitems a:hover { background:Sandybrown }*/
+
+#hamnav label, #hamburger { display:none }	/* (C) HIDE HAMBURGER */
+
+.grid-container {	/* Holy Grail Layout */
+	display:grid;
+	grid-template-areas:
+		'header'
+		'main'
+		'aside'
+		'footer';
+	gap: 0.1rem;
+	justify-content:center;
+	text-wrap:wrap;
+	text-align:left;
+}
+
+header { grid-area:header }
+main { grid-area:main }
+aside { grid-area:aside }
+footer { grid-area:footer }
+
+@media screen and (min-width:95rem) {
+	.grid-container {
+		display: grid;
+		width: 100%;
+		grid-template-columns: 40rem 47rem;
+		grid-template-areas:
+			'header header'
+			'aside main'
+			'footer footer';
+		gap: 2rem 4rem;
+		background-color: var(--bgSurrounding);
+		padding: 0.8rem;
+	}
+}
+
+@media screen and (max-width: 50rem) {	/* [ON SMALL SCREENS] */
+	#hamitems a {	/* (A) BREAK INTO VERTICAL MENU */
+		box-sizing: border-box;
+		display: block;
+		/*width: 100%;*/
+		border-top: 1px solid #333;
+	}
+	#hamnav label {	/* (B) SHOW HAMBURGER ICON */
+		display: inline-block;
+		color: white;
+		background: DarkGreen;	/*#a02620;*/
+		font-style: normal;
+		font-size: 1.2em;
+		padding: 10px;
+	}
+	#hamitems { display:none }	/* (C) TOGGLE SHOW/HIDE MENU */
+	#hamnav input:checked ~ #hamitems { display:block }
+}
+
+
+
+#search-placeholder {
+	height: calc(56px * var(--pagefind-ui-scale));
+	padding: 0 calc(70px * var(--pagefind-ui-scale)) 0 calc(54px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-background);
+	border: var(--pagefind-ui-border-width) solid var(--pagefind-ui-border);
+	border-radius: var(--pagefind-ui-border-radius);
+	font-size: calc(17px * var(--pagefind-ui-scale));
+	font-weight: 500;
+	font-family: var(--pagefind-ui-font);
+	color: var(--pagefind-ui-text);
+	width: 100%;
+	box-sizing: border-box;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+#search-placeholder::placeholder { opacity: 0.2; color: var(--pagefind-ui-text); }
+
+#search-wrapper { position: relative; }
+#search-wrapper::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: calc(20px * var(--pagefind-ui-scale));
+	transform: translateY(-50%);
+	width: calc(18px * var(--pagefind-ui-scale));
+	height: calc(18px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-text);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+	z-index: 1;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body class=grid-container>
+
+<svg style="display:none">
+	<symbol id="homeIcon">
+		<g><path class="st0" d="M61.44,0L0,60.18l14.99,7.87L61.04,19.7l46.85,48.36l14.99-7.87L61.44,0L61.44,0z M18.26,69.63L18.26,69.63 L61.5,26.38l43.11,43.25h0v0v42.43H73.12V82.09H49.49v29.97H18.26V69.63L18.26,69.63L18.26,69.63z"/></g>
+	</symbol>
+	<symbol id="musicIcon" viewBox="0 0 104.23 122.88">
+		<g><path class="st0" d="M87.9,78.04c2.74-0.48,5.33-0.4,7.6,0.13V24.82L39.05,41.03v61.95c0.03,0.34,0.05,0.69,0.05,1.03 c0,0,0,0.01,0,0.01c0,8.34-8.75,16.62-19.55,18.49C8.76,124.37,0,119.12,0,110.77c0-8.34,8.76-16.62,19.55-18.48 c4.06-0.7,7.84-0.39,10.97,0.71l0-76.26h0.47L104.04,0v85.92c0.13,0.63,0.2,1.27,0.2,1.91c0,0,0,0,0,0.01 c0,6.97-7.32,13.89-16.33,15.44c-9.02,1.56-16.33-2.83-16.33-9.8C71.57,86.51,78.88,79.59,87.9,78.04L87.9,78.04L87.9,78.04z"/></g>
+	</symbol>
+	<symbol id="galleryIcon" viewBox="0 0 122.88 90.78">
+		<g><path class="st0" d="M46.86,0.05h43.63l9.94,17.7h20.48c1.09,0,1.98,0.92,1.98,1.98v69.08c0,1.06-0.91,1.98-1.98,1.98H1.98 C0.92,90.78,0,89.89,0,88.81l0-69.08c0-1.09,0.89-1.98,1.98-1.98h9.21V11.4h11.38v6.35h12.36c2.57-5.08,5.14-10.15,7.71-15.23 C44.2-0.57,43.34,0.05,46.86,0.05L46.86,0.05z M110.07,26.5c3.26,0,5.9,2.64,5.9,5.9c0,3.26-2.64,5.9-5.9,5.9 c-3.26,0-5.9-2.64-5.9-5.9C104.18,29.14,106.82,26.5,110.07,26.5L110.07,26.5L110.07,26.5z M66.64,33.37 c9.87,0,17.88,8.01,17.88,17.88c0,9.87-8.01,17.88-17.88,17.88c-9.87,0-17.88-8.01-17.88-17.88 C48.76,41.38,56.77,33.37,66.64,33.37L66.64,33.37z M66.64,21.73c16.31,0,29.53,13.22,29.53,29.53c0,16.3-13.22,29.53-29.53,29.53 c-16.3,0-29.53-13.23-29.53-29.53C37.12,34.95,50.34,21.73,66.64,21.73L66.64,21.73z"/></g>
+	</symbol>
+	<symbol id="yearOverviewIcon" viewBox="0 0 122.88 121">
+		<path class="cls-1" d="M11.52,6.67h99.84a11.57,11.57,0,0,1,11.52,11.52V44.94H0V18.19A11.56,11.56,0,0,1,11.52,6.67Zm24.79,9.75A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Zm49.79,0a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-2" d="M111.36,121H11.52A11.57,11.57,0,0,1,0,109.48V40H122.88v69.46A11.56,11.56,0,0,1,111.36,121Z"/><path class="cls-3" d="M12.75,117.31h97.38a9.1,9.1,0,0,0,9.06-9.06V40H3.69v68.23a9.09,9.09,0,0,0,9.06,9.06Z"/><path class="cls-4" d="M39.54,100.77V66H32.29V58.42l8.6-3.69H51.47v46Zm19.46,0V91.31L73.2,76.8a28.28,28.28,0,0,0,2.27-2.52A11.27,11.27,0,0,0,76.91,72a5.21,5.21,0,0,0,.53-2.27A4.18,4.18,0,0,0,77,67.61a2.82,2.82,0,0,0-1.51-1.2A7.94,7.94,0,0,0,72.83,66H59.73V56.58q3-.69,6.73-1.26a56.19,56.19,0,0,1,8.64-.59,20.11,20.11,0,0,1,8.52,1.48A8.86,8.86,0,0,1,88,60.57a17,17,0,0,1,1.32,7.07,16.89,16.89,0,0,1-3.1,10.08A31.85,31.85,0,0,1,82.6,82l-7.87,8.06H90.59v10.69Z"/><path class="cls-5" d="M86.1,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.06,11.06,0,0,1,7.74-3.16Zm0,1.79a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-5" d="M36.31,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.08,11.08,0,0,1,7.74-3.16Zm0,1.79A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-4" d="M80.54,4.56C80.54,2,83,0,86.1,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/><path class="cls-4" d="M30.75,4.56C30.75,2,33.24,0,36.31,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/>
+	</symbol>
+	<symbol id="moonIcon">
+		<g><path d="M49.06,1.27c2.17-0.45,4.34-0.77,6.48-0.98c2.2-0.21,4.38-0.31,6.53-0.29c1.21,0.01,2.18,1,2.17,2.21 c-0.01,0.93-0.6,1.72-1.42,2.03c-9.15,3.6-16.47,10.31-20.96,18.62c-4.42,8.17-6.1,17.88-4.09,27.68l0.01,0.07 c2.29,11.06,8.83,20.15,17.58,25.91c8.74,5.76,19.67,8.18,30.73,5.92l0.07-0.01c7.96-1.65,14.89-5.49,20.3-10.78 c5.6-5.47,9.56-12.48,11.33-20.16c0.27-1.18,1.45-1.91,2.62-1.64c0.89,0.21,1.53,0.93,1.67,1.78c2.64,16.2-1.35,32.07-10.06,44.71 c-8.67,12.58-22.03,21.97-38.18,25.29c-16.62,3.42-33.05-0.22-46.18-8.86C14.52,104.1,4.69,90.45,1.27,73.83 C-2.07,57.6,1.32,41.55,9.53,28.58C17.78,15.57,30.88,5.64,46.91,1.75c0.31-0.08,0.67-0.16,1.06-0.25l0.01,0l0,0L49.06,1.27 L49.06,1.27z"/></g>
+	</symbol>
+	<symbol id="brightSunIcon" viewBox="0 0 233 233">
+		<g><path d="M58.57,25.81c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8l9.88,17.1c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8L58.57,25.81L58.57,25.81z M120,51.17c19.01,0,36.21,7.7,48.67,20.16 C181.12,83.79,188.83,101,188.83,120c0,19.01-7.7,36.21-20.16,48.67c-12.46,12.46-29.66,20.16-48.67,20.16 c-19.01,0-36.21-7.7-48.67-20.16C58.88,156.21,51.17,139.01,51.17,120c0-19.01,7.7-36.21,20.16-48.67 C83.79,58.88,101,51.17,120,51.17L120,51.17z M158.27,81.73c-9.79-9.79-23.32-15.85-38.27-15.85c-14.95,0-28.48,6.06-38.27,15.85 c-9.79,9.79-15.85,23.32-15.85,38.27c0,14.95,6.06,28.48,15.85,38.27c9.79,9.79,23.32,15.85,38.27,15.85 c14.95,0,28.48-6.06,38.27-15.85c9.79-9.79,15.85-23.32,15.85-38.27C174.12,105.05,168.06,91.52,158.27,81.73L158.27,81.73z M113.88,7.71c0-4.26,3.45-7.71,7.71-7.71c4.26,0,7.71,3.45,7.71,7.71v19.75c0,4.26-3.45,7.71-7.71,7.71 c-4.26,0-7.71-3.45-7.71-7.71V7.71L113.88,7.71z M170.87,19.72c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48 l-9.88,17.1c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48L170.87,19.72L170.87,19.72z M214.19,58.57 c3.67-2.13,8.38-0.87,10.51,2.8c2.13,3.67,0.88,8.38-2.8,10.51l-17.1,9.88c-3.67,2.13-8.38,0.87-10.51-2.8 c-2.13-3.67-0.88-8.38,2.8-10.51L214.19,58.57L214.19,58.57z M232.29,113.88c4.26,0,7.71,3.45,7.71,7.71 c0,4.26-3.45,7.71-7.71,7.71h-19.75c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71H232.29L232.29,113.88z M220.28,170.87 c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83l-17.1-9.88c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83L220.28,170.87L220.28,170.87z M181.43,214.19c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8l-9.88-17.1c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8L181.43,214.19 L181.43,214.19z M126.12,232.29c0,4.26-3.45,7.71-7.71,7.71c-4.26,0-7.71-3.45-7.71-7.71v-19.75c0-4.26,3.45-7.71,7.71-7.71 c4.26,0,7.71,3.45,7.71,7.71V232.29L126.12,232.29z M69.13,220.28c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48 l9.88-17.1c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48L69.13,220.28L69.13,220.28z M25.81,181.43 c-3.67,2.13-8.38,0.87-10.51-2.8c-2.13-3.67-0.88-8.38,2.8-10.51l17.1-9.88c3.67-2.13,8.38-0.87,10.51,2.8 c2.13,3.67,0.88,8.38-2.8,10.51L25.81,181.43L25.81,181.43z M7.71,126.12c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71 h19.75c4.26,0,7.71,3.45,7.71,7.71c0,4.26-3.45,7.71-7.71,7.71H7.71L7.71,126.12z M19.72,69.13c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83l17.1,9.88c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83L19.72,69.13L19.72,69.13z"/></g>
+	</symbol>
+	<symbol id="inkPenIcon" viewBox="0 0 315 512.196">
+	<!-- shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" -->
+		<path fill="#FFCD4F" d="M315 240.051l-63.896 108.307H65.033L0 240.051 146.464 0v207.997c-18.346 6.865-22.853 30.982-8.287 45.549 10.821 10.82 28.373 10.82 39.2-.006 14.328-14.329 7.909-40.198-9.72-46.299V0L315 240.051z"/>
+		<path fill="#F5C555" d="M264.767 325.199l-13.663 23.159H65.033l-13.905-23.159z"/>
+		<path fill="#495059" d="M255.143 401.613V508.73c0 1.9-1.568 3.466-3.467 3.466H63.325a3.48 3.48 0 01-3.467-3.466V401.613h195.285z"/>
+		<path fill="#424851" d="M255.143 401.613v21.104H59.858v-21.104z"/>
+		<path fill="#495059" d="M47.965 348.358h219.071c3.724 0 6.77 3.049 6.77 6.769v39.717c0 3.72-3.05 6.769-6.77 6.769H47.965c-3.719 0-6.77-3.044-6.77-6.769v-39.717c0-3.724 3.046-6.769 6.77-6.769z"/>
+	</symbol>
+	<symbol id="ballpointPenIcon" viewBox="0 0 507 512.006">
+		  <path fill="black" d="M473.388 6.154l27.459 27.459c8.204,8.204 8.204,21.74 0,29.944l-21.574 21.574 12.092 12.092c8.36,8.36 12.54,19.373 12.54,30.381 0,11.008 -4.181,22.022 -12.54,30.382l-116.752 116.751c-2.377,2.377 -6.233,2.377 -8.61,0 -0.392,-0.392 -0.719,-0.825 -0.982,-1.285l-12.344 -12.345c-2.377,-2.377 -2.377,-6.232 0,-8.609l6.335 -6.336c2.931,-2.931 6.789,-4.397 10.641,-4.397 3.851,0 7.708,1.466 10.64,4.397l2.838 2.838 99.625 -99.623c5.981,-5.982 8.972,-13.876 8.972,-21.773 0,-7.897 -2.991,-15.79 -8.972,-21.772l-4.754 -4.753 -0.025 0.038 -0.107 0.16 -0.109 0.159 -0.111 0.158 -0.113 0.157 -0.116 0.155 -0.118 0.155 -0.12 0.153 -0.122 0.152 -0.125 0.151 -0.127 0.15 -0.129 0.148 -0.131 0.147 -0.133 0.146 -0.136 0.145 -0.138 0.143 -0.139 0.141 -355.775 355.775c-0.63,0.63 -1.362,1.093 -2.146,1.388l-105.519 50.449c-2.34,1.395 -5.413,1.087 -7.427,-0.927l-3.364 -3.364 0.009 -0.008c-1.7,-1.703 -2.293,-4.33 -1.294,-6.68l46.784 -110.042c0.292,-0.848 0.776,-1.644 1.453,-2.32l0.153 -0.148 320.186 -320.186 0.022 -0.023 35.416 -35.415c3.009,-3.009 6.97,-4.515 10.925,-4.515 1.903,0 3.806,0.349 5.605,1.045l22.412 -22.412c8.205,-8.205 21.741,-8.205 29.945,0zm-4.304 7.133l24.63 24.63c5.866,5.866 5.865,15.471 0,21.336l-20.074 20.072 -45.874 -45.875 -0.092 -0.09 20.074 -20.073c5.867,-5.867 15.47,-5.865 21.336,0zm-38.521 124.251l-310.333 310.333 -60.063 -60.063 310.333 -310.332 60.063 60.062 0 0zm-316.054 316.055l-60.064 -60.063 -34.672 81.553c1.493,0.634 14.964,13.548 16.171,16.07l0 0.001 78.565 -37.561z"/>
+	</symbol>
+	<symbol id="usesIcon" viewBox="0 0 1024 1024">
+		<path d="M864 128l-704 0C140.8 128 128 140.8 128 160l0 512C128 691.2 140.8 704 160 704l236.8 0 0 128L256 832l0 64 512 0 0-64L627.2 832l0-128 236.8 0c19.2 0 32-12.8 32-32l0-512C896 140.8 883.2 128 864 128zM864 640c0 19.2-12.8 32-32 32L192 672c-19.2 0-32-12.8-32-32L160 192c0-19.2 12.8-32 32-32l640 0c19.2 0 32 12.8 32 32L864 640z"/>
+	</symbol>
+	<symbol id="blogrollIcon">
+		<g><path d="M455.482,198.184L326.829,326.832c-35.535,35.54-93.108,35.54-128.646,0l-42.881-42.886l42.881-42.876l42.884,42.876
+			c11.845,11.822,31.064,11.846,42.886,0l128.644-128.643c11.816-11.831,11.816-31.066,0-42.9l-42.881-42.881
+			c-11.822-11.814-31.064-11.814-42.887,0l-45.928,45.936c-21.292-12.531-45.491-17.905-69.449-16.291l72.501-72.526
+			c35.535-35.521,93.136-35.521,128.644,0l42.886,42.881C491.018,105.045,491.018,162.663,455.482,198.184z M201.206,366.698
+			l-45.903,45.9c-11.845,11.846-31.064,11.817-42.881,0l-42.884-42.881c-11.845-11.821-11.845-31.041,0-42.886l128.646-128.648
+			c11.819-11.814,31.069-11.814,42.884,0l42.886,42.886l42.876-42.886l-42.876-42.881c-35.54-35.521-93.113-35.521-128.65,0
+			L26.655,283.946c-35.538,35.545-35.538,93.146,0,128.652l42.883,42.882c35.51,35.54,93.11,35.54,128.646,0l72.496-72.499
+			C246.724,384.578,222.588,379.197,201.206,366.698z"/></g>
+	</symbol>
+	<symbol id="sitemapIcon">
+		<path class="cls-2" d="M1.78,4,.18,7.55H44.23L42.61,4H23a1.17,1.17,0,0,1-1.18-1.17V0H5.05V2.81A1.17,1.17,0,0,1,3.87,4Zm67.7,95.21,2.88,22.22a1.49,1.49,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77L69.66,97h44l-1.62-3.57H92.44a1.17,1.17,0,0,1-1.18-1.17V89.44H74.52v2.81a1.17,1.17,0,0,1-1.17,1.17ZM66.87,55.49l2.89,22.22a1.48,1.48,0,0,0,1.35,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77-1.6,3.57H111.1l-1.62-3.57H89.83a1.17,1.17,0,0,1-1.17-1.18v-2.8H71.92v2.81a1.18,1.18,0,0,1-1.18,1.17ZM25.18,62.65H58.7v6H25.18v42H58.37v6H19.18V37.71h6V62.65ZM0,9.75,2.88,32a1.5,1.5,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5L44.36,9.75Z"/>
+	</symbol>
+	<symbol id="categoriesIcon">
+		<g><path class="st0" d="M53.79,29.73c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78S51,34.05,51,32.52S52.25,29.73,53.79,29.73 L53.79,29.73z M58.1,118.65l0.06,0h0.31c0.48-0.01,0.57-0.06,0.94-0.3l0.36-0.23c4.77-3.01,7.04-7.46,7.57-12.92 c0.56-5.8-0.8-12.77-3.26-20.4l0,0c-0.01-0.03-0.02-0.06-0.03-0.09L57.9,62.32c-0.6,0.26-1.19,0.51-1.79,0.75 c-2.35,0.98-4.77,1.71-7.24,2.22c-2.66,0.57-5.33,0.88-8.01,0.93c-5.72,0.09-11.44-1.04-17.17-3.4l-3.65,14.36 c-0.7,2.74-1.28,5.17-1.76,7.36c-0.51,2.32-0.97,4.58-1.39,6.88c-0.21,1.13-0.33,1.75-0.45,2.38c-1.33,6.85-2.74,14.15,1.09,19.9 c1.09,1.64,2.5,2.85,4.2,3.66c1.74,0.82,3.8,1.25,6.16,1.31c0.05,0,0.09,0,0.14,0h2.79V95.37c0-1.18,0.96-2.14,2.14-2.14 c1.18,0,2.14,0.96,2.14,2.14v23.28h11.49V95.37c0-1.18,0.96-2.14,2.14-2.14c1.18,0,2.14,0.96,2.14,2.14v23.28H58.1L58.1,118.65z M14.21,1.45l8.09,7.7c6-2.42,12.05-3.72,18.15-3.78c6.12-0.05,12.26,1.16,18.43,3.77l9.05-8.46c0.86-0.8,2.2-0.76,3,0.1 c0.38,0.41,0.57,0.93,0.57,1.44h0l0.11,18.06c2.46,4.3,3.92,8.31,4.53,12.07l3.63-1.18c1.12-0.36,2.32,0.25,2.69,1.37 c0.36,1.12-0.25,2.32-1.37,2.69l-4.61,1.5c0,0.1,0,0.2-0.01,0.29c-0.08,3.19-0.8,6.16-2.04,8.95l2.92,0.39 c1.17,0.15,1.99,1.22,1.84,2.39c-0.15,1.17-1.22,1.99-2.39,1.84l-4.59-0.61c-0.29,0.44-0.6,0.87-0.92,1.3 c-2.73,3.67-5.99,6.62-9.57,8.89l6.42,23.33h0c2.62,8.14,4.06,15.66,3.44,22.1c-0.49,5.13-2.25,9.56-5.69,13.05h10.46h0.11v0.01 c6.98,0,12.4,0,17.7-5.14c3.08-2.98,4.37-6.8,4.26-10.6c-0.06-2.08-0.55-4.17-1.39-6.13c-0.85-1.97-2.05-3.79-3.54-5.33 c-2.92-3.01-6.97-4.97-11.68-4.83c-1.17,0.03-2.15-0.89-2.19-2.07c-0.03-1.17,0.89-2.15,2.07-2.19c6-0.18,11.15,2.29,14.85,6.11 c1.87,1.93,3.36,4.19,4.4,6.62c1.04,2.43,1.65,5.06,1.72,7.7c0.15,4.93-1.53,9.88-5.54,13.77c-6.55,6.34-12.71,6.34-20.67,6.34 v0.01h-0.11H58.56l-0.2,0h-9.12c-0.17,0.04-0.35,0.07-0.53,0.07c-0.18,0-0.36-0.02-0.53-0.07h-14.7c-0.17,0.04-0.35,0.07-0.53,0.07 c-0.18,0-0.36-0.02-0.53-0.07h-4.4c-0.08,0-0.15,0-0.23-0.01c-2.97-0.07-5.61-0.63-7.89-1.71c-2.41-1.14-4.4-2.85-5.94-5.16 c-4.79-7.2-3.21-15.37-1.72-23.05c0.19-0.96,0.37-1.91,0.45-2.34c0.42-2.3,0.89-4.61,1.43-7.03c0.56-2.54,1.15-5.01,1.78-7.49 l3.91-15.37c-4.32-2.53-7.98-5.91-10.53-10.02C9.14,50.51,9,50.28,8.87,50.06l-3.45,0.43c-1.17,0.14-2.23-0.69-2.38-1.86 c-0.14-1.17,0.69-2.23,1.86-2.38l2.05-0.25c-1.08-2.92-1.64-6.11-1.59-9.53l-3.78-1.23c-1.12-0.36-1.73-1.57-1.37-2.69 c0.36-1.12,1.57-1.73,2.69-1.37l2.85,0.93c0.6-3.71,1.9-7.65,4.02-11.8l0.84-17.41c0.06-1.17,1.05-2.08,2.23-2.03 C13.38,0.89,13.85,1.11,14.21,1.45L14.21,1.45L14.21,1.45z M20.37,13.2l-5.73-5.45l-0.64,13.21l0,0c-0.01,0.3-0.09,0.6-0.24,0.88 c-2.16,4.13-3.41,8.01-3.89,11.6l13.38,4.34c1.12,0.36,1.73,1.57,1.37,2.69c-0.36,1.12-1.57,1.73-2.69,1.37L9.66,37.85 c0.11,2.74,0.7,5.28,1.67,7.59l11.01-1.37c1.17-0.14,2.23,0.69,2.38,1.86c0.14,1.17-0.69,2.24-1.86,2.38l-9.3,1.16 c2.23,3.2,5.31,5.85,8.89,7.87c4.01,2.26,8.65,3.72,13.5,4.28c4.29,0.5,8.72,0.28,12.99-0.71c1.64-0.4,3.28-0.91,4.92-1.53 c5.15-2.03,9.86-5.33,13.55-10.06l-7.62-1.02c-1.17-0.15-1.99-1.22-1.84-2.39c0.15-1.17,1.22-1.99,2.39-1.84l9.64,1.29 c1.18-2.28,1.93-4.68,2.16-7.24l-11.42,3.7c-1.12,0.36-2.32-0.25-2.69-1.37c-0.36-1.12,0.25-2.32,1.37-2.69l12.63-4.1 c-0.47-3.57-1.88-7.47-4.38-11.75h0c-0.18-0.31-0.29-0.68-0.29-1.07L67.28,7.11l-6.43,6.02c-0.61,0.64-1.58,0.85-2.43,0.47 c-6.02-2.74-12-4.01-17.94-3.96c-5.94,0.05-11.87,1.43-17.8,3.98l0,0C21.92,13.94,21.01,13.8,20.37,13.2L20.37,13.2z M37.54,39.46 c-1.18,0-2.14-0.96-2.14-2.14s0.96-2.14,2.14-2.14h6.61c1.18,0,2.14,0.96,2.14,2.14s-0.96,2.14-2.14,2.14h-1.2 c0.08,1.25,0.3,2.35,0.63,3.28c0.49,1.4,1.23,2.42,2.12,3.07c0.87,0.64,1.91,0.97,3.03,0.99c0.86,0.02,1.77-0.14,2.71-0.47 c1.11-0.39,2.33,0.19,2.72,1.3c0.39,1.11-0.19,2.33-1.3,2.72c-1.41,0.5-2.83,0.74-4.22,0.71c-2-0.04-3.87-0.63-5.46-1.81 c-0.79-0.59-1.51-1.31-2.13-2.17c-0.55,0.89-1.2,1.59-1.95,2.15c-2.49,1.85-5.65,1.86-9.07,1.38c-1.17-0.16-1.98-1.24-1.82-2.4 c0.16-1.17,1.24-1.98,2.4-1.82c2.44,0.34,4.61,0.41,5.93-0.58c1.2-0.9,1.98-2.8,2.09-6.35H37.54L37.54,39.46z M28.12,29.73 c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78c-1.54,0-2.78-1.25-2.78-2.78S26.58,29.73,28.12,29.73L28.12,29.73z"/></g>
+	</symbol>
+	<symbol id="privacyPolicyIcon">
+		<path d="M162.62 21.9c-5.49 5.43-10.63 12.02-15.42 19.71-17.37 27.82-30.33 69.99-39.92 123.16-56.3 10.64-91.06 34.14-89.9 58.14 1.04 21.74 28.46 38.41 69.67 49.92-2.71 8.38-2.07 9.82 1.6 20.13-30.78 12.98-62.94 52.4-88.65 86.93l100.03 67.61-35.32 64.85h384.41l-37.26-64.85L511 378.63c-29.08-40.85-64.19-75.56-86.12-84.98 4.63-12.02 5.44-14.12 1.56-20.79 41.21-11.72 68.23-28.84 68.17-51.47-.06-24.68-35.5-48.38-88.31-56.62-12.64-53.5-25.22-95.62-41.23-123.27-2.91-5.02-5.93-9.57-9.09-13.62-47.66-61.12-64.36-2.69-98.14-2.76-39.17-.08-44.15-53.69-95.22-3.22zm67.12 398.37c-3.57 0-6.47-2.9-6.47-6.47s2.9-6.47 6.47-6.47h10.52c1.38 0 2.66.44 3.7 1.17 3.77 2.1 7.46 3.33 11.01 3.42 3.54.09 7.14-.96 10.8-3.45a6.515 6.515 0 0 1 3.61-1.11l12.78-.03c3.57 0 6.46 2.9 6.46 6.47s-2.89 6.47-6.46 6.47h-10.95c-5.46 3.27-10.98 4.67-16.54 4.53-5.44-.14-10.78-1.77-16.01-4.53h-8.92zm-69.12-140.78c60.43 21.74 120.87 21.38 181.3 1.83-58.45 4.75-122.79 3.62-181.3-1.83zm208.37-.86c20.89 70.63-68.53 106.5-101.95 27.98h-22.11c-34.12 78.28-122.14 44.17-102.16-28.94-7.31-.8-14.51-1.68-21.56-2.62l-.32 1.88-.59 3.56-3.48 20.87c-30.39-6.72-13.36 71.77 14.26 64.87 4.22 12.18 7.69 22.62 11.26 32.19 36.81 98.83 190.88 104.81 226.95 6.36 3.78-10.32 6.85-21.64 11.24-35.39 25.44 4.06 46.35-73.31 15.34-67.63l-3.19-21.05-.55-3.65-.23-1.54c-7.47 1.16-15.12 2.2-22.91 3.11zM123.7 176.34l7.43-25.43c48.16 40.42 214.59 34.09 250.87 0l6.26 25.43c-42.31 44.75-219.33 38.67-264.56 0z"/>
+	</symbol>
+	<symbol id="greenCircle">
+		<circle cx="16" cy="16" r="14" fill="green"/>
+	</symbol>
+	<symbol id="rssIcon" viewBox="0 -960 960 960">
+		<path d="M200-120q-33 0-56.5-23.5T120-200q0-33 23.5-56.5T200-280q33 0 56.5 23.5T280-200q0 33-23.5 56.5T200-120Zm480 0q0-117-44-218.5T516-516q-76-76-177.5-120T120-680v-120q142 0 265 53t216 146q93 93 146 216t53 265H680Zm-240 0q0-67-25-124.5T346-346q-44-44-101.5-69T120-440v-120q92 0 171.5 34.5T431-431q60 60 94.5 139.5T560-120H440Z"/>
+	</symbol>
+</svg>
+
+	<header> 
+		<nav id=hamnav>	<!-- (A) MENU WRAPPER -->
+		<label for=hamburger>&#9776;</label><!-- (B) THE HAMBURGER -->
+			<input type=checkbox id=hamburger>
+		<div id=hamitems>	<!-- (C) MENU ITEMS -->
+			<a href="/blog" title="Home page of blog"><svg width=32 height=32 x=0 y=0 viewBox="0 0 122.88 112.07" style="enable-background:new 0 0 122.88 112.07"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#homeIcon"></use></svg></a>
+			<a href="/aux/about" title="About this blog">About</a>
+			<a href="/music" title="Music"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 104.23 122.88; fill:Navy" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#musicIcon"></use></svg></a>
+			<a href="/gallery" title="Gallery"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 122.88 90.78; fill:black" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#galleryIcon"></use></svg></a>
+			<a href="/aux/yearOverview" title="Year Overview"><svg height=32 width=32><defs><style>.cls-1{fill:#ef4136;}.cls-1,.cls-3,.cls-5{fill-rule:evenodd;}.cls-2{fill:gray;}.cls-3{fill:#e6e6e6;}.cls-4{fill:#1a1a1a;}.cls-5{fill:#c72b20;}</style></defs><title>Year Overview</title><use href="#yearOverviewIcon"></use></svg></a>
+			<a onclick="return darkLightToggle()" title="Switch between light and dark mode"><svg id="darkLightIcon" height="32" width="32" x="0px" y="0px" viewBox="0 0 122.8 122.8" style="enable-background:new 0 0 240 240"><use href="#moonIcon"></use></svg></a>
+			<a href="/aux/uses" title="Uses"><svg width=34 height=34 viewBox="0 0 122.88 121" style="vertical-align:middle; fill:DarkGreen; overflow:hidden"><use href="#usesIcon"></use></svg></a>
+			<a href="/aux/blogroll" title="Blogroll"><svg x=0 y=0 width=32 height=32 viewBox="0 0 482.136 482.135" style="enable-background:new 0 0 482.136 482.135; fill:Navy"><use href="#blogrollIcon"></use></svg></a>
+			<a href="/sitemap.html" title="Sitemap"><svg data-name="Layer 1" height=32 width=32 viewBox="0 0 113.84 122.88"><defs><style>.cls-2{fill-rule:evenodd;}</style></defs><title>Sitemap</title><use href="#sitemapIcon"></use></svg></a>
+			<a href="/aux/categories" title="Categories"><svg height=32 width=32 x="0px" y="0px" viewBox="0 0 102.78 123.1" style="enable-background:new 0 0 102.78 123.1"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;stroke:#000000;stroke-width:0.216;stroke-miterlimit:2.6131;}</style><use href="#categoriesIcon"></use></svg></a>
+			<a href="/aux/privacy-policy" title="Privacy Policy"><svg height=32 width=32 viewBox="0 0 511 512.35" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"><use href="#privacyPolicyIcon"></use></svg></a>
+			<a onclick="return googleFontToggle()" title="Disable or enable Google fonts"><svg id="GoogleFont" width=32 height=32><use href="#ballpointPenIcon"></use></svg></a>
+			<a href="https://hetrixtools.com/report/uptime/fd05b0a2d6d5494045844c9fc63c822c/" title="Uptime"><svg height=32 width=32><use href="#greenCircle"></use></svg></a>
+			<a href="/feed.xml" title="RSS Feed"><svg height=32 width=32 style="background-color:orange; fill:white"><use href="#rssIcon"></use></svg></a>
+		</div>
+		</nav>
+	</header>
+
+	<main>
+
+<div id="search">
+	<div id="search-wrapper">
+	<input type="search"
+		id="search-placeholder"
+		class="pagefind-ui__search-input"
+		placeholder="Search"
+		autocomplete="off"
+		autocapitalize="none"
+		enterkeyhint="search">
+	</div>
+</div>
+
+<script>
+let pfLoaded = false;
+
+function loadPagefindUI() {
+	if (pfLoaded) return;
+	pfLoaded = true;
+
+	const link = document.createElement("link");	// 1. Load the CSS dynamically
+	link.rel = "stylesheet";
+	link.href = "/pagefind/pagefind-ui.css";
+	document.head.appendChild(link);
+
+	const script = document.createElement("script");	// Load the JS
+	script.src = "/pagefind/pagefind-ui.js";
+	script.onload = () => {
+		const container = document.getElementById("search");
+		container.innerHTML = "";	// this removes the placeholder
+		new PagefindUI({ element: "#search", showSubResults: true, autofocus: true });
+	};
+	document.head.appendChild(script);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+	const placeholder = document.getElementById("search-placeholder");
+	if (placeholder) {
+		placeholder.addEventListener("focus", loadPagefindUI, { once: true });
+		placeholder.addEventListener("click", loadPagefindUI, { once: true });
+	}
+});
+</script>
+
+
+
+	<article>
+	<p class=dimmedColor><time datetime="2026-02-07 18:10:00">7th February 2026</time>, 7 min read</p>
+<h1>Searching for Tendler-like formulas, #2</h1>
+<p>Original post is here <a href="https://eklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2">eklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2</a>.</p>
+<br>
+<ul>
+<li><a href="#order3">1. Order 3</a></li>
+<li><a href="#order4">2. Order 4</a></li>
+<li><a href="#order5">3. Order 5</a></li>
+<li><a href="#order6">4. Order 6</a></li>
+<li><a href="#order7">5. Order 7</a></li>
+<li><a href="#order8">6. Order 8</a></li>
+<li><a href="#order9">7. Order 9</a></li>
+</ul>
+<p>In continuation of <a href="/blog/2025/12-14-searching-for-tendler-like-formulas">Searching for Tendler-like formulas</a> here we search for further Tendler-like formulas.
+This time we particularly watch for low error constants.</p>
+<p>For reference, below are Widlund-wedge angle α and Widlund-distance δ for the original Tendler formulas and for Tischer&#x27;s formulas.
+See <a href="/blog/2026/01-20-tendler-like-formulas-for-stiff-odes">Tendler-like Formulas for Stiff ODEs</a>.</p>
+<table>
+<thead>
+<tr>
+<th><em>p</em></th>
+<th><em>l</em></th>
+<th>abs(root)</th>
+<th>α(Tendler)</th>
+<th>δ(Tendler)</th>
+<th></th>
+<th>α(Tischer)</th>
+<th>δ(Tischer)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>90°</td>
+<td>0</td>
+<td></td>
+<td>90°</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>0.333333333</td>
+<td>90°</td>
+<td>0</td>
+<td></td>
+<td>90°</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>0.55371901</td>
+<td>89.427°</td>
+<td>0.004776</td>
+<td></td>
+<td>90°</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>0.35406989</td>
+<td>80.882047°</td>
+<td>0.244157</td>
+<td></td>
+<td>90°</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4</td>
+<td>0.42931855</td>
+<td>77.477315°</td>
+<td>1.421472</td>
+<td></td>
+<td>86.649352°</td>
+<td>0.040844</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4</td>
+<td>0.52827598</td>
+<td>63.245842°</td>
+<td>2.933167</td>
+<td></td>
+<td>76.311756°</td>
+<td>0.280752</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4</td>
+<td>0.66669430</td>
+<td>33.531759°</td>
+<td>10.179501</td>
+<td></td>
+<td>57.663061°</td>
+<td>0.959187</td>
+</tr>
+<tr>
+<td>8</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td></td>
+<td>22.149242°</td>
+<td>2.534082</td>
+</tr>
+</tbody>
+</table>
+<p>The new eTendler formulas have below characteristics.</p>
+<table>
+<thead>
+<tr>
+<th><em>p</em></th>
+<th><em>l</em></th>
+<th>abs(root)</th>
+<th>α(new)</th>
+<th>δ(new)</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>0.70756795</td>
+<td>89.72423°</td>
+<td>0.00164</td>
+<td>worse root modulus, better δ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>0.28351644</td>
+<td>84.91216°</td>
+<td>0.07106</td>
+<td>better modulus, better α, better δ</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>3</strong></td>
+<td>0.48870093</td>
+<td>77.81321°</td>
+<td>0.42370</td>
+<td>shorter cycle length, better α, better δ</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4</td>
+<td>0.29026688</td>
+<td>71.63806°</td>
+<td>1.03854</td>
+<td>better modulus, better α, better δ</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4</td>
+<td>0.57300425</td>
+<td>55.13529°</td>
+<td>3.87902</td>
+<td>better modulus, better α, better δ</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>0.61600197</td>
+<td>none</td>
+<td>15.05503</td>
+<td>no other formula with α&gt;0.1 found</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>5</strong></td>
+<td>0.76270334</td>
+<td>none</td>
+<td>38.22753</td>
+<td>cycle length &gt; 4 seems to be required for δ&lt;50</td>
+</tr>
+</tbody>
+</table>
+<p>We will see that when we prescribe the error constant we loose on Widlund-wedge angle, Widlund-distance, and parasitic root.</p>
+<h2>1. Order 3<a id=order3></a></h2>
+<p>We employ the program <a href="https://github.com/eklausme/c/blob/master/stabregion2.c"><code>stabregion2.c</code></a> for the search using random numbers.</p>
+<pre class="line-numbers"><code class="language-bash">$ stabregion2 -b Base3 -I3:-10:10:59000 -r600 -W89.5 -E0.14
+W= 89.56934, xmin= -0.00360, parasitic=0.6994, |e|=0.136364           1.000000      3.335559      2.623882      1.477945     -6.120679     -7.546915            1
+W= 89.52794, xmin= -0.00397, parasitic=0.5910, |e|=0.136364           1.000000     -9.687612     -2.527196      3.336938     -7.423275     -9.724498            2
+</code></pre>
+<h2>2. Order 4<a id=order4></a></h2>
+<p>Again, we search with random numbers.</p>
+<pre class="line-numbers" data-line=4><code class="language-bash">$ stabregion2 -b Base4 -I3:-10:10:2000 -r100 -W78 -E0.096
+W= 78.52669, xmin= -0.93122, parasitic=0.6049, |e|=0.096000           1.000000      6.174723      9.151434      1.293058     -4.412818     -8.263781     1
+W= 78.52125, xmin= -0.62438, parasitic=0.2035, |e|=0.096000           1.000000      4.588593      0.467625      9.696157     -0.059481     -9.838954     2
+W= 80.46735, xmin= -0.29149, parasitic=0.3093, |e|=0.096000           1.000000      4.642505      1.606047      6.561387     -5.370817     -9.787012     3
+W= 78.66516, xmin= -0.52590, parasitic=0.2016, |e|=0.096000           1.000000     -8.725426     -2.189642      8.017470     -2.111142     -8.335239     4
+W= 80.08353, xmin= -0.49374, parasitic=0.2710, |e|=0.096000           1.000000     -9.096624     -2.132855      3.516639     -1.567879     -4.539268     5
+W= 78.00667, xmin= -0.46577, parasitic=0.1835, |e|=0.096000           1.000000     -8.004718     -2.377983     -7.135334      2.866952      6.301039     6
+W= 78.59052, xmin= -0.73024, parasitic=0.2260, |e|=0.096000           1.000000      3.683475      2.871425     -4.932404      3.618247      7.881263     7
+</code></pre>
+<pre class="line-numbers"><code class="language-bash">$ stabregion2 -b Base4 -I3:-10:10:9000 -r600 -W80 -E0.096
+W= 80.59363, xmin= -0.61309, parasitic=0.3071, |e|=0.096000           1.000000     -9.325420     -0.012520     -5.553564      1.195361      7.319080            1
+W= 80.28302, xmin= -0.37801, parasitic=0.2860, |e|=0.096000           1.000000     -4.825342     -1.320631      4.961141     -3.047921     -6.726809            2
+</code></pre>
+<h2>3. Order 5<a id=order5></a></h2>
+<pre class="line-numbers"><code class="language-bash">$ stabregion2 -b Base5 -I4:-1900:1900:899000 -r900 -W74.1 -E0.08
+W= 74.31418, xmin= -1.68403, parasitic=0.2051, |e|=0.078685           1.000000  -1491.817515    395.126127  -1792.630306   1110.243650   1534.486280    784.959397   -966.016786   -701.824850   1226.864835            1
+</code></pre>
+<pre class="line-numbers"><code class="language-bash">$ stabregion2 -b Base5 -I4:-1900:1900:899000 -r900 -W74.1 -E0.089
+W= 75.20646, xmin= -1.53885, parasitic=0.2110, |e|=0.087748           1.000000  -1252.368581    660.602768  -1231.700621   1033.954073    527.803206   -933.216358   1661.927947   1245.672615  -1554.875177            1
+W= 74.33716, xmin= -1.37348, parasitic=0.1823, |e|=0.087133           1.000000    490.519477     66.562261   1860.739731  -1874.446795  -1668.188156   1420.240414  -1410.230961  -1001.645470    666.853183            2
+W= 74.89894, xmin= -1.59237, parasitic=0.3850, |e|=0.081935           1.000000  -1624.672483    609.769408    755.177769   -180.897365   -346.208473    579.514095  -1030.370337   -951.801300   1012.218738            3
+W= 74.74018, xmin= -0.61120, parasitic=0.3961, |e|=0.088743           1.000000   1736.941219  -1017.092362   1149.179193  -1528.840154  -1742.299332  -1839.828567    666.834218   -614.143367  -1453.277644            4
+W= 75.53897, xmin= -1.36863, parasitic=0.2055, |e|=0.088627           1.000000   1712.818112  -1197.567020  -1443.226169   1087.898172    510.183732  -1455.596397   1304.210881   1870.252325  -1838.881617            5
+W= 74.65602, xmin= -1.40860, parasitic=0.2517, |e|=0.085185           1.000000  -1096.204252    144.280540    757.228488   -848.965002  -1310.688236  -1108.842315   1295.166221    -46.098896  -1811.457701            6
+W= 74.45184, xmin= -0.92923, parasitic=0.2351, |e|=0.087047           1.000000  -1581.852536    387.822554    872.573450  -1302.307854  -1811.708139  -1562.666218   1068.728308   -619.933340   -938.558801            7
+W= 74.59584, xmin= -1.23390, parasitic=0.1926, |e|=0.088355           1.000000  -1767.163161   1215.328023   1345.966971  -1337.707137  -1173.589445   1710.693208  -1082.658330   -807.728682   1214.264965            8
+W= 74.19220, xmin= -1.41392, parasitic=0.1600, |e|=0.080024           1.000000   1584.538390   -438.669678  -1498.637018    867.319895    954.161418  -1353.140573   1510.461700   1404.023283  -1230.044727            9
+W= 74.26498, xmin= -1.25002, parasitic=0.1660, |e|=0.085538           1.000000   1808.097183  -1026.827791  -1160.187592   1094.737163   1242.728791  -1874.076961    918.040804    636.847498  -1332.949513            10
+W= 75.25440, xmin= -1.14900, parasitic=0.1374, |e|=0.083791           1.000000   -872.499296    313.303682    940.672074   -649.843634   -448.661418    840.303013  -1015.153151   -853.675570    636.374128            11
+</code></pre>
+<h2>4. Order 6<a id=order6></a></h2>
+<pre class="line-numbers" data-line=4><code class="language-bash">$ stabregion2 -b Base6 -I4:-1900:1900:1099500 -r900 -W66.1 -E0.09
+W= 67.55345, xmin= -1.45207, parasitic=0.3118, |e|=0.083147           1.000000    331.108370   -484.790354   -943.081133   1775.798064    772.642075   1475.012880  -1579.506075   1323.542728    887.719731            1
+W= 66.63496, xmin= -1.52131, parasitic=0.3734, |e|=0.087649           1.000000  -1426.017726   1774.952404    756.547810  -1549.081344   -412.092170   -885.455680    699.925019   -488.372693   -132.457100            2
+W= 70.34158, xmin= -2.21298, parasitic=0.4175, |e|=0.089965           1.000000   -516.363044   1032.062293    878.714645  -1423.809312  -1183.216422  -1320.767055   1409.360907  -1121.281874  -1043.276621            3
+</code></pre>
+<p>Below formulas don&#x27;t really get any better.</p>
+<pre class="line-numbers"><code class="language-bash">$ stabregion2 -b Base6 -I4:-1900:1900:1099500 -r900 -W66.1 -E0.09
+W= 66.10921, xmin= -2.89189, parasitic=0.4068, |e|=0.088087           1.000000    777.743818   -463.908836   1003.734617  -1881.742311     64.067672   1261.830874  -1314.519519   -851.818241    636.247183              1
+W= 66.41275, xmin= -2.83390, parasitic=0.2920, |e|=0.087356           1.000000    417.267233   -351.655661    623.341664  -1559.465815  -1244.346654   1345.875578  -1854.407306   1893.154591   1674.290334              2
+W= 66.49257, xmin= -2.81394, parasitic=0.5255, |e|=0.086813           1.000000   1093.920090   -476.591234   -545.775038   1456.897303   1421.628310   1309.632896  -1637.645096   1675.884867   1092.694957              3
+W= 67.04915, xmin= -2.64442, parasitic=0.5746, |e|=0.083940           1.000000   -684.650596   1034.047474    191.755691   -406.904827   -271.014904   1716.142605  -1815.428518   1537.632044    647.282132              4
+W= 66.40144, xmin= -2.46850, parasitic=0.4717, |e|=0.085470           1.000000   -772.258784   1167.280541   -445.968061    920.404948    432.282382   1450.420341  -1351.899530    937.758821    296.142070              5
+W= 68.12433, xmin= -2.09311, parasitic=0.3225, |e|=0.087345           1.000000  -1455.559408   1189.915637    790.086088  -1864.395957  -1232.425752   1142.640999  -1454.911389   1346.054102    787.678130              6
+$ stabregion2 -b Base6 -I4:-1900:1900:1099500 -r900 -W66.1 -E0.09
+W= 69.39934, xmin= -2.35118, parasitic=0.3066, |e|=0.084166           1.000000   -366.768582    584.012171   -886.816493   1758.921374    841.323012  -1323.201066   1507.692545  -1225.693841  -1304.468235            1
+W= 67.07043, xmin= -1.98584, parasitic=0.3019, |e|=0.085861           1.000000   -698.288224   1236.536907   1472.042742  -1685.730268   1204.284695   -900.003534   1743.047495    957.758375   -950.733943            2
+$ stabregion2 -b Base6 -I4:-1900:1900:1099500 -r900 -W66.1 -E0.09
+W= 66.22433, xmin= -1.93776, parasitic=0.4520, |e|=0.085693           1.000000  -1109.366295   1773.528426   -913.259153   1853.229863    752.930646  -1569.830832   1868.024515  -1476.688091   -468.598571            1
+W= 68.08989, xmin= -2.51212, parasitic=0.4128, |e|=0.085143           1.000000   1280.640873  -1672.090745   -719.755459   1466.828140    681.221052  -1863.334099   1112.660300   -663.115698   -189.352203            2
+W= 67.28186, xmin= -2.26165, parasitic=0.5384, |e|=0.083420           1.000000   -942.888268   1326.322755   -789.139652   1775.537325   1496.273632   -872.459389   1174.793850  -1361.756217   -879.110473            3
+W= 66.32962, xmin= -1.86160, parasitic=0.4837, |e|=0.088438           1.000000    489.025963   -346.624518    710.923641  -1739.665606  -1169.415134  -1123.536735   1660.239406  -1584.703722   -566.135225            4
+$ stabregion2 -b Base6 -I4:-1900:1900:1099500 -r900 -W66.1 -E0.09
+W= 66.91742, xmin= -2.75146, parasitic=0.2836, |e|=0.087787           1.000000   -569.033533   1069.068050    724.051144  -1466.872054   -733.236224  -1368.895444   1704.712395  -1458.867723  -1621.567683            1
+W= 67.45387, xmin= -1.76458, parasitic=0.3361, |e|=0.082292           1.000000  -1063.991192   1666.038072    362.224662   -450.969250    316.529548   1007.603421  -1712.275173   -941.703188    627.306638            2
+W= 66.48618, xmin= -1.94415, parasitic=0.3932, |e|=0.088613           1.000000  -1026.274656   1882.488117    628.441346  -1313.531895   -321.774302   1778.007676  -1528.261739   1162.372964    398.534392            3
+W= 68.06953, xmin= -2.65866, parasitic=0.2529, |e|=0.085302           1.000000   -305.201445    451.856199   1280.149981  -1866.213196   1107.241556   -979.668034   1485.078793   1313.071549  -1158.804508            4
+W= 66.11887, xmin= -2.10597, parasitic=0.2568, |e|=0.078862           1.000000   -492.632733    650.274411   1592.767962  -1546.770437    725.816435   -869.915017   1839.103659   1133.129678  -1228.089256            5
+W= 67.75929, xmin= -2.00557, parasitic=0.2927, |e|=0.084694           1.000000   1082.418891  -1314.032462   -898.452311   1349.638973   -558.393120   1036.462825  -1899.741000   -646.812846    974.382845            6
+</code></pre>
+<h2>5. Order 7<a id=order7></a></h2>
+<pre class="line-numbers" data-line=12><code class="language-bash">$ stabregion2 -b Base7 -I4:-1900:1900:1099500 -r900 -W40.1 -E0.07
+W= 41.94816, xmin= -6.82533, parasitic=0.5064, |e|=0.069498           1.000000    604.400265   -929.052367    520.837200  -1100.667375   -241.026895   1607.804974  -1778.079749   1469.747897    875.458526            1
+W= 43.20235, xmin= -7.50878, parasitic=0.5408, |e|=0.067023           1.000000   -776.178510   1380.220808   -605.393131   1130.614447    290.072447  -1660.672501   1717.192304  -1093.818981  -1398.643812            2
+W= 40.55719, xmin= -7.21602, parasitic=0.5691, |e|=0.068968           1.000000    462.612438   -710.638771    705.156252  -1195.468181    635.804851  -1838.033046   1601.028736   1552.644522   -791.168046            3
+W= 40.83142, xmin= -7.97041, parasitic=0.5265, |e|=0.069279           1.000000  -1058.519862   1074.530646  -1353.715455   1678.393659    -56.256967    542.307884  -1282.895924   -291.082958    890.164289            4
+W= 40.48440, xmin= -6.45767, parasitic=0.6742, |e|=0.067784           1.000000    640.563826  -1180.497876    936.083292  -1448.093006    525.906850  -1501.635942   1089.553202    410.402179   -438.353162            5
+W= 40.18680, xmin= -7.65083, parasitic=0.6002, |e|=0.066508           1.000000  -1465.482996   1674.200029   -884.223738   1673.487634    508.354938   1725.926060  -1793.674594    747.162553   1254.954011            6
+$ stabregion2 -b Base7 -I4:-1900:1900:1099500 -r900 -W40.1 -E0.07
+W= 41.42166, xmin= -9.82521, parasitic=0.4210, |e|=0.066272           1.000000   1236.188284  -1808.160341   1126.292246  -1679.801885    909.605818  -1191.758587   1887.441802   1295.949128  -1612.483830            1
+W= 40.36240, xmin= -9.58647, parasitic=0.5251, |e|=0.065729           1.000000   -968.693470   1188.004256    610.692301  -1216.555984   -719.153902  -1784.007621   1864.718312  -1357.790974  -1577.915290            2
+W= 40.45280, xmin= -7.13364, parasitic=0.6838, |e|=0.067193           1.000000   -780.795789    506.937029    671.842933  -1257.171471   -191.646258    644.053859  -1137.012644    246.705772    498.893610            3
+W= 46.81597, xmin= -6.51908, parasitic=0.4308, |e|=0.068767           1.000000    681.091183  -1233.682610   -890.294075   1855.390968    514.351326   -953.372885   1424.568886  -1322.828240   -647.160123            4
+</code></pre>
+<h2>6. Order 8<a id=order8></a></h2>
+<pre class="line-numbers" data-line=13><code class="language-bash">$ stabregion2 -b Base8 -I4:-1900:1900:1099500 -r1400  -E0.05
+W=  0.00000, xmin=-23.85777, parasitic=0.6766, |e|=0.048399           1.000000   1887.256462  -1035.917921  -1007.169342   1231.223647    822.188747   1682.595870  -1709.029070   -474.801023   1536.391356            1
+W=  0.00000, xmin=-513.58927, parasitic=0.6778, |e|=0.044933          1.000000   1475.503275   -832.927478     93.207109   1278.271777  -1129.167000   -720.790624  -1547.021667  -1111.843338   1404.176119            2
+W=  0.00000, xmin=-176.02952, parasitic=0.7454, |e|=0.040882          1.000000   -585.347260   -721.840790   -249.374842     20.963422   1171.825122  -1048.687503  -1505.200219   1128.745873  -1843.950602            3
+W=  0.00000, xmin=-111.39488, parasitic=0.7305, |e|=0.040882          1.000000   1180.692065      9.269570   -238.044717    -87.989443    730.150525   -848.945749   -583.824082   1490.722406  -1510.606463            4
+W=  0.00000, xmin=-42.44942, parasitic=0.7074, |e|=0.048062           1.000000   1884.500963   -231.040531  -1116.089647   1442.308622   1433.176484   -763.342553   1087.766794    755.733718  -1812.126287            5
+W=  0.00000, xmin=-31.13149, parasitic=0.7322, |e|=0.048026           1.000000   1464.863516  -1305.078037   1317.524158  -1419.509962   -549.927224    978.144408  -1274.578366  -1040.095413   1859.378833            6
+W=  0.00000, xmin=-122.87497, parasitic=0.6960, |e|=0.049351          1.000000   -396.471382    454.988598  -1226.771985   -265.654099   1435.930816   -356.245894   -615.321618   1655.269703  -1133.700838            7
+W=  0.00000, xmin=-187.37440, parasitic=0.6242, |e|=0.040882          1.000000    936.734284    829.835423    685.155070   1005.491085  -1306.343359   -305.727304     43.252381   1877.639396  -1025.981211            8
+W=  0.00000, xmin=-41.74583, parasitic=0.7208, |e|=0.049830           1.000000   1475.927015  -1557.606702   -465.305102    645.924265    345.597859   -878.147686   -116.514129    997.536019  -1570.976615            9
+W=  0.00000, xmin=-48.46757, parasitic=0.6751, |e|=0.048326           1.000000   -639.841356    649.520124   1591.607647  -1858.621137  -1325.482235   -785.060208     68.735301   1313.552262  -1836.762112            10
+W=  0.02785, xmin=-23.54848, parasitic=0.6394, |e|=0.048973           1.000000  -1149.074731   1262.745407   1614.956209  -1762.078435   -268.729817   1205.705699  -1187.735828  -1074.378044   1251.230795            11
+W=  0.14471, xmin=-23.69321, parasitic=0.6383, |e|=0.049722           1.000000   1755.807518  -1772.726701  -1255.350352   1814.943391   1303.016747  -1289.925655   1196.057832   -266.187408  -1428.783815            12
+W=  0.00000, xmin=-179.25813, parasitic=0.7192, |e|=0.040882          1.000000    707.567714   1291.548005    493.649594   -172.511800  -1352.259319    479.847960    488.736186  -1738.382843    886.413860            13
+W=  0.00000, xmin=-74.92529, parasitic=0.7264, |e|=0.045020           1.000000  -1520.719189    876.351998  -1129.515740    832.168443   1507.417644    175.605164     72.244941   -446.362741    529.810811            14
+W=  0.00000, xmin=-45.04340, parasitic=0.6982, |e|=0.049245           1.000000   1054.501705  -1195.716079   -328.786365    387.184316    287.952548   -738.145733    271.656352   1087.269981  -1820.330214            15
+W=  0.00000, xmin=-257.95909, parasitic=0.6958, |e|=0.040882          1.000000   1774.058735   1050.777827  -1885.341121   -808.716280   1599.936578   -237.165686   -964.458272   1866.747880   -761.720810            16
+W=  0.00000, xmin=-245.11378, parasitic=0.6810, |e|=0.047281          1.000000   -890.338809    782.113738    982.470328    391.431984  -1694.916969     96.729519    878.703770   -409.121653   -194.516133            17
+W=  0.00000, xmin=-188.19747, parasitic=0.7437, |e|=0.040882          1.000000   1613.225604    572.352618   -314.824608   -705.546246   1818.295876   1684.336705   1586.817791   -732.380468   1169.107483            18
+W=  0.00000, xmin=-35.54136, parasitic=0.6592, |e|=0.049764           1.000000    200.262601   -163.361730  -1441.139532   1757.722424    185.357370   -250.035159    441.624109    325.011823   -555.213909            19
+W=  0.00000, xmin=-194.26458, parasitic=0.7466, |e|=0.045204          1.000000   1412.355014   -849.032482   -345.758821  -1384.854380   1793.222670   -975.180725  -1587.901451    381.241703    124.431518            20
+W=  0.00000, xmin=-190.15261, parasitic=0.6549, |e|=0.040882          1.000000   1650.638868    120.878463    340.728352    944.620954  -1826.707751    801.091257    723.157884   -894.558731   1355.555690            21
+W=  0.00000, xmin=-52.97417, parasitic=0.7485, |e|=0.047320           1.000000   1851.725143    723.872535   -371.232556    457.549074   1072.883990    350.161394   -461.711870    -79.557471   1162.292805            22
+W=  0.00000, xmin=-51.22602, parasitic=0.7270, |e|=0.048297           1.000000   1684.304709  -1703.525632    526.510580    -36.263800  -1181.625893   -362.550077    418.453136    559.019841  -1254.580573            23
+W=  0.00000, xmin=-85.44861, parasitic=0.7042, |e|=0.047948           1.000000    678.890110   -655.756404   1251.044723    134.716159  -1679.169324   -412.232047   -137.371602   1392.412048  -1211.229781            24
+W=  0.00000, xmin=-45.20671, parasitic=0.7251, |e|=0.047838           1.000000  -1733.036218    718.344552    892.946576  -1160.408085  -1280.002521   -623.396178    638.184774    533.721161  -1804.260148            25
+W=  0.00000, xmin=-121.39983, parasitic=0.7379, |e|=0.044937          1.000000  -1877.143577   1060.523019   -370.771386    -10.185957    533.260376    334.704346    720.977849  -1319.530974    873.569898            26
+W=  0.00000, xmin=-48.43030, parasitic=0.7110, |e|=0.047750           1.000000   -862.094807    810.401745    579.690995   -395.415089   -470.515753    427.136262   -497.433835   -891.840080   1277.174692            27
+W=  0.00000, xmin=-190.44704, parasitic=0.5666, |e|=0.040882          1.000000    313.952344     61.170909    213.642056    204.374189   -865.133420    751.703233   1415.395593  -1165.514410    659.051952            28
+W=  0.00000, xmin=-37.26504, parasitic=0.7364, |e|=0.046796           1.000000   1128.694962   -919.091451  -1086.702152    485.713689   1313.404502    991.436045  -1098.628630  -1364.271296   1893.178776            29
+</code></pre>
+<p>Checking on solution #12.</p>
+<pre class="line-numbers"><code class="language-bash">$ echo 1 1755.807518  -1772.726701  -1255.350352   1814.943391   1303.016747  -1289.925655   1196.057832   -266.187408  -1428.783815 | stabregion2 -b Base8 -l- -r64000 -d
+Base8, p=8, k=8, l=9, cpLen=18
+        -2283.00000000  -105.00000000     15.00000000     -5.00000000      3.00000000     -3.00000000      5.00000000    -15.00000000    105.00000000
+        6720.00000000   -1338.00000000  -240.00000000     60.00000000    -32.00000000     30.00000000    -48.00000000    140.00000000   -960.00000000
+        -11760.00000000 2940.00000000   -798.00000000   -420.00000000    168.00000000   -140.00000000    210.00000000   -588.00000000   3920.00000000
+        15680.00000000  -2940.00000000  1680.00000000   -378.00000000   -672.00000000    420.00000000   -560.00000000   1470.00000000   -9408.00000000
+        -14700.00000000 2450.00000000   -1050.00000000  1050.00000000      0.00000000   -1050.00000000  1050.00000000   -2450.00000000  14700.00000000
+        9408.00000000   -1470.00000000   560.00000000   -420.00000000    672.00000000    378.00000000   -1680.00000000  2940.00000000   -15680.00000000
+        -3920.00000000   588.00000000   -210.00000000    140.00000000   -168.00000000    420.00000000    798.00000000   -2940.00000000  11760.00000000
+         960.00000000   -140.00000000     48.00000000    -30.00000000     32.00000000    -60.00000000    240.00000000   1338.00000000   -6720.00000000
+        -105.00000000     15.00000000     -5.00000000      3.00000000     -3.00000000      5.00000000    -15.00000000    105.00000000   2283.00000000
+         840.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000    840.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000    840.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000    840.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000    840.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000      0.00000000    840.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000    840.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000    840.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000    840.00000000
+fname=-, l=4, il=10
+           1.00000000
+        1755.80751800   -1772.72670100
+        -1255.35035200  1814.94339100   1303.01674700
+        -1289.92565500  1196.05783200   -266.18740800   -1428.78381500
+fm based on LinearCombination, l=4, colLen=24
+LinearCombination, p=8, k=8, l=4
+               105.0000         0.0000         0.0000         0.0000
+              -960.0000    210950.6899         0.0000         0.0000
+              3920.0000  -1933756.9554   -152520.8541         0.0000
+             -9408.0000   7925128.7707   1396683.6088   -150427.6468
+             14700.0000 -19124545.3798  -5714526.5769   1375690.2064
+            -15680.0000  30153550.9321  13748613.5181  -5615660.1944
+             11760.0000 -32742878.3832 -21532093.8980  13442801.3215
+             -6720.0000  25860112.9126  22830758.9539 -20671522.5895
+              2283.0000 -14170934.8469 -19059046.3450  23649558.8599
+                 0.0000   3822372.2600  11177072.6419 -19498442.4828
+                 0.0000         0.0000  -2694941.0488  10290467.8318
+                 0.0000         0.0000         0.0000  -2822465.3060
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+               840.0000  -1489090.4288   1094534.0675  -1200178.4046
+                 0.0000   1474878.3151   1524552.4484   -223597.4227
+                 0.0000         0.0000  -1054494.2957   1004688.5789
+                 0.0000         0.0000         0.0000  -1083537.5502
+rho_0              0.000000000          -0.000000001           0.000000004           0.000000001        &lt;-----
+rho_1               0.000000000           -0.000000000           -0.000000000            0.000000000    &lt;-----
+rho_2               0.000000000           -0.000000000           -0.000000000            0.000000000    &lt;-----
+rho_3               0.000000000           -0.000000000           -0.000000000            0.000000000    &lt;-----
+rho_4               0.000000000            0.000000000           -0.000000000            0.000000000    &lt;-----
+rho_5               0.000000000           -0.000000000           -0.000000000            0.000000000    &lt;-----
+rho_6               0.000000000           -0.000000000           -0.000000000            0.000000000    &lt;-----
+rho_7               0.000000000           -0.000000000           -0.000000000            0.000000000    &lt;-----
+rho_8               0.000000000           -0.000000000           -0.000000000            0.000000000    &lt;-----
+rho_9              -0.040881881           -0.048283413           -0.049721675           -0.047069863    &lt;-----
+. . .
+        63999        -0.00000000             -0.00002454,       -23.69333         0.00317
+        63999        -0.26987232              0.00009273,       -23.69333         0.00317
+</code></pre>
+<h2>7. Order 9<a id=order9></a></h2>
+<p>Surprisingly, there is a 4-stage cyclic formula of order 9.
+However, its Widlund-δ-distance is enormous.</p>
+<pre class="line-numbers"><code class="language-bash">$ stabregion2 -b Base9 -I4:-1900:1900:1099500 -r19500  -E0.05
+W=  0.00232, xmin=-376.86583, parasitic=0.6895, |e|=0.035349          1.000000   1285.147501    630.706237    258.664447   -133.593623  -1256.384007   -794.490164  -1351.699759   1475.827104  -1330.879604            1
+</code></pre>
+<p>Searching for 5-stage cyclic formulas.</p>
+<pre class="line-numbers"><code class="language-bash">$ stabregion2 -b Base9 -I5:-1900:1900:2099500 -r19500  -E0.05
+W=  0.00000, xmin=-77.99213, parasitic=0.6481, |e|=0.046158           1.000000   -635.929995   1197.438115  -1705.402704   1736.138997   1799.824913  -1885.217062   -364.365106  -1868.833292    332.614681   1836.415456   -906.179706   -372.683443  -1753.289873   1211.838718              1
+W=  0.00000, xmin=-95.71107, parasitic=0.7170, |e|=0.043922           1.000000    653.266267   -695.552005    742.248596   -399.821459  -1568.054703   -475.082850    803.267298   -299.222882  -1712.011932   -686.161477   -393.089533    855.504204   -383.521770    715.098937              2
+W=  0.00000, xmin=-87.09916, parasitic=0.6843, |e|=0.041257           1.000000   1641.882781   -219.270218   1728.848482  -1441.475710    221.042597  -1587.316427    336.948242  -1017.479202    965.230519   -873.485619   1476.915671   1711.232141  -1769.201903    514.970838              3
+W=  0.00000, xmin=-93.20954, parasitic=0.7077, |e|=0.042560           1.000000  -1169.995357    924.058730   1330.388072  -1361.477472   1654.715396   1147.463239   -590.188946  -1684.961322    648.748375   1250.070060   -212.286528   1149.045875   1747.626462  -1779.754762              4
+$ stabregion2 -b Base9 -I5:-1900:1900:3099500 -r19500  -E0.05
+W=  0.00653, xmin=-107.73419, parasitic=0.6960, |e|=0.046719          1.000000    643.245487   -693.833660   -974.151372   -268.060978    933.196601   1544.408832   -332.586678   -549.165176  -1113.060631    684.484908  -1666.867528  -1640.142136    802.315914   1769.222144              1
+W=  0.00000, xmin=-135.67292, parasitic=0.7267, |e|=0.046149          1.000000   -513.538976    966.289438   1752.519109  -1480.794223   -544.351124   -563.548812     52.359850    340.471937  -1183.335764  -1607.926942  -1864.386294    985.420325    862.198047     51.540752              2
+W=  0.00000, xmin=-65.54811, parasitic=0.6881, |e|=0.044826           1.000000   -292.575450    145.999624    483.071129  -1020.184032  -1018.950959   1710.799227  -1197.581726   1761.169695   1487.822194   1209.704241   -205.105418  -1365.861210    727.377200    331.206604              3
+W=  0.00634, xmin=-126.43438, parasitic=0.6879, |e|=0.044570          1.000000   1544.033244    -17.007798    877.011835    774.025823   -706.931386   1472.441772  -1471.650435   -929.256095   -965.274164   -556.778211   1034.080630    535.852385   -501.857101   -476.703132              4
+W=  0.00000, xmin=-132.67919, parasitic=0.7149, |e|=0.042009          1.000000    514.659729   -469.198973   1547.803775    510.306623    573.495462   1629.600035   -793.678072   -263.161259  -1013.882639    824.641169  -1551.997124  -1830.889100   1781.564551   -432.675743              5
+W=  0.00000, xmin=-96.34673, parasitic=0.6749, |e|=0.047176           1.000000  -1799.701667   -880.734083   1851.738765   -828.255398  -1699.556379  -1860.835088    665.213522    716.054189    643.126991    802.133831  -1887.182379   -634.294542   1459.233782    187.714336              6
+</code></pre>
+<p>Details on the surprising 4-stage formula.</p>
+<pre class="line-numbers"><code class="language-bash">$ echo 1 1285.147501    630.706237    258.664447   -133.593623  -1256.384007   -794.490164  -1351.699759   1475.827104  -1330.879604 | stabregion2 -b Base9 -l- -r360100 -d
+Base9, p=9, k=9, l=10, cpLen=20
+        -7129.00000000  -280.00000000     35.00000000    -10.00000000      5.00000000     -4.00000000      5.00000000    -10.00000000     35.00000000   -280.00000000
+        22680.00000000  -4329.00000000  -630.00000000    135.00000000    -60.00000000     45.00000000    -54.00000000    105.00000000   -360.00000000   2835.00000000
+        -45360.00000000 10080.00000000  -2754.00000000  -1080.00000000   360.00000000   -240.00000000    270.00000000   -504.00000000   1680.00000000   -12960.00000000
+        70560.00000000  -11760.00000000 5880.00000000   -1554.00000000  -1680.00000000   840.00000000   -840.00000000   1470.00000000   -4704.00000000  35280.00000000
+        -79380.00000000 11760.00000000  -4410.00000000  3780.00000000   -504.00000000   -2520.00000000  1890.00000000   -2940.00000000  8820.00000000   -63504.00000000
+        63504.00000000  -8820.00000000  2940.00000000   -1890.00000000  2520.00000000    504.00000000   -3780.00000000  4410.00000000   -11760.00000000 79380.00000000
+        -35280.00000000 4704.00000000   -1470.00000000   840.00000000   -840.00000000   1680.00000000   1554.00000000   -5880.00000000  11760.00000000  -70560.00000000
+        12960.00000000  -1680.00000000   504.00000000   -270.00000000    240.00000000   -360.00000000   1080.00000000   2754.00000000   -10080.00000000 45360.00000000
+        -2835.00000000   360.00000000   -105.00000000     54.00000000    -45.00000000     60.00000000   -135.00000000    630.00000000   4329.00000000   -22680.00000000
+         280.00000000    -35.00000000     10.00000000     -5.00000000      4.00000000     -5.00000000     10.00000000    -35.00000000    280.00000000   7129.00000000
+        2520.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000   2520.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000   2520.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000   2520.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000   2520.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000      0.00000000   2520.00000000      0.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000   2520.00000000      0.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000   2520.00000000      0.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000   2520.00000000      0.00000000
+           0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000   2520.00000000
+fname=-, l=4, il=10
+           1.00000000
+        1285.14750100    630.70623700
+         258.66444700   -133.59362300   -1256.38400700
+        -794.49016400   -1351.69975900  1475.82710400   -1330.87960400
+fm based on LinearCombination, l=4, colLen=26
+LinearCombination, p=9, k=9, l=4
+              -280.0000         0.0000         0.0000         0.0000
+              2835.0000   -337766.5820         0.0000         0.0000
+            -12960.0000   3416338.9200    -64537.9819         0.0000
+             35280.0000 -15595925.1348    649487.0908    153735.0853
+            -63504.0000  42373161.6964  -2943510.9802  -1538938.3572
+             79380.0000 -76049177.8932   7907221.6025   6922582.5768
+            -70560.0000  94597903.2823 -13910753.8166 -18383812.6093
+             45360.0000 -83262902.3234  16563191.3385  31677017.3630
+            -22680.0000  51936771.7764 -12434886.4256 -35631517.6207
+              7129.0000 -26416818.0227   9619561.4805  29417186.5299
+                 0.0000   9338414.2810  -7236358.3763 -19785862.3962
+                 0.0000         0.0000   1850586.0685  13276968.4849
+                 0.0000         0.0000         0.0000  -6107359.0564
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+                 0.0000         0.0000         0.0000         0.0000
+              2520.0000   1589379.7172  -3166087.6976  -3353816.6021
+                 0.0000   3238571.7025   -336655.9300   3719084.3021
+                 0.0000         0.0000    651834.4064  -3406283.3927
+                 0.0000         0.0000         0.0000  -2002115.2133
+rho_0              0.000000000          -0.000000002          -0.000000005           0.000000014        &lt;-----
+rho_1               0.000000000           -0.000000000           -0.000000000           -0.000000000    &lt;-----
+rho_2               0.000000000            0.000000000           -0.000000000           -0.000000000    &lt;-----
+rho_3               0.000000000            0.000000000           -0.000000000           -0.000000000    &lt;-----
+rho_4               0.000000000            0.000000000           -0.000000000           -0.000000000    &lt;-----
+rho_5               0.000000000            0.000000000           -0.000000000           -0.000000000    &lt;-----
+rho_6               0.000000000            0.000000000           -0.000000000           -0.000000000    &lt;-----
+rho_7               0.000000000            0.000000000           -0.000000000           -0.000000000    &lt;-----
+rho_8               0.000000000            0.000000000           -0.000000000           -0.000000000    &lt;-----
+rho_9               0.000000000            0.000000000           -0.000000000            0.000000000    &lt;-----
+rho_10             -0.035348576           -0.032789014           -0.032492071           -0.024239692    &lt;-----
+. . .
+        360099        1.58070137              0.00004958,       -376.86584        0.00077
+        360099       -0.00000000             -0.00000436,       -376.86584        0.00077
+        360099        0.15016818             -0.00000836,       -376.86584        0.00077
+</code></pre>
+	</article>
+	</main>
+
+	<br><br>
+	<aside>
+	<p>Share via
+	<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2" title="Post on Facebook" target=_blank>Facebook</a>,
+	<a href="https://twitter.com/intent/tweet?text=Searching+for+Tendler-like+formulas%2C+%232%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2" title="Post on Twitter" target=_blank>Twitter/&Xopf;</a>,
+	<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2" title="Post on LinkedIn" target=_blank>LinkedIn</a>,
+	<a href="https://www.xing.com/spi/shares/new?url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2" title="Post on Xing" target=_blank>Xing</a>,
+	<a href="https://share.flipboard.com/bookmarklet/popout?v=2&amp;title=Searching+for+Tendler-like+formulas%2C+%232&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2" title="Post on Flipboard" target=_blank>Flipboard</a>,
+	<a href="https://reddit.com/submit?&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2&amp;title=Searching+for+Tendler-like+formulas%2C+%232" title="Post on Reddit" target=_blank>Reddit</a>,
+	<a href="mailto:?subject=Searching+for+Tendler-like+formulas%2C+%232&amp;body=https%3A%2F%2Feklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2" title="Send via e-mail">e-mail</a>,
+	<a href="whatsapp://send?text=Searching+for+Tendler-like+formulas%2C+%232%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2026/02-07-searching-for-tendler-like-formulas-p2" title="Post on WhatsApp">WhatsApp</a>
+	</p>
+
+	<p>
+	<br><strong><a href=/aux/categories>Categories</a>: </strong><a href=/aux/categories/#mathematics>mathematics</a>
+	<br><strong><a href=/aux/tags>Tags</a>: </strong><a href=/aux/tags/#linear+multistep+methods>linear multistep methods</a>, <a href=/aux/tags/#BDF>BDF</a>, <a href=/aux/tags/#Tendler>Tendler</a>, <a href=/aux/tags/#cyclic+linear+multistep+methods>cyclic linear multistep methods</a>
+	<br><strong>Author: </strong>Elmar Klausmeier
+	</p>
+	<p><a href="/blog/2026">Index for the year 2026.</a></p>
+	<p>Blog posts with the same categories.</p>
+	<p><i>mathematics:</i></p>
+	<ol>
+		<li><a href="/blog/2011/08-14-mainframe-rehosting">2011-08-14: Mainframe Rehosting</a></li>
+		<li><a href="/blog/2013/01-07-number-of-combinations-for-german-tax-id">2013-01-07: Number of Combinations for German Tax Id</a></li>
+		<li><a href="/blog/2013/04-30-0x5f3759df-calculating-inverse-square-root">2013-04-30: 0x5f3759df - calculating inverse square root</a></li>
+		<li><a href="/blog/2013/06-01-vasily-volkov-uc-berkeley-unrolling-parallel-loops">2013-06-01: Vasily Volkov (UC Berkeley): Unrolling parallel loops</a></li>
+		<li><a href="/blog/2013/07-27-sundials-suite-of-nonlinear-and-differentialalgebraic-equation-solvers">2013-07-27: SUNDIALS (SUite of Nonlinear and DIfferential/ALgebraic equation Solvers)</a></li>
+		<li><a href="/blog/2013/08-11-design-notes-on-system-for-the-analysis-of-order-and-stepsize-changes-for-cyclic-composite-multistep-methods">2013-08-11: Design Notes on System for the Analysis of Order- and Stepsize Changes for Cyclic Composite Multistep Methods</a></li>
+		<li><a href="/blog/2013/08-21-average-size-of-web-pages-plus-prediction">2013-08-21: Average Size of Web Pages plus Prediction</a></li>
+		<li><a href="/blog/2013/09-13-torricellis-trumpet-infinite-surface-area-but-finite-volume">2013-09-13: Torricelli's Trumpet: Infinite Surface Area but Finite Volume</a></li>
+		<li><a href="/blog/2013/09-16-line-integral-of-a-vector-field">2013-09-16: Line Integral of a Vector Field</a></li>
+		<li><a href="/blog/2013/09-27-gil-kalai-on-zhangs-breakthrough-in-number-theory">2013-09-27: Gil Kalai on Zhang's Breakthrough in Number Theory</a></li>
+		<li><a href="/blog/2013/09-30-electronic-mathematical-journals">2013-09-30: Electronic Mathematical Journals</a></li>
+		<li><a href="/blog/2014/01-02-effort-estimation-using-learning-curves">2014-01-02: Effort Estimation Using Learning Curves</a></li>
+		<li><a href="/blog/2014/05-10-simple-exercises-for-a-c-programming-language-course">2014-05-10: Simple Exercises for a C Programming Language Course</a></li>
+		<li><a href="/blog/2014/07-16-day-1-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-16: Day 1, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/07-17-day-2-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-17: Day 2, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2015/02-07-announcement-11th-international-conference-on-parallel-programming-and-applied-mathematics">2015-02-07: Announcement: 11th International Conference on Parallel Programming and Applied Mathematics</a></li>
+		<li><a href="/blog/2015/03-15-on-differential-forms-2">2015-03-15: On Differential Forms</a></li>
+		<li><a href="/blog/2015/06-13-methods-of-proof-diagonalization">2015-06-13: Methods of Proof — Diagonalization</a></li>
+		<li><a href="/blog/2016/10-08-why-does-deep-and-cheap-learning-work-so-well">2016-10-08: Why does deep and cheap learning work so well?</a></li>
+		<li><a href="/blog/2017/06-05-five-value-theorem-of-nevanlinna">2017-06-05: Five-Value Theorem of Nevanlinna</a></li>
+		<li><a href="/blog/2017/11-30-optimal-product-portfolio">2017-11-30: Optimal Product Portfolio</a></li>
+		<li><a href="/blog/2020/06-30-reply-to-neural-network-back-propagation-revisited-with-ordinary-differential-equations">2020-06-30: Reply to: Neural Network Back-Propagation Revisited with Ordinary Differential Equations</a></li>
+		<li><a href="/blog/2020/10-15-online-dial-a-ride">2020-10-15: Online Dial-A-Ride</a></li>
+		<li><a href="/blog/2021/02-09-poisson-log-normal-distributed-random-numbers">2021-02-09: Poisson Log-Normal Distributed Random Numbers</a></li>
+		<li><a href="/blog/2021/07-25-diagonal-of-squared-jacobian">2021-07-25: Diagonal of Squared Jacobian</a></li>
+		<li><a href="/blog/2023/01-29-price-s-law">2023-01-29: Price's Law</a></li>
+		<li><a href="/blog/2023/06-06-theorem-of-stein-rosenberg">2023-06-06: Theorem of Stein and Rosenberg</a></li>
+		<li><a href="/blog/2023/06-07-neural-networking-training-using-stiff-ode-solvers">2023-06-07: Neural Network Training using Stiff ODE Solvers</a></li>
+		<li><a href="/blog/2023/07-01-steve-jobs-on-bicycles">2023-07-01: Steve Jobs on Bicycles</a></li>
+		<li><a href="/blog/2023/08-03-a-parsec-scale-galactic-3d-dust-map-out-to-1-25-kpc-from-the-sun">2023-08-03: A Parsec-Scale Galactic 3D Dust Map out to 1.25 kpc from the Sun</a></li>
+		<li><a href="/blog/2024/01-23-matrixpolynome">2024-01-23: Matrixpolynome</a></li>
+		<li><a href="/blog/2024/01-29-aeusseres-produkt-und-determinanten">2024-01-30: Das äußere Produkt und Determinanten</a></li>
+		<li><a href="/blog/2024/01-31-elementarsymmetrische-polynome">2024-01-31: Elementarsymmetrische Polynome</a></li>
+		<li><a href="/blog/2024/02-03-hermitesche-unitaere-und-normale-matrizen">2024-02-03: Hermitesche, unitäre und normale Matrizen</a></li>
+		<li><a href="/blog/2024/02-04-die-spur-einer-matrix">2024-02-04: Die Spur einer Matrix</a></li>
+		<li><a href="/blog/2024/02-05-stetigkeit-der-eigenwerte-in-abhaengigkeit-der-matrixkomponenten">2024-02-05: Stetigkeit der Eigenwerte in Abhängigkeit der Matrixkomponenten</a></li>
+		<li><a href="/blog/2024/02-06-holomorphe-matrixfunktionen">2024-02-06: Holomorphe Matrixfunktionen</a></li>
+		<li><a href="/blog/2024/02-07-differentiation-von-matrizen-und-determinanten">2024-02-07: Differentiation von Matrizen und Determinanten</a></li>
+		<li><a href="/blog/2024/02-08-taylorformel-fuer-vektorfunktionen">2024-02-08: Taylorformel für Vektorfunktionen</a></li>
+		<li><a href="/blog/2024/02-09-formel-von-faa-di-bruno">2024-02-09: Die Formel von Faà di Bruno</a></li>
+		<li><a href="/blog/2024/02-10-stabilitaet-und-polynome">2024-02-10: Stabilität und Polynome</a></li>
+		<li><a href="/blog/2024/06-09-projektionsmatrix-eines-raumes">2024-06-09: Projektionsmatrix eines Raumes</a></li>
+		<li><a href="/blog/2024/06-10-loesung-linearer-gleichungssysteme">2024-06-10: Lösung linearer Gleichungssysteme</a></li>
+		<li><a href="/blog/2024/06-11-konvergenzresultate-fuer-feste-schrittweiten">2024-06-11: Konvergenzresultate für feste Schrittweiten</a></li>
+		<li><a href="/blog/2024/06-17-divergenz-und-korrektoriteration-theorie-und-experimente">2024-06-17: Divergenz der Korrektoriteration: Theorie und Experimente</a></li>
+		<li><a href="/blog/2024/06-18-stabilitaetsfunktionale-und-semistabilitaetsfunktionale">2024-06-18: Stabilitätsfunktionale und Semistabilitätsfunktionale</a></li>
+		<li><a href="/blog/2024/07-01-das-fehlerverhalten-zusammengesetzter-linearer-mehrschrittformeln">2024-07-01: Das Fehlerverhalten zusammengesetzer linearer Mehrschrittformeln</a></li>
+		<li><a href="/blog/2024/08-13-recursive-generation-of-runge-kutta-formulas">2024-08-13: Recursive Generation of Runge-Kutta Formulas</a></li>
+		<li><a href="/blog/2024/09-03-directed-st-connectivity-with-few-paths-is-in-quantum-logspace">2024-09-03: Direct st-connectivity with few paths is in quantum logspace</a></li>
+		<li><a href="/blog/2024/10-08-on-the-stability-of-the-solar-system">2024-10-08: On The Stability Of The Solar System</a></li>
+		<li><a href="/blog/2025/01-07-praktische-gewinnung-zyklischer-steif-stabiler-verfahren">2025-01-07: Praktische Gewinnung zyklischer, steif-stabiler Verfahren</a></li>
+		<li><a href="/blog/2025/03-09-stiffness-in-neural-networks">2025-03-09: Stiffness in Neural Networks</a></li>
+		<li><a href="/blog/2025/03-17-difjmt-history">2025-03-17: DIFJTM history</a></li>
+		<li><a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">2025-03-24: Die verwendeten zyklischen Formeln im Programm TENDLER</a></li>
+		<li><a href="/blog/2025/04-03-a-stability-and-composite-multistep-methods">2025-04-03: A-Stability and Composite Multistep Methods</a></li>
+		<li><a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/04-04-text-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: Text: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/05-20-computing-generalized-eigenvalues-with-lapack">2025-05-20: Computing Generalized Eigenvalues with LAPACK</a></li>
+		<li><a href="/blog/2025/06-01-stability-regions-for-bdf-and-tendlers-formulas">2025-06-01: Stability Regions for BDF and Tendler's Formulas</a></li>
+		<li><a href="/blog/2025/06-19-stability-regions-for-tischers-formulas">2025-06-19: Stability Regions for Tischer's Formulas</a></li>
+		<li><a href="/blog/2025/07-06-stability-regions-for-mihelcics-formulas">2025-07-06: Stability Regions for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-09-stability-regions-for-donelson-hansen-formulas">2025-07-09: Stability Regions for Donelson and Hansen Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf1">2025-07-14: Stability Mountains for BDF1</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf2">2025-07-14: Stability Mountains for BDF2</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf3">2025-07-14: Stability Mountains for BDF3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf4">2025-07-14: Stability Mountains for BDF4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf5">2025-07-14: Stability Mountains for BDF5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf6">2025-07-14: Stability Mountains for BDF6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-donelson-hansen1-6">2025-07-14: Stability Mountains for Donelson &amp; Hansen 1-6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-mihelcics-formulas">2025-07-14: Stability Mountains for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler3">2025-07-14: Stability Mountains for Tendler3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler4">2025-07-14: Stability Mountains for Tendler4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler5">2025-07-14: Stability Mountains for Tendler5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler6">2025-07-14: Stability Mountains for Tendler6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler7">2025-07-14: Stability Mountains for Tendler7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer3">2025-07-14: Stability Mountains for Tischer3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer4">2025-07-14: Stability Mountains for Tischer4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer5">2025-07-14: Stability Mountains for Tischer5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer6">2025-07-14: Stability Mountains for Tischer6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer7">2025-07-14: Stability Mountains for Tischer7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer8">2025-07-14: Stability Mountains for Tischer8</a></li>
+		<li><a href="/blog/2025/10-06-readings-in-quantum-computing">2025-10-06: Readings in Quantum Computing</a></li>
+		<li><a href="/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren">2025-10-26: Weitere zyklische und blockimplizite lineare Mehrschritt-Verfahren</a></li>
+		<li><a href="/blog/2025/10-28-praediktor-korrektor-verfahren-und-verallgemeinerungen">2025-10-28: Prädiktor-Korrektor-Verfahren und Verallgemeinerungen</a></li>
+		<li><a href="/blog/2025/11-03-erfahrungsmaterial-mit-bisherigen-loesern">2025-11-03: Erfahrungsmaterial mit bisherigen Lösern</a></li>
+		<li><a href="/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">2025-11-16: TENDLER: 1. Grobaufbau und prinzipielle Überlegungen</a></li>
+		<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">2025-11-17: TENDLER: 2. Benutzung des Programmes</a></li>
+		<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">2025-11-18: TENDLER: 3. Der Prädiktor</a></li>
+		<li><a href="/blog/2025/11-30-tendler-4-die-korrektoriteration">2025-11-30: TENDLER: 4. Die Korrektoriteration</a></li>
+		<li><a href="/blog/2025/12-05-parasitic-roots-of-bdf-and-tendlers-formulas">2025-12-05: Parasitic roots of BDF and Tendler's formulas</a></li>
+		<li><a href="/blog/2025/12-06-parasitic-roots-of-various-cyclic-linear-multistep-methods">2025-12-06: Parasitic roots of various cyclic linear multistep methods</a></li>
+		<li><a href="/blog/2025/12-14-searching-for-tendler-like-formulas">2025-12-14: Searching for Tendler-like formulas</a></li>
+		<li><a href="/blog/2025/12-17-comparing-bdf-vs-tendler-vs-tischer">2025-12-17: Comparing BDF vs. Tendler vs. Tischer formulas</a></li>
+		<li><a href="/blog/2025/12-28-stability-regions-for-etendler-formulas">2025-12-28: Stability Regions for eTendler Formulas</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler3">2025-12-29: Stability Mountain for eTendler3</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler4">2025-12-29: Stability Mountain for eTendler4</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler5">2025-12-29: Stability Mountain for eTendler5</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler6">2025-12-29: Stability Mountain for eTendler6</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler7">2025-12-29: Stability Mountain for eTendler7</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler8">2025-12-29: Stability Mountain for eTendler8</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler9">2025-12-29: Stability Mountain for eTendler9</a></li>
+		<li><a href="/blog/2026/01-11-comparing-bdf-vs-tendler-vs-tischer-p2">2026-01-11: Comparing BDF vs. Tendler vs. Tischer formulas, #2</a></li>
+		<li><a href="/blog/2026/01-18-converting-markdown-to-springer-nature-latex-format">2026-01-18: Converting Markdown to Springer Nature LaTeX Format</a></li>
+		<li><a href="/blog/2026/01-19-computing-error-constants-in-high-precision">2026-01-19: Computing Error Constants in High Precision</a></li>
+		<li><a href="/blog/2026/01-20-tendler-like-formulas-for-stiff-odes">2026-01-20: Tendler-like Formulas for Stiff ODEs</a></li>
+		<li><a href="/blog/2026/02-01-rubin-4-th-order-method-is-neither-a-stable-nor-d-stable">2026-02-01: Rubin's 4-th Order Method is Neither A-stable Nor D-stable</a></li>
+		<li><a href="/blog/2026/02-17-searching-for-tendler-like-formulas-p3">2026-02-17: Searching for Tendler-like formulas, #3</a></li>
+		<li><a href="/blog/2026/02-18-stability-mountain-for-majid-suleiman-omar">2026-02-18: Stability Mountain for Majid/Suleiman/Omar</a></li>
+		<li><a href="/blog/2026/03-10-tendler-5-die-fehlerkontrolle">2026-03-10: TENDLER: 5. Die Fehlerkontrolle</a></li>
+		<li><a href="/blog/2026/04-04-tendler-6-die-schrittweiten-und-ordnungssteuerung">2026-04-04: TENDLER: 6. Die Schrittweiten- und Ordnungssteuerung</a></li>
+		<li><a href="/blog/2026/04-07-tendler-7-start-statistiken-und-schalten">2026-04-07: TENDLER: 7. Start, Statistiken und Schalten</a></li>
+		<li><a href="/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen">2026-04-12: Häufig vorkommende Test-Differentialgleichungen</a></li>
+		<li><a href="/blog/2026/04-14-das-schalten-im-programm-lsoda">2026-04-14: Das Schalten im Programm LSODA</a></li>
+		<li><a href="/blog/2026/04-15-das-schalten-im-programm-deasy">2026-04-15: Das Schalten im Programm DEASY</a></li>
+		<li><a href="/blog/2026/04-21-das-schalten-im-programm-rkf4rw">2026-04-21: Das Schalten im Programm RKF4RW</a></li>
+		<li><a href="/blog/2026/04-22-das-schalten-im-programm-nti-simple">2026-04-22: Das Schalten im Programm NTI/SIMPLE</a></li>
+		<li><a href="/blog/2026/04-23-das-schalten-im-programm-pai4">2026-04-23: Das Schalten im Programm PAI4</a></li>
+		<li><a href="/blog/2026/04-25-tendler-8-ausblick">2026-04-25: TENDLER: 8. Ausblick</a></li>
+		<li><a href="/blog/2026/04-26-texts-on-machine-learning">2026-04-26: Texts on Machine Learning</a></li>
+		<li><a href="/blog/2026/05-09-cyclic-combination-of-bdf">2026-05-09: Cyclic Combination of BDF</a></li>
+		<li><a href="/blog/2026/06-01-stability-mountain-for-runge-kutta-4">2026-06-01: Stability Mountain for Runge-Kutta 4</a></li>
+		<li><a href="/blog/2026/06-09-stability-mountain-for-fredebeul">2026-06-09: Stability Mountains for Fredebeul's Formulas</a></li>
+		<li><a href="/blog/2026/06-16-stability-mountain-for-hansen">2026-06-16: Stability Mountains for Hansen's Formulas</a></li>
+		<li><a href="/blog/2026/06-23-computing-generalized-eigenvalues-using-guptri">2026-06-23: Computing Generalized Eigenvalues using GUPTRI</a></li>
+		<li><a href="/blog/2026/10-11-stability-mountain-for-cryer">2026-10-11: Stability Mountain for Cryer's Formula</a></li>
+		<li><a href="/blog/2026/10-12-stability-regions-for-varahs-formulas">2026-10-12: Stability Regions for Varah's Formulas</a></li>
+		<li><a href="/blog/2026/10-13-stability-mountains-for-varah">2026-10-13: Stability Mountains for Varah 7-12</a></li>
+		<li><a href="/blog/2026/10-30-the-cyclic-use-of-linear-multistep-formulas-for-the-solution-of-stiff-differential-equations">2026-10-30: The Cyclic Use of Linear Multistep Formulas for the Solution of Stiff Differential Equations</a></li>
+		<li><a href="/blog/2026/11-03-stability-mountain-for-tendler-rubin-formula">2026-11-03: Stability Mountain for Tendler-Rubin's Formula</a></li>
+		<li><a href="/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator">2026-11-06: STINT: STiff ordinary differential equations INTegrator &mdash; Program and User Manual</a></li>
+		<li><a href="/blog/2026/11-28-metodos-de-discretizacao">2026-11-28: Metodos de Discretizacao</a></li>
+		<li><a href="/blog/2026/11-29-interationsverfahren-fuer-lineare-systeme-mit-anwendungen">2026-11-29: Iterationsverfahren für lineare Systeme mit Anwendungen</a></li>
+		<li><a href="/blog/2026/12-01-stability-mountain-for-explicit-implicit-euler-cycle">2026-12-01: Stability Mountain for Explicit-Implicit Euler Cycle</a></li>
+	</ol>
+	</aside>
+
+
+	<footer>
+		<p><br><br>Generated 02-Dec-26 11:55 CET (Europe/Berlin) using <a href="/blog/2021/10-31-simplified-saaze">Simplified Saaze</a><br><br>
+		</p>
+	</footer>
+
+
+<script>
+const darkLightIcon = document.querySelector("#darkLightIcon");
+function darkLightToggle(setLocal=1) {
+	if (setLocal) {
+		let dts = localStorage.getItem("dark-theme") ?? 0;
+		if (dts != 1 && dts != 0) dts = 0;	// in case the user has tampered with localStorage
+		localStorage.setItem("dark-theme", 1 - dts);
+	}
+	document.body.classList.toggle("dark-mode");
+	darkLightIcon.innerHTML = document.body.classList.contains("dark-mode") ?
+		'<use href="#brightSunIcon"></use>' : '<use href="#moonIcon"></use>';
+}
+
+const googleFontIcon = document.querySelector("#GoogleFont");
+function googleFontToggle(setLocal=1) {
+	if (setLocal) {
+		disableGoogleFonts = (disableGoogleFonts == 1) ? 0 : 1;
+		localStorage.setItem('disableGoogleFonts', disableGoogleFonts);
+		window.location.reload();
+		return;
+	}
+	googleFontIcon.innerHTML = (disableGoogleFonts == 1) ?
+		'<use href="#inkPenIcon"></use>' : '<use href="#ballpointPenIcon"></use>';
+}
+
+addEventListener('load', (event) => {
+	googleFontToggle(0);
+	let dst = localStorage.getItem("dark-theme");
+	if (dst == 1	// explicit user request
+	|| (dst == null && window.matchMedia('(prefers-color-scheme: dark)').matches )) { // as per Browser setting
+		darkLightToggle(0);
+	} else {
+		document.body.classList.remove('dark-mode');
+	}
+});
+</script>
+
+	<script src="/jscss/prism.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<link href="data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbklEQVQ4T2OUn/2+loGRoZqR4T87AwngPwPjT4b/DK2M8nPe/yBVM8wekCGMCnPe/SfBYgylKAYk67AzMCEp2ff4N4O+KAvDtz//GXY8+M1gKcnCoCHEzDD/6k+4KhQD7iQKMDAyMjD8h7qp6OBXhgx9DoZX3/4zJOz8wrDMk4eBn52RwXvDZ9wGgExvPfUdrmBbIC/YgKojXxkOhvEzzLz0g6Hn7A/SDPj48z/Dz7//GcwlWBmc1nxkeP4VEWwYXgB6l+EnkJh75QfDpAs/GUAu0BRiYfgH9FfZoa8Ma+/8RglIDAMuvfnLcPTZb4aTz/8wHHn2B8WAEqAB6wkZgC0MQF74/ZeBwUSChcFp9UeGF8AwgQEMF+AKxNpjXxn2h/AzTAcGYi++QMQXjSu8eBh42fBEY7ouOzgdwMDeR78ZDKAJaev93wzWUiwMWsCENPsKjoRETpKmPDOBsjPQ2dXABExSdmYA5kRg0mgFAI5W3Y01yGITAAAAAElFTkSuQmCC" rel="icon" type="image/x-icon">
+
+	<link rel="canonical" href="https://eklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration">
+	<link rel="alternate" type="application/rss+xml" title="RSS" href="https://eklausmeier.goip.de/feed.xml">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Noto+Sans+Mono:wght@100..900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<script>
+	var disableGoogleFonts = localStorage.getItem('disableGoogleFonts');
+	if (disableGoogleFonts == 1) {
+		var links = document.querySelectorAll('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]');
+		for (var i=0; i<links.length; i++) links[i].parentNode.removeChild(links[i]);
+	}
+</script>
+
+	<meta name="author" content="Elmar Klausmeier">
+	<meta name="copyright" content="Elmar Klausmeier">
+	<meta name="generator" content="Simplified Saaze">
+	<meta name="twitter:site" content="@eklausmeier">
+	<meta name="twitter:creator" content="@eklausmeier">
+
+
+
+	<title>TENDLER: 4. Die Korrektoriteration - Elmar Klausmeier's Blog on Computers, Programming, and Mathematics</title>
+
+<style>
+/* CSS for Elmar Klausmeier's blog
+   09-Aug-2021: Initial revision
+   25-Aug-2021: Added transformed anchor a
+   27-Jun-2022: dark/light switcher, see https://ihuoma.hashnode.dev/darklight-mode-switcher
+   11-Jul-2022: p+ul+ol same font
+   09-Aug-2022: fixed <a...> on tablets, removed commented-out stuff
+   28-May-2023: centered content, added background color
+   16-Oct-2023: added Google fonts
+   23-Oct-2023: added pagefind dark mode
+   16-Nov-2023: added kbd
+   04-Nov-2024: centered tables, aside on the left side
+   04-Sep-2026: added pagefind placeholder from Grok AI
+*/
+
+/*@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Mono:wght@400;700&family=UnifrakturMaguntia&display=swap");*/
+
+:root { --bgSurrounding:#fffff6; --bgAcolor:white; color:black; --h1Color:DarkBlue; --liMarker:Navy; --thColor:LightBlue; --asideColor:moccasin;  --nthChild:#f2f2f2; --klmwidth:46rem;
+	--pagefind-ui-scale: 1;
+	--pagefind-ui-primary: #034ad8;
+	--pagefind-ui-text: #393939;
+	--pagefind-ui-background: #ffffff;
+	--pagefind-ui-border: #eeeeee;
+	--pagefind-ui-border-width: 2px;
+	--pagefind-ui-border-radius: 8px;
+	--pagefind-ui-font: sans-serif;
+}
+.dark-mode { --bgSurrounding:#22160B; color:white; --bgAcolor:black; --h1Color:LightBlue; --liMarker:Linen; --thColor:DarkBlue; --asideColor:Chocolate; --nthChild:#935116;
+	--pagefind-ui-primary: #eeeeee; --pagefind-ui-text: #eeeeee; --pagefind-ui-background: #152028; --pagefind-ui-border: #152028; --pagefind-ui-tag: #152028;
+}
+body {
+	background-color: var(--bgSurrounding);
+	font-family:Merriweather,Georgia,"Times New Roman",ui-serif,Cambria,Times,serif;
+	/*font-display:optional;*/
+	/*font-size: 28px;  font-weight: 400;*/
+	margin: auto;
+	width:var(--klmwidth)
+}
+h1::first-letter, h2::first-letter { font-family:UnifrakturMaguntia; color:brown }
+h1 { margin-block:0 }
+li::marker { color:var(--liMarker) }
+article { background-color: var(--bgAcolor); border-radius:8px }
+aside { background-color:var(--asideColor); border-radius:8px }
+
+a { color:inherit }
+a:hover { background-color:sandybrown }
+strong { font-weight:900 }
+.symbols { font-family:'Noto Sans Symbols 2'; font-size:36px }
+
+
+img[alt=Photo] { width:var(--klmwidth) }
+
+table { margin-left:auto; margin-right:auto }
+img { border-radius:8px; margin-left:auto; margin-right:auto; display:block }
+blockquote { font-style:italic; padding-left:0.4rem; border-left:2px solid #ccc }
+td { border:1px solid Black; border-collapse:collapse; padding:0.3rem 0.5rem 0.3rem 0.5rem }
+th { border:1px solid Black; background-color:var(--thColor); padding:0.3rem 0.5rem 0.3rem 0.5rem; position:sticky; top:0; border-radius:0.4em }
+tr:nth-child(even) { background-color:var(--nthChild); }
+
+kbd {   /* https://www.rgagnon.com/jsdetails/js-nice-effect-the-KBD-tag.html */
+	margin: 0px 0.1em;
+	padding: 0.1em 0.6em;
+	border-radius: 3px;
+	border: 1px solid rgb(204, 204, 204);
+	color: rgb(51, 51, 51);
+	line-height: 1.4;
+	font-family: Arial,Helvetica,sans-serif;
+	font-size: 16px;
+	display: inline-block;
+	box-shadow: 0px 1px 0px rgba(0,0,0,0.2), inset 0px 0px 0px 2px #ffffff;
+	background-color: rgb(247, 247, 247);
+	/*
+	-moz-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-webkit-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	*/
+	text-shadow: 0 1px 0 #fff;
+}
+
+.admonition-title { font-weight:900; text-transform:capitalize }
+.admonition-note {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Olive
+}
+.admonition-tip {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:yellow; background-color:silver
+}
+.admonition-important {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:black; background-color:yellow
+}
+.admonition-warning {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:red
+}
+.admonition-caution {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Purple
+}
+
+@media screen and (min-width:50rem) {
+	main, aside { max-width:46rem }
+	h1 { font-size:3em; color:var(--h1Color) }
+	h2 { font-size:2.7em; color:var(--h1Color) }
+	h3 { font-size:2.2em; color:var(--h1Color) }
+	h4 { font-size:2em; color:var(--h1Color) }
+	p { line-height:1.7; font-size:1.3rem }
+	blockquote { line-height:1.5; font-size:1.3rem }
+	ul, ol { line-height:1.5; font-size:1.3rem }
+	li { margin-bottom:0.6rem }
+	pre { border-radius:0.4rem; overflow-x:auto; padding:1.4rem }
+	pre code { line-height:1.8; font-size:1.1rem; font-weight:400; }
+	code[class*="language-"], pre[class*="language-"] { line-height:1.5; font-size:1.15rem }
+}
+@media screen and (max-width:50rem) {
+	main, aside, header, footer { max-width:46rem; margin-left:0.3rem; margin-right:0.3rem }
+	/*body { width:100% }*/
+	h1 { font-size:2.2em; color:var(--h1Color) }
+	h2 { font-size:1.7em; color:var(--h1Color) }
+	h3 { font-size:1.4em; color:var(--h1Color) }
+	h4 { font-size:1.2em; color:var(--h1Color) }
+	p { line-height:1.5; font-size:1.0rem }
+	ul, ol { line-height:1.4; font-size:1.0rem }
+	li { margin-bottom:0.4rem }
+	pre { border-radius:0.4rem; overflow-x:auto }
+	pre code { line-height:1.3; font-size:1em }
+}
+@media screen and (max-width:46rem) {
+	body, main, aside, header, footer { max-width:45rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:34rem) {
+	body, main, aside, header, footer { max-width:33rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:24rem) {
+	body, main, aside, header, footer { max-width:23rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:20rem) {
+	body, main, aside, header, footer { max-width:19rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+
+.dimmedColor { color:Gray }
+footer { font-family:sans-serif; color:Gray }
+.chartarea { height:600px; width:600px }
+.chartareaBig { height:1200px; width:1200px }
+
+/* Adapted from TailwindCSS 2.0 typography.min.css
+code::before { content:"`" }
+code::after { content:"`" }
+*/
+pre { background-color:#2d3748 }
+pre, code { color:#e2e8f0; font-family:"Noto Sans Mono","Courier New",monospace }
+code { color:inherit; font-weight:700; font-size:inherit }
+pre > code { font-weight:400 }
+pre code::before { content:"" }
+pre code::after{ content:"" }
+
+
+nav { border-radius:8px }
+/* Copied from W.S.Toh: https://code-boxx.com/simple-responsive-pure-css-hamburger-menu */
+#hamnav {	/* [ON BIG SCREENS] (A) WRAPPER */
+	/*width: var(--klmwidth);*/
+	background: Lightgray;
+	/* Optional */
+	position: sticky;
+	top: 0;
+}
+
+#hamitems { display:flex }	/* (B) HORIZONTAL MENU ITEMS */
+#hamitems a {
+	flex-grow: 2;
+	/*flex-basis: 0;*/
+	padding: 6px;
+	/*color: white;*/
+	text-decoration: none;
+	margin-left: 0rem;
+	text-align: left;
+	font-size:1.6rem;
+}
+/*#hamitems a:hover { background:Sandybrown }*/
+
+#hamnav label, #hamburger { display:none }	/* (C) HIDE HAMBURGER */
+
+.grid-container {	/* Holy Grail Layout */
+	display:grid;
+	grid-template-areas:
+		'header'
+		'main'
+		'aside'
+		'footer';
+	gap: 0.1rem;
+	justify-content:center;
+	text-wrap:wrap;
+	text-align:left;
+}
+
+header { grid-area:header }
+main { grid-area:main }
+aside { grid-area:aside }
+footer { grid-area:footer }
+
+@media screen and (min-width:95rem) {
+	.grid-container {
+		display: grid;
+		width: 100%;
+		grid-template-columns: 40rem 47rem;
+		grid-template-areas:
+			'header header'
+			'aside main'
+			'footer footer';
+		gap: 2rem 4rem;
+		background-color: var(--bgSurrounding);
+		padding: 0.8rem;
+	}
+}
+
+@media screen and (max-width: 50rem) {	/* [ON SMALL SCREENS] */
+	#hamitems a {	/* (A) BREAK INTO VERTICAL MENU */
+		box-sizing: border-box;
+		display: block;
+		/*width: 100%;*/
+		border-top: 1px solid #333;
+	}
+	#hamnav label {	/* (B) SHOW HAMBURGER ICON */
+		display: inline-block;
+		color: white;
+		background: DarkGreen;	/*#a02620;*/
+		font-style: normal;
+		font-size: 1.2em;
+		padding: 10px;
+	}
+	#hamitems { display:none }	/* (C) TOGGLE SHOW/HIDE MENU */
+	#hamnav input:checked ~ #hamitems { display:block }
+}
+
+
+
+#search-placeholder {
+	height: calc(56px * var(--pagefind-ui-scale));
+	padding: 0 calc(70px * var(--pagefind-ui-scale)) 0 calc(54px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-background);
+	border: var(--pagefind-ui-border-width) solid var(--pagefind-ui-border);
+	border-radius: var(--pagefind-ui-border-radius);
+	font-size: calc(17px * var(--pagefind-ui-scale));
+	font-weight: 500;
+	font-family: var(--pagefind-ui-font);
+	color: var(--pagefind-ui-text);
+	width: 100%;
+	box-sizing: border-box;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+#search-placeholder::placeholder { opacity: 0.2; color: var(--pagefind-ui-text); }
+
+#search-wrapper { position: relative; }
+#search-wrapper::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: calc(20px * var(--pagefind-ui-scale));
+	transform: translateY(-50%);
+	width: calc(18px * var(--pagefind-ui-scale));
+	height: calc(18px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-text);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+	z-index: 1;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body class=grid-container>
+
+<svg style="display:none">
+	<symbol id="homeIcon">
+		<g><path class="st0" d="M61.44,0L0,60.18l14.99,7.87L61.04,19.7l46.85,48.36l14.99-7.87L61.44,0L61.44,0z M18.26,69.63L18.26,69.63 L61.5,26.38l43.11,43.25h0v0v42.43H73.12V82.09H49.49v29.97H18.26V69.63L18.26,69.63L18.26,69.63z"/></g>
+	</symbol>
+	<symbol id="musicIcon" viewBox="0 0 104.23 122.88">
+		<g><path class="st0" d="M87.9,78.04c2.74-0.48,5.33-0.4,7.6,0.13V24.82L39.05,41.03v61.95c0.03,0.34,0.05,0.69,0.05,1.03 c0,0,0,0.01,0,0.01c0,8.34-8.75,16.62-19.55,18.49C8.76,124.37,0,119.12,0,110.77c0-8.34,8.76-16.62,19.55-18.48 c4.06-0.7,7.84-0.39,10.97,0.71l0-76.26h0.47L104.04,0v85.92c0.13,0.63,0.2,1.27,0.2,1.91c0,0,0,0,0,0.01 c0,6.97-7.32,13.89-16.33,15.44c-9.02,1.56-16.33-2.83-16.33-9.8C71.57,86.51,78.88,79.59,87.9,78.04L87.9,78.04L87.9,78.04z"/></g>
+	</symbol>
+	<symbol id="galleryIcon" viewBox="0 0 122.88 90.78">
+		<g><path class="st0" d="M46.86,0.05h43.63l9.94,17.7h20.48c1.09,0,1.98,0.92,1.98,1.98v69.08c0,1.06-0.91,1.98-1.98,1.98H1.98 C0.92,90.78,0,89.89,0,88.81l0-69.08c0-1.09,0.89-1.98,1.98-1.98h9.21V11.4h11.38v6.35h12.36c2.57-5.08,5.14-10.15,7.71-15.23 C44.2-0.57,43.34,0.05,46.86,0.05L46.86,0.05z M110.07,26.5c3.26,0,5.9,2.64,5.9,5.9c0,3.26-2.64,5.9-5.9,5.9 c-3.26,0-5.9-2.64-5.9-5.9C104.18,29.14,106.82,26.5,110.07,26.5L110.07,26.5L110.07,26.5z M66.64,33.37 c9.87,0,17.88,8.01,17.88,17.88c0,9.87-8.01,17.88-17.88,17.88c-9.87,0-17.88-8.01-17.88-17.88 C48.76,41.38,56.77,33.37,66.64,33.37L66.64,33.37z M66.64,21.73c16.31,0,29.53,13.22,29.53,29.53c0,16.3-13.22,29.53-29.53,29.53 c-16.3,0-29.53-13.23-29.53-29.53C37.12,34.95,50.34,21.73,66.64,21.73L66.64,21.73z"/></g>
+	</symbol>
+	<symbol id="yearOverviewIcon" viewBox="0 0 122.88 121">
+		<path class="cls-1" d="M11.52,6.67h99.84a11.57,11.57,0,0,1,11.52,11.52V44.94H0V18.19A11.56,11.56,0,0,1,11.52,6.67Zm24.79,9.75A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Zm49.79,0a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-2" d="M111.36,121H11.52A11.57,11.57,0,0,1,0,109.48V40H122.88v69.46A11.56,11.56,0,0,1,111.36,121Z"/><path class="cls-3" d="M12.75,117.31h97.38a9.1,9.1,0,0,0,9.06-9.06V40H3.69v68.23a9.09,9.09,0,0,0,9.06,9.06Z"/><path class="cls-4" d="M39.54,100.77V66H32.29V58.42l8.6-3.69H51.47v46Zm19.46,0V91.31L73.2,76.8a28.28,28.28,0,0,0,2.27-2.52A11.27,11.27,0,0,0,76.91,72a5.21,5.21,0,0,0,.53-2.27A4.18,4.18,0,0,0,77,67.61a2.82,2.82,0,0,0-1.51-1.2A7.94,7.94,0,0,0,72.83,66H59.73V56.58q3-.69,6.73-1.26a56.19,56.19,0,0,1,8.64-.59,20.11,20.11,0,0,1,8.52,1.48A8.86,8.86,0,0,1,88,60.57a17,17,0,0,1,1.32,7.07,16.89,16.89,0,0,1-3.1,10.08A31.85,31.85,0,0,1,82.6,82l-7.87,8.06H90.59v10.69Z"/><path class="cls-5" d="M86.1,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.06,11.06,0,0,1,7.74-3.16Zm0,1.79a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-5" d="M36.31,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.08,11.08,0,0,1,7.74-3.16Zm0,1.79A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-4" d="M80.54,4.56C80.54,2,83,0,86.1,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/><path class="cls-4" d="M30.75,4.56C30.75,2,33.24,0,36.31,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/>
+	</symbol>
+	<symbol id="moonIcon">
+		<g><path d="M49.06,1.27c2.17-0.45,4.34-0.77,6.48-0.98c2.2-0.21,4.38-0.31,6.53-0.29c1.21,0.01,2.18,1,2.17,2.21 c-0.01,0.93-0.6,1.72-1.42,2.03c-9.15,3.6-16.47,10.31-20.96,18.62c-4.42,8.17-6.1,17.88-4.09,27.68l0.01,0.07 c2.29,11.06,8.83,20.15,17.58,25.91c8.74,5.76,19.67,8.18,30.73,5.92l0.07-0.01c7.96-1.65,14.89-5.49,20.3-10.78 c5.6-5.47,9.56-12.48,11.33-20.16c0.27-1.18,1.45-1.91,2.62-1.64c0.89,0.21,1.53,0.93,1.67,1.78c2.64,16.2-1.35,32.07-10.06,44.71 c-8.67,12.58-22.03,21.97-38.18,25.29c-16.62,3.42-33.05-0.22-46.18-8.86C14.52,104.1,4.69,90.45,1.27,73.83 C-2.07,57.6,1.32,41.55,9.53,28.58C17.78,15.57,30.88,5.64,46.91,1.75c0.31-0.08,0.67-0.16,1.06-0.25l0.01,0l0,0L49.06,1.27 L49.06,1.27z"/></g>
+	</symbol>
+	<symbol id="brightSunIcon" viewBox="0 0 233 233">
+		<g><path d="M58.57,25.81c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8l9.88,17.1c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8L58.57,25.81L58.57,25.81z M120,51.17c19.01,0,36.21,7.7,48.67,20.16 C181.12,83.79,188.83,101,188.83,120c0,19.01-7.7,36.21-20.16,48.67c-12.46,12.46-29.66,20.16-48.67,20.16 c-19.01,0-36.21-7.7-48.67-20.16C58.88,156.21,51.17,139.01,51.17,120c0-19.01,7.7-36.21,20.16-48.67 C83.79,58.88,101,51.17,120,51.17L120,51.17z M158.27,81.73c-9.79-9.79-23.32-15.85-38.27-15.85c-14.95,0-28.48,6.06-38.27,15.85 c-9.79,9.79-15.85,23.32-15.85,38.27c0,14.95,6.06,28.48,15.85,38.27c9.79,9.79,23.32,15.85,38.27,15.85 c14.95,0,28.48-6.06,38.27-15.85c9.79-9.79,15.85-23.32,15.85-38.27C174.12,105.05,168.06,91.52,158.27,81.73L158.27,81.73z M113.88,7.71c0-4.26,3.45-7.71,7.71-7.71c4.26,0,7.71,3.45,7.71,7.71v19.75c0,4.26-3.45,7.71-7.71,7.71 c-4.26,0-7.71-3.45-7.71-7.71V7.71L113.88,7.71z M170.87,19.72c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48 l-9.88,17.1c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48L170.87,19.72L170.87,19.72z M214.19,58.57 c3.67-2.13,8.38-0.87,10.51,2.8c2.13,3.67,0.88,8.38-2.8,10.51l-17.1,9.88c-3.67,2.13-8.38,0.87-10.51-2.8 c-2.13-3.67-0.88-8.38,2.8-10.51L214.19,58.57L214.19,58.57z M232.29,113.88c4.26,0,7.71,3.45,7.71,7.71 c0,4.26-3.45,7.71-7.71,7.71h-19.75c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71H232.29L232.29,113.88z M220.28,170.87 c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83l-17.1-9.88c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83L220.28,170.87L220.28,170.87z M181.43,214.19c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8l-9.88-17.1c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8L181.43,214.19 L181.43,214.19z M126.12,232.29c0,4.26-3.45,7.71-7.71,7.71c-4.26,0-7.71-3.45-7.71-7.71v-19.75c0-4.26,3.45-7.71,7.71-7.71 c4.26,0,7.71,3.45,7.71,7.71V232.29L126.12,232.29z M69.13,220.28c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48 l9.88-17.1c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48L69.13,220.28L69.13,220.28z M25.81,181.43 c-3.67,2.13-8.38,0.87-10.51-2.8c-2.13-3.67-0.88-8.38,2.8-10.51l17.1-9.88c3.67-2.13,8.38-0.87,10.51,2.8 c2.13,3.67,0.88,8.38-2.8,10.51L25.81,181.43L25.81,181.43z M7.71,126.12c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71 h19.75c4.26,0,7.71,3.45,7.71,7.71c0,4.26-3.45,7.71-7.71,7.71H7.71L7.71,126.12z M19.72,69.13c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83l17.1,9.88c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83L19.72,69.13L19.72,69.13z"/></g>
+	</symbol>
+	<symbol id="inkPenIcon" viewBox="0 0 315 512.196">
+	<!-- shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" -->
+		<path fill="#FFCD4F" d="M315 240.051l-63.896 108.307H65.033L0 240.051 146.464 0v207.997c-18.346 6.865-22.853 30.982-8.287 45.549 10.821 10.82 28.373 10.82 39.2-.006 14.328-14.329 7.909-40.198-9.72-46.299V0L315 240.051z"/>
+		<path fill="#F5C555" d="M264.767 325.199l-13.663 23.159H65.033l-13.905-23.159z"/>
+		<path fill="#495059" d="M255.143 401.613V508.73c0 1.9-1.568 3.466-3.467 3.466H63.325a3.48 3.48 0 01-3.467-3.466V401.613h195.285z"/>
+		<path fill="#424851" d="M255.143 401.613v21.104H59.858v-21.104z"/>
+		<path fill="#495059" d="M47.965 348.358h219.071c3.724 0 6.77 3.049 6.77 6.769v39.717c0 3.72-3.05 6.769-6.77 6.769H47.965c-3.719 0-6.77-3.044-6.77-6.769v-39.717c0-3.724 3.046-6.769 6.77-6.769z"/>
+	</symbol>
+	<symbol id="ballpointPenIcon" viewBox="0 0 507 512.006">
+		  <path fill="black" d="M473.388 6.154l27.459 27.459c8.204,8.204 8.204,21.74 0,29.944l-21.574 21.574 12.092 12.092c8.36,8.36 12.54,19.373 12.54,30.381 0,11.008 -4.181,22.022 -12.54,30.382l-116.752 116.751c-2.377,2.377 -6.233,2.377 -8.61,0 -0.392,-0.392 -0.719,-0.825 -0.982,-1.285l-12.344 -12.345c-2.377,-2.377 -2.377,-6.232 0,-8.609l6.335 -6.336c2.931,-2.931 6.789,-4.397 10.641,-4.397 3.851,0 7.708,1.466 10.64,4.397l2.838 2.838 99.625 -99.623c5.981,-5.982 8.972,-13.876 8.972,-21.773 0,-7.897 -2.991,-15.79 -8.972,-21.772l-4.754 -4.753 -0.025 0.038 -0.107 0.16 -0.109 0.159 -0.111 0.158 -0.113 0.157 -0.116 0.155 -0.118 0.155 -0.12 0.153 -0.122 0.152 -0.125 0.151 -0.127 0.15 -0.129 0.148 -0.131 0.147 -0.133 0.146 -0.136 0.145 -0.138 0.143 -0.139 0.141 -355.775 355.775c-0.63,0.63 -1.362,1.093 -2.146,1.388l-105.519 50.449c-2.34,1.395 -5.413,1.087 -7.427,-0.927l-3.364 -3.364 0.009 -0.008c-1.7,-1.703 -2.293,-4.33 -1.294,-6.68l46.784 -110.042c0.292,-0.848 0.776,-1.644 1.453,-2.32l0.153 -0.148 320.186 -320.186 0.022 -0.023 35.416 -35.415c3.009,-3.009 6.97,-4.515 10.925,-4.515 1.903,0 3.806,0.349 5.605,1.045l22.412 -22.412c8.205,-8.205 21.741,-8.205 29.945,0zm-4.304 7.133l24.63 24.63c5.866,5.866 5.865,15.471 0,21.336l-20.074 20.072 -45.874 -45.875 -0.092 -0.09 20.074 -20.073c5.867,-5.867 15.47,-5.865 21.336,0zm-38.521 124.251l-310.333 310.333 -60.063 -60.063 310.333 -310.332 60.063 60.062 0 0zm-316.054 316.055l-60.064 -60.063 -34.672 81.553c1.493,0.634 14.964,13.548 16.171,16.07l0 0.001 78.565 -37.561z"/>
+	</symbol>
+	<symbol id="usesIcon" viewBox="0 0 1024 1024">
+		<path d="M864 128l-704 0C140.8 128 128 140.8 128 160l0 512C128 691.2 140.8 704 160 704l236.8 0 0 128L256 832l0 64 512 0 0-64L627.2 832l0-128 236.8 0c19.2 0 32-12.8 32-32l0-512C896 140.8 883.2 128 864 128zM864 640c0 19.2-12.8 32-32 32L192 672c-19.2 0-32-12.8-32-32L160 192c0-19.2 12.8-32 32-32l640 0c19.2 0 32 12.8 32 32L864 640z"/>
+	</symbol>
+	<symbol id="blogrollIcon">
+		<g><path d="M455.482,198.184L326.829,326.832c-35.535,35.54-93.108,35.54-128.646,0l-42.881-42.886l42.881-42.876l42.884,42.876
+			c11.845,11.822,31.064,11.846,42.886,0l128.644-128.643c11.816-11.831,11.816-31.066,0-42.9l-42.881-42.881
+			c-11.822-11.814-31.064-11.814-42.887,0l-45.928,45.936c-21.292-12.531-45.491-17.905-69.449-16.291l72.501-72.526
+			c35.535-35.521,93.136-35.521,128.644,0l42.886,42.881C491.018,105.045,491.018,162.663,455.482,198.184z M201.206,366.698
+			l-45.903,45.9c-11.845,11.846-31.064,11.817-42.881,0l-42.884-42.881c-11.845-11.821-11.845-31.041,0-42.886l128.646-128.648
+			c11.819-11.814,31.069-11.814,42.884,0l42.886,42.886l42.876-42.886l-42.876-42.881c-35.54-35.521-93.113-35.521-128.65,0
+			L26.655,283.946c-35.538,35.545-35.538,93.146,0,128.652l42.883,42.882c35.51,35.54,93.11,35.54,128.646,0l72.496-72.499
+			C246.724,384.578,222.588,379.197,201.206,366.698z"/></g>
+	</symbol>
+	<symbol id="sitemapIcon">
+		<path class="cls-2" d="M1.78,4,.18,7.55H44.23L42.61,4H23a1.17,1.17,0,0,1-1.18-1.17V0H5.05V2.81A1.17,1.17,0,0,1,3.87,4Zm67.7,95.21,2.88,22.22a1.49,1.49,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77L69.66,97h44l-1.62-3.57H92.44a1.17,1.17,0,0,1-1.18-1.17V89.44H74.52v2.81a1.17,1.17,0,0,1-1.17,1.17ZM66.87,55.49l2.89,22.22a1.48,1.48,0,0,0,1.35,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77-1.6,3.57H111.1l-1.62-3.57H89.83a1.17,1.17,0,0,1-1.17-1.18v-2.8H71.92v2.81a1.18,1.18,0,0,1-1.18,1.17ZM25.18,62.65H58.7v6H25.18v42H58.37v6H19.18V37.71h6V62.65ZM0,9.75,2.88,32a1.5,1.5,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5L44.36,9.75Z"/>
+	</symbol>
+	<symbol id="categoriesIcon">
+		<g><path class="st0" d="M53.79,29.73c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78S51,34.05,51,32.52S52.25,29.73,53.79,29.73 L53.79,29.73z M58.1,118.65l0.06,0h0.31c0.48-0.01,0.57-0.06,0.94-0.3l0.36-0.23c4.77-3.01,7.04-7.46,7.57-12.92 c0.56-5.8-0.8-12.77-3.26-20.4l0,0c-0.01-0.03-0.02-0.06-0.03-0.09L57.9,62.32c-0.6,0.26-1.19,0.51-1.79,0.75 c-2.35,0.98-4.77,1.71-7.24,2.22c-2.66,0.57-5.33,0.88-8.01,0.93c-5.72,0.09-11.44-1.04-17.17-3.4l-3.65,14.36 c-0.7,2.74-1.28,5.17-1.76,7.36c-0.51,2.32-0.97,4.58-1.39,6.88c-0.21,1.13-0.33,1.75-0.45,2.38c-1.33,6.85-2.74,14.15,1.09,19.9 c1.09,1.64,2.5,2.85,4.2,3.66c1.74,0.82,3.8,1.25,6.16,1.31c0.05,0,0.09,0,0.14,0h2.79V95.37c0-1.18,0.96-2.14,2.14-2.14 c1.18,0,2.14,0.96,2.14,2.14v23.28h11.49V95.37c0-1.18,0.96-2.14,2.14-2.14c1.18,0,2.14,0.96,2.14,2.14v23.28H58.1L58.1,118.65z M14.21,1.45l8.09,7.7c6-2.42,12.05-3.72,18.15-3.78c6.12-0.05,12.26,1.16,18.43,3.77l9.05-8.46c0.86-0.8,2.2-0.76,3,0.1 c0.38,0.41,0.57,0.93,0.57,1.44h0l0.11,18.06c2.46,4.3,3.92,8.31,4.53,12.07l3.63-1.18c1.12-0.36,2.32,0.25,2.69,1.37 c0.36,1.12-0.25,2.32-1.37,2.69l-4.61,1.5c0,0.1,0,0.2-0.01,0.29c-0.08,3.19-0.8,6.16-2.04,8.95l2.92,0.39 c1.17,0.15,1.99,1.22,1.84,2.39c-0.15,1.17-1.22,1.99-2.39,1.84l-4.59-0.61c-0.29,0.44-0.6,0.87-0.92,1.3 c-2.73,3.67-5.99,6.62-9.57,8.89l6.42,23.33h0c2.62,8.14,4.06,15.66,3.44,22.1c-0.49,5.13-2.25,9.56-5.69,13.05h10.46h0.11v0.01 c6.98,0,12.4,0,17.7-5.14c3.08-2.98,4.37-6.8,4.26-10.6c-0.06-2.08-0.55-4.17-1.39-6.13c-0.85-1.97-2.05-3.79-3.54-5.33 c-2.92-3.01-6.97-4.97-11.68-4.83c-1.17,0.03-2.15-0.89-2.19-2.07c-0.03-1.17,0.89-2.15,2.07-2.19c6-0.18,11.15,2.29,14.85,6.11 c1.87,1.93,3.36,4.19,4.4,6.62c1.04,2.43,1.65,5.06,1.72,7.7c0.15,4.93-1.53,9.88-5.54,13.77c-6.55,6.34-12.71,6.34-20.67,6.34 v0.01h-0.11H58.56l-0.2,0h-9.12c-0.17,0.04-0.35,0.07-0.53,0.07c-0.18,0-0.36-0.02-0.53-0.07h-14.7c-0.17,0.04-0.35,0.07-0.53,0.07 c-0.18,0-0.36-0.02-0.53-0.07h-4.4c-0.08,0-0.15,0-0.23-0.01c-2.97-0.07-5.61-0.63-7.89-1.71c-2.41-1.14-4.4-2.85-5.94-5.16 c-4.79-7.2-3.21-15.37-1.72-23.05c0.19-0.96,0.37-1.91,0.45-2.34c0.42-2.3,0.89-4.61,1.43-7.03c0.56-2.54,1.15-5.01,1.78-7.49 l3.91-15.37c-4.32-2.53-7.98-5.91-10.53-10.02C9.14,50.51,9,50.28,8.87,50.06l-3.45,0.43c-1.17,0.14-2.23-0.69-2.38-1.86 c-0.14-1.17,0.69-2.23,1.86-2.38l2.05-0.25c-1.08-2.92-1.64-6.11-1.59-9.53l-3.78-1.23c-1.12-0.36-1.73-1.57-1.37-2.69 c0.36-1.12,1.57-1.73,2.69-1.37l2.85,0.93c0.6-3.71,1.9-7.65,4.02-11.8l0.84-17.41c0.06-1.17,1.05-2.08,2.23-2.03 C13.38,0.89,13.85,1.11,14.21,1.45L14.21,1.45L14.21,1.45z M20.37,13.2l-5.73-5.45l-0.64,13.21l0,0c-0.01,0.3-0.09,0.6-0.24,0.88 c-2.16,4.13-3.41,8.01-3.89,11.6l13.38,4.34c1.12,0.36,1.73,1.57,1.37,2.69c-0.36,1.12-1.57,1.73-2.69,1.37L9.66,37.85 c0.11,2.74,0.7,5.28,1.67,7.59l11.01-1.37c1.17-0.14,2.23,0.69,2.38,1.86c0.14,1.17-0.69,2.24-1.86,2.38l-9.3,1.16 c2.23,3.2,5.31,5.85,8.89,7.87c4.01,2.26,8.65,3.72,13.5,4.28c4.29,0.5,8.72,0.28,12.99-0.71c1.64-0.4,3.28-0.91,4.92-1.53 c5.15-2.03,9.86-5.33,13.55-10.06l-7.62-1.02c-1.17-0.15-1.99-1.22-1.84-2.39c0.15-1.17,1.22-1.99,2.39-1.84l9.64,1.29 c1.18-2.28,1.93-4.68,2.16-7.24l-11.42,3.7c-1.12,0.36-2.32-0.25-2.69-1.37c-0.36-1.12,0.25-2.32,1.37-2.69l12.63-4.1 c-0.47-3.57-1.88-7.47-4.38-11.75h0c-0.18-0.31-0.29-0.68-0.29-1.07L67.28,7.11l-6.43,6.02c-0.61,0.64-1.58,0.85-2.43,0.47 c-6.02-2.74-12-4.01-17.94-3.96c-5.94,0.05-11.87,1.43-17.8,3.98l0,0C21.92,13.94,21.01,13.8,20.37,13.2L20.37,13.2z M37.54,39.46 c-1.18,0-2.14-0.96-2.14-2.14s0.96-2.14,2.14-2.14h6.61c1.18,0,2.14,0.96,2.14,2.14s-0.96,2.14-2.14,2.14h-1.2 c0.08,1.25,0.3,2.35,0.63,3.28c0.49,1.4,1.23,2.42,2.12,3.07c0.87,0.64,1.91,0.97,3.03,0.99c0.86,0.02,1.77-0.14,2.71-0.47 c1.11-0.39,2.33,0.19,2.72,1.3c0.39,1.11-0.19,2.33-1.3,2.72c-1.41,0.5-2.83,0.74-4.22,0.71c-2-0.04-3.87-0.63-5.46-1.81 c-0.79-0.59-1.51-1.31-2.13-2.17c-0.55,0.89-1.2,1.59-1.95,2.15c-2.49,1.85-5.65,1.86-9.07,1.38c-1.17-0.16-1.98-1.24-1.82-2.4 c0.16-1.17,1.24-1.98,2.4-1.82c2.44,0.34,4.61,0.41,5.93-0.58c1.2-0.9,1.98-2.8,2.09-6.35H37.54L37.54,39.46z M28.12,29.73 c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78c-1.54,0-2.78-1.25-2.78-2.78S26.58,29.73,28.12,29.73L28.12,29.73z"/></g>
+	</symbol>
+	<symbol id="privacyPolicyIcon">
+		<path d="M162.62 21.9c-5.49 5.43-10.63 12.02-15.42 19.71-17.37 27.82-30.33 69.99-39.92 123.16-56.3 10.64-91.06 34.14-89.9 58.14 1.04 21.74 28.46 38.41 69.67 49.92-2.71 8.38-2.07 9.82 1.6 20.13-30.78 12.98-62.94 52.4-88.65 86.93l100.03 67.61-35.32 64.85h384.41l-37.26-64.85L511 378.63c-29.08-40.85-64.19-75.56-86.12-84.98 4.63-12.02 5.44-14.12 1.56-20.79 41.21-11.72 68.23-28.84 68.17-51.47-.06-24.68-35.5-48.38-88.31-56.62-12.64-53.5-25.22-95.62-41.23-123.27-2.91-5.02-5.93-9.57-9.09-13.62-47.66-61.12-64.36-2.69-98.14-2.76-39.17-.08-44.15-53.69-95.22-3.22zm67.12 398.37c-3.57 0-6.47-2.9-6.47-6.47s2.9-6.47 6.47-6.47h10.52c1.38 0 2.66.44 3.7 1.17 3.77 2.1 7.46 3.33 11.01 3.42 3.54.09 7.14-.96 10.8-3.45a6.515 6.515 0 0 1 3.61-1.11l12.78-.03c3.57 0 6.46 2.9 6.46 6.47s-2.89 6.47-6.46 6.47h-10.95c-5.46 3.27-10.98 4.67-16.54 4.53-5.44-.14-10.78-1.77-16.01-4.53h-8.92zm-69.12-140.78c60.43 21.74 120.87 21.38 181.3 1.83-58.45 4.75-122.79 3.62-181.3-1.83zm208.37-.86c20.89 70.63-68.53 106.5-101.95 27.98h-22.11c-34.12 78.28-122.14 44.17-102.16-28.94-7.31-.8-14.51-1.68-21.56-2.62l-.32 1.88-.59 3.56-3.48 20.87c-30.39-6.72-13.36 71.77 14.26 64.87 4.22 12.18 7.69 22.62 11.26 32.19 36.81 98.83 190.88 104.81 226.95 6.36 3.78-10.32 6.85-21.64 11.24-35.39 25.44 4.06 46.35-73.31 15.34-67.63l-3.19-21.05-.55-3.65-.23-1.54c-7.47 1.16-15.12 2.2-22.91 3.11zM123.7 176.34l7.43-25.43c48.16 40.42 214.59 34.09 250.87 0l6.26 25.43c-42.31 44.75-219.33 38.67-264.56 0z"/>
+	</symbol>
+	<symbol id="greenCircle">
+		<circle cx="16" cy="16" r="14" fill="green"/>
+	</symbol>
+	<symbol id="rssIcon" viewBox="0 -960 960 960">
+		<path d="M200-120q-33 0-56.5-23.5T120-200q0-33 23.5-56.5T200-280q33 0 56.5 23.5T280-200q0 33-23.5 56.5T200-120Zm480 0q0-117-44-218.5T516-516q-76-76-177.5-120T120-680v-120q142 0 265 53t216 146q93 93 146 216t53 265H680Zm-240 0q0-67-25-124.5T346-346q-44-44-101.5-69T120-440v-120q92 0 171.5 34.5T431-431q60 60 94.5 139.5T560-120H440Z"/>
+	</symbol>
+</svg>
+
+	<header> 
+		<nav id=hamnav>	<!-- (A) MENU WRAPPER -->
+		<label for=hamburger>&#9776;</label><!-- (B) THE HAMBURGER -->
+			<input type=checkbox id=hamburger>
+		<div id=hamitems>	<!-- (C) MENU ITEMS -->
+			<a href="/blog" title="Home page of blog"><svg width=32 height=32 x=0 y=0 viewBox="0 0 122.88 112.07" style="enable-background:new 0 0 122.88 112.07"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#homeIcon"></use></svg></a>
+			<a href="/aux/about" title="About this blog">About</a>
+			<a href="/music" title="Music"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 104.23 122.88; fill:Navy" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#musicIcon"></use></svg></a>
+			<a href="/gallery" title="Gallery"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 122.88 90.78; fill:black" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#galleryIcon"></use></svg></a>
+			<a href="/aux/yearOverview" title="Year Overview"><svg height=32 width=32><defs><style>.cls-1{fill:#ef4136;}.cls-1,.cls-3,.cls-5{fill-rule:evenodd;}.cls-2{fill:gray;}.cls-3{fill:#e6e6e6;}.cls-4{fill:#1a1a1a;}.cls-5{fill:#c72b20;}</style></defs><title>Year Overview</title><use href="#yearOverviewIcon"></use></svg></a>
+			<a onclick="return darkLightToggle()" title="Switch between light and dark mode"><svg id="darkLightIcon" height="32" width="32" x="0px" y="0px" viewBox="0 0 122.8 122.8" style="enable-background:new 0 0 240 240"><use href="#moonIcon"></use></svg></a>
+			<a href="/aux/uses" title="Uses"><svg width=34 height=34 viewBox="0 0 122.88 121" style="vertical-align:middle; fill:DarkGreen; overflow:hidden"><use href="#usesIcon"></use></svg></a>
+			<a href="/aux/blogroll" title="Blogroll"><svg x=0 y=0 width=32 height=32 viewBox="0 0 482.136 482.135" style="enable-background:new 0 0 482.136 482.135; fill:Navy"><use href="#blogrollIcon"></use></svg></a>
+			<a href="/sitemap.html" title="Sitemap"><svg data-name="Layer 1" height=32 width=32 viewBox="0 0 113.84 122.88"><defs><style>.cls-2{fill-rule:evenodd;}</style></defs><title>Sitemap</title><use href="#sitemapIcon"></use></svg></a>
+			<a href="/aux/categories" title="Categories"><svg height=32 width=32 x="0px" y="0px" viewBox="0 0 102.78 123.1" style="enable-background:new 0 0 102.78 123.1"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;stroke:#000000;stroke-width:0.216;stroke-miterlimit:2.6131;}</style><use href="#categoriesIcon"></use></svg></a>
+			<a href="/aux/privacy-policy" title="Privacy Policy"><svg height=32 width=32 viewBox="0 0 511 512.35" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"><use href="#privacyPolicyIcon"></use></svg></a>
+			<a onclick="return googleFontToggle()" title="Disable or enable Google fonts"><svg id="GoogleFont" width=32 height=32><use href="#ballpointPenIcon"></use></svg></a>
+			<a href="https://hetrixtools.com/report/uptime/fd05b0a2d6d5494045844c9fc63c822c/" title="Uptime"><svg height=32 width=32><use href="#greenCircle"></use></svg></a>
+			<a href="/feed.xml" title="RSS Feed"><svg height=32 width=32 style="background-color:orange; fill:white"><use href="#rssIcon"></use></svg></a>
+		</div>
+		</nav>
+	</header>
+
+	<main>
+
+<div id="search">
+	<div id="search-wrapper">
+	<input type="search"
+		id="search-placeholder"
+		class="pagefind-ui__search-input"
+		placeholder="Search"
+		autocomplete="off"
+		autocapitalize="none"
+		enterkeyhint="search">
+	</div>
+</div>
+
+<script>
+let pfLoaded = false;
+
+function loadPagefindUI() {
+	if (pfLoaded) return;
+	pfLoaded = true;
+
+	const link = document.createElement("link");	// 1. Load the CSS dynamically
+	link.rel = "stylesheet";
+	link.href = "/pagefind/pagefind-ui.css";
+	document.head.appendChild(link);
+
+	const script = document.createElement("script");	// Load the JS
+	script.src = "/pagefind/pagefind-ui.js";
+	script.onload = () => {
+		const container = document.getElementById("search");
+		container.innerHTML = "";	// this removes the placeholder
+		new PagefindUI({ element: "#search", showSubResults: true, autofocus: true });
+	};
+	document.head.appendChild(script);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+	const placeholder = document.getElementById("search-placeholder");
+	if (placeholder) {
+		placeholder.addEventListener("focus", loadPagefindUI, { once: true });
+		placeholder.addEventListener("click", loadPagefindUI, { once: true });
+	}
+});
+</script>
+
+
+
+	<article>
+	<p class=dimmedColor><time datetime="2025-11-30 20:00:00">30th November 2025</time>, 62 min read</p>
+<h1>TENDLER: 4. Die Korrektoriteration</h1>
+<p>Original post is here <a href="https://eklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration">eklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration</a>.</p>
+<br>
+<p>Fortsetzung der TENDLER Programmbeschreibung.</p>
+<ol>
+<li><a href="/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">TENDLER: 1. Grobaufbau und prinzipielle Überlegungen</a></li>
+<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">TENDLER: 2. Benutzung des Programmes</a></li>
+<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">TENDLER: 3. Der Prädiktor</a></li>
+<li><a href="/blog/2025/11-30-tendler-4-die-korrektoriteration">TENDLER: 4. Die Korrektoriteration</a></li>
+<li><a href="/blog/2026/03-10-tendler-5-die-fehlerkontrolle">TENDLER: 5. Die Fehlerkontrolle</a></li>
+<li><a href="/blog/2026/04-04-tendler-6-die-schrittweiten-und-ordnungssteuerung">TENDLER: 6. Die Schrittweiten- und Ordnungssteuerung</a></li>
+<li><a href="/blog/2026/04-07-tendler-7-start-statistiken-und-schalten">TENDLER: 7. Start, Statistiken und Schalten</a></li>
+<li><a href="/blog/2026/04-25-tendler-8-ausblick">TENDLER: 8. Ausblick</a></li>
+</ol>
+<hr>
+<ul>
+<li><a href="#Picard_und_Newton">1. Zusammenhang zwischen Picard und Newton Iteration</a></li>
+<li><a href="#NewtonIteration">2. Newton Iteration im Programm TENDLER</a></li>
+<li><a href="#PicardIteration">3. Die Picard Iteration im Programm TENDLER</a></li>
+<li><a href="#Konvergenztest">4. Der Konvergenztest im Programm TENDLER</a></li>
+<li><a href="#LangsameKonvergzenz">5. Verhinderung langsamer Konvergenz in TENDLER</a></li>
+<li><a href="#HindmarshTest">6. Der Hindmarsh-Test im Programm TENDLER</a></li>
+<li><a href="#Konvergenztest_in_STINT">7. Der Konvergenztest im Programm STINT</a></li>
+<li><a href="#Konvergenztest_in_DIFSUB">8. Der Konvergenztest im Programm DIFSUB</a></li>
+<li><a href="#Konvergenztest_in_GEAR">9. Der Konvergenztest in DSTIFF, GEAR und EPISODE</a></li>
+<li><a href="#Konvergenztest_in_LSODE">10. Der Konvergenztest im Programm LSODE</a></li>
+<li><a href="#Konvergenztest_in_DDASSL">11. Die Korrektoriteration im Programm DDASSL</a></li>
+</ul>
+<p>In diesem Abschnitt wird eines der mitaus wichtigsten Kernstücke eines jeden
+Lösers vorgestellt: die Korrektoriteration.
+Die Effizienz dieses Segments wirkt maßgeblich zurück auf die anderen
+Segmente des Programmes.
+Nun gilt dies natürlich auch für andere Segmente, jedoch ist hier bei der
+Korrektoriteration die Hebelwirkung besonders ausgeprägt.
+Auch für das Schalten spielt sie im Programm TENDLER eine zentrale Rolle.</p>
+<p>Bei den <a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">zyklischen Formeln</a> von
+<a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">Tendler (1973)</a>,
+sind sämtliche Stufen aller Zyklen echt implizite lineare <em>k</em>-Schrittverfahren,
+für $k=1,\ldots,7$, analog wie die BDF$i$, für $i=1,\ldots,6$.
+Zur “Beseitigung” der Implizitheit ist ein irgendwie geartetes Iterationsverfahren
+nötig, da eine geschlossene Auflösung in symbolischer Form bei allgemeinem $f$,
+in voller Allgemeinheit nicht möglich ist und häufig auch gar nicht
+zweckmässig wäre.
+Bei speziellen Differentialgleichungen, z.B. bei linearen Differentialgleichungen
+gelingt eine Auflösung.
+Gerade im Sonderfall linearer Differentialgleichungen, welche eine für
+die Anwendungen besonders wichtige Rolle spielen, wäre es möglich, aus dem
+a priori Wissen über die Differentialgleichung, Effizienzsteigerungen für
+einen Differentialgleichungslöser zu erhalten.
+Das Programm TENDLER in seiner jetztigen Form nutzt wie viele andere
+Löser, diese möglichen Vorteile nicht voll aus.</p>
+<p>In jedem Zeitschritt wird ein Programm basierend auf impliziten linearen
+Mehrschrittverfahren (und auch viele weitere Verfahren) mit einer
+i.a. nichtlinearen Gleichung der Form $y_{m+1}=h\gamma f(y_{m+1})+\psi$,
+und $y_{m+1}=?$ konfrontiert, $h$, $\gamma$, $\psi$ fest.
+Werden 1000 Schritte durchgeführt, so ist also auch 1000-mal eine solche
+Gleichung aufzulösen.
+Die Anzahl kann sich noch weiter erhöhen, falls Schritte aufgrund von
+Fehlerversagen zurückgewiesen werden.
+Man könnte jetzt daran denken einen allgemeinen Gleichungslöser
+aufzurufen, wie ihn zahlreiche Programmsammlungen, wie etwa NAG, CERN,
+Harwell, TOMS, $\ldots$, bereitstellen.
+Bekannte Differentialgleichungslöser,
+wie <a href="https://computing.llnl.gov/sites/default/files/dlsode.f">LSODE</a>, <a href="https://www.netlib.org/ode/ode.f">DE/STEP</a>,
+$\ldots$, tun dies nicht.
+Es erweist sich als erheblich effizienter, die Gleichungsauflösung selbst in
+die Hand zu nehmen.</p>
+<p>Bei steifen Differentialgleichungen geschieht die Gleichungsauflösung
+in vielen bekannten Programmen mit Hilfe eines Newton-Verfahrens, welches
+man zur Effizienzsteigerung des Differentialgleichungslösers
+(nicht notwendig zur Steigerung der Effizienz des Gleichungslösers)
+geeignet modifiziert.
+Bei nicht-steifen Differentialgleichungen geschieht die Gleichungsauflösung
+in fast aller Regel mit Hilfe von Picard Iteration (Fixpunktiteration),
+manchmal wird jedoch auch hier eine Variante eines Newton-Jacobi Iterationsverfahrens
+benutzt.
+Die Anzahl der Iterationen bei diesen Iterationsverfahren liegt fast
+immer deutlich unter 10, allerdings gibt es hier wenige Ausnahmen.
+Vorgeschlagen werden jedoch auch Mehrgitterverfahren,
+siehe <a href="https://dl.acm.org/doi/pdf/10.1145/2701.356103">Sommeijer/Houwen (1984)</a>.</p>
+<p>Die bei der Newton Iteration anfallenden linearen Gleichungssysteme stellen
+erneut eine Arbeitsbelastung dar, für einen Löser konzipiert für steife
+Differentialgleichungen.
+Für die Lösung dieser linearen Gleichungssysteme werden eine Reihe von
+Lösungsverfahren angewendet:
+volle $LU$-Zerlegung (sehr häufig), Band-$LU$-Zerlegung (häufig),
+Gauß-Seidel Iteration (gelegentlich), $LU$-Zerlegung für dünn besetzte
+Matrizen und sogar Krylow-Unterraumiteration,
+siehe <a href="https://doi.org/10.1137/0904040">Gear/Saad (1983)</a>.
+Die augenblickliche Version des Programmes TENDLER verwendet an dieser
+Stelle lediglich eine volle $LU$-Zerlegung.
+Diese Beschränkung ist nicht durch Formeln oder Programmiermethodik
+erzwungen, und es gibt kein Hindernis hier einen Eingriff vorzunehmen.
+Im Gegenteil, dieser Eingriff ist an geeigneten Stellen schon mitbedacht
+und vorbereitet, siehe <code>wprepare()</code>.
+Durch die Beschränkung auf eine volle $LU$-Zerlegung wird die Anwendbarkeit
+auf steife Differentialgleichungen großer Dimension, wie sie beispielsweise
+bei Semidiskretisierungen partieller Differentialgleichungen auftauchen,
+erheblich eingeschränkt, eigentlich sogar fast gänzlich verunmöglicht.
+Dies stellt eine echte Beschränkung dar.
+Will man dennoch solche großdimensionalen Gleichungen lösen, so muß man
+beispielsweise auf das Programm LSODE oder einer seiner Varianten,
+zurückgreifen, siehe Hindmarsh (1983).
+Das Programm LSODE ist auch in der Unterprogrammsammlung NAG in leicht
+veränderter Form enthalten, siehe <a href="https://dl.acm.org/doi/pdf/10.1145/47917.47921">Gladwell/Berzins/Brankin (1988)</a>.</p>
+<p>Zuerst wird schnell der Zusammenhang zwischen Picard und Newton Iteration
+hergestellt.
+Beide Iterationsarten sind bei Anwendung auf die Keplersche Gleichung
+sehr ähnlich.
+Anschliessend werden beide Iterationen einzeln vorgestellt.
+Neben dem eigentlichen Konvergenztest gibt es weitere Segmente, welche
+letztlich die einzige Aufgabe haben, den Konvergenztest zu ergänzen.</p>
+<p>Zum Abschluß wird verglichen, wie andere bekannte Löser für steife
+Differentialgleichungen, basierend auf Mehrschrittverfahren, hier die
+Programme <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">STINT</a>, <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362571">DIFSUB</a>, GEAR, EPISODE, LSODE und DSTIFF, den Konvergenztest
+gestalten.
+Der Konvergenztest hat auch bei diesen Programmen entscheidenden Einfluß auf
+die Effizienz des gesamten Restprogrammes.</p>
+<p>Bibliographisch:</p>
+<ol>
+<li>Sommeijer, B.P. und van der Houwen, P.J.:
+“<a href="https://dl.acm.org/doi/pdf/10.1145/2701.356103">Algorithm 621. Software with Low Storage Requirements for Two-Dimensional, Nonlinear, Parabolic Differential Equations</a>”,
+ACM TOMS, Vol 10, No 4, December 1984, pp.378–396</li>
+<li>Hindmarsh, Alan C.: “ODEPACK, A Systematized Collection of ODE Solvers”,
+in Robert S. Stepleman, M. Carver, R. Peskin, William F. Ames and
+Robert Vichnevetsky (Editors): “Scientific Computing—Applications
+of Mathematics and Computing to the Physical Sciences”,
+IMACS Transactions on Scientific Computation, Volume 1,
+Noth-Holland Publishing Company, Amsterdam New York Oxford, 1983, pp.55–64</li>
+<li>Gear, Charles William und Saad, Youcef: “<a href="https://doi.org/10.1137/0904040">Iterative Solution of Linear Equations in ODE Codes</a>”,
+SIAM Journal on Scientific and Statistical Computing, Vol 4, No 4,
+December 1983, pp.583–601</li>
+<li>Gladwell, Ian und Berzins, M. und Brankin, R.W.:
+“<a href="https://dl.acm.org/doi/pdf/10.1145/47917.47921">The Stiff Integrators in the NAG Library</a>”,
+ACM SIGNUM Newsletters, Vol 3, No 2, April 1988, pp.16–23</li>
+</ol>
+<h2>1. Zusammenhang zwischen Picard und Newton Iteration<a id=Picard_und_Newton></a></h2>
+<blockquote>
+<p>A choice of the <em>basic variable</em> has to be made.
+The literature is confusing as to what the possibilities are and the
+consequences of the choice.
+These matters are clarified.</p>
+<p><a href="https://doi.org/10.1137/0901005">L.F. Shampine (1980)</a></p>
+</blockquote>
+<p>Zur Lösung allgemeiner, nichtlinearer Gleichungssysteme im $\mathbb{R}^n$
+existieren eine Fülle von Verfahren.
+Zwischen zwei dieser Verfahren bestehen enge Verwandtschaftsbeziehungen:
+zwischen der Picard Iteration und der Newton Iteration.</p>
+<p>Ist</p>
+<div class=math>
+$$
+    x = \varphi(x), \qquad\hbox{für}\quad x\in\mathbb{C}^n,
+$$
+</div>
+<p>so iteriert man mit Hilfe des Newton-Verfahrens nach der Vorschrift</p>
+<div class=math>
+$$
+    x^{\nu+1} = x^\nu - (I-\varphi')^{-1}(x^\nu - \varphi(x^\nu)).
+$$
+</div>
+<p>Setzt man $\varphi&#x27;=0$, so erhält man direkt die Rechenvorschrift
+für die Picard Iteration</p>
+<div class=math>
+$$
+    x^{\nu+1} = \varphi(x^\nu), \qquad\hbox{oder}\qquad
+    x^{\nu+1} = x^\nu+(\varphi(x^\nu)-x^\nu),
+$$
+</div>
+<p>welches auch als Residueniteration bezeichnet wird.
+Andere Bezeichnungen sind Fixpunktiteration oder
+repetierende Substitution.</p>
+<p>Für die Keplersche Gleichung</p>
+<div class=math>
+$$
+    y = \varepsilon f(y)+\psi =: \varphi(y), \qquad y\in\mathbb{R}^n,
+$$
+</div>
+<p>braucht man keine weitere Erklärung, da sie in der obigen allgemeinen
+Form der Fixpunktschreibweise enthalten ist.
+Diese Erklärungen seien jetzt schon gegeben, obwohl trivial, da es
+dann später, in unübersichtlicherem Zusammenhang, leichter ist den
+einfachen Kern herauszulesen.
+Für Spezialfälle der eindimensionalen Keplerschen Gleichung
+existieren speziell angepasste Lösungsverfahren.
+Einen Überblick findet man beispielsweise bei
+<a href="https://doi.org/10.1007/BF01235847">Dandby (1987)</a>, und ein spezielles Verfahren für den
+eindimensionalen Fall wird beschrieben bei <a href="https://doi.org/10.1007/BF01235850">Mikkola (1987)</a>.
+Im Programm TENDLER wird zur Lösung der mehrdimensionalen
+Keplerschen Gleichung ein modifiziertes
+Newton-Kantorovich Iterationsverfahren benutzt.</p>
+<p>Bibliographisch:</p>
+<ol>
+<li><a href="https://www.researchgate.net/profile/Lawrence-Shampine/research">Shampine, Lawrence</a>: “<a href="https://doi.org/10.1137/0901005">Implementation of Implicit Formulas for the Solution of ODEs</a>”, SIAM Journal on Scientific and Statistical Computing,
+Vol 1, No 1, March 1980, pp.103–118</li>
+<li><a href="https://de.wikipedia.org/wiki/%C3%89mile_Picard">Picard, Charles Emile</a> (1856–1941)</li>
+<li><a href="https://de.wikipedia.org/wiki/Isaac_Newton">Newton, Sir Isaac</a> (1643–1727)</li>
+<li>Dandby, J.M.A.: “<a href="https://doi.org/10.1007/BF01235847">The Solution of Kepler&#x27;s Equation, III</a>”,
+Celestial Mechanics, Vol 40, 1987, pp.303–334</li>
+<li>Mikkola, Seppo: “<a href="https://doi.org/10.1007/BF01235850">A Cubic Approximation for Kepler&#x27;s Equation</a>”,
+Celestial Mechanics, Vol 40, 1987, pp.329–334</li>
+</ol>
+<h2>2. Newton Iteration im Programm TENDLER<a id=NewtonIteration></a></h2>
+<blockquote>
+<p>Therefore the usual iteration mode will reintroduce the numerical
+instability for insufficiently small $h$ which is our objective to
+avoid.</p>
+<p>Irwin W. Sandberg, H. Shichman (1968)</p>
+</blockquote>
+<p>Neben der Tatsache, daß bei steifen Differentialgleichungen häufig die
+benutzten Formeln für große Schrittweiten instabil werden, tritt jetzt noch
+eine weitere Schwierigkeit hinzu.
+Es ist nicht länger möglich durch einfache Fixpunktiteration, die impliziten
+Formeln nach den $y_{m\ell+i}$ aufzulösen, weil dies erneut eine erhebliche
+Einschränkung der Schrittweite $h$ bedeuten würde, ganz entgegen dem
+Verhalten der exakten Lösung der Differentialgleichung, welche sehr wohl
+große Schrittweiten geradezu anbieten würde.
+Es besteht natürlich ein enger Zusammenhang zwischen Instabilität und
+Nichtkonvergenz der Picard Iteration.</p>
+<p>Nun würde einfache Fixpunktiteration stets konvergieren, bei
+Erfülltsein von</p>
+<div class=math>
+$$
+    \mathopen\|h {\beta_{ii} \over \alpha_{ii}} J \mathclose\| \lt  1, \qquad
+    \hbox{$J=f_y$ Jacobimatrix von $f$.}
+$$
+</div>
+<p>Dies ist immer erreichbar für genügend kleine Schrittweite $h$.
+Bei steifen Poblemem ist man jedoch gerade daran nicht interessiert.
+Zur Vermeidung dieser Problematik könnte man deswegen das
+Newton Iterations-Verfahren verwenden, mit der Vorschrift</p>
+<div class=math>
+$$
+    y_{m\ell+i}^{\nu+1} = y_{m\ell+i}^\nu - W_\nu^{-1}
+    \bigl[
+        y_{m\ell+i}^\nu - h {\beta_{ii} \over \alpha_{ii} }
+        \dot y_{m\ell+i}^\nu +
+        \underbrace{
+        {1\over\alpha_{ii}}
+        \sum_{j=-k+i}^{i-1}[\alpha_{ij}y_{m\ell+j}-h\beta_{ij}\dot y_{m\ell+j}]
+                            }_{\hbox{${}=:(-\psi)$  konstant}}
+    \bigr],
+$$
+</div>
+<p>mit</p>
+<div class=math>
+$$
+    W_\nu := I - h{\beta_{ii}\over\alpha_{ii}} f_y(t_{m\ell+i},y^\nu_{m\ell+i})
+        \in \mathbb{R}^{n\times n},
+$$
+</div>
+<p>um die gesuchten $y_{m\ell+i} \in \mathbb{R}^n$ zu bestimmen.</p>
+<p><strong>1.</strong> Um den gewaltigen Rechenaufwand, der mit diesem Verfahren verbunden ist,
+einzugrenzen, wird ein modifiziertes Newton-Kantorovich Verfahren verwendet.
+Die Modifizierung des Newton-Kantorovich-Verfahrens besteht darin, daß die
+Iterationsmatrix $W$, hier mit</p>
+<div class=math>
+$$
+    W = (I_n - h{\beta_{ii}\over\alpha_{ii}} J),\qquad
+    J = f_y(t_{m\ell},y_{m\ell}),
+$$
+</div>
+<p>nicht in <em>jedem</em> Integrationschritt ausgewertet wird.</p>
+<p>Der Unterschied des Kantorovich-Verfahrens gegenüber dem Newton-Verfahren
+(auch Newton-Raphson Iteration) bestand ja darin, die Iterationsmatrix $W_\nu$
+nur am Anfang der Iteration zu berechnen und damit nur eine einzige
+$LU$-Zerlegung zu benötigen, im Gegensatz zum Newton-Verfahren, welches <em>pro Iterationsschritt</em>
+eine $LU$-Zerlegung benötigt.</p>
+<p>Man erkennt, daß die Jacobimatrix $J$ ausgewertet wird an der Stelle
+$(t_{m\ell},y_{m\ell})$, also für die <em>letzte Stufe</em> des letzten, gerade
+erfolgreich abgeschlossenen Zyklus (vom Start einmal abgesehen).
+Dies ist eine bewußt vorsichtige Strategie.</p>
+<p>Andere Strategien sind denkbar und werden auch tatsächlich in existierenden
+Programmen angewendet.
+Das Programm LSODE beispielsweise wertet die Jacobimatrix $J$ mit dem
+gerade aktuellen Prädiktorwert aus.
+Da der Schritt durch anhaltende Divergenz, durch Nichtinvertierbarkeit
+von $W$ und insbesondere durch Fehlertestversagen zurückgewiesen werden kann,
+ist $(t_{m\ell},y_{m\ell})$ eine geeignete Wahl.</p>
+<p>Bzgl. der Variabilität von $J$, beachte man auch die nachfolgenden
+Ausführungen von <a href="https://doi.org/10.1137/0901005">Shampine (1980)</a>.</p>
+<p>Die Iterationsmatrix $W$ wird in dem Programm TENDLER nur dann berechnet,
+falls</p>
+<ol>
+<li>das modifizierte Newton-Kantorovich Verfahren selbst nach
+“ausreichend vielen” (häufig drei) Iterationen den Konvergenztest nicht
+bestand,</li>
+<li>u.U. nachdem die Fehlerkontrolle nicht passiert wurde, oder</li>
+<li>die Schrittweite mal $\beta_{ii}/\alpha_{ii}$
+sich um mehr als 40% seit der letzten Berechnung geändert hat.</li>
+</ol>
+<p>Man beachte, daß die Iterationsmatrix eine Funktion aus dem Produkt
+von $h$ und $\beta_{ii} / \alpha_{ii}$ ist.
+Es wird sogar eigentlich nur eine “mittlere” Iterationsmatrix genommen, die
+sich aus dem Mittel der verschiedenen $\beta_{ii} / \alpha_{ii}$
+der einzelnen Stufen zusammensetzt.
+Die Konvergenzeigenschaften werden dadurch nicht wesentlich verändert.</p>
+<p>Es sei wieder $\gamma = \beta_{ii} / \alpha_{ii}$.
+Deutlich gemacht werden sollte folgendes: Das unmodifizierte Newton-Verfahren
+wird auf mehrere Art und Weise verändert, mit dem Ziel der Aufwandsreduktion.
+Dreh- und Angelpunkt ist hierbei die Iterationsmatrix $W$.
+Folgende Veränderungen werden durchgeführt:</p>
+<ol>
+<li>Die Iterationsmatrix $W$ wird nicht in jedem Iterationsschritt
+neu ausgewertet.</li>
+<li>Die Iterationsmatrix $W$ wird nicht in jedem Integrationsschritt
+neu ausgewertet.</li>
+<li>Wenn $W$ neu ausgewertet wird, so wird nicht notwendigerweise auch
+gleichzeitig die Jacobimatrix $J$ mit ausgewertet.
+Es wird häufig (typisch: alle 20–40 Schritte) ein und dieselbe
+Jacobimatrix $J$ verwendet, allerdings mit aktualisierter
+Schrittweite $h$ und formelabhängigen Größen $\beta_{ii}$ und $\alpha_{ii}$.</li>
+</ol>
+<p><strong>2.</strong> Die Beibehaltung der Iterationsmatrix $W$ über mehrere Integartionsschritte
+gliedert sich erneut auf in</p>
+<ol>
+<li>$h\gamma$ ändert sich,</li>
+<li>$h\gamma$ ändert sich nicht.</li>
+</ol>
+<p>Hier sprechen Tischer/Gupta (1983)1:</p>
+<ol>
+<li>im ersten Fall von einem <em>modifizierten Newton-Verfahren</em> und</li>
+<li>im zweiten Falle von einem <em>simplifizierten Newton-Verfahren</em>.</li>
+</ol>
+<p>Bibliographisch:</p>
+<ol>
+<li>Tischer, Peter E. und Gupta, Gopal K.:
+“A Cyclic Method Stiff ODE Solver”, Technical Report 38,
+Department of Computer Science, Monash University, Clayton,
+Victoria, Australia, June 1983, <em>i</em>+45 S.</li>
+</ol>
+<p>Der erste Fall tritt beispielsweise auf bei der Änderung der Schrittweite $h$,
+aber auch alleine schon das Durchlaufen der Tendlerschen Zyklen mit seinen
+i.d.R. nichtgleichen Stufen.
+Allerdings liegen diese letzten Variationen immer unter 20%.
+Von Wichtigkeit werden die Überlegungen von
+<a href="https://doi.org/10.1137/0901005">Shampine (1980)</a>, S.111:</p>
+<blockquote>
+<p>The fragments of theory available for stiff problems give a great deal
+of attention to model problems.
+For the typical models to have any validity, it is necessary that the
+solution of the differential equation be slowly varying and the Jacobian
+be approximately constant in the neighborhood of the solution.
+We did not make it clear enough in $\ldots$ that there are important
+<em>practical</em> reasons for supposing this situation.
+If the problem is stiff, we hope to be able to use “large” step sizes $h$.
+According to</p>
+</blockquote>
+<div class=math>
+$$
+        y^*-y^{m+1} = (I-h\gamma J)^{-1}h\gamma({\cal J}_m-J)(y^*-y^m),
+    $$
+</div>
+<blockquote>
+<p>this is not likely to be possible unless $J$ is close to ${\cal J}_m$
+for each $m$.
+This requires that the Jacobian be nearly constant near $y^*$.
+Using a factorization of $I-h\gamma J$ for several steps is not likely
+to be possible unless the solution changes slowly and the Jacobian
+changes slowly along the solution.</p>
+</blockquote>
+<p>Weiter</p>
+<blockquote>
+<p>On general grounds we can argue that most codes form a new $J$ far too
+frequently.
+For the common case of Jacobians which are fairly expensive, we would
+like to avoid this wasted effort.
+Sometimes Jacobians are inexpensive, e.g., they are “free” for linear
+problems.
+Avoiding the evaluation of Jacobian in such a case is unnecessary,
+but should do no harm.
+In the absence of information about the relative cost of evaluating a
+Jacobian, we shall presume that it is substantial and seek to minimize
+it.
+$\ldots$ If $J$ is a Jacobian approximation based on a solution of about
+the current size, the need for a new iteration matrix is likely to be
+due almost solely to changing $h\gamma$, in part because we have seen
+that $J$ does not need to be very accurate.
+In either case the arguments suggest that a good tactic is to keep a
+copy of $J$, and when forming a new iteration matrix, to first try the
+old $J$.
+The substantial increase of the storage required by the code is
+probably why few codes do this.
+$\ldots$ We have argued that the typical code forms a new approximate
+Jacobian too often.
+We advocate keeping a copy of $J$ and judiciously reusing it.
+This does require extra storage, but we think it worthwhile.</p>
+</blockquote>
+<p>Das Programm TENDLER hält sich vollständig an diese Empfehlungen.</p>
+<p>Die Iterationsmatrix $W$ wird noch zusätzlich dahingehend modifiziert,
+daß die Jacobimatrix nur dann ausgewertet wird, falls</p>
+<ol>
+<li>die Integration startet,</li>
+<li>$h\gamma$ sich um mehr als 100% geändert hat,</li>
+<li>entsprechend viele Minuspunkte durch langsame Konvergenz
+angesammelt wurden.</li>
+</ol>
+<p>Durch die getrennte Behandlung von $W$ und $J$ sind zwei Matrizen zu
+speichern (dies ist ein Nachtei), jedoch kann die Anzahl der
+Jacobimatrixauswertungen drastisch reduziert werden (dies ist ein Vorteil).
+In diesem Zusammenhang schreibt <a href="https://dl.acm.org/doi/pdf/10.1145/355780.355784">Enright (1978)</a>:</p>
+<blockquote>
+<p>One unexpected observation, which is illustrated in the results of
+problem D4, is that on the nonlinear problems tested, where the
+Jacobian often changed significantly during integration, convergence
+difficulty was seldom encountered by MOD-EPISODE.
+As a result, Jacobian evaluations $\ldots$ are rare for MOD-EPISODE.</p>
+</blockquote>
+<p>In dem Programm MOD-EPISODE wird Enright&#x27;s update technique,
+siehe <a href="https://dl.acm.org/doi/pdf/10.1145/355780.355784">Enright (1978)</a>, verwendet.
+Mit Hilfe dieser Auffrischungstechnik für die Iterationsmatrix $W$, ist
+es möglich $W$ zu aktualisieren, ohne $W$ zu refaktorisieren, vorausgesetzt,
+daß nur $h\gamma$ aktualisiert werden muß und nicht etwa $J$.
+Im Gegenzug allerdings nehmen die Kosten für die Lösung eines Systems
+$Ax=b$ mit faktorisierter Matrix $A$, leicht zu, und zwar um ${1\over2}n^2$
+Operationen.
+Gleichzeitig ist noch ein zusätzlicher Pivotvektor vonnöten.
+Diese Ergebnisse von <a href="https://dl.acm.org/doi/pdf/10.1145/355780.355784">Enright (1978)</a> verdeutlichen besonders hervorhebenswert,
+daß für die Konvergenz des also mehrfach modifizierten Newton-Verfahrens,
+der Wert $h\gamma$ von entscheidender Bedeutung ist, nicht jedoch so sehr
+von $J$.</p>
+<p>Zu ähnlichen Schlüssen gelangen
+<a href="https://doi.org/10.1016/0021-9991(81)90205-9">Karasalo/Kurylo (1981)</a>, <a href="https://escholarship.org/content/qt0xz0j2z8/qt0xz0j2z8.pdf">Kopie</a>.
+Das Nachfolgerprogramm von LSODE (bzw. in gewisser Hinsicht mehr das
+Nachfolgerprogramm von EPISODE) von <a href="https://doi.org/10.1137/0910062">Hindmarsh/Brown/Byrne (1989)</a>,
+nämlich VODE, verwendet ebenfalls, wie das Programm TENDLER, <em>zwei</em> getrennte
+Matrizen $W$ und $J$.</p>
+<p>Erkennt man nun, daß an $J$ nicht hohe Genauigkeitsansprüche gestellt
+werden müssen, werden zwei Wege deutlich, um weitere Ersparnisse zu
+erzielen:</p>
+<ol>
+<li>Gewisse Elemente von $J$ können zu Null gesetzt werden, falls sie
+nicht zu “groß” sind.
+Damit ist es beispielsweise möglich, Bandstrukturen in $W$ zu erzielen
+und hierfür geeignete Routinen der linearen Algebra zu verwenden,
+z.B. Bandelimination.</li>
+<li>Wird $J$ durch numerische Differentiation bestimmt, was bei
+komplizierten Problemen eine große Arbeitserleichterung für den
+Anwender bedeutet (man denke beispielsweise an NC5), so ist es
+u.U. für den Benutzer einfacher, ein ungenaues Schema zu verwenden.</li>
+</ol>
+<p>Üblich bei gängigen Differentialgleichungslösern ist eine Approximation
+der Jacobimatrix durch</p>
+<div class=math>
+$$
+    {\partial f\over\partial_i e_i} \approx {f(y+\sigma e_i)-f(y)\over\sigma_i},
+    \qquad e_i = \mathop{\rm col}_{\nu=1}^n\delta_{i\nu}
+               = \pmatrix{0\cr\vdots\cr1\cr\vdots\cr0\cr},
+    \qquad \hbox{$\sigma_i$ klein.}
+$$
+</div>
+<p>Die Programme unterscheiden sich in der Wahl von $\sigma$.</p>
+<p><strong>3.</strong> Auch Tischer/Gupta (1983)1, siehe oben,
+analysieren die Korrektoriteration, ausgehend von den Überlegungen
+in <a href="https://doi.org/10.1137/0901005">Shampine (1980)</a>.
+Eine weitere Modifikation des Newton-Verfahrens, wie sie bei der allgemeinen
+Lösung von nichtlinearen Gleichungen benutzt wird, nämlich die <em>Dämpfung</em>,
+findet in dem Programm TENDLER keinerlei Anwendung.</p>
+<p>Dies hat mehrere Gründe.</p>
+<ol>
+<li>Zum einen befindet sich das Programm TENDLER zu einem maßgeblichen
+Teil im $P(EC)$-Modus, es wird also nur ein einziges Mal pro Schritt iteriert.
+Dadurch kann eine Dämpfungsstrategie, welche auf dem Verhalten vergangener
+Iterierten beruht, ersteinmal schon gar nicht mehr eingesetzt werden.</li>
+<li>Zweitens, wenn nun in seltenen Fällen doch mehr als zweimal iteriert wird,
+so bedeutet dies, daß i.d.R. die Schrittweite $h$ zu groß ist oder
+die Iterationsmatrix $W$ zu alt ist, $J$ zu alt, o.ä. und nicht,
+daß das Newton-Verfahren als solches Konvergenzschwierigkeiten hat.
+Dies erkennt man daran, wenn man im Programm TENDLER eine entsprechende
+Option setzt und sich somit entsprechende Werte, wie Konvergenzrate u.ä.,
+vor und nach Versagen ausgeben lässt.</li>
+<li>Drittens zeitigten die Testergebnisse von
+Tischer/Gupta (1983)1, S.23,
+daß das Programm ODIOUS mit gedämpften Newton-Verfahren nicht selten einen
+guten Prozentpunkt schlechter arbeitet (Funktionsauswertungen, Schritte),
+als das ungedämpfte Verfahren.
+Hierbei gilt zu bemerken, daß das Programm ODIOUS hauptsächlich im
+$P(EC)(EC)$-Modus arbeitet, sodaß der Steuerung des Dämpfungsfaktors
+noch vergleichsweise “viele” Iterierte zur Verfügung stehen.</li>
+</ol>
+<p>Umgekehrt zeigen Ergebnisse anhand des Programmes <a href="https://doi.org/10.1007/BF01932774">STRIDE</a>, daß das
+Newton-Verfahren mit Dämpfungsstrategie Ersparnisse im Bereich 8–22%
+Funktionsauswertungen und 18–22% Jacobimatrixauswertungen liefern kann.
+Dies verdeutlicht, daß die Newton Iteration bei impliziten
+Runge-Kutta-Verfahren ein anderes Gesamtgewicht auf das Restprogramm
+ausübt, als anders etwa bei linearen Mehrschrittverfahren und zyklischen
+Verfahren.</p>
+<p>Erneut verdeutlicht dies, daß Änderungen in <em>einem</em> Programm nicht die
+gleichen Änderungen in <em>anderen</em> Progammen direkt nahe legen.</p>
+<p>Nun ist es natürlich möglich eine Dämpfungsstrategie auf anderen Kriterien
+beruhen zu lassen, als auf dem Konvergenzverhalten vergangener Iterierter.
+<a href="https://doi.org/10.1137/0901005">Shampine (1980)</a> weist darauf hin,
+daß die Iterationsmatrix $W$ “steife Komponenten” und “nicht-steife Komponenten”
+unterschiedlich bewertet.
+Dies hängt u.a. an den Eigenrichtungen von $W$.
+Es ist also nicht so, daß sich eine Dämpfungstechnik in das Programm
+TENDLER grundsätzlich nicht einbauen lässt.
+Das Gegenteil ist der Fall.
+Aufgrund der weitreichenden Kapselung von Aufgaben würde sich dies als eine
+einfache Aufgabe darstellen.
+Dennoch gab es, s.o., mehrere Gründe eine Dämpfungstechnik nicht einzubauen.</p>
+<p><strong>4.</strong> Die Ableitung für die endgültige Programmierung der modifizierten
+Newton-Kantorovich  Iteration verläuft nun wie folgend.
+Die i.d.R. nicht-linearen Gleichungen der Form</p>
+<div class=math>
+$$
+    y = h\gamma f(y)+\psi,
+$$
+</div>
+<p>werden mit Hilfe des Newton-Kantorovich Iterationsverfahrens gelöst der Form</p>
+<div class=math>
+$$
+\eqalign{
+    y^{\nu+1} &= y^\nu - W^{-1}(y^\nu - h\gamma f(y^\nu)-\psi)\cr
+              &= y^\nu + \gamma W^{-1}(hf(y^\nu) - z^\nu).\cr
+}
+$$
+</div>
+<p>Der Subskript $m\ell+i$ wurde hier zur Schreibvereinfachung weggelassen.
+Für die Variable $z=hf(y)$ ist die Ableitung völlig analog.
+Wegen $z = hf(\gamma z+\psi)$ ist</p>
+<div class=math>
+$$
+\eqalign{
+    z^{\nu+1} &= z^\nu - W^{-1}(z^\nu - hf(y^\nu))\cr
+              &= z^\nu + W^{-1}(hf(y^\nu) - z^\nu).\cr
+}
+$$
+</div>
+<p><strong>5.</strong> Im allgemeineren Falle der Differentialgleichung
+$E\dot y=f(y)$ erhält man die verallgemeinerte Keplersche Gleichung</p>
+<div class=math>
+$$
+    Ey = h\gamma f(y)+\psi = \gamma z+\psi,
+$$
+</div>
+<p>mit der Abkürzung $z=hf(y)$ dann entsprechend</p>
+<div class=math>
+$$
+    z = {1\over\gamma}(Ey-\psi).
+$$
+</div>
+<p>Die Iterationsmatrix $W$ ist nun $W=E-h\gamma J$ und man erhält</p>
+<div class=math>
+$$
+\eqalign{
+    y^{\nu+1} &= y^\nu - W^{-1}(Ey^\nu - h\gamma f(y^\nu) - \psi)\cr
+              &= y^\nu + \gamma W^{-1}(hf(y^\nu) - z^\nu),
+                 \qquad\qquad |{}\cdot E |{}-\psi |{}\cdot{1\over\gamma}\cr
+}
+$$
+</div>
+<p>multipliziert man von links mit der Matrix $E$, zieht man danach $\psi$
+ab und teilt schließlich durch $\gamma$, so erhält man den gewünschten
+Ausdruck für $z^{\nu+1}$ zu:</p>
+<div class=math>
+$$
+    z^{\nu+1} = z^\nu + EW^{-1}(hf(y^\nu)-z^\nu) .
+$$
+</div>
+<p>Biographisch:</p>
+<ol>
+<li><a href="https://www.mathgenealogy.org/id.php?id=66">Hindmarsh, Alan C.</a></li>
+<li><a href="https://www.mathgenealogy.org/id.php?id=66">Brown, Peter N.</a></li>
+<li><a href="https://www.mathgenealogy.org/id.php?id=66">Byrne, George D.</a></li>
+<li><a href="https://www.researchgate.net/profile/Ilkka-Karasalo/research">Karasalo, Ilkka</a></li>
+<li>Kurylo, John</li>
+</ol>
+<h2>3. Die Picard Iteration im Programm TENDLER<a id=PicardIteration></a></h2>
+<p>Hier reduziert sich $W$ auf $W=I$ wegen $J=0$, und es ergibt sich</p>
+<div class=math>
+$$
+\eqalign{
+    y^{\nu+1} &= y^\nu + \gamma(hf(y^\nu)-z^\nu),\cr
+    z^{\nu+1} &= hf(y^\nu).\cr
+}
+$$
+</div>
+<p>Die Programmierung der Picard Iteration ist nun wie folgt:</p>
+<div class=math>
+$$
+\eqalign{
+    \hat z    &\gets hf(y^\nu),\cr
+    \Delta    &\gets \hat z - z^\nu,\cr
+    y^{\nu+1} &\gets y^\nu + \gamma\Delta,\cr
+    z^{\nu+1} &\gets \hat z.\cr
+}
+$$
+</div>
+<p>Die nullten Iterierten $y^0$ und $z^0$ werden vom Prädiktor geliefert.
+Bei Picard Iteration mit fest vorgegebener Anzahl der Iterationen, kann man
+bei $2k+1$ bzw. $2k$ Iterationen, $k$ Vektorkopieranweisungen durch
+geeignete Programmierung einsparen.</p>
+<h2>4. Der Konvergenztest im Programm TENDLER<a id=Konvergenztest></a></h2>
+<blockquote>
+<p>There is already a problem, however, which you will have noticed if
+you are the kind of person who does not divide blindly.
+Even for $h\ne0$ we might have $g(a+h)-g(a)=0$, making the division and
+multiplication by $g(a+h)-g(a)$ meaningless.</p>
+<p><a href="https://en.wikipedia.org/wiki/Michael_Spivak">Michael Spivak</a> (1967)</p>
+</blockquote>
+<p>Ein Konvergenztest in einem Differentialgleichungslöser soll feststellen,
+wann genügend viele Iterationen ausgeführt wurden.
+Es handelt sich im eigentlichen Sinne des Wortes nicht um einen
+Konvergenztest, sondern um einen Test auf Abbruch der Iteration.
+Da prinzipiell nur endlich viele Iterationen durchgeführt werden, ist es auch
+schon aus diesem Grunde möglich eine Funktion anzugeben, sodaß keine
+Konvergenz vorliegen braucht.
+Die Zahl der Iterationen ist i.a. sehr gering.
+Sie liegt i.a. zwischen 1 und 3.
+Bei den Programmen LSODE, EPISODE, VODE, GEAR, <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362571">DIFSUB</a>, etc., liegt die
+Anzahl der Iterationen in ebensolchen Bereichen.
+Beim Programm TENDLER kann man die maximale Anzahl der Iterationen
+frei wählen.
+Erfahrungen lassen aber Werte größer als 5 nicht als besonders effizient
+erscheinen.
+Dies gilt allerdings ersteinmal nur für das Programm TENDLER.</p>
+<p><strong>1.</strong> Es sei $\delta_\nu=\mathopen|y_N^{\nu+1}-y_N^\nu\mathclose|$ die Norm
+des Pseudoresiduums bei der Newton-Kantorovich Iteration, und
+$r_\nu=\mathopen|y_P^{\nu+1}-y_P^\nu\mathclose|$ sei die Norm des
+Pseudoresiduums bei der Picard Iteration.
+Sei $k_\nu$ die Konvergenzrate des modifizierten
+Newton-Kantorovich Iterationsverfahrens, und sei $f_\nu$ die
+Konvergenzrate der Picard Iteration.
+$\hat k_\nu$, bzw. $\hat f_\nu$, kennzeichnen die Konvergenzraten der
+entsprechend vorherigen Iteration, entsprechend sei $\hat k_\infty$,
+bzw. $\hat f_\infty$ die letzte Konvergenzrate von der vorherigen Iteration
+(vorheriger Zeitschritt).
+Vor jedem Konvergenztest werden die beiden Werte $k_\nu$ und $f_\nu$ wie
+folgt aktualisiert</p>
+<div class=math>
+$$
+    k_\nu\gets\cases{
+        \displaystyle\max\left({\delta_\nu\over\delta_{\nu-1}},
+            {3\over20}k_{\nu-1}\right), & für $\nu\gt 1$,\cr
+        \displaystyle\min\left({1\over10},{61\over50}\hat k_{\infty}\right),
+            & für $\nu=1$\cr
+    }
+$$
+</div>
+<p>und</p>
+<div class=math>
+$$
+    f_\nu\gets\cases{
+        1/10, & falls $100r_\nu\le\tau$ und $\nu\gt 1$,\cr
+        \displaystyle\min\left({r_\nu\over r_{\nu-1}},
+            {3\over20}f_{\nu-1}\right), & falls $100r_\nu\gt \tau$ und $\nu\gt 1$,\cr
+        \hat f_\infty, & für $\nu=1$.\cr
+    }
+$$
+</div>
+<p>D.h. anfangs steigt die Konvergenzrate für das modifizierte
+Newton-Kantorovich Iterationsverfahren nicht über $1/10$, aber
+verschlechtert sich jedesmal um 22%, falls in jedem Schritt nur einmal
+iteriert werden sollte, also stets der $P(EC)$-Modus benutzt wird.
+Diese in geometrischer Progression ansteigende Verschlechterung dient dazu,
+daß “gelegentlich” auch der $P(EC)^i$-Modus $(i&gt;1)$ verwendet wird und somit
+eine “echte” Konvergenzrate berechnet werden kann und nicht lediglich
+eine Schätzung benutzt werden muß.
+Bei der Picard Iteration wird die logische Variable <code>atlst2</code>
+(at least two) dazu eingesetzt, daß u.U. zweimal iteriert werden muß.
+Der Hintergrund für die Minima und Maxima liegt in der Vermeidung von
+Ausreissern.
+Z.B. dient $\max(\delta_\nu/\delta_{\nu-1},3k_{\nu-1}/20)$ dazu,
+daß die Konvergenzrate $k_\nu$ für die Newton-Kantorovich Iteration
+nicht unterhalb 15% ihres Vorwertes fällt.
+Vermeidet man aus vermeintlichen Effizienzgründen diese Minima und Maxima,
+so kann man tatsächlich beobachten, daß ein einziger Ausreisser, die
+Konvergenzrate über zahlreiche Schritte verschlechtern kann, und dies
+obwohl schon der nächste Zeitschritt wieder brauchbarere Werte liefert.</p>
+<p>Diesen Effekt kann man durch Testläufe gut beobachten.
+In dem Programm TENDLER gibt es eine Option sich diese Werte ausdrucken zu
+lassen (analog wie <code>\tracingpages</code> in <a href="https://web.math.ucsb.edu/~bigelow/books/texbook.pdf">TeX</a>),
+sodaß man diesen Effekt gut beobachten kann.
+Diese Option ist aktivierbar ohne Neuübersetzung.</p>
+<p>$f_0$ wird nicht gesondert behandelt, da bei einmaligem Iterieren
+keine Schaltentscheidung möglich ist.
+Bei zwei Iterationen stehen aber dann genügend viele benötigte Werte
+zur Verfügung zur Berechnung einer Konvergenzrate.
+Ganz zu Beginn der Integration werden $k_\nu$ und $f_\nu$ initialisiert mit</p>
+<div class=math>
+$$
+    k_0\gets{1\over2}, \qquad f_0\gets{1\over2}.
+$$
+</div>
+<p>Das Programm LSODE benutzt hier den Wert $0.7$ und die Programme <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">STINT</a>,
+GEAR, EPISODE und zahlreiche weitere, verwenden hier den Wert $1$.</p>
+<p>Die Überprüfung, ob $100r_\nu \le \tau$ ist, dient dazu, Besonderheiten
+durch übermässig kleine Pseudoresiduen nicht überreichlich Gewicht
+beizumessen und insbesondere eine Division durch Null zu vermeiden.
+Auch bei Rechnung nahe der Grenze der Maschinengenauigkeit greift dieser
+Zusatztest.
+Würde man diesen einfach durchzuführenden und schnell berechneten Test
+unterlassen, so könnte es passieren, daß eine “zufällig” gebildete große
+oder kleine Konvergenzrate gebildet würde und dem Konvergenztest seine
+Kontinuierlichkeit entzieht.
+Das Setzen auf den Wert $1/10$ besitzt eine gewisse Willkürlichkeit.
+Da jedoch $100r_\nu\le\tau$ erfüllt ist, liegt es nahe anzunehmen, daß die
+Iteration konvergiert.
+Diesen Sachverhalt sollte die Konvergenzrate in angemessener Weise
+widerspiegeln.
+Hierbei ist der Wert $1/10$ sogar noch vergleichsweise hoch.
+Typische Konvergenzraten liegen nicht selten eine Zehnerpotenz darunter.
+Es ist häufig zu beobachten, daß wenn $100r_\nu\le\tau$ erfüllt ist, daß dann
+sehr schnelle Konvergenz vorliegt und wenn es dann doch zu zweimaligen
+Iterieren kommt, die vergleichsweise hohe Konvergenzrate von $1/10$
+heruntergezogen wird.
+Aus Gründen, die mit dem Schalten zusammenhängen, werden “gelegentlich”
+2 Iterationen ausdrücklich gefordert.</p>
+<p>Bei unkritischem Betrachten der Überlegungen, wann eine Iteration abzubrechen
+ist, können Mißdeutungen auftreten.
+Es sei deutlich darauf hingewiesen, daß die obigen Plausibilitätsüberlegungen
+keinerlei Beweiskraft besitzen, da z.B. durch eine kleine
+Schrittweite $\mathopen|h\mathclose|$ das Pseudoresiduum nichts über
+Konvergenz aussagen muß---man denke an die Reihe $\sum(1/n)$.
+Dennoch zeigt sich, daß im Verein mit den restlichen Segmenten des
+Programmes TENDLER der Test so arbeitet, wie er geplant wurde.
+Es sei angemerkt, daß in anderen Programmen, wie z.B. LSODAR, nicht
+rigoroser vorgegangen wird.
+Hierbei ist es so, daß das Programm LSODAR sehr viel mehr Aufwand treibt beim
+Konvergenztest, wie die Programme <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362571">DIFSUB</a>, GEAR, EPSISODE, <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">STINT</a> und weitere.
+Allerdings handelt es sich bei den zuletzt genannten Programmen auch um
+“ältere” Programme.
+Beim Konvergenztest für das modifizierte Newton-Kantorovich Iterationsverfahren
+braucht kein Test der Form $100\delta_{\nu-1}&lt;\tau$ verwendet werden,
+da andernfalls schon vorher Konvergenz gemeldet worden wäre.
+Bei Picard Iteration kann Konvergenz angezeigt sein und trotzdem wird weiter
+iteriert aufgrund der Variablen <code>atlst2</code>.
+Ein Iterationsschritt des modifzierten Newton-Kantorovich Iterationsverfahrens
+ist für $n&gt;1$ aufwendiger als ein Iterationsschritt mit der Picard Iteration.</p>
+<p>Der eigentliche Test ist nun</p>
+<div class=math>
+$$
+    \delta_\nu k_\nu\le\tau, \qquad\hbox{bzw.}\qquad
+    \delta_\nu f_\nu\le\tau.
+$$
+</div>
+<p>Danach wird geprüft, ob die Iteration abzubrechen ist, falls einer der
+beiden Bedingungen</p>
+<div class=math>
+$$
+    k_\nu\le{47\over100}, \qquad\hbox{bzw.}\qquad f_\nu\le{1\over5}
+    \qquad(\nu\gt 1)
+$$
+</div>
+<p>verletzt ist.
+Dieser Test wird also nur durchgeführt, wenn eine “echte” Konvergenzrate
+gebildet wurde.
+Im Falle von Konvergenz wird bei der modifizierten Newton-Kantorovich
+Iteration die Funktion <code>setconv()</code> aufgerufen, welche Einfluß nimmt
+auf die Statusvariable <code>iweval</code>.
+Die Funktion <code>setconv()</code> ergreift besondere Maßnahmen bei Erkennung
+“langsamer” Konvergenz.
+Bei Picard Iteration wird sofort zum Fehlerkontroll-Segment verzweigt.
+Die Funktion <code>setconv()</code> wird bei Picard Iteration nicht aufgerufen.</p>
+<p><strong>2.</strong> Der Wert $\tau$ wird vor jedem Zyklus besetzt mit $\tau\gets\varepsilon/16$.
+Die Wahl dieser Größe ist kritisch.
+Der Wert $\varepsilon/10$ ist schon zu “groß”, der Wert $\varepsilon/22$
+wiederum zu “klein”.
+Dies soll etwas genauer erklärt werden.
+Manchem Programm kann seine Leistungsfähigkeit, seine Effizienz geraubt
+werden durch eine zu kleine Wahl von $\tau$.
+Bei dem Programm <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">STINT</a> liegt die Anzahl der Korrektoriterationen pro
+Schritt bei 1.8 (grob gemittelt).
+Natürlich hängt dieses Verhältnis ab von der zugrundeliegenden
+Differentialgleichung, von der geforderten Genauigkeit,
+von der verwendeten Rechenanlage und weiterem.
+Bei einer früheren Version des Programmes ODIOUS lag dieser Mittelwert
+ebenfalls bei 1.8 (erneut grob gemittelt, unter erneuter Mißachtung von
+sonstigen Abhängigkeiten, w.o.).
+Bei dieser früheren Version vom Programm ODIOUS war $\tau=\varepsilon/100$.
+Bei dem Programm LSODE liegt das Verhältnis von Iterationen zu Schritten bei
+ca. 1.2–1.3.
+Nun ist aber bei den zyklischen Formeln von <a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">Tendler (1973)</a>
+wenig Grund ersichtlich, warum diese Werte derart differieren sollen, zumal
+die insgesamt 24 Stufen zu 62.5% aus den BDF bestehen, mithin die Formeln
+von J.M. Tendler eine matrixwertige Verallgemeinerung der BDF darstellen.</p>
+<p>Durch Probeläufe mit dem Programm TENDLER wurden nun festgestellt, daß
+ohne Einbußen an Genauigkeit, ein Übergang von einem quasi $P(EC)(EC)$-Betrieb
+auf einen $P(EC)$-Betrieb übergewechselt werden kann, ohne Einbrüche an
+Schrittzahl, Jacobimatrixauswertungen, Fehlerversagen und dergleichen
+feststellen zu müssen.</p>
+<p>In der Wahl des Wertes $\tau$ differieren viele Programme und dies selbst
+dann, wenn diese Programme auf den gleichen Formeln basieren.
+Manche Programme bringen $\tau$ mit dem Diskretisierungsfehler in Verbindung,
+manche mit der Ordnung des Verfahrens, manche mit beiden, manche mit gar
+nichts.</p>
+<p>Für alle diese Auswahlen gibt es Erklärungen, Plausibilitätsüberlegungen,
+aber keinen mathematischen Beweis, der aussagt, daß nur diese oder jene Form
+allen anderen Formen grundsätzlich überlegen ist.
+Allen haftet letztendlich die gleiche Willkürlichkeit an, wie eben der
+Wahl $\tau=\varepsilon/16$.
+Der Wert $\tau=\varepsilon/16$ im Programm TENDLER darf nicht
+notwendig zur Annahme verleiten, daß zwischen $\tau$ und $\varepsilon$
+immer ein solch einfacher funktionaler Zusammenhang besteht.
+Ebenso denkbar ist, daß Änderungen anderer Segmente letztlich wieder andere
+Konstellationen günstiger erscheinen lassen.
+Shampine (1979) schreibt hierzu:</p>
+<blockquote>
+<p>An unsolved basic problem with the acceptance test is the relationship
+between an appropriate tolerance $\tau$ for $\mathopen|\varrho\mathclose|$
+or $\left|y^m-y^*\right|$ and the tolerance $\varepsilon$ for the
+local truncation error.
+As far as we know, the relation was selected by experiment in all the
+current codes.
+There are two issues here.
+One is the effect on the remainder of the integration due to computing
+$y^*$ inaccurately.
+The other is the effect of inaccurate solution values on other
+algorithms in the code, such as that for estimating the local
+truncation error.
+$\ldots$ Thus it is a waste of effort to take $\tau$ very small compared
+to $\varepsilon$.</p>
+</blockquote>
+<p>An anderer Stelle, siehe <a href="https://doi.org/10.1137/0901005">Shampine (1980)</a>, hierzu
+weiter:</p>
+<blockquote>
+<p>We have not said anything about the relationship between the
+tolerance $\tau$ in $r/(1-r)\left|y^{m+1}-y^m\right|$ and the
+accuracy $\varepsilon$ desired of the solution of the differential
+equation.
+This is a research question whichs needs attention.
+It is clear that $\tau$ must be smaller than $\varepsilon$.
+A small $\tau$ is one way to compensate for an inaccurate estimate of $r$
+used in the convergence test.
+However the smaller $\tau$ is made, the more it costs to compute $y^*$.
+Experiment says that $\tau$ a great deal smaller than $\varepsilon$
+does not improve the solution of the differential equation.
+In current codes the relationship appears to be ad hoc.
+The choice varies wildly, but $\tau=0.1\varepsilon$ is representative.</p>
+</blockquote>
+<p>Die Simplifizierung der Tests auf $\delta_\nu k_\nu$ bzw. $r_\nu f_\nu$,
+anstatt $k_\nu/(1-k_\nu)\delta_\nu$ bzw. $f_\nu/(1-f_\nu)r_\nu$, hat
+seinen Grund in der Begrenzung der Konvergenzraten.
+Hierbei ist $1-k_\nu\approx1$ bzw. $1-f_\nu\approx1$.
+Wäre dies nicht der Fall, so wäre im Programm TENDLER ohnehin schon vorher
+Divergenz gemeldet worden.
+Man hätte aber auch sonst allen Grund Divergenz anzunehmen.</p>
+<p>Man könnte nun angesichts der Wichtigkeit dieses Wertes $\tau$ sich der
+Mühe unterziehen, mit einem Ansatz der Form</p>
+<div class=math>
+$$
+    \tau = {a\varepsilon + b\over cp^2+dp+e},
+$$
+</div>
+<p>beispielsweise, ggf. unter Berücksichtigung der Beträge der Fehlerkonstanten
+o.ä., und durch eine Batterie von Testdifferentialgleichungen
+mit Hilfe eines Programmes zur Lösung von Optimierungsaufgaben, unter
+Nebenbedingungen ggf., die günstigsten Werte
+$a$, $b$, $c$, $d$ und $e$ zu ermitteln versuchen.
+Z.B. hängt in den Programmen <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362571">DIFSUB</a> und <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">STINT</a> der Wert $\tau$ von der
+Ordnung $p$ ab.
+Jedoch muß man berücksichtigen, daß auch die Wahl von Sicherheitsfaktoren,
+wie sie bei der Fehlerkontrolle und der Schrittweiten- und Ordnungssteuerung
+auftreten, Rückwirkungen haben.
+Beispielsweise konnte folgendes beobachtet werden: Ist $\tau$ zu groß, so
+wird der Fehlerkontrolle fast gänzlich alleine die Entscheidung über die
+Güte einer Näherung aufgebürdet, desto häufiger versagt sie.
+Die Korrektoriteration hatte nicht genügend Zeit, die
+“Steifheit wegzudämpfen”; für eine Präzisierung des letzten
+siehe <a href="https://doi.org/10.1137/0901005">Shampine (1980)</a>.</p>
+<p>Diesen Effekt kann man teilweise entgegenwirken, indem man die Fehlerkontrolle
+sehr restriktiv macht, also schon sehr früh versagen lässt, bevor dies
+irgend etwas mit Steifheit zu tun haben könnte.
+Durch Wahl geeigneter Sicherheitsfaktoren ist dies leicht zu bewerkstelligen.
+Man befindet sich in der gleichen mißlichen Situation, daß eine
+Minimierung der Funktion $f(x_1,x_2,\ldots,x_n)$ in der Variablen $x_1$,
+noch lange keine Minimierung der Funktion $f$ schlechthin zu bedeuten hat,
+d.h. eine Minimierung in allen Variablen.
+An dem letzten ist man ja eigentlich interessiert, nämlich dem Maximum
+an Effektivität eines Differentialgleichungslösers.</p>
+<p>Eine weitere Bestätigung für die Wahl des $P(EC)$-Modus als dominierende
+Betriebsart, erhält man, wenn man das Programm TENDLER im
+Newton-Kantorovich- bzw. Picard-Modus, mit fest vorgegebener Anzahl der
+Iterationen, benutzt.
+Hier zeigen Testläufe, daß die globalen Fehler sich nicht merklich ändern,
+allein einzig das Verhältnis von Funktionsauswertungen zu Schritte, hat
+fast genau den Wert erreicht, denn er auch theoretisch erreichen müßte,
+also $i$, für die $P(EC)^i$-Betriebsart, und 2, für die
+$P(EC)E$-Betriebsart.</p>
+<p>Diese empirisch gewonnene Erkenntnis deutet an, daß der Sachverhalt, der vom
+Startfehlersatz von <a href="https://dl.acm.org/doi/pdf/10.1145/362663.362745">Liniger (1971)</a> ausgedrückt wird,
+allgemeiner gilt, als der ihn tragende Beweis.
+Der Beweis des Startfehlersatzes von <a href="https://dl.acm.org/doi/pdf/10.1145/362663.362745">Liniger (1971)</a> ist an Bedingungen
+geknüpft, die im Falle steifer Differentialgleichungen nicht zutreffen.</p>
+<p>Dieser Sachverhalt ist jedoch aus anderem Zusammenhang gut bekannt.
+Die Formeln, die <a href="https://doi.org/10.26180/14929947">Tischer (1983)2</a> (PhD, siehe unten) und
+<a href="https://doi.org/10.1137/0904051">Tischer/Sacks-Davis (1983)3</a> vorstellen, sind
+beweistechnisch geknebelt an die Bedingung, daß
+$\left|hDK_2\right|&lt;1$ ist [$D=\sup\left|A^i\right|$,
+$K_2$ Lipschitzkonstante bzgl. $v$ bei $\varphi(u,v)$].
+Die Tatsache, daß das Programm ODIOUS, welches auf diesen zyklischen Formeln
+von <a href="https://doi.org/10.26180/14929947">Tischer (1983)2</a> und <a href="https://doi.org/10.1137/0904051">Tischer/Sacks-Davis (1983)3</a> basiert, in
+seiner Leistungsfähigkeit bei den DETEST-Problemen dem Programm LSODE in
+fast nichts nachsteht, ja sogar bei der besonders steifen
+Testdifferentialgleichung B5, seine gänzliche Überlegenheit zeigt,
+siehe <a href="https://dl.acm.org/doi/pdf/10.1145/214408.214417">Tischer/Gupta (1985)2</a>,
+macht deutlich, daß die Aussagen, wie sie die derzeitige Theorie macht,
+allgemeiner gelten, als die sie stützenden Beweise.</p>
+<p>Bibliographisch:</p>
+<ol>
+<li>Tischer, Peter E.: “<a href="https://doi.org/10.26180/14929947">The Cyclic Use of Linear Multistep
+Formulas for the Solution of Stiff Differential Equations</a>”, Ph.D. Thesis,
+Department of Computer Science, Monash University, Clayton, Victoria,
+Australia, August 1983, <em>x</em>+180 S.</li>
+<li>Tischer, Peter E. und Gupta, Gopal K.:
+“A Cyclic Method Stiff ODE Solver”, Technical Report 38,
+Department of Computer Science, Monash University, Clayton,
+Victoria, Australia, June 1983, <em>i</em>+45 S.</li>
+<li>Tischer, Peter E. und Sacks-Davis, Ron: “<a href="https://doi.org/10.1137/0904051">A New Class of
+Cyclic Multistep Formulae for Stiff Systems</a>”,
+SIAM Journal on Scientific and Statistical Computing,
+Vol 4, No 4, December 1983, pp.733–747</li>
+<li>Tischer, Peter E. und Gupta, Gopal K.: “<a href="https://dl.acm.org/doi/pdf/10.1145/214408.214417">An Evaluation
+of Some New Cyclic Linear Multistep Formulas for Stiff ODEs</a>”,
+ACM TOMS, Vol 11, No 3, September 1985, pp.263–270</li>
+</ol>
+<p><strong>3.</strong> Der Vorteil der Benutzung von <code>MNI</code>, <code>FIX</code> und <code>FIXPECE</code>, also den
+Iterationsarten mit fest vorgegebener Anzahl an Iterationen, liegt darin,
+daß kein Konvergenztest durchgeführt wird, keine Konvergenzraten gebildet
+werden (somit keine Schaltmöglichkeit besteht), insbesondere keine
+Normauswertung während der Korrektoriteration erfolgt.
+Nun ist der Einfluß der Normberechnungen erwartungsgemäß zwar nicht
+alles dominierend, jedoch stellt er einen bei flüchtiger Betrachtung
+häufig unterschätzten Beitrag dar. %bisweilen
+Der Anteil an der Gesamtrechenzeit variiert selbstverständlich.
+Er hängt vom Differentialgleichungsproblem ab und auch von der Wahl der Norm
+schlechthin.
+Z.B. ist $\left|{}\cdot{}\right|_\infty$ i.a. signifikant billiger zu
+berechnen als $\left|{}\cdot{}\right|_2$.
+Bei kleindimensionalen Differentialgleichungsproblemen beherrscht das
+Drucken oder Plotten die Gesamtrechenzeit.</p>
+<p>Nicht untypisch ist jedoch, daß die Funktionsauswertungen ca. 5–10% bei
+einfach auszuwertenden Funktionen und 10–20% bei aufwendigeren Funktionen
+ausmachen und die Rücksubstitutionen und Normberechnungen jeweils ca. 10%.
+Dies wird anfänglich möglicherweise überraschen.
+Bedenkt man jedoch, wie häufig Normberechnungen notwendig sind, so werden
+die Zahlen verständlich.
+Nocheinmal sei betont, daß die Werte 20% und 10% nicht feststehende
+Zahlen sind, sondern variieren, u.U. nicht unerheblich, jedoch einen
+typischen Bereich abstecken.
+Z.B. bei den Problemen B2 bis B5 benötigen die Normberechnungen insgesamt
+ca. 10%, die Rücksubstitutionen ca. 8% und die Funktionsauswertungen
+ca. 3% der Gesamtrechenzeit.
+Bei dieser Schar von Differentialgleichungen ist die Auswertung der Funktion
+sehr einfach.
+Es werden in diesem Falle ca. zwei bis dreimal soviele Normauswertungen
+durchgeführt wie Funktionswerte bestimmt werden.</p>
+<p>Bei den zwei Iterationsarten <code>MNI</code> und <code>FIX</code> kann selbstverständlich
+nach jedem Zyklus die Anzahl der Iterationsschritte geändert werden,
+genauso, wie prinzipiell nach jedem Zyklus der Benutzer jede beliebige
+Iterationsart anwählen kann, also <code>MNI</code>, <code>MNIFLOAT</code> (Newton-Kantorovich mit
+Konvergenztest), <code>FIX</code>, <code>FIXFLOAT</code> (Picard mit Konvergenztest) und
+<code>FIXPECE</code>.
+Natürlich kann auch die maximale Anzahl der Iterationen für <code>MNIFLOAT</code>
+und <code>FIXFLOAT</code> vom Benutzer auf jeden beliegen Wert größer Null gesetzt
+werden.
+Vom Programm TENDLER werden hier gewisse Voreinstellungen wirksam.</p>
+<p><strong>4. Beispiel:</strong>
+Bezüglich der Konvergenzraten beachte man, daß es sehr wohl sein kann, daß</p>
+<div class=math>
+$$
+    \mathopen|y^2-y^1\mathclose| \gg \mathopen|y^1-y^0\mathclose|
+$$
+</div>
+<p>und dies obwohl die Folge der Iterierten konvergiert, sogar sehr schnell.
+Diese grundsätzliche Problematik sieht man beispielsweise für</p>
+<div class=math>
+$$
+    y^i = \cases{1/2^i,  & für $i\mathbin\%13=0$,\cr
+                 1/10^i, & für $i\mathbin\%13\ne0$,\cr
+    } \qquad (i\ge0).
+$$
+</div>
+<p>Darüberhinaus erkennt man sogar, daß unendlich häufig gilt</p>
+<div class=math>
+$$
+    \left|y^{13\nu}-y^{13\nu-1}\right| \gg \left|y^{13\nu-1}-y^{13\nu-2}\right|,
+    \qquad (\nu\gt 0).
+$$
+</div>
+<p>Den Quotienten $\mathopen|y^{\nu+1}-y^\nu\mathclose|
+/ \mathopen|y^\nu-y^{\nu-1}\mathclose|$ kann man natürlich
+beliebig groß gestalten, durch passende Änderungen.
+Es muß also zuerst geprüft werden, ob der Betrag des Residuums oder der
+Betrag des Pseudoresiduums ausreichend klein ist.
+Erst danach ist zu überprüfen, ob die Konvergenzrate Anlaß zur
+Besorgnis gibt.
+Auf der anderen Seite gibt <a href="https://doi.org/10.1137/0901005">Shampine (1980)</a>
+ein Beispiel einer steifen Differentialgleichung an, wo die Dinge genau
+umgekehrt liegen, also erst das Pseudoresiduum und danach das Residuum getestet
+werden sollte.
+Den Term $1/2^i$ kann man auffassen als entstandenen Rundungsfehler.
+Die Zahl 13 ist hier natürlich völlig willkürlich gewählt.</p>
+<p>In dem obigen Beispiel ist $(y^\nu)_{\nu=0}^\infty$ keine kontrahierende
+Folge.
+Jedoch ist man nicht an Kontraktion per se interessiert, sondern an
+Konvergenz.
+Kontraktion und gewisse Selbstabbildungseigenschaften sind lediglich
+eine hinreichende Bedingung für Konvergenz; notwendig sind diese Bedingungen
+für Konvergenz nicht.</p>
+<p><strong>5. Der Divergenzfall:</strong>
+Wird nun der oben beschriebene Konvergenztest nicht bestanden, so kommen
+folgende Strategien zur Anwendung.
+Eine geschickte Wahl dieser Strategie ist wichtig für die Effizienz
+des Programmes und das Weiterrechnen nach einem Fehlschlag.</p>
+<p>Trotz des Fehlens einer abgeschlossenen mathematischen Theorie, verlangen
+die Heuristiken große Aufmerksamkeit.</p>
+<ul>
+<li>Ist die Schrittweite minimal?<ul>
+<li>Vergiß Zurückweisungen aufgrund der Fehlerkontrolle</li>
+<li>Ordnung $p$ gleich 1 ?<ul>
+<li>Restauriere wichtige Größen auf diejenigen Werte vor Beginn des aktuellen Zykluses</li>
+<li>Verlasse das Unterprogramm TENDLER mit einer Mitteilung für den Anwender</li>
+</ul>
+</li>
+<li>Ordnung $p$ gleich 2 ?<ul>
+<li>Rufe das Unterprogramm <code>euler_last_chance()</code> auf, und wiederhole den gesamten Zyklus</li>
+</ul>
+</li>
+<li>$p\ge3$ ?<ul>
+<li>Setze Ordnung $p$ auf 2</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Den obigen Fall muß man eher als sehr große Ausnahme werten.
+Häufiger ist der nachstehende Fall, obwohl natürlich auch dieser Fall eher
+selten auftritt.</p>
+<ul>
+<li><code>switch (itmode) {</code><ul>
+<li><code>case MNI:</code></li>
+<li><code>case MNIFLOAT:</code><ul>
+<li>Drittele die Schrittweite $h$</li>
+<li>Aktiviere die beiden Sperren <code>wait[]</code> und <code>problem</code></li>
+<li>Rufe <code>oldbdf()</code> um die rückwärtsgenommenen Differenzen wieder zu generieren</li>
+<li>Wiederhole den gesamten Zyklus</li>
+</ul>
+</li>
+<li><code>case FIX:</code></li>
+<li><code>case FIXFLOAT:</code><ul>
+<li>Ist das Schalten möglich und derzeit erlaubt?<ul>
+<li>Gehe in den steifen Modus</li>
+<li>Setze <code>iweval</code> durch die Funktion <code>setiweval()</code>, wobei auch $J$ zur Disposition steht</li>
+</ul>
+</li>
+<li>andernfalls<ul>
+<li>Drittele die Schrittweite $h$</li>
+<li>Aktiviere die beiden Sperren <code>wait[]</code> und <code>problem</code></li>
+<li>Rufe <code>oldbdf()</code> um die rückwärtsgenommenen Differenzen wieder zu generieren</li>
+<li>Wiederhole den gesamten Zyklus</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>}</code></li>
+</ul>
+<p>Die maximale Anzahl der Iterationen ist in den einzelnen Iterationsarten
+begrenzt durch die Variablen <code>mnimaxit</code> und <code>fixmaxit</code>.
+Es ist auch möglich, daß der Benutzer die Anzahl der Iterationen
+fest vorgibt.
+Dann werden jedoch andere Unterprogramme aufgerufen.
+Um die ohnehin komplexen Konvergenztestuntersuchungen nicht mit weiteren
+Abfragen zu überfrachten, werden für sich getrennte Unterprogramme
+aufgerufen, die zudem die speziellen Bedürfnisse der Iterationsart
+berücksichtigen und in dieser Hinsicht optimiert sind.
+In der Funktion <code>setiweval()</code> wird der Hindmarsh-Test vollzogen.</p>
+<p>Für das modifizierte Newton-Kantorovich Iterationsverfahren sieht die
+grundsätzliche Steuerlogik wie folgt aus:</p>
+<ul>
+<li><code>for (cvfail=0; cvfail&lt;=1; ++cvfail) {</code><ul>
+<li>Bereite die Iterationsmatrix $W$ entsprechend auf, falls nötig</li>
+<li>Beachte den Fall der Nicht-Invertierbarkeit</li>
+<li>Iteriere bis zu maximal <code>mnimaxit</code> mal</li>
+<li><code>if (iweval != OLDW)</code><ul>
+<li><code>break;</code></li>
+</ul>
+</li>
+<li>Regeneriere die beiden nullten Iterierten $y^0$ und $z^0$</li>
+<li><code>iweval = WwithJ</code></li>
+</ul>
+</li>
+<li><code>}</code></li>
+<li>Aktualisiere die Statistiken in Abhängigkeit von <code>cvfail</code></li>
+</ul>
+<p><strong>6. Singularität der Iterationsmatrix:</strong>
+Im Falle einer nicht-invertierbaren Iterationsmatrix $W$ wird einfach
+weiterverfahren, und zwar so als ob Divergenz gemeldet worden wäre.
+Zwar wird von <code>mnifloat()</code> als auch <code>mni()</code> ein spezielles Zeichen
+gesetzt, welches Singularität der Iterationsmatrix $W$ anzeigt, doch
+wird dieses augenblicklich nicht gesondert verarbeitet.
+Prinzipiell besteht zwischen Divergenz und Nichtinvertierbarkeit ein
+großer Unterschied.
+Sei $n$ die Dimension der zu lösenden Differentialgleichung.
+Es kann nun nur maximal $n$ verschiedene Eigenwerte des Eigenwertproblems</p>
+<div class=math>
+$$
+    J{\bf x} = \lambda{\bf x}, \qquad\lambda = {1\over h\gamma}
+$$
+</div>
+<p>geben.
+Man beachte die Form der Iterationsmatrix $W=I-\lambda^{-1}J$.
+Kennt man das Spektrum der Jacobimatrix $J$ im voraus, so kann man sofort
+die “verbotenen” Werte $h_i\gamma_i=\lambda_i^{-1}$ angeben, für
+$i=1,\ldots,n$.
+I.d.R. kennt man natürlich das Spektrum von $J$ nicht, zumal $J$
+von der Zeit $t$ abhängen kann.</p>
+<p>Weiterhin sieht man, daß die Drittelung der Schrittweite sofort erneut
+zu einer nicht-invertierbaren Iterationsmatrix $W$ führen kann, wie man
+anhand der speziellen Jacobimatrix $J=\bigl({1\atop0}{0\atop3}\bigr)$
+und einer Schrittweitendrittelung ersehen kann.</p>
+<p>Umgekehrt ist es gut möglich, daß eine Vergrößerung der Schrittweite $h$
+eine viel angemessenere Reaktion auf Nichtinvertierbarkeit darstellen könnte.
+Es gibt kein Programm, welches dies tut, dennoch wäre ein solches
+Verhalten während der Startphase nicht abwegig, wenn man gewisse
+Zusatzinformationen der Schrittweiten- und Ordnungssteuerung mit
+berücksichtigen würde, was selbstverständlich einen erhöhten
+programmiermässigen Aufwand darstellen würde.
+Aus Sicherheitsgründen verkleinert man natürlich lieber die Schrittweite $h$,
+vergößern kann man sie dann anschliessend immer noch.</p>
+<p>Vorstellbar ist dabei jedoch das folgende Szenarium mit der Jacobimatrix
+$J=\bigl({1\atop0}{0\atop5}\bigr)$.
+Sei $h=1$, $W$ sei nicht invertierbar, $h$ wird gedrittelt, in der
+Schrittweiten- und Ordnungssteuerung dann jedoch später wieder
+verdreifacht, $\ldots$ .
+Man erkennt zusätzlich, daß eine Veränderung der Ordnung $p$ alleine
+ebenfalls schon eine mögliche Quelle für Nichtinvertierbarkeit der
+Iterationsmatrix $W$ darstellt, falls $W$ refaktorisiert wird.
+Die hier beinahe sehr in das Detail gehenden Überlegungen spielen allerdings
+bei praktischen Differentialgleichungen nicht die Rolle, die man
+vermuten könnte.
+Statistiken zeigen, daß Nichtinvertierbarkeit der Iterationsmatrix $W$
+so gut wie gar nicht vorkommt: es wurde bisher noch nie beobachtet.
+Dies liegt jedoch z.T. daran, daß die $LU$-Zerlegung im
+Programm TENDLER keine scharfe Rangentscheidung trifft, sondern einfach
+u.U. mit einer sehr schlecht konditionierten Matrix weiterrechnet.
+Hierbei stellt man sich vor, daß die Kondition einer Matrix ihre
+“Nähe” zur Nichtinvertierbarkeit beschreibt.
+Diese Deutung kann man streng präzisieren, obwohl sie teilweise irreführend
+sein kann, siehe Wilkinson, J.H., Wilkinson (1965).
+Eine Rangentscheidung ist aber auch als solches ein numerisch diffiziles
+Problem, da die Menge der nichtinvertierbaren Matrizen eine abgeschlossene
+Nullmenge in der Menge aller Matrizen ist.</p>
+<p><strong>7.</strong> Es ist wichtig zu vermerken, daß erst versucht wird bei Konvergenzversagen
+die Iteration bei derselben Stufe neu zu starten und zwar mit aufgefrischter
+Iterationsmatrix $W$.
+Erst wenn dies nicht mehr möglich ist, d.h. wenn $W$ schon frisch
+berechnet wurde, erst dann die Schrittweite $h$ oder die Ordnung $p$
+verändert werden.
+Im letzteren Falle wird der gesamte Zyklus wiederholt und nicht nur die
+betreffende Stufe.
+Programmiermässig wäre es genauso gut möglich nur an der besagten Stufe
+neu zu beginnen, jedoch hätte man dann den angefangenen, nicht zu Ende
+geführten Zyklus, als Zyklus für sich zu betrachten.
+Dieser Teilzyklus hat natürlich ein anderes Stabilitätverhalten,
+insbesondere ist nun überhaupt nicht mehr garantiert, daß dieser Teilzyklus
+$A_\infty[\alpha]$- bzw. $S_\infty[\delta]$-stabil für gewisse
+$\alpha$ und $\delta$ ist.
+Beispielsweise sind die ersten beiden Stufen des Vefahrens 7.ter Ordnung
+die BDF7, welche nicht $D$-stabil sind und schon erst recht nicht
+$A_\infty[\alpha]$-stabil.
+Allerdings bedeutet ein Wechsel der Schrittweite $h$ oder der Ordnung $p$
+ohnehin einen Wechsel zu einem mehrstufigen Verfahren, nicht notwendig
+zyklisch.</p>
+<p>Die Programme DIFJMT, <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">STINT</a> und ODIOUS sind ebenfalls, wie das Programm
+TENDLER, vollständig zyklusweise orientiert.
+Dennoch ist es wichtig den folgenden Sachverhalt deutlich zu machen:
+Das Wiederholen eines Zykluses, inklusive der dazu benötigten Interpolation,
+ist nicht aufwendig, vorausgesetzt, daß dies nicht ständig passiert.
+Aufwendiger ist, daß eine starke Pro- oder Degression der Schrittweite $h$
+zu verändertem Konvergenzverhalten der Korrektoriteration führt,
+insbesondere ist u.U. die Iterationsmatrix $W$ erneut zu faktorisieren.
+Ein Wiederholen einer einzigen Stufe innerhalb der Formeln von
+<a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">Tendler (1973)</a>
+setzt eine Differenzentabelle, oder eine sonstige extra Verwaltung für die
+skalierten Ableitungswerte $z_{m\ell+i}=hf_{m\ell+i}$, voraus.
+Dies geschieht weder in den Programmen DIFJMT und <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">STINT</a>, noch in dem
+Programm TENDLER.
+Denn dies würde zusätzlichen Verwaltungsaufwand erfordern und zusätzlichen
+Speicherplatz beanspruchen, von grundsätzlichen theoretischen Bedenken
+einmal ganz abgesehen, welche gegen ein solches Vorgehen sprechen.
+Die skalierten Ableitungswerte $z_{m\ell+i}=hf_{m\ell+i}$ werden innerhalb
+eines Zykluses lediglich als Hilfsgrößen betrachtet und bei Beginn eines
+neuen Zykluses einfach überschrieben.</p>
+<p>Das Programm TENDLER macht von den $z_{m\ell+i}$ bzgl. der Interpolation
+keinerlei Gebrauch.
+Das Programm <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">STINT</a> verwendet die Werte $z_{m\ell+i}$ bei der Interpolation,
+aus dem einfachen Grund, weil eine entsprechend hohe Differenz $\nabla^{k+1}y$
+überschrieben wurde und nun restauriert werden muß.
+Dies geschieht unter Zuhilfenahme der Beziehung</p>
+<div class=math>
+$$
+    \nabla^py\approx p\cdot\left(hf-\sum_{i=1}^{p-1}{1\over i}\nabla^iy\right),
+$$
+</div>
+<p>wegen</p>
+<div class=math>
+$$
+    {1\over h}\sum_{i=1}^\infty {1\over i} \nabla^i y = \dot y.
+$$
+</div>
+<p>Es sei $E$ der Shiftoperator und $D$ der Differentiationsoperator.
+Die obige Gleichung ist richtig, wegen</p>
+<div class=math>
+$$
+    E = e^{hD} = {1\over1-\nabla}, \qquad\hbox{also}\qquad
+    hD = -\ln(1-\nabla)
+       = \nabla+{\nabla^2\over2}+{\nabla^3\over3}+\cdots{} ,
+$$
+</div>
+<p>bei rein formaler Rechnung, die sich aber streng begründen lässt.
+Die obige Approximation ist in dem Programm TENDLER vollständig überflüssig,
+aufgrund einer verschiedenen Organisation der Differenzentabelle der
+einzelnen Stufen.
+In dem Programm <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356495">STINT</a> ist diese Rechnung nötig bei einem zurückgewiesenen
+Zyklus, falls kurz vorher die Schrittweiten- und Ordnungssteuerung,
+oder der Benutzer, eine Veränderung der Schrittweite erzwangen, insbesondere
+falls vorher die Ordnung höher war.</p>
+<p>Weiterhin ist das Durchlaufen dreier Stufen in einem Zyklus vom Wesen her
+u.U. einfacher und effizienter, als die dreifache Ausführung eines
+einstufigen Verfahrens.
+Dies wurde auch durch empirische Untersuchungen z.T. erhärtet,
+siehe <a href="https://dl.acm.org/doi/pdf/10.1145/356068.356073">Gaffney (1984)</a>.
+Schließlich sind Zurückweisungen ohnehin die Ausnahme, denn es ist eine der
+Hauptzwecke der Schrittweiten- und Ordnungssteuerung genau dies zu erreichen.
+Dennoch ist i.d.R. der benötigte Speicherplatz für zyklische lineare
+Mehrschrittverfahren in linearen Termen der Dimension $n$ der
+Differentialgleichung höher, als bei einstufigen linearen
+Mehrschrittverfahren.
+Dies natürlich i.d.R. nur, falls die Schrittweite geändert werden soll,
+sonst gilt dies so ohne weiters nicht.</p>
+<h2>5. Verhinderung langsamer Konvergenz in TENDLER<a id=LangsameKonvergzenz></a></h2>
+<blockquote>
+<p>I appeal to my colleagues to remember that in any field of numerical
+computation, technical papers are often less influential than
+computer programs!</p>
+<p><a href="https://en.wikipedia.org/wiki/Nick_Trefethen">Ll.N. Trefethen</a> (1985)</p>
+</blockquote>
+<p>Nach erfolgreichem Abschluß der Korrektoriteration, wird die Funktion
+<code>setconv()</code> aufgerufen, welche anhand der Anzahl der benötigten Iterationen
+und aufgrund vergangener Konvergenzbeobachtungen, mitentscheidet, ob und
+wie, eine Refaktorisierung der Iterationsmatrix $W=I-h\gamma J$
+vorzunehmen ist.
+Dies geschieht in Form von Ansammeln von Minuspunkten, man vgl. hier
+auch <a href="https://www.amazon.de/-/en/TeXbook-Donald-Knuth/dp/0201134489">Knuth (1986)</a>, <a href="https://web.math.ucsb.edu/~bigelow/books/texbook.pdf">PDF</a>.</p>
+<p>Gelingt die Konvergenz des Korrektors gleich im ersten Iterationschritt,
+so werden alle bisher angesammelten Minuspunkte vergessen, da jetzt
+angenommen wird, daß die Konvergenz genügend schnell stattfindet.
+Bei drei Iterationen bis zur Konvergenz, oder aber bei “großer”
+Konvergenzrate, werden “viele” Minuspunkte aufgerechnet, andernfalls
+werden “wenige” Minuspunkte aufgesammelt.</p>
+<p>Überschreitet nun die Summe der Minuspunkte eine gewisse Grenze an maximal
+möglichen Minuspunkten, nämlich <code>MAXSLOW</code>, so wird die Sperrvariable
+<code>problem</code> aktiviert und die Jacobimatrix $J$ wird nun berechnet und
+anschliessend die Iterationsmatrix $W=I-h\gamma J$ refaktorisiert.
+Nebenläufig sei erwähnt, daß die Funktion <code>setconv()</code> selber keine
+Berechnungen oder Faktorisierungen durchführt, sondern nur
+entsprechende Markierungen setzt.</p>
+<p>Wie üblich wird für statistische Zwecke gezählt, wie häufig durch diese
+Maßnahme Einfluß auf die Iterationsmatrix $W$ und damit auf die
+Konvergenz des modifizierten Newton-Kantorovich Verfahrens, genommen wird.
+Gleichzeitig kann damit erkannt werden, wie wirkungsvoll dieser Teil
+der Konvergenzüberwachung arbeitet.
+Derzeitige Erfahrungen lassen erkennen, daß dieser Test bei
+vernachlässigbaren Kosten, eine lohnenswerte Veränderung darstellt.</p>
+<p>Die augenblickliche Gewichtung der Minuspunkte ist wie folgt:
+9 Minuspunkte für dreifache Iteration, 9 Minuspunkte für zweifache
+Iteration mit einer Konvergenzrate größer 0.09 und sonst bei lediglich
+zweifacher Iteration ein einziger Minuspunkt.
+Ein Eingriff, also ein Verändern der Sperre <code>problem</code> und der
+Statusvariablen <code>iweval</code>, geschieht bei insgesamt 18 Minuspunkten.</p>
+<h2>6. Der Hindmarsh-Test im Programm TENDLER<a id=HindmarshTest></a></h2>
+<p>Hindmarsh, Alan C.
+Dieser Test ist natürlich nicht von Hindmarsh originär neu erfunden worden,
+jedoch um einen Namen zu haben, sei dieser Test im weiteren so genannt.
+Hindmarsh hat dennoch diesen Test in vielen Punkten verfeinert und in dem
+Programm GEAR erfolgreich angewendet.
+Um auch ein theoretisches Verständnis für diesen Test zu erhalten, folgen
+nun einige Bemerkungen.</p>
+<p>Es soll hier auch um die Beantwortung der folgenden beiden Fragen gehen:</p>
+<ol>
+<li>Gegen welchen Wert konvergiert das modifizierte Newton-Kantorovich-Verfahren,
+wenn man unendlich lange iterieren würde, bei genügend kleiner
+Differenz $\mathopen|H-\tilde H\mathclose|$ und</li>
+<li>in welcher Beziehung steht dieser Grenzwert mit dem Werten
+aus vorhergehenden Schritten?</li>
+</ol>
+<p>Wendet man sich dem skalaren und autonomen Testproblem $\dot y=\lambda y$
+zu und benutzt man als Prädiktor das explizite Euler-Verfahren</p>
+<div class=math>
+$$
+    y_{n+1} = y_n + hf_n
+$$
+</div>
+<p>und als
+Korrektor das implizite Euler-Verfahren</p>
+<div class=math>
+$$
+    y_{n+1} = y_n + hf_{n+1},
+$$
+</div>
+<p>und behandelt man das dabei auftretende Nullstellenproblem, welches in diesem
+Falle sogar linear ist, mit dem modifizierten Newton-Kantorovich-Verfahren</p>
+<div class=math>
+$$
+    y^{\nu+1}_{n+1} = y^\nu_{n+1} - W^{-1}Fy_{n+1}^\nu,
+    \qquad\hbox{mit}\quad Fy_{n+1} = (1-H)y_{n+1} - y_n,
+$$
+</div>
+<p>so gelten die Ableitungen, wie untenstehend.
+Man beachte, daß natürlich das unmodifizierte Newton-Kantorovich-Verfahren die
+Lösung des Nullstellenproblem $Fy_{n+1}=(1-H)y_{n+1}-y_n=0$, in einem
+Iterationsschritt, bis auf Rundungsfehler sofort exakt liefern
+würde.
+Die Iterationsmatrix $W$ ist hier $W=1-\tilde H$.
+Man berechnet nun für das modifizierte Newton-Kantorovich Iterationsverfahren</p>
+<div class=math>
+$$
+    y_{n+1}^1 = y_{n+1}^0 - {(1-H)y_{n+1}^0 - y_n\over1-\tilde H}
+    % = \biggl(1 - {1-H\over1-\tilde H}\biggr)y_{n+1}^0 + {1\over1-\tilde H}y_n
+    = {H-\tilde H\over1-\tilde H}y_{n+1}^0 + {1\over1-\tilde H}y_n.
+$$
+</div>
+<p>Dies zeigt schon im wesentlichen folgendes: Der Hindmarsh-Test ist
+sinnvoll, da er testet in wie weit sich $H$ und $\tilde H$,
+also $h\gamma$ und $\tilde h\tilde\gamma$ entfernt haben,
+seit der letzten Refaktorisierung der Iterationsmatrix $W$, hier also
+der Reziprokenbildung.
+In den Programmen GEAR, EPISODE und LSODE, in denen keine Jacobimatrix $J$
+separat gespeichert wird, kann man also aus $H-\tilde H$, den Faktor $J$
+herausfaktorisieren.
+In dem Programm TENDLER ist dieses Ausklammern, aufgrund der gesonderten
+Speicherung von $J$, nicht so einfach möglich.
+Hier sind dann weitere Überprüfungen nötig, z.B. durch Betrachten der
+Konvergenzgeschwindigkeit, was auch tatsächlich getan wird.</p>
+<p>Interessanter ist nun, daß es sich bei der obigen Gleichung um eine
+eingliedrige Rekurrenzgleichung handelt der Form $a_{n+1}=pa_n+q$,
+mit der allgemeinen Lösung</p>
+<div class=math>
+$$
+    a_{n+1} = p^{n+1}a_0 + \sum_{i=0}^n p^{n-i}q.
+$$
+</div>
+<p>Man ersetze 1 durch $\nu+1$ und 0 durch $\nu$.
+Der Wert</p>
+<div class=math>
+$$
+    p = {H-\tilde H\over1-\tilde H},
+$$
+</div>
+<p>ist für genügend kleinen Zähler stets kleiner als eins zu kriegen und
+es gilt dann näherungsweise</p>
+<div class=math>
+$$
+    \sum_{i=0}^n p^i = {1-p^{n+1}\over1-p} \approx 1,
+    \qquad\hbox{falls}\quad p\approx 0.
+$$
+</div>
+<p>Aufgrund dieser Herleitung wird nun verständlich den Wert</p>
+<div class=math>
+$$
+    q = {1\over1-\tilde H}y_n
+$$
+</div>
+<p>grob als Näherung für die Lösung der impliziten Gleichung mit dem
+Newton-Kantorovich Iterationsverfahren anzusehen, unter den oben erwähnten,
+stark vereinfachenden Voraussetzungen.</p>
+<p>Der Fall $W=I$, also Picard Iteration, führt direkt auf</p>
+<div class=math>
+$$
+    y^{\nu+1}_{n+1} = Hy^\nu_{n+1}+y_n
+$$
+</div>
+<p>und damit auf</p>
+<div class=math>
+$$
+    y_{n+1}^{\nu+1} = H^{\nu+1}y_{n+1}^0 + \biggl(\sum_{i=0}^\nu H^{\nu-i}\biggr)y_n,
+    \qquad\hbox{also}\qquad
+    y_{n+1}^{\nu+1}\approx H^{\nu+1}y_{n+1}^0 + {y_n\over1-H}.
+$$
+</div>
+<p>Man ersieht natürlich sofort, daß $\mathopen|H\mathclose|&lt;1$ eine notwendige
+und hinreichende Bedingung für Konvergenz ist.
+Beachtenswert ist hier, daß der erste Iterationsschritt genauer geworden
+wäre, bei Verwendung eines nicht konsistenten Prädiktors.
+Dies gilt natürlich ersteinmal nur für diese Testgleichung.</p>
+<p>Die Verallgemeinerung auf den $n$-dimensionalen Fall mit $\gamma\ne0$,
+also für ein echt implizites Verfahren, ist nun einfach.
+Der Vollständigkeit halber sei dieses Ergebnis hier kurz aufgeschrieben.</p>
+<p>Hat man vorgelegt $y_{n+1}=\gamma hf(y_{n+1})+\psi$ und betrachtet man
+die Testgleichung $f=Jy$, mit einer Diagonalmatrix $J$, so geht man analog
+wie oben vor.
+Man setzt $H=hJ$, $\tilde H=\tilde h\tilde J$ und die Iterationsmatrix $W$
+ist $W=I-\tilde\gamma\tilde H$.
+Das zu lösende Gleichungssystem ist weiter $Fy_{n+1}=(I-\gamma H)y_{n+1}-\psi$
+und man erhält dann</p>
+<div class=math>
+$$
+    y^{\nu+1}_{n+1} = W^{-1}(\gamma H-\tilde\gamma\tilde H)y^\nu_{n+1} + W^{-1}\psi.
+$$
+</div>
+<p>Hier wäre $p=W^{-1}(\gamma H-\tilde\gamma H)$ und $q=W^{-1}\psi$.</p>
+<p>Für die Picard Iteration, also $\tilde H=\bf 0$ und somit $W=I$, ergibt sich</p>
+<div class=math>
+$$
+    y^{\nu+1}_{n+1} = \gamma Hy_{n+1}^\nu + \psi
+$$
+</div>
+<p>und daher</p>
+<div class=math>
+$$
+    y^{\nu+1}_{n+1} = (\gamma H)^{\nu+1}y_{n+1}^0
+        + \biggl(\sum_{i=0}^\nu (\gamma H)^i\biggr)\psi
+    \overset{(\nu\to\infty)}{\rightarrow} (I-\gamma H)^{-1}\psi.
+$$
+</div>
+<p>Konvergenzbedingung für die <a href="https://de.wikipedia.org/wiki/Neumann-Reihe">Neumannsche Reihe</a> ist natürlich
+$\rho(\gamma H)&lt;1$, welches für genügend kleine Schrittweite $h$
+immer zu erreichen ist.</p>
+<p>Biographisch:</p>
+<ol>
+<li><a href="https://de.wikipedia.org/wiki/Carl_Gottfried_Neumann">Neumann, Carl Gottfried (1832–1925)</a></li>
+</ol>
+<p>Um den 40%/100%-Test in dem Programm TENDLER besser zu verstehen,
+seien hier zur Illustriation genauere numerische Werte geliefert.
+Für die BDF sieht man in der nachstehenden Tabelle, wie sich
+aufeinander folgende Werte $\gamma_p$, für $p=1,\ldots,6$ verhalten.</p>
+<table>
+<thead>
+<tr>
+<th>$p$</th>
+<th>$\gamma_p$</th>
+<th>$\gamma_p $</th>
+<th>$\gamma_{p+1}/\gamma_p$</th>
+<th>$\gamma_p/\gamma_{p+1}$</th>
+<th>$1.1\gamma_{p+1}/\gamma_p$</th>
+<th>$1.1\gamma_p/\gamma_{p+1}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0.67</td>
+<td>1.50</td>
+<td>0.73</td>
+<td>1.65</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.67</td>
+<td>2/3</td>
+<td>0.82</td>
+<td>1.22</td>
+<td>0.90</td>
+<td>1.34</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.55</td>
+<td>6/11</td>
+<td>0.88</td>
+<td>1.15</td>
+<td>0.97</td>
+<td>1.27</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.48</td>
+<td>12/25</td>
+<td>0.91</td>
+<td>1.10</td>
+<td>1.00</td>
+<td>1.21</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.44</td>
+<td>60/137</td>
+<td>0.93</td>
+<td>1.07</td>
+<td>1.03</td>
+<td>1.18</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.41</td>
+<td>60/147</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<p>Es wird jetzt deutlich, wie in gewisser Hinsicht günstig der Wert 30%
+bei dem Hindmarsh-Test im Programm GEAR gewählt ist.
+Man beachte, daß wenn die Schrittweite von der
+Schrittweiten- und Ordnungssteuerung geändert wird, sich diese um mindestens
+10% geändert hat.
+Dieser Mindestanstieg der Schrittweite wird auch in den meisten anderen
+Programmen, basierend auf den BDF, wie <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362571">DIFSUB</a>, EPISODE, GEAR und LSODE,
+gefordert.
+Für die zyklischen Formeln von J.M. Tendler erhält man leicht anders aussehende
+Verhältnisse.
+U.a. ist die Mindestschrittweitenvergrößerung, die in der
+Schrittweiten- und Ordnungssteuerung gefordert wird, leicht größer.</p>
+<h2>7. Der Konvergenztest im Programm STINT<a id=Konvergenztest_in_STINT></a></h2>
+<p>Nachdem nun dargestellt wurde, wie in dem Programm TENDLER der
+Konvergenztest durchgeführt wird, ist es von Interesse, wie in
+anderen Programmen dieser Test durchgeführt wird.
+Zudem wurde auch schon deutlich gemacht, daß es Kritikpunkte an bisherigen
+Konvergenztests gab, hier ist wieder
+<a href="https://doi.org/10.1137/0901005">Shampine (1980)</a> aufzuführen.
+Auch in dem Program STINT ist der Konvergenztest ein einflußreiches
+Segment, welches dazu dient festzustellen, wann die Korrektoriteration
+abgebrochen werden kann.
+Da jeder Iterationsschritt eine Funktionsauswertung und eine
+Normauswertung benötigt, stellt er einen rechenintensiven Part des
+gesamten Programmes dar.</p>
+<p>Bei diesem Test wird nun geprüft, ob die gewichtete Korrektur, also das
+Pseudoresiduum für die $z$-Iterierten, genügend klein ist.
+Sei nun $\delta_{m\ell+i}^\nu$ die gewichtete Norm dieses Pseudoresiduums
+im $\nu$-ten Iterationsschritt, also</p>
+<div class=math>
+$$
+    \delta_{ml+i}^\nu
+    = \mathopen\|z^{\nu+1}_{m\ell+i} - z^\nu_{m\ell+i}\mathclose\|_w
+    = \left\| W^{-1} \left[
+        hf(t_{ml+i}, {\mskip 3mu}y_{ml+i}^\nu) - z_{ml+i}^\nu \right] \right\|_w,
+$$
+</div>
+<p>wobei $y_{ml+i}^\nu$ und $z_{ml+i}^\nu$ entsprechend die $\nu$-ten
+Iterierten von $y_{ml+i}$ bzw. $h\dot y_{ml+i}$ sind
+und $|\cdot |_w$ die gewichtete RMS-Norm bezeichnet.
+In dem Programm STINT wird die gewichtete RMS-Norm benutzt zu</p>
+<div class=math>
+$$
+    \mathopen\|y\mathclose\|_w
+    = \sqrt{{1\over n}\sum_{i=1}^n \left({y_i\over w_i}\right)^2}.
+$$
+</div>
+<p>$z^\nu$ wird hierbei durch Erfülltsein der Formel $y=\gamma z+\psi$
+berechnet, also $z=(y-\psi)/\gamma$.
+Polynomiale Extrapolation wird für die Bestimmung der nullten Iterierten
+verwendet.
+Diese Aufgabe wurde schon vom Prädiktor übernommen.
+Sei nun weiter</p>
+<div class=math>
+$$
+    c_\nu = \max\left\{  {9 \over 10}c_{\nu-1},{\mskip 3mu}
+             \left(\delta_{ml+i}^\nu\over\delta_{ml+i}^{\nu-1}\right)^2
+             \right\}, \qquad\hbox{mit}\quad\nu \gt  1
+$$
+</div>
+<p>die modifizierte Konvergenzrate zwischen der $(\nu-1)$-ten
+und $\nu$-ten Iterierten.
+Es wird der folgende empirisch bestimmte Faktor</p>
+<div class=math>
+$$
+  \tau = {1 \over 2} \cdot {1 \over c_{1,p+1}/\alpha_{11}}
+          \cdot {\varepsilon \over p+2},
+$$
+</div>
+<p>im Konvergenztest verwendet, wobei $\varepsilon$ die vom Anwender
+vorgegebene Fehlertoleranz pro Schritt ist und $p$ die Ordnung des benutzten
+Verfahrens ist.
+Es ist</p>
+<div class=math>
+$$
+    c_{i,p+1} = {1\over (p+1)!} C_{p+1,k}\pmatrix{\alpha\cr \beta\cr},
+$$
+</div>
+<p>der Fehlerfaktor der ersten Stufe.
+Die Vektoren $\alpha$ und $\beta$ kennzeichnen wieder die Koeffizienten
+des linearen Mehrschrittverfahrens (pro Stufe), und
+$C_{p+1,k}\in\mathbb{Z}^{(p+2)\times(2k+2)}$ ist die Konsistenzmatrix.</p>
+<p>Es wird nun angenommen, daß der Korrektor konvergierte, falls</p>
+<div class=math>
+$$
+    \delta_{ml+i}^\nu{\mskip 5mu}\cdot{\mskip 5mu}\min\{ 1,{\mskip 5mu}\sqrt{2c_\nu} \} \le \tau.
+    \tag{Kgz}
+$$
+</div>
+<p>Man beachte, daß hierbei $c_0$ die Konvergenzrate der
+vorherigen Stufe des Zykluses ist.
+Wenn jetzt die obige Bedingung (Kgz) erfüllt ist, so geht man davon aus,
+daß Korrektorkonvergenz erreicht wurde oder doch zumindestens im nächsten
+Schritt erreicht wird.
+Auf jeden Fall wird dann das modifizierte
+Newton-Kantorovich Verfahren abgebrochen.</p>
+<p>Bei der Überprüfung der Norm des Pseudoresiduums $\delta_{m\ell+i}^\nu$
+geht man davon aus, daß lineare Konvergenz vorliegt.</p>
+<p>Der Faktor $\sqrt2$ im Konvergenztests (Kgz) wird nur deswegen angewendet,
+um sicherzustellen, daß im nächsten Iterationsschritt die Ungleichung
+$\delta_{ml+i}^{\nu+1}\le\tau$ auf alle Fälle erfüllt ist.
+Dadurch, daß der nächste Iterationsschritt nicht mehr durchgeführt wird,
+erspart man sich weiteres Auswerten der Funktion $f$.</p>
+<p>Weiter wird in der Ungleichung $\tau$ und nicht $\varepsilon$ verwendet.
+Dies dient dazu die Gleichung etwas genauer zu lösen als gefordert.
+Die Wahl von $\tau$ geht auf <a href="https://en.wikipedia.org/wiki/C._William_Gear">C.W. Gear</a> zurück und
+wurde beibehalten, da sie zufriedenstellend arbeitet.</p>
+<p>Der Nenner des zweiten Faktors bei $\tau$ wurde deswegen eingefügt,
+weil in (Phase 2) der Fehlerkontrolle dieser Term ebenfalls durchgelassen
+wird. Daher sollte der Korrektor diese Fehler auch tolerieren.
+In der Phase 1 der Fehlerkontrolle wird jedoch nicht der Quotient
+${c_{1,p+1}/\alpha_{11}}$ verwendet, sondern $\delta_{\ell-1,p+1}$.
+Da die Kehrwerte $\alpha_{11}/c_{1,p+1}$ stets größer sind als die
+Werte $\delta_{\ell-1,p+1}$ und zwar für alle Ordnungen $p=1,\ldots,7$,
+fällt damit der Faktor $\tau$ korrekt aus.
+Ausserdem gilt</p>
+<div class=math>
+$$
+    {\alpha_{11}\over c_{1,p+1}} \gt  {\alpha_{ii}\over c_{i,p+1}},
+    \qquad i=2,3,4, \quad p=1,\ldots,7,
+$$
+</div>
+<p>außer für die Ordnung $p=6$.
+Hier gilt</p>
+<div class=math>
+$$
+    {\alpha_{11}\over c_{1,p+1}} \lt  {\alpha_{33}\over c_{1,p+1}},\qquad p=6.
+$$
+</div>
+<p>Jedoch sind in diesem Ausnahmefall die beiden Werte in den Vorkommastellen
+gleich und unterscheiden sich lediglich geringfügig in der ersten
+Nachkommastelle.</p>
+<p>Im Programm STINT kommen u.a. die folgenden Strategien zur
+Anwendung:</p>
+<ol>
+<li>Es werden grundsätzlich niemals mehr als drei Iterationen ausgeführt.
+Nach diesen drei Iterationen wird weiterverfahren, so, als ob der
+Korrektor nicht konvergierte.
+An dieser Stelle wird dann die Iterationsmatrix neuberechnet, falls sie noch
+von vorherigen Zyklen stammen sollte.
+Anschliessend wird erneut maximal 3-mal iteriert.</li>
+<li>Wurde das Newton-Kantorovich-Verfahren schon wiederholt, so wird die
+Schrittweite um den Faktor $3/10$ vermindert.
+Dies natürlich nur, falls die minimal mögliche Schrittweite dabei nicht
+unterschritten wird.
+Die Iterationsmatrix $W$ wird neu berechnet.
+Dabei braucht die Jacobimatrix $J$ nicht mehr erneut ausgewertet werden,
+da sie in der Matrix <code>rj</code> gespeichert wird.
+Dies kostet zwar nicht unerheblich Speicherplatz, beschleunigt aber die
+Integration merkbar.</li>
+<li>Sollte nun tatsächlich die Schrittweite die minimal mögliche nicht
+überschreiten, so wird die Ordnung auf 2 gesetzt, falls sie vorher größer
+als 2 war und auf 1 gesetzt, falls sie vorher 2 gewesen ist.</li>
+</ol>
+<p>In den Fällen (2) und (3) wird der gesamte Zyklus wiederholt.
+Im Gegensatz zu einstufigen Verfahren, wo lediglich die nicht akzeptierte
+Stufe erneut durchlaufen wird, wird hier der komplette Zyklus neu
+berechnet.
+Schrittzurückweisungen sind jedoch die Ausnahme, sodaß dieser Punkt nicht
+in dem starken Maße Bedeutung hat, wie man möglicherweise befürchten
+könnte.
+Programmiermässig wäre es möglich nur die nicht akzeptierte Stufe zu
+wiederholen, jedoch wird dies aus theoretischen Überlegungen heraus nicht
+genutzt.
+Jedoch sprechen auch Gründe wie Effizienz und Speicherplatzbedarf gegen eine
+stufenweise Wiederholung.
+Dies gilt auch für das Programm TENDLER, nicht jedoch für das Programm
+ODIOUS.
+Sollte sich der Zyklus nicht wiederholen lassen, d.h. die Ordnung
+<em>und</em> die Schrittweite sind so klein als möglich, so wird das
+Unterprogramm verlassen und eine entsprechende Markierung in den
+Rückgabeparametern gesetzt.
+Die obigen Überprüfungen werden bei den Marken 780 und 800 durchgeführt.</p>
+<p>Die Jacobimatrix $J=f_y$ der Differentialgleichung wird nur an drei Stellen
+ausgewertet und zwar einmal natürlich ganz zu Anfang, also beim
+allerersten Aufruf des Unterprogrammes STINT.
+Dann jedoch nur, falls $h{\beta_{ii}/\alpha_{ii}}$ sich um mehr als 80%
+geändert hat, oder aber falls wie in (1), nach drei Iterationen der
+Konvergenztest nicht zufriedenstellend verlaufen war und gleichzeitig dabei
+die Iterationsmatrix noch aus vergangenen Zyklen stammte.</p>
+<h2>8. Der Konvergenztest im Programm DIFSUB<a id=Konvergenztest_in_DIFSUB></a></h2>
+<p>Voreingestellt ist die Rechnung in doppelter Genauigkeit, jedoch wird
+die Invertierung der Iterationsmatrix $W=I-h\gamma J$ in einfacher
+Genauigkeit vorgenommen.
+Dies hat den Vorteil, daß weniger Speicherplatz in Anspruch genommen
+werden muß.
+Die Multiplikation mit der Inversen erfordert jedoch stets die Umwandlung
+von einfacher Genauigkeit in doppelte Genauigkeit.
+Das ist nicht unaufwendig, wenn es wiederholt durchgeführt werden muß.
+Diese Rückmultiplikation wird natürlich wesentlich häufiger
+durchgeführt, als die Invertierung.
+<a href="https://dl.acm.org/doi/pdf/10.1145/362566.362571">C.W. Gear</a> wählt absichtlich den Weg der
+Invertierung der Matrix anstatt einer $LU$-Zerlegung, zur Vermeidung des
+Aufrufes eines Unterprogrammes, hier der Faktorisierung der Matrix $W$.
+Die Berechnung des Matrix-Vektor Produktes erfolgt inline.</p>
+<p>Diese Programmiertaktik ist nicht nachahmenswert.
+Die Rechenarbeit steckt in Gleitkommaoperationen und nicht in der
+Verwaltung des Kellerspeichers und der Übergabe von Parametern.</p>
+<p>Die Anzahl der Gleitkommaoperationen ist bei einer Invertierung für jede
+Dimension $n\ge2$ größer als bei einer $LU$-Zerlegung.
+Jedoch verfolgt <a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">Tendler (1973)</a> in seinem Programm DIFJMT den gleichen
+eingeschlagenen Weg, wie in dem Programm <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362571">DIFSUB</a>.
+In dem Programm STINT wird dann allerdings, wie in dem Programm GEAR, die
+Invertierung ersetzt durch eine $LU$-Zerlegung nach dem Programm von
+<a href="https://dl.acm.org/doi/pdf/10.1145/361284.361297">Moler (1972)</a>.
+Die Programme EPISODE, GEAR, LSODE, $\ldots$ wählen alle den Weg der
+$LU$-Zerlegung.</p>
+<p>In dem Programm <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362571">DIFSUB</a> wird die Iteration abgebrochen, falls jede
+Komponente des Pseudoresiduums kleiner ausfällt als</p>
+<div class=math>
+$$
+    \tau = {\varepsilon\over(2p+4)n} \mathtt{YMAX(I)}.
+$$
+</div>
+<p>In <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362571">DIFSUB</a> wird also die Iteration abgebrochen, falls gilt</p>
+<div class=math>
+$$
+    \left\| y_{n+1}^{\nu+1} - y_{n+1}^\nu \right\|_w {\mskip 5mu}\le{\mskip 5mu}
+    {\varepsilon\over 2n(p+2)}.
+$$
+</div>
+<p>Dabei ist $w$ ein Gewicht und es wird die gewichtete Maximumnorm benutzt,
+also</p>
+<div class=math>
+$$
+    \mathopen\|y\mathclose\|_w = \max_{i=1}^n \left|y_i\over w_i\right|.
+$$
+</div>
+<p>Diese gewichtete Maximumnorm ist insoweit erstaunlich, als für die
+Fehlerkontrolle und die Schrittweiten- und Ordnungssteuerung eine
+andere Norm benutzt wird, nämlich</p>
+<div class=math>
+$$
+    \mathopen\|y\mathclose\|_w = \sqrt{\sum_{i=0}^n\left(y_i\over w_i\right)^2}
+$$
+</div>
+<p>Der programmiermässige Vorteil liegt nun darin, daß wenn auch nur
+einmal festgestellt wird, daß keine Konvergenz in allen Komponenten
+vorliegen kann, der Konvergenztest sofort abgebrochen werden kann.
+Da der Test natürlich komponentenweise von unteren Indices zu größeren
+Indices vollzogen wird, genügt schon das Nichterfülltsein des obigen
+Konvergenzkriteriums für eine einzige Komponente.
+Diese Möglichkeit der geringen Effizienzsteigerung wird im Programm
+DIFSUB nicht genutzt.
+Jedoch ist der Fall der nicht-akzeptierten Korrektoriteration so selten,
+was natürlich auch sehr erwünscht ist, daß dieser geringe Rechenvorteil
+selbstverständlich nicht ins Gewicht fällt und daher von neueren
+Programmen auch nicht mehr so durchgeführt wird.
+Dies erleichtert auch sehr den Austausch von Normen.
+Auch auf Vektorrechnern hätte dieses Vorgehen u.U. Nachteile.</p>
+<p>Konvergenzraten werden in dem Programm DIFSUB nicht gebildet und daher
+auch nicht benutzt.
+Sehr wohl werden Konvergenzraten in den Programmen EPISODE, GEAR, LSODE,
+$\ldots$ benutzt.
+Man vgl. hier auch <a href="https://dl.acm.org/doi/pdf/10.1145/356502.356478">Shampine (1978)</a>
+für weitere Bemerkungen bzgl. der Evolution von Programmen, maßgeblich an
+der dortigen Stelle Adams-Verfahren.</p>
+<p>Es kommen nun folgende Heuristiken zur Anwendung:</p>
+<ol>
+<li>Wird selbst nach drei Iterationen mit Hilfe des modifizierten
+Newton-Kantorovich-Verfahrens die oben angegebene Bedingung nicht erfüllt,
+so wird beim ersten Konvergenzversagen die Jacobimatrix $J$ der
+Differentialgleichung und insbesondere die Iterationsmatrix
+$W=I-h\gamma J$ neu berechnet.</li>
+<li>Bei zwei Konvergenzversagen hintereinander wird die
+Schrittweite $h$ geviertelt.</li>
+<li>Ist die Schrittweite minimal und wurde beim modifizierten
+Newton-Kantorovich-Verfahren schon die Iterationsmatrix $W$ neu berechnet,
+so wird das Unterprogramm DIFSUB mit einer entsprechenden
+Fehlermarkierung in einer Statusvariablen verlassen.</li>
+</ol>
+<p>Beim Picardschen Iterationsverfahren, bei der die Jacobimatrix $J$ nicht
+benutzt wird, entfällt die Möglichkeit der Auffrischung der
+Iterationsmatrix und es wird daher sofort die Schrittweite $h$ um den
+Faktor vier vermindert.
+Da in dem Programm DIFSUB lediglich Speicherplatz für eine einzige
+Matrix bereitsteht, können auch die beiden Matrizen $W$ und $J$ nicht
+getrennt behandelt werden, wie dies in dem Programm TENDLER geschieht.</p>
+<p>Wird also in den Programmen DIFSUB, EPISODE, GEAR, LSODE, $\ldots$ eine
+Auffrischung auch nur einer der Matrizen $J$ oder $W$ nötig, so müssen
+beide Matrizen neu berechnet werden.
+In diesem Zusammenhang sind die Bemerkungen von
+<a href="https://dl.acm.org/doi/pdf/10.1145/355780.355784">Enright (1978)</a> von Interesse, aber auch Shampine äußert
+sich zu der getrennten oder gemeinsamen Speicherung der Matrizen in
+<a href="https://doi.org/10.1137/0901005">Shampine (1980)</a>,
+<a href="https://www.ams.org/journals/mcom/1981-36-154/S0025-5718-81-99841-0/S0025-5718-81-99841-0.pdf">Shampine (1981a)</a> und
+<a href="https://www.researchgate.net/publication/303335517_Type-insensitive_ode_codes_based_on_implicit_aa-stable_formulas">Shampine (1982b)</a>.</p>
+<h2>9. Der Konvergenztest in DSTIFF, GEAR und EPISODE<a id=Konvergenztest_in_GEAR></a></h2>
+<p>Es sei nocheinmal darauf hingewiesen, daß der Faktor $\tau$ sehr stark
+direkt auf die Effizienz des gesamten Programmes einwirkt.
+Zum einen bestimmt ja der Korrektor ausschließlich die Anzahl der
+Funktionsauswertungen.
+Muß nun aufgrund eines sehr strengen Konvergenztests mehr als nur
+einmal iteriert werden, so muß auch entsprechend häufig die
+Differentialgleichung, also die Funktion ausgewertet werden.
+Zum anderen müssen für den Konvergenztest selber mindestens eine Norm
+ausgerechnet werden.
+Dies ist nicht selten aufwendiger, als die Auswertung der Funktion selber.
+Für das Schalten sogar müssen insgesamt zwei Normen berechnet werden,
+wenn der Benutzer den Schaltmodus angewählt hat.
+Der aufwendigste Teil jedoch ist die Rücksubstitution.
+Hier müssen quadratisch in der Dimension, also $n^2$ viele arithmetische
+Operationen durchgeführt werden.
+Die Aufmerksamkeit dem man deswegen diesem kritischen Parameter schenkt,
+ist aus diesen Gründen daher sehr verständlich.</p>
+<p><strong>1.</strong> Der eigentliche, zentrale Test lautet in dem Programm GEAR:</p>
+<div class=math>
+$$
+    \delta^\nu\cdot\min\left(1,\sqrt2{\mskip 3mu}c_\nu\right)
+        \le{\varepsilon\over2(p+2)}\xi,
+$$
+</div>
+<p>wobei $\xi$ eine verfahrensabhängige Konstante ist, die also abhängt von
+der Ordnung $p$ und den Koeffizienten der Formeln, hier also entweder
+Adams-Formeln oder BDF.
+$c_\nu$ ist hierbei eine modifizierte Konvergenzrate, welche ganz zu Anfang
+der Integration auf 1 gesetzt wird.</p>
+<p>Programmiert wird dieser Test in der Form</p>
+<div class=math>
+$$
+    \hat c_\nu \gets \max\left[{9\over10}c_{\nu-1},
+        \left(\hat\delta^\nu\over\hat\delta^{\nu-1}\right)^2\right],\qquad
+        \hbox{falls}\quad\nu\gt 1,
+$$
+</div>
+<p>mit</p>
+<div class=math>
+$$
+    \hat\delta^\nu \gets \mathopen\|y^\nu-y^{\nu-1}\mathclose\|_w^2, \qquad
+    \mathopen\|y\mathclose\|_w = \sqrt{\sum_{i=1}^n\left(y_i\over w_i\right)^2}.
+$$
+</div>
+<p>Der Konvergenztest gilt als bestanden, wenn</p>
+<div class=math>
+$$
+    \hat\delta^\nu\cdot\min\left(1,2\hat c_\nu\right)
+        \le n\left(\mathtt{tq[4]}{\mskip 3mu}\varepsilon\right)^2,
+$$
+</div>
+<p>mit</p>
+<div class=math>
+$$
+    \mathtt{tq[4]} \gets {\mathtt{tq[2]}\over2(p+2)},\qquad\mathtt{tq[2]}\gets\mathtt{pertst[}p,\mathtt{meth},2\mathtt{]}
+$$
+</div>
+<p>und der Konstantentryade $\mathtt{pertst[][][]}\in\mathbb{C}^{12\times2\times3}$.
+Dabei wird $2c^\nu\delta^\nu$ als eine Schätzung der Korrektur für
+die nächste Iteration angesehen. Auch hier ist natürlich
+$c^\nu$ am Anfang der Iteration nicht bekannt.
+Deswegen wird der letzte Wert $c^\nu$ vom vorherigen Schritt genommen.</p>
+<p><strong>2. Konvergenztest.</strong>
+Der Konvergenztest im Programm EPISODE ist gegenüber dem Test im Programm GEAR
+leicht verändert.
+Dies liegt zum einen daran, daß das Programm EPISODE Formeln verwendet, bei
+denen die Koeffizienten von den Schrittweitenverhältnissen abhängig sind
+und desweiteren, weil es Intention bei der Entwicklung des Programmes
+EPISODE war, möglichst große Schrittweitenänderungen zuzulassen.</p>
+<p>Sei $c_\nu$ die modifizierte Konvergenzrate (und nicht das Quadrat
+der modifizierten Konvergenzrate).
+Aktualisiert wird diese Größe durch die Rechenvorschrift</p>
+<div class=math>
+$$
+    c_\nu\gets\max\left({1\over\sqrt{10}},
+        {\mskip 3mu}{\delta^\nu\over\delta^{\nu-1}}\right),\qquad\nu\ne0
+$$
+</div>
+<p>und die gewichtete Norm des Pseudoresiduums $\delta^\nu$ im $\nu$-ten
+Iterationsschritt werde berechnet durch</p>
+<div class=math>
+$$
+    \delta^\nu \gets \mathopen\|y^\nu-y^{\nu-1}\mathclose\|_w, \qquad
+    \mathopen\|y\mathclose\|_w = \sqrt{{1\over n}\sum_{i=1}^n\left(y_i\over w_i\right)^2}.
+$$
+</div>
+<p>Der eigentliche Konvergenztest gilt als erfolgreich bestanden, wenn</p>
+<div class=math>
+$$
+    \delta^\nu\cdot\min\left(1,c_\nu\right)\le{\varepsilon\over10}\xi.
+$$
+</div>
+<p>Der Wert $\xi$ ist wiederum eine vom Verfahren und von den
+Schrittweitenverhältnissen abhängige Größe.
+Erneut wird $c_\nu$ ganz zu Anfang der Integration auf 1 gesetzt.
+Auffälligste Veränderung ist hierbei der Faktor $1/\sqrt{10}$, welcher in
+der Tat dafür sorgt, daß sich die modifizierte Konvergenzrate wesentlich
+schneller an die wahren Konvergenzverhältnisse anpassen kann.
+Bei Probeläufen mit dem Programm TENDLER wurde gefunden, daß dies von
+großem Vorteil ist.
+Das Programm LSODAR verwendet hier entsprechend den Faktor $1/5=0.2$ und
+nicht mehr $3/\sqrt{10}\approx0.95$.
+Diese Beobachtung scheint daher universellere Gültigkeit zu haben.</p>
+<p>Das Programm DSTIFF verwendet genau wie das Programm GEAR diesen Test.
+Das Programm DSTIFF ist dem Programm GEAR überhaupt sehr ähnlich.
+Vereinfacht ausgedrückt ist das Programm DSTIFF gleich dem Programm GEAR
+mit veränderten Formeln und gewissen veränderten Abstimmungsparametern.</p>
+<h2>10. Der Konvergenztest im Programm LSODE<a id=Konvergenztest_in_LSODE></a></h2>
+<p>In dem Programm LSODE nun wurde dieser Test noch weiter abgeändert.
+Der Wert $\delta^\nu$ wird wie oben berechnet, aber es wird jetzt
+die gewichtete RMS-Norm statt der diskreten ${\cal L}_2$-Norm verwendet.
+Auf Konvergenz wird jetzt wie folgt getestet:</p>
+<div class=math>
+$$
+    {3\over 2} c^\nu\delta^\nu p! {\mskip 3mu} k_{m+1} \ell_m
+    {\mskip 5mu} \le {\mskip 5mu} {\varepsilon \over 2(p+2)} {\mskip 5mu}\: .
+$$
+</div>
+<p>Hierbei ist $k_{m+1}$ der lokale Diskretisierungsfehler
+des benutzten Verfahrens und $\ell_m$ ist die letzte
+Komponente des Korrektor-Vektors $\ell$ (Nordsieck-Darstellung).
+Sollte nun die Konvergenzrate $c^\nu$ in der zweiten oder
+dritten Iteration größer als 2 sein, so geht das Programm LSODE
+davon aus, daß die Iteration divergiert.</p>
+<p>Die Beschreibung der Konvergenztests in den Programmen LSODA und LSODAR
+wird später, bei der Beschreibung dieser beiden Programme, gegeben.
+Sie sind jedoch dem obigen Test sehr ähnlich.
+Dennoch wurden geringfügige Modifikationen durchgeführt.
+Insbesondere betrifft dies den Aspekt der Rechnung nahe der
+Maschinengenauigkeit und natürlich bzgl. des Schaltens.
+Bei beiden Programmen ist es möglich, daß der Konvergenztest eine
+Entscheidung trifft, ob und wie geschaltet wird.</p>
+<p>Es gibt gute Gründe, warum gerade nur maximal dreimal iteriert wird.
+Umfangreiche Testläufe, u.a. auch von verschiedensten Autoren,
+ergaben das folgende Bild:</p>
+<ol>
+<li>Falls vier oder mehr Iterationen erlaubt sind, ist die Anzahl der
+Fälle, in denen keine Konvergenz erzielt wurde nicht wesentlich geringer und</li>
+<li>falls nur zwei Iterationen erlaubt sind, ist die Anzahl der Fälle,
+wo keine Konvergenz erreicht wurde jedoch bedeutend größer.</li>
+</ol>
+<p>Zu diesen Ergebnissen beachte man auch den <a href="/blog/2025/10-28-praediktor-korrektor-verfahren-und-verallgemeinerungen#AnzahlNewtonIterationen">Startfehler-Satz von Liniger</a>.
+Dies deckt sich mit Erfahrungen wie sie auch C.W. Gear gemacht hat,
+siehe Gear (1971a), <a href="https://dl.acm.org/doi/pdf/10.1145/362566.362573">Gear (1971b)</a>,
+<a href="https://www.amazon.com/Numerical-Differential-Equations-Automatic-Computation/dp/0136266061">Gear (1971c)</a>.</p>
+<p>Bibliographisch:</p>
+<ol>
+<li>Gear, Charles William: “Experience and Problems with the
+Software for the Automatic Solution of Ordinary Differential Equations”,
+in “Mathematical Software”, ACM Monograph Series, Editor John Rice,
+Academic Press, New York London, 1971, pp.211–227</li>
+<li>Gear, Charles William: “<a href="https://dl.acm.org/doi/pdf/10.1145/362566.362571">The Automatic Integration of
+Ordinary Differential Equations</a>”,
+CACM, Vol 14, No 3, March 1971, pp.176–179</li>
+<li>Gear, Charles William: “<a href="https://dl.acm.org/doi/pdf/10.1145/362566.362573">Algorithm 407.
+DIFSUB for Solution of Ordinary Differential Equations [D2]</a>”,
+CACM, Vol 14, No 3, March 1971, pp.185–190</li>
+<li>Gear, Charles William: “<a href="https://www.amazon.com/Numerical-Differential-Equations-Automatic-Computation/dp/0136266061">Numerical Initial Value
+Problems in Ordinary Differential Equations</a>”, Prentice-Hall,
+Englewood Cliffs (New Jersey), 1971, <em>xvii</em>+253 S., <a href="https://www.scribd.com/doc/28941688/Numerical-Initial-Value-Problems-in-Ordinary-Differential-Equations">Kopie</a></li>
+</ol>
+<h2>11. Die Korrektoriteration im Programm DDASSL<a id=Konvergenztest_in_DDASSL></a></h2>
+<p><strong>1.</strong> Die grundlegende Idee beim Programm <a href="https://www.netlib.org/ode/ddassl.f">DDASSL</a> zur Lösung von
+differential-algebraischen Gleichungen der Form</p>
+<div class=math>
+$$
+    F(t,y,\dot y)=0,\qquad y(t_0)=y_0,\qquad \dot y(t_0)=\dot y_0,
+$$
+</div>
+<p>besteht darin, $\dot y$ zu ersetzen durch eine Näherung für die
+Ableitung unter Zuhilfenahme zurückliegender Werte, also Werten,
+welche schon berechnet wurden.
+Für Diskretisierungen solcher Gleichungen vgl. man auch
+<a href="https://doi.org/10.1109/TCS.1979.1084697">Liniger (1979)</a>.
+Beispielsweise löst man bei der Ordnung 1, in jedem Zeitschritt das
+nicht-lineare Gleichungssystem</p>
+<div class=math>
+$$
+    F\left(t_n,y_n,{y_n-y_{n-1}\over h_n}\right) = 0,
+$$
+</div>
+<p>nach $y_n$ auf.
+Für die Approximationen der Ableitung $\dot y$ werden in dem Programm
+<a href="https://www.netlib.org/ode/ddassl.f">DDASSL</a> die BDF$i$, mit $i=1,\ldots,5$, verwendet.
+Nach einem gelungenen Schritt wird überprüft, ob die Ordnung oder die
+Schrittweite verändert werden soll, in Abhängigkeit der berechneten
+Näherungslösung an zurückliegenden Punkten.</p>
+<p>Die Darstellung der Lösung erfolgt in Form von modifizierten
+rückwärtsgenommenen Differenzen, wobei zusätzlich darauf geachtet wird,
+daß der führende Koeffizient bei der BDF, bei wechselnden
+Schrittweitenverhältnissen, immer gleich bleibt.</p>
+<p>Durch Diskretisierung der Ableitung $\dot y$ mittels der BDF, entsteht
+ganz allgemein das Problem, das i.d.R. nicht-lineare Gleichungssystem</p>
+<div class=math>
+$$
+    F(t,y,\hat\alpha y+\beta) = 0
+$$
+</div>
+<p>in jedem Zeitschritt zu lösen.
+$\hat\alpha$ ist eine skalare Konstante, welche sich verändert kann, falls
+sich die Ordnung oder die Schrittweite ändert.
+$\beta$ ist ein Vektor, welcher Werte an zurückliegenden Zeitpunkten
+zusammenfasst.
+Die obige nicht-lineare Gleichung wird durch ein gedämpftes,
+modifiziertes Newton-Kantorovich Iterationsverfahren, in jedem Zeitschritt
+gelöst.
+Das Iterationsverfahren hat mithin die Form</p>
+<div class=math>
+$$
+    y^{\nu+1} = y^\nu-\omega W^{-1}F(t,y^\nu,\hat\alpha y^\nu+\beta).
+$$
+</div>
+<p>Die Iterationsmatrix $W$ ist gegeben durch</p>
+<div class=math>
+$$
+    W = {\partial\over\partial y}F(t,y,\hat\alpha y+\beta)
+      = \left(F_t,{\mskip 3mu}F_y,{\mskip 3mu}F_{\dot y}\right)\pmatrix{0\cr I\cr \hat\alpha I\cr}
+      = F_y+\hat\alpha F_{\dot y}.
+$$
+</div>
+<p>$\omega$ ist ein skalarer Dämpfungsparameter und definiert durch</p>
+<div class=math>
+$$
+    \omega = \cases{
+        {2/(1+\hat\alpha/\alpha)}, & falls $\hat\alpha\ne\alpha$, \cr
+        1,                         & falls $\hat\alpha=\alpha$. \cr
+    }
+$$
+</div>
+<p><strong>2.</strong> Die Modifizierung des gedämpften Newton-Kantorovich Iterationsverfahrens
+besteht darin, daß die Iterationsmatrix $W$ auch noch in nachfolgenden,
+und häufiger auch noch in zahlreichen weiteren Zeitschritten, benutzt wird.
+Das Newton-Kantorovich Iterationsverfahren benutzt ein und dieselbe
+Iterationsmatrix $W$, über alle Iterationsinidizes $\nu$, im Gegensatz
+zum Newton-Raphson Iterationsverfahren, welches auch bei jedem neuen
+Iterationsschritt $\nu$, die Iteratiosmatrix $W=W(y^\nu)$ neu
+berechnen und faktorisieren würde.</p>
+<p>Die Iterationsmatrix $W$ wird im Programm <a href="https://www.netlib.org/ode/ddassl.f">DDASSL</a> genau dann neu berechnet
+und faktorisiert, falls</p>
+<ol>
+<li>die Iteration nicht konvergiert und dabei die Iterationsmatrix
+“alt” war,</li>
+<li>wenn sich die führenden Koeffizienten der benutzten Formeln,
+welche von der Schrittweite $h$ abhängen, “stark” geändert haben.
+Dies enstpricht dem üblichen Hindmarsh-Test.</li>
+</ol>
+<p>Die Iterationsmatrix $W$ wird dabei in der Form
+$(1/\hat\alpha)F_y+F_{\dot y}$ gespeichert.
+Zur Lösung der linearen Gleichungssysteme werden LINPACK-Routinen
+benutzt, sowohl für vollbesetzte, als auch für schwachbesetzte Systeme
+mit Bandstrukturen.</p>
+<p>Als Vektornorm benutzt das Programm <a href="https://www.netlib.org/ode/ddassl.f">DDASSL</a> die RMS-Norm, welche berechnet
+wird in der Form</p>
+<div class=math>
+$$
+    \mathopen\|x\mathclose\| = M\sqrt{{1\over n}\sum_{i=1}^n\left(x_i\over Mw_i\right)^2}
+        = \sqrt{{1\over n}\sum_{i=0}^n\left(x_i\over w_i\right)^2}
+$$
+</div>
+<p>und $\mathopen|x\mathclose|=0$, falls $M=0$.
+Das letzte ist natürlich äquivalent mit $x_1=x_2=\ldots=x_n=0$.
+Der Gewichstvektor $w$ bestimmt sich zu</p>
+<div class=math>
+$$
+    w_i = \varepsilon_r\mathopen|y_i\mathclose|+\varepsilon_a,
+$$
+</div>
+<p>wobei $\varepsilon_a$ die geforderte absolute Genauigkeit ist und
+$\varepsilon_r$ die vom Benutzer angeforderte relative Genauigkeit
+bezeichnet.
+Der Gewichstvektor hängt also von der Genauigkeitsforderung des Benutzers
+ab.
+Das Programm LSODE benutzt die gleiche Norm wie das Programm DDASSL,
+während hingegen die beiden Programme LSODA und LSODAR eine gewichtete
+Maximumnorm verwenden und dies um eine damit passende Vektornorm zu einer
+entsprechend gewählten Matrixnorm zu erhalten.</p>
+<p>Wird mehr als einmal iteriert, so wird eine Konvergenzrate $\rho$ berechnet,
+mit</p>
+<div class=math>
+$$
+    \rho = \left(\|y^{\nu+1}-y^\nu\|\over\|y^1-y^0\|\right)^{1/\nu}
+$$
+</div>
+<p>Es sei ferner</p>
+<div class=math>
+$$
+    s = \cases{
+        {\rho/(1-\rho)}, &falls $\rho\le9/10$ , \cr
+        100,             &sonst . \cr
+    }
+$$
+</div>
+<p>Auf Konvergenz, oder genauer auf Abbruch der Iteration, wird wie folgt
+getestet.
+Zuerst wird überprüft, ob</p>
+<div class=math>
+$$
+    \mathopen\|y^{\nu+1}-y^\nu\mathclose\| \le 100 u \mathopen\|y^0\mathclose\|.
+$$
+</div>
+<p>Hierbei ist $u$, wie üblich, die kleinste positive Zahl, die auf der
+Rechenanlage darstellbar ist, sodaß $1+u&gt;1$ gilt.
+Anschliessend wird getestet, ob $\rho&gt;9/10$ ausfällt.
+Ist dies der Fall, so wird die Iteration abgebrochen, und es wird also
+dann angenommen, daß keine Konvergenz statt gefunden hat.
+Zum Schluß des eigentlichen Tests
+Schließlich folgt ggf. der zentrale Test, ob</p>
+<div class=math>
+$$
+    s \mathopen\|y^{\nu+1}-y^\nu\mathclose\| \le {33\over100}.
+$$
+</div>
+<p>Iteriert wird maximal 4 Male.
+Nach der vierten Iteration wird ebenfalls Divergenz angenommen.</p>
+<p>Bibliographisch:</p>
+<ol>
+<li>Liniger, Werner: “<a href="https://doi.org/10.1109/TCS.1979.1084697">Multistep and One-Leg Methods for
+Implicit Mixed Differential Algebraic Systems</a>”,
+IEEE Transactions on Circuits and Systems, Vol CAS-26, No 9,
+September 1979, pp.755–762</li>
+</ol>
+	</article>
+	</main>
+
+	<br><br>
+	<aside>
+	<p>Share via
+	<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration" title="Post on Facebook" target=_blank>Facebook</a>,
+	<a href="https://twitter.com/intent/tweet?text=TENDLER%3A+4.+Die+Korrektoriteration%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration" title="Post on Twitter" target=_blank>Twitter/&Xopf;</a>,
+	<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration" title="Post on LinkedIn" target=_blank>LinkedIn</a>,
+	<a href="https://www.xing.com/spi/shares/new?url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration" title="Post on Xing" target=_blank>Xing</a>,
+	<a href="https://share.flipboard.com/bookmarklet/popout?v=2&amp;title=TENDLER%3A+4.+Die+Korrektoriteration&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration" title="Post on Flipboard" target=_blank>Flipboard</a>,
+	<a href="https://reddit.com/submit?&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration&amp;title=TENDLER%3A+4.+Die+Korrektoriteration" title="Post on Reddit" target=_blank>Reddit</a>,
+	<a href="mailto:?subject=TENDLER%3A+4.+Die+Korrektoriteration&amp;body=https%3A%2F%2Feklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration" title="Send via e-mail">e-mail</a>,
+	<a href="whatsapp://send?text=TENDLER%3A+4.+Die+Korrektoriteration%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2025/11-30-tendler-4-die-korrektoriteration" title="Post on WhatsApp">WhatsApp</a>
+	</p>
+
+	<p>
+	<br><strong><a href=/aux/categories>Categories</a>: </strong><a href=/aux/categories/#mathematics>mathematics</a>, <a href=/aux/categories/#C+%2F+C%2B%2B>C / C++</a>
+	<br><strong><a href=/aux/tags>Tags</a>: </strong><a href=/aux/tags/#TENDLER>TENDLER</a>, <a href=/aux/tags/#gew%C3%B6hnliche+Differentialgleichungen>gewöhnliche Differentialgleichungen</a>, <a href=/aux/tags/#Korrektor>Korrektor</a>
+	<br><strong>Author: </strong>Elmar Klausmeier
+	</p>
+	<p><a href="/blog/2025">Index for the year 2025.</a></p>
+	<p>Blog posts with the same categories.</p>
+	<p><i>mathematics:</i></p>
+	<ol>
+		<li><a href="/blog/2011/08-14-mainframe-rehosting">2011-08-14: Mainframe Rehosting</a></li>
+		<li><a href="/blog/2013/01-07-number-of-combinations-for-german-tax-id">2013-01-07: Number of Combinations for German Tax Id</a></li>
+		<li><a href="/blog/2013/04-30-0x5f3759df-calculating-inverse-square-root">2013-04-30: 0x5f3759df - calculating inverse square root</a></li>
+		<li><a href="/blog/2013/06-01-vasily-volkov-uc-berkeley-unrolling-parallel-loops">2013-06-01: Vasily Volkov (UC Berkeley): Unrolling parallel loops</a></li>
+		<li><a href="/blog/2013/07-27-sundials-suite-of-nonlinear-and-differentialalgebraic-equation-solvers">2013-07-27: SUNDIALS (SUite of Nonlinear and DIfferential/ALgebraic equation Solvers)</a></li>
+		<li><a href="/blog/2013/08-11-design-notes-on-system-for-the-analysis-of-order-and-stepsize-changes-for-cyclic-composite-multistep-methods">2013-08-11: Design Notes on System for the Analysis of Order- and Stepsize Changes for Cyclic Composite Multistep Methods</a></li>
+		<li><a href="/blog/2013/08-21-average-size-of-web-pages-plus-prediction">2013-08-21: Average Size of Web Pages plus Prediction</a></li>
+		<li><a href="/blog/2013/09-13-torricellis-trumpet-infinite-surface-area-but-finite-volume">2013-09-13: Torricelli's Trumpet: Infinite Surface Area but Finite Volume</a></li>
+		<li><a href="/blog/2013/09-16-line-integral-of-a-vector-field">2013-09-16: Line Integral of a Vector Field</a></li>
+		<li><a href="/blog/2013/09-27-gil-kalai-on-zhangs-breakthrough-in-number-theory">2013-09-27: Gil Kalai on Zhang's Breakthrough in Number Theory</a></li>
+		<li><a href="/blog/2013/09-30-electronic-mathematical-journals">2013-09-30: Electronic Mathematical Journals</a></li>
+		<li><a href="/blog/2014/01-02-effort-estimation-using-learning-curves">2014-01-02: Effort Estimation Using Learning Curves</a></li>
+		<li><a href="/blog/2014/05-10-simple-exercises-for-a-c-programming-language-course">2014-05-10: Simple Exercises for a C Programming Language Course</a></li>
+		<li><a href="/blog/2014/07-16-day-1-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-16: Day 1, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/07-17-day-2-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-17: Day 2, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2015/02-07-announcement-11th-international-conference-on-parallel-programming-and-applied-mathematics">2015-02-07: Announcement: 11th International Conference on Parallel Programming and Applied Mathematics</a></li>
+		<li><a href="/blog/2015/03-15-on-differential-forms-2">2015-03-15: On Differential Forms</a></li>
+		<li><a href="/blog/2015/06-13-methods-of-proof-diagonalization">2015-06-13: Methods of Proof — Diagonalization</a></li>
+		<li><a href="/blog/2016/10-08-why-does-deep-and-cheap-learning-work-so-well">2016-10-08: Why does deep and cheap learning work so well?</a></li>
+		<li><a href="/blog/2017/06-05-five-value-theorem-of-nevanlinna">2017-06-05: Five-Value Theorem of Nevanlinna</a></li>
+		<li><a href="/blog/2017/11-30-optimal-product-portfolio">2017-11-30: Optimal Product Portfolio</a></li>
+		<li><a href="/blog/2020/06-30-reply-to-neural-network-back-propagation-revisited-with-ordinary-differential-equations">2020-06-30: Reply to: Neural Network Back-Propagation Revisited with Ordinary Differential Equations</a></li>
+		<li><a href="/blog/2020/10-15-online-dial-a-ride">2020-10-15: Online Dial-A-Ride</a></li>
+		<li><a href="/blog/2021/02-09-poisson-log-normal-distributed-random-numbers">2021-02-09: Poisson Log-Normal Distributed Random Numbers</a></li>
+		<li><a href="/blog/2021/07-25-diagonal-of-squared-jacobian">2021-07-25: Diagonal of Squared Jacobian</a></li>
+		<li><a href="/blog/2023/01-29-price-s-law">2023-01-29: Price's Law</a></li>
+		<li><a href="/blog/2023/06-06-theorem-of-stein-rosenberg">2023-06-06: Theorem of Stein and Rosenberg</a></li>
+		<li><a href="/blog/2023/06-07-neural-networking-training-using-stiff-ode-solvers">2023-06-07: Neural Network Training using Stiff ODE Solvers</a></li>
+		<li><a href="/blog/2023/07-01-steve-jobs-on-bicycles">2023-07-01: Steve Jobs on Bicycles</a></li>
+		<li><a href="/blog/2023/08-03-a-parsec-scale-galactic-3d-dust-map-out-to-1-25-kpc-from-the-sun">2023-08-03: A Parsec-Scale Galactic 3D Dust Map out to 1.25 kpc from the Sun</a></li>
+		<li><a href="/blog/2024/01-23-matrixpolynome">2024-01-23: Matrixpolynome</a></li>
+		<li><a href="/blog/2024/01-29-aeusseres-produkt-und-determinanten">2024-01-30: Das äußere Produkt und Determinanten</a></li>
+		<li><a href="/blog/2024/01-31-elementarsymmetrische-polynome">2024-01-31: Elementarsymmetrische Polynome</a></li>
+		<li><a href="/blog/2024/02-03-hermitesche-unitaere-und-normale-matrizen">2024-02-03: Hermitesche, unitäre und normale Matrizen</a></li>
+		<li><a href="/blog/2024/02-04-die-spur-einer-matrix">2024-02-04: Die Spur einer Matrix</a></li>
+		<li><a href="/blog/2024/02-05-stetigkeit-der-eigenwerte-in-abhaengigkeit-der-matrixkomponenten">2024-02-05: Stetigkeit der Eigenwerte in Abhängigkeit der Matrixkomponenten</a></li>
+		<li><a href="/blog/2024/02-06-holomorphe-matrixfunktionen">2024-02-06: Holomorphe Matrixfunktionen</a></li>
+		<li><a href="/blog/2024/02-07-differentiation-von-matrizen-und-determinanten">2024-02-07: Differentiation von Matrizen und Determinanten</a></li>
+		<li><a href="/blog/2024/02-08-taylorformel-fuer-vektorfunktionen">2024-02-08: Taylorformel für Vektorfunktionen</a></li>
+		<li><a href="/blog/2024/02-09-formel-von-faa-di-bruno">2024-02-09: Die Formel von Faà di Bruno</a></li>
+		<li><a href="/blog/2024/02-10-stabilitaet-und-polynome">2024-02-10: Stabilität und Polynome</a></li>
+		<li><a href="/blog/2024/06-09-projektionsmatrix-eines-raumes">2024-06-09: Projektionsmatrix eines Raumes</a></li>
+		<li><a href="/blog/2024/06-10-loesung-linearer-gleichungssysteme">2024-06-10: Lösung linearer Gleichungssysteme</a></li>
+		<li><a href="/blog/2024/06-11-konvergenzresultate-fuer-feste-schrittweiten">2024-06-11: Konvergenzresultate für feste Schrittweiten</a></li>
+		<li><a href="/blog/2024/06-17-divergenz-und-korrektoriteration-theorie-und-experimente">2024-06-17: Divergenz der Korrektoriteration: Theorie und Experimente</a></li>
+		<li><a href="/blog/2024/06-18-stabilitaetsfunktionale-und-semistabilitaetsfunktionale">2024-06-18: Stabilitätsfunktionale und Semistabilitätsfunktionale</a></li>
+		<li><a href="/blog/2024/07-01-das-fehlerverhalten-zusammengesetzter-linearer-mehrschrittformeln">2024-07-01: Das Fehlerverhalten zusammengesetzer linearer Mehrschrittformeln</a></li>
+		<li><a href="/blog/2024/08-13-recursive-generation-of-runge-kutta-formulas">2024-08-13: Recursive Generation of Runge-Kutta Formulas</a></li>
+		<li><a href="/blog/2024/09-03-directed-st-connectivity-with-few-paths-is-in-quantum-logspace">2024-09-03: Direct st-connectivity with few paths is in quantum logspace</a></li>
+		<li><a href="/blog/2024/10-08-on-the-stability-of-the-solar-system">2024-10-08: On The Stability Of The Solar System</a></li>
+		<li><a href="/blog/2025/01-07-praktische-gewinnung-zyklischer-steif-stabiler-verfahren">2025-01-07: Praktische Gewinnung zyklischer, steif-stabiler Verfahren</a></li>
+		<li><a href="/blog/2025/03-09-stiffness-in-neural-networks">2025-03-09: Stiffness in Neural Networks</a></li>
+		<li><a href="/blog/2025/03-17-difjmt-history">2025-03-17: DIFJTM history</a></li>
+		<li><a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">2025-03-24: Die verwendeten zyklischen Formeln im Programm TENDLER</a></li>
+		<li><a href="/blog/2025/04-03-a-stability-and-composite-multistep-methods">2025-04-03: A-Stability and Composite Multistep Methods</a></li>
+		<li><a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/04-04-text-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: Text: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/05-20-computing-generalized-eigenvalues-with-lapack">2025-05-20: Computing Generalized Eigenvalues with LAPACK</a></li>
+		<li><a href="/blog/2025/06-01-stability-regions-for-bdf-and-tendlers-formulas">2025-06-01: Stability Regions for BDF and Tendler's Formulas</a></li>
+		<li><a href="/blog/2025/06-19-stability-regions-for-tischers-formulas">2025-06-19: Stability Regions for Tischer's Formulas</a></li>
+		<li><a href="/blog/2025/07-06-stability-regions-for-mihelcics-formulas">2025-07-06: Stability Regions for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-09-stability-regions-for-donelson-hansen-formulas">2025-07-09: Stability Regions for Donelson and Hansen Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf1">2025-07-14: Stability Mountains for BDF1</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf2">2025-07-14: Stability Mountains for BDF2</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf3">2025-07-14: Stability Mountains for BDF3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf4">2025-07-14: Stability Mountains for BDF4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf5">2025-07-14: Stability Mountains for BDF5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf6">2025-07-14: Stability Mountains for BDF6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-donelson-hansen1-6">2025-07-14: Stability Mountains for Donelson &amp; Hansen 1-6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-mihelcics-formulas">2025-07-14: Stability Mountains for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler3">2025-07-14: Stability Mountains for Tendler3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler4">2025-07-14: Stability Mountains for Tendler4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler5">2025-07-14: Stability Mountains for Tendler5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler6">2025-07-14: Stability Mountains for Tendler6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler7">2025-07-14: Stability Mountains for Tendler7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer3">2025-07-14: Stability Mountains for Tischer3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer4">2025-07-14: Stability Mountains for Tischer4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer5">2025-07-14: Stability Mountains for Tischer5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer6">2025-07-14: Stability Mountains for Tischer6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer7">2025-07-14: Stability Mountains for Tischer7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer8">2025-07-14: Stability Mountains for Tischer8</a></li>
+		<li><a href="/blog/2025/10-06-readings-in-quantum-computing">2025-10-06: Readings in Quantum Computing</a></li>
+		<li><a href="/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren">2025-10-26: Weitere zyklische und blockimplizite lineare Mehrschritt-Verfahren</a></li>
+		<li><a href="/blog/2025/10-28-praediktor-korrektor-verfahren-und-verallgemeinerungen">2025-10-28: Prädiktor-Korrektor-Verfahren und Verallgemeinerungen</a></li>
+		<li><a href="/blog/2025/11-03-erfahrungsmaterial-mit-bisherigen-loesern">2025-11-03: Erfahrungsmaterial mit bisherigen Lösern</a></li>
+		<li><a href="/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">2025-11-16: TENDLER: 1. Grobaufbau und prinzipielle Überlegungen</a></li>
+		<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">2025-11-17: TENDLER: 2. Benutzung des Programmes</a></li>
+		<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">2025-11-18: TENDLER: 3. Der Prädiktor</a></li>
+		<li><a href="/blog/2025/12-05-parasitic-roots-of-bdf-and-tendlers-formulas">2025-12-05: Parasitic roots of BDF and Tendler's formulas</a></li>
+		<li><a href="/blog/2025/12-06-parasitic-roots-of-various-cyclic-linear-multistep-methods">2025-12-06: Parasitic roots of various cyclic linear multistep methods</a></li>
+		<li><a href="/blog/2025/12-14-searching-for-tendler-like-formulas">2025-12-14: Searching for Tendler-like formulas</a></li>
+		<li><a href="/blog/2025/12-17-comparing-bdf-vs-tendler-vs-tischer">2025-12-17: Comparing BDF vs. Tendler vs. Tischer formulas</a></li>
+		<li><a href="/blog/2025/12-28-stability-regions-for-etendler-formulas">2025-12-28: Stability Regions for eTendler Formulas</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler3">2025-12-29: Stability Mountain for eTendler3</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler4">2025-12-29: Stability Mountain for eTendler4</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler5">2025-12-29: Stability Mountain for eTendler5</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler6">2025-12-29: Stability Mountain for eTendler6</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler7">2025-12-29: Stability Mountain for eTendler7</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler8">2025-12-29: Stability Mountain for eTendler8</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler9">2025-12-29: Stability Mountain for eTendler9</a></li>
+		<li><a href="/blog/2026/01-11-comparing-bdf-vs-tendler-vs-tischer-p2">2026-01-11: Comparing BDF vs. Tendler vs. Tischer formulas, #2</a></li>
+		<li><a href="/blog/2026/01-18-converting-markdown-to-springer-nature-latex-format">2026-01-18: Converting Markdown to Springer Nature LaTeX Format</a></li>
+		<li><a href="/blog/2026/01-19-computing-error-constants-in-high-precision">2026-01-19: Computing Error Constants in High Precision</a></li>
+		<li><a href="/blog/2026/01-20-tendler-like-formulas-for-stiff-odes">2026-01-20: Tendler-like Formulas for Stiff ODEs</a></li>
+		<li><a href="/blog/2026/02-01-rubin-4-th-order-method-is-neither-a-stable-nor-d-stable">2026-02-01: Rubin's 4-th Order Method is Neither A-stable Nor D-stable</a></li>
+		<li><a href="/blog/2026/02-07-searching-for-tendler-like-formulas-p2">2026-02-07: Searching for Tendler-like formulas, #2</a></li>
+		<li><a href="/blog/2026/02-17-searching-for-tendler-like-formulas-p3">2026-02-17: Searching for Tendler-like formulas, #3</a></li>
+		<li><a href="/blog/2026/02-18-stability-mountain-for-majid-suleiman-omar">2026-02-18: Stability Mountain for Majid/Suleiman/Omar</a></li>
+		<li><a href="/blog/2026/03-10-tendler-5-die-fehlerkontrolle">2026-03-10: TENDLER: 5. Die Fehlerkontrolle</a></li>
+		<li><a href="/blog/2026/04-04-tendler-6-die-schrittweiten-und-ordnungssteuerung">2026-04-04: TENDLER: 6. Die Schrittweiten- und Ordnungssteuerung</a></li>
+		<li><a href="/blog/2026/04-07-tendler-7-start-statistiken-und-schalten">2026-04-07: TENDLER: 7. Start, Statistiken und Schalten</a></li>
+		<li><a href="/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen">2026-04-12: Häufig vorkommende Test-Differentialgleichungen</a></li>
+		<li><a href="/blog/2026/04-14-das-schalten-im-programm-lsoda">2026-04-14: Das Schalten im Programm LSODA</a></li>
+		<li><a href="/blog/2026/04-15-das-schalten-im-programm-deasy">2026-04-15: Das Schalten im Programm DEASY</a></li>
+		<li><a href="/blog/2026/04-21-das-schalten-im-programm-rkf4rw">2026-04-21: Das Schalten im Programm RKF4RW</a></li>
+		<li><a href="/blog/2026/04-22-das-schalten-im-programm-nti-simple">2026-04-22: Das Schalten im Programm NTI/SIMPLE</a></li>
+		<li><a href="/blog/2026/04-23-das-schalten-im-programm-pai4">2026-04-23: Das Schalten im Programm PAI4</a></li>
+		<li><a href="/blog/2026/04-25-tendler-8-ausblick">2026-04-25: TENDLER: 8. Ausblick</a></li>
+		<li><a href="/blog/2026/04-26-texts-on-machine-learning">2026-04-26: Texts on Machine Learning</a></li>
+		<li><a href="/blog/2026/05-09-cyclic-combination-of-bdf">2026-05-09: Cyclic Combination of BDF</a></li>
+		<li><a href="/blog/2026/06-01-stability-mountain-for-runge-kutta-4">2026-06-01: Stability Mountain for Runge-Kutta 4</a></li>
+		<li><a href="/blog/2026/06-09-stability-mountain-for-fredebeul">2026-06-09: Stability Mountains for Fredebeul's Formulas</a></li>
+		<li><a href="/blog/2026/06-16-stability-mountain-for-hansen">2026-06-16: Stability Mountains for Hansen's Formulas</a></li>
+		<li><a href="/blog/2026/06-23-computing-generalized-eigenvalues-using-guptri">2026-06-23: Computing Generalized Eigenvalues using GUPTRI</a></li>
+		<li><a href="/blog/2026/10-11-stability-mountain-for-cryer">2026-10-11: Stability Mountain for Cryer's Formula</a></li>
+		<li><a href="/blog/2026/10-12-stability-regions-for-varahs-formulas">2026-10-12: Stability Regions for Varah's Formulas</a></li>
+		<li><a href="/blog/2026/10-13-stability-mountains-for-varah">2026-10-13: Stability Mountains for Varah 7-12</a></li>
+		<li><a href="/blog/2026/10-30-the-cyclic-use-of-linear-multistep-formulas-for-the-solution-of-stiff-differential-equations">2026-10-30: The Cyclic Use of Linear Multistep Formulas for the Solution of Stiff Differential Equations</a></li>
+		<li><a href="/blog/2026/11-03-stability-mountain-for-tendler-rubin-formula">2026-11-03: Stability Mountain for Tendler-Rubin's Formula</a></li>
+		<li><a href="/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator">2026-11-06: STINT: STiff ordinary differential equations INTegrator &mdash; Program and User Manual</a></li>
+		<li><a href="/blog/2026/11-28-metodos-de-discretizacao">2026-11-28: Metodos de Discretizacao</a></li>
+		<li><a href="/blog/2026/11-29-interationsverfahren-fuer-lineare-systeme-mit-anwendungen">2026-11-29: Iterationsverfahren für lineare Systeme mit Anwendungen</a></li>
+		<li><a href="/blog/2026/12-01-stability-mountain-for-explicit-implicit-euler-cycle">2026-12-01: Stability Mountain for Explicit-Implicit Euler Cycle</a></li>
+	</ol>
+	<p><i>C / C++:</i></p>
+	<ol>
+		<li><a href="/blog/2013/01-07-number-of-combinations-for-german-tax-id">2013-01-07: Number of Combinations for German Tax Id</a></li>
+		<li><a href="/blog/2013/01-11-opengl-program-earth-with-moon-rotating-around-sun">2013-01-11: OpenGL Program: Earth with Moon Rotating around Sun</a></li>
+		<li><a href="/blog/2013/04-30-0x5f3759df-calculating-inverse-square-root">2013-04-30: 0x5f3759df - calculating inverse square root</a></li>
+		<li><a href="/blog/2013/06-22-memory-limitations-with-ibm-enterprise-cobol-compiler">2013-06-22: Memory Limitations with IBM Enterprise COBOL Compiler</a></li>
+		<li><a href="/blog/2013/06-29-gnu-c-extensions-to-the-c-language-family">2013-06-29: GNU C: Extensions to the C Language Family</a></li>
+		<li><a href="/blog/2013/06-29-hash-functions-an-empirical-comparison-article-by-peter-kankowski">2013-06-29: Hash functions: An empirical comparison -- article by Peter Kankowski</a></li>
+		<li><a href="/blog/2013/06-30-hashing-just-numbers">2013-06-30: Hashing Just Random Numbers</a></li>
+		<li><a href="/blog/2013/06-30-very-simple-sha1-test-program-written-in-c">2013-06-30: Very simple SHA1 test program written in C</a></li>
+		<li><a href="/blog/2013/07-27-sundials-suite-of-nonlinear-and-differentialalgebraic-equation-solvers">2013-07-27: SUNDIALS (SUite of Nonlinear and DIfferential/ALgebraic equation Solvers)</a></li>
+		<li><a href="/blog/2013/09-21-georg-hagers-blog-intel-vs-gcc-for-the-openmp-vector-triad-barrier-shootout">2013-09-21: Georg Hager's Blog: Intel vs. GCC for the OpenMP vector triad: Barrier shootout!</a></li>
+		<li><a href="/blog/2013/11-30-working-with-system-v-ipc-queues">2013-11-30: Working with System V IPC queues</a></li>
+		<li><a href="/blog/2013/12-01-output-from-devicequery-for-nvidia-gtx-560">2013-12-01: Output from deviceQuery for NVidia GTX 560</a></li>
+		<li><a href="/blog/2013/12-30-performance-of-dalvik-versus-native-c-compilation">2013-12-30: Performance of Dalvik versus native C compilation</a></li>
+		<li><a href="/blog/2014/01-13-changing-euid-effective-user-id">2014-01-13: Changing euid (effective user ID)</a></li>
+		<li><a href="/blog/2014/05-10-simple-exercises-for-a-c-programming-language-course">2014-05-10: Simple Exercises for a C Programming Language Course</a></li>
+		<li><a href="/blog/2014/05-15-patching-faulty-edid-information">2014-05-15: Patching Faulty EDID Information</a></li>
+		<li><a href="/blog/2014/07-05-splitting-large-files-on-microsoft-windows">2014-07-05: Splitting Large Files on Microsoft Windows</a></li>
+		<li><a href="/blog/2014/07-16-day-1-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-16: Day 1, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/07-17-day-2-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-17: Day 2, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/10-27-effect-of-optimizer-in-gcc-on-intelamd-and-power8">2014-10-27: Effect of Optimizer in gcc on Intel/AMD and Power8</a></li>
+		<li><a href="/blog/2015/02-12-download-boost-library">2015-02-12: Downloading Binary Data, for example Boost C++ Library</a></li>
+		<li><a href="/blog/2015/05-14-speeding-up-software-builds-parallelizing-make-and-compiler-cache">2015-05-14: Speeding-Up Software Builds: Parallelizing Make and Compiler Cache</a></li>
+		<li><a href="/blog/2016/02-03-performance-comparison-mmap-versus-read-versus-fread">2016-02-03: Performance Comparison of mmap() versus read() versus fread()</a></li>
+		<li><a href="/blog/2016/03-23-slides-on-openmp-by-christian-terboven">2016-03-23: Slides on OpenMP by Christian Terboven & Dirk Schmidl</a></li>
+		<li><a href="/blog/2016/04-05-performance-comparison-c-vs-lua-vs-luajit-vs-java">2016-04-05: Performance Comparison C vs. Lua vs. LuaJIT vs. Java</a></li>
+		<li><a href="/blog/2016/05-23-convert-ascii-to-hex-and-vice-versa-in-c-and-excel-vba">2016-05-23: Convert ASCII to Hex and vice versa in C and Excel VBA</a></li>
+		<li><a href="/blog/2016/05-30-gcc-6-1-compiler-optimization-level-benchmarks">2016-05-30: GCC 6.1 Compiler Optimization Level Benchmarks</a></li>
+		<li><a href="/blog/2016/11-22-operation-costs-measured-in-cpu-clock-cycles">2016-11-22: Operation Costs Measured in CPU Clock Cycles</a></li>
+		<li><a href="/blog/2017/06-26-text-analysis-using-concordance">2017-06-26: Text Analysis using Concordance</a></li>
+		<li><a href="/blog/2017/07-17-c-pointer-surprises">2017-07-17: C Pointer Surprises</a></li>
+		<li><a href="/blog/2018/01-23-hashing-with-iterator-in-c">2018-01-23: Hashing with Iterator in C</a></li>
+		<li><a href="/blog/2018/01-30-rewriting-perl-to-plain-c">2018-01-30: Rewriting Perl to plain C</a></li>
+		<li><a href="/blog/2018/02-06-parallelization-and-cpu-cache-overflow">2018-02-06: Parallelization and CPU Cache Overflow</a></li>
+		<li><a href="/blog/2020/04-29-j-pilot-plugin-for-sqlite-export">2020-04-29: J-Pilot Plugin For SQLite Export</a></li>
+		<li><a href="/blog/2020/05-05-performance-comparison-in-computing-exponential-function">2020-05-05: Performance Comparison in Computing Exponential Function</a></li>
+		<li><a href="/blog/2020/05-14-performance-comparison-pallene-vs-lua-5-1-5-2-5-3-5-4-vs-c">2020-05-14: Performance Comparison Pallene vs. Lua 5.1, 5.2, 5.3, 5.4 vs. C</a></li>
+		<li><a href="/blog/2020/06-23-calling-c-from-julia">2020-06-23: Calling C from Julia</a></li>
+		<li><a href="/blog/2021/02-01-performance-comparison-ryzen-vs-intel-vs-bulldozer-vs-arm">2021-02-01: Performance comparison Ryzen vs. Intel vs. Bulldozer vs. ARM</a></li>
+		<li><a href="/blog/2022/01-23-ims-dc-mfs-to-php">2022-01-23: IMS/DC MFS To PHP</a></li>
+		<li><a href="/blog/2022/11-13-fixed-block-files">2022-11-13: Fixed Block Files</a></li>
+		<li><a href="/blog/2022/11-19-introduction-to-hashing">2022-11-19: Introduction to Hashing</a></li>
+		<li><a href="/blog/2023/03-25-performance-comparison-c-vs-java-vs-javascript-vs-php-vs-python-vs-cobol-dart">2023-03-25: Performance Comparison C vs. Java vs. Javascript vs. PHP vs. Python vs. Cobol vs. Dart</a></li>
+		<li><a href="/blog/2024/02-24-md4c-php-extension">2024-02-24: MD4C PHP Extension</a></li>
+		<li><a href="/blog/2024/03-18-is-binary-compiled-with-frame-pointer-support">2024-03-18: Is Binary Compiled with Frame Pointer Support?</a></li>
+		<li><a href="/blog/2025/05-20-computing-generalized-eigenvalues-with-lapack">2025-05-20: Computing Generalized Eigenvalues with LAPACK</a></li>
+		<li><a href="/blog/2025/05-25-filtering-lines-with-specific-length">2025-05-25: Filtering Lines with Specific Length</a></li>
+		<li><a href="/blog/2025/06-01-stability-regions-for-bdf-and-tendlers-formulas">2025-06-01: Stability Regions for BDF and Tendler's Formulas</a></li>
+		<li><a href="/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">2025-11-16: TENDLER: 1. Grobaufbau und prinzipielle Überlegungen</a></li>
+		<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">2025-11-17: TENDLER: 2. Benutzung des Programmes</a></li>
+		<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">2025-11-18: TENDLER: 3. Der Prädiktor</a></li>
+		<li><a href="/blog/2025/12-13-loops-over-loops">2025-12-13: Loops Over Loops</a></li>
+		<li><a href="/blog/2025/12-28-stability-regions-for-etendler-formulas">2025-12-28: Stability Regions for eTendler Formulas</a></li>
+		<li><a href="/blog/2026/06-23-computing-generalized-eigenvalues-using-guptri">2026-06-23: Computing Generalized Eigenvalues using GUPTRI</a></li>
+	</ol>
+	</aside>
+
+
+	<footer>
+		<p><br><br>Generated 02-Dec-26 11:55 CET (Europe/Berlin) using <a href="/blog/2021/10-31-simplified-saaze">Simplified Saaze</a><br><br>
+		</p>
+	</footer>
+
+
+<script>
+const darkLightIcon = document.querySelector("#darkLightIcon");
+function darkLightToggle(setLocal=1) {
+	if (setLocal) {
+		let dts = localStorage.getItem("dark-theme") ?? 0;
+		if (dts != 1 && dts != 0) dts = 0;	// in case the user has tampered with localStorage
+		localStorage.setItem("dark-theme", 1 - dts);
+	}
+	document.body.classList.toggle("dark-mode");
+	darkLightIcon.innerHTML = document.body.classList.contains("dark-mode") ?
+		'<use href="#brightSunIcon"></use>' : '<use href="#moonIcon"></use>';
+}
+
+const googleFontIcon = document.querySelector("#GoogleFont");
+function googleFontToggle(setLocal=1) {
+	if (setLocal) {
+		disableGoogleFonts = (disableGoogleFonts == 1) ? 0 : 1;
+		localStorage.setItem('disableGoogleFonts', disableGoogleFonts);
+		window.location.reload();
+		return;
+	}
+	googleFontIcon.innerHTML = (disableGoogleFonts == 1) ?
+		'<use href="#inkPenIcon"></use>' : '<use href="#ballpointPenIcon"></use>';
+}
+
+addEventListener('load', (event) => {
+	googleFontToggle(0);
+	let dst = localStorage.getItem("dark-theme");
+	if (dst == 1	// explicit user request
+	|| (dst == null && window.matchMedia('(prefers-color-scheme: dark)').matches )) { // as per Browser setting
+		darkLightToggle(0);
+	} else {
+		document.body.classList.remove('dark-mode');
+	}
+});
+</script>
+
+	<script>
+		window.MathJax = {
+			tex: {
+				inlineMath: {'[+]': [['$', '$']]}
+			},
+			options: {
+				// 1. Shut down the rendering hooks
+				enableEnrichment: false,
+				enableExplorer: false,
+				enableSpeech: false,
+				
+				// 2. Shut down the menu engine's permission to boot the worker
+				menuOptions: {
+					settings: {
+						enrich: false
+					}
+				}
+			}
+		};
+	</script>
+	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+
+
+</body>
+</html>

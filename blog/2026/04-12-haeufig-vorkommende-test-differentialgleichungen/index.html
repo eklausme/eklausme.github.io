@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<link href="data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbklEQVQ4T2OUn/2+loGRoZqR4T87AwngPwPjT4b/DK2M8nPe/yBVM8wekCGMCnPe/SfBYgylKAYk67AzMCEp2ff4N4O+KAvDtz//GXY8+M1gKcnCoCHEzDD/6k+4KhQD7iQKMDAyMjD8h7qp6OBXhgx9DoZX3/4zJOz8wrDMk4eBn52RwXvDZ9wGgExvPfUdrmBbIC/YgKojXxkOhvEzzLz0g6Hn7A/SDPj48z/Dz7//GcwlWBmc1nxkeP4VEWwYXgB6l+EnkJh75QfDpAs/GUAu0BRiYfgH9FfZoa8Ma+/8RglIDAMuvfnLcPTZb4aTz/8wHHn2B8WAEqAB6wkZgC0MQF74/ZeBwUSChcFp9UeGF8AwgQEMF+AKxNpjXxn2h/AzTAcGYi++QMQXjSu8eBh42fBEY7ouOzgdwMDeR78ZDKAJaev93wzWUiwMWsCENPsKjoRETpKmPDOBsjPQ2dXABExSdmYA5kRg0mgFAI5W3Y01yGITAAAAAElFTkSuQmCC" rel="icon" type="image/x-icon">
+
+	<link rel="canonical" href="https://eklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen">
+	<link rel="alternate" type="application/rss+xml" title="RSS" href="https://eklausmeier.goip.de/feed.xml">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Noto+Sans+Mono:wght@100..900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<script>
+	var disableGoogleFonts = localStorage.getItem('disableGoogleFonts');
+	if (disableGoogleFonts == 1) {
+		var links = document.querySelectorAll('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]');
+		for (var i=0; i<links.length; i++) links[i].parentNode.removeChild(links[i]);
+	}
+</script>
+
+	<meta name="author" content="Elmar Klausmeier">
+	<meta name="copyright" content="Elmar Klausmeier">
+	<meta name="generator" content="Simplified Saaze">
+	<meta name="twitter:site" content="@eklausmeier">
+	<meta name="twitter:creator" content="@eklausmeier">
+
+
+
+	<title>Häufig vorkommende Test-Differentialgleichungen - Elmar Klausmeier's Blog on Computers, Programming, and Mathematics</title>
+
+<style>
+/* CSS for Elmar Klausmeier's blog
+   09-Aug-2021: Initial revision
+   25-Aug-2021: Added transformed anchor a
+   27-Jun-2022: dark/light switcher, see https://ihuoma.hashnode.dev/darklight-mode-switcher
+   11-Jul-2022: p+ul+ol same font
+   09-Aug-2022: fixed <a...> on tablets, removed commented-out stuff
+   28-May-2023: centered content, added background color
+   16-Oct-2023: added Google fonts
+   23-Oct-2023: added pagefind dark mode
+   16-Nov-2023: added kbd
+   04-Nov-2024: centered tables, aside on the left side
+   04-Sep-2026: added pagefind placeholder from Grok AI
+*/
+
+/*@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Mono:wght@400;700&family=UnifrakturMaguntia&display=swap");*/
+
+:root { --bgSurrounding:#fffff6; --bgAcolor:white; color:black; --h1Color:DarkBlue; --liMarker:Navy; --thColor:LightBlue; --asideColor:moccasin;  --nthChild:#f2f2f2; --klmwidth:46rem;
+	--pagefind-ui-scale: 1;
+	--pagefind-ui-primary: #034ad8;
+	--pagefind-ui-text: #393939;
+	--pagefind-ui-background: #ffffff;
+	--pagefind-ui-border: #eeeeee;
+	--pagefind-ui-border-width: 2px;
+	--pagefind-ui-border-radius: 8px;
+	--pagefind-ui-font: sans-serif;
+}
+.dark-mode { --bgSurrounding:#22160B; color:white; --bgAcolor:black; --h1Color:LightBlue; --liMarker:Linen; --thColor:DarkBlue; --asideColor:Chocolate; --nthChild:#935116;
+	--pagefind-ui-primary: #eeeeee; --pagefind-ui-text: #eeeeee; --pagefind-ui-background: #152028; --pagefind-ui-border: #152028; --pagefind-ui-tag: #152028;
+}
+body {
+	background-color: var(--bgSurrounding);
+	font-family:Merriweather,Georgia,"Times New Roman",ui-serif,Cambria,Times,serif;
+	/*font-display:optional;*/
+	/*font-size: 28px;  font-weight: 400;*/
+	margin: auto;
+	width:var(--klmwidth)
+}
+h1::first-letter, h2::first-letter { font-family:UnifrakturMaguntia; color:brown }
+h1 { margin-block:0 }
+li::marker { color:var(--liMarker) }
+article { background-color: var(--bgAcolor); border-radius:8px }
+aside { background-color:var(--asideColor); border-radius:8px }
+
+a { color:inherit }
+a:hover { background-color:sandybrown }
+strong { font-weight:900 }
+.symbols { font-family:'Noto Sans Symbols 2'; font-size:36px }
+
+
+img[alt=Photo] { width:var(--klmwidth) }
+
+table { margin-left:auto; margin-right:auto }
+img { border-radius:8px; margin-left:auto; margin-right:auto; display:block }
+blockquote { font-style:italic; padding-left:0.4rem; border-left:2px solid #ccc }
+td { border:1px solid Black; border-collapse:collapse; padding:0.3rem 0.5rem 0.3rem 0.5rem }
+th { border:1px solid Black; background-color:var(--thColor); padding:0.3rem 0.5rem 0.3rem 0.5rem; position:sticky; top:0; border-radius:0.4em }
+tr:nth-child(even) { background-color:var(--nthChild); }
+
+kbd {   /* https://www.rgagnon.com/jsdetails/js-nice-effect-the-KBD-tag.html */
+	margin: 0px 0.1em;
+	padding: 0.1em 0.6em;
+	border-radius: 3px;
+	border: 1px solid rgb(204, 204, 204);
+	color: rgb(51, 51, 51);
+	line-height: 1.4;
+	font-family: Arial,Helvetica,sans-serif;
+	font-size: 16px;
+	display: inline-block;
+	box-shadow: 0px 1px 0px rgba(0,0,0,0.2), inset 0px 0px 0px 2px #ffffff;
+	background-color: rgb(247, 247, 247);
+	/*
+	-moz-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-webkit-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	*/
+	text-shadow: 0 1px 0 #fff;
+}
+
+.admonition-title { font-weight:900; text-transform:capitalize }
+.admonition-note {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Olive
+}
+.admonition-tip {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:yellow; background-color:silver
+}
+.admonition-important {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:black; background-color:yellow
+}
+.admonition-warning {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:red
+}
+.admonition-caution {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Purple
+}
+
+@media screen and (min-width:50rem) {
+	main, aside { max-width:46rem }
+	h1 { font-size:3em; color:var(--h1Color) }
+	h2 { font-size:2.7em; color:var(--h1Color) }
+	h3 { font-size:2.2em; color:var(--h1Color) }
+	h4 { font-size:2em; color:var(--h1Color) }
+	p { line-height:1.7; font-size:1.3rem }
+	blockquote { line-height:1.5; font-size:1.3rem }
+	ul, ol { line-height:1.5; font-size:1.3rem }
+	li { margin-bottom:0.6rem }
+	pre { border-radius:0.4rem; overflow-x:auto; padding:1.4rem }
+	pre code { line-height:1.8; font-size:1.1rem; font-weight:400; }
+	code[class*="language-"], pre[class*="language-"] { line-height:1.5; font-size:1.15rem }
+}
+@media screen and (max-width:50rem) {
+	main, aside, header, footer { max-width:46rem; margin-left:0.3rem; margin-right:0.3rem }
+	/*body { width:100% }*/
+	h1 { font-size:2.2em; color:var(--h1Color) }
+	h2 { font-size:1.7em; color:var(--h1Color) }
+	h3 { font-size:1.4em; color:var(--h1Color) }
+	h4 { font-size:1.2em; color:var(--h1Color) }
+	p { line-height:1.5; font-size:1.0rem }
+	ul, ol { line-height:1.4; font-size:1.0rem }
+	li { margin-bottom:0.4rem }
+	pre { border-radius:0.4rem; overflow-x:auto }
+	pre code { line-height:1.3; font-size:1em }
+}
+@media screen and (max-width:46rem) {
+	body, main, aside, header, footer { max-width:45rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:34rem) {
+	body, main, aside, header, footer { max-width:33rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:24rem) {
+	body, main, aside, header, footer { max-width:23rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:20rem) {
+	body, main, aside, header, footer { max-width:19rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+
+.dimmedColor { color:Gray }
+footer { font-family:sans-serif; color:Gray }
+.chartarea { height:600px; width:600px }
+.chartareaBig { height:1200px; width:1200px }
+
+/* Adapted from TailwindCSS 2.0 typography.min.css
+code::before { content:"`" }
+code::after { content:"`" }
+*/
+pre { background-color:#2d3748 }
+pre, code { color:#e2e8f0; font-family:"Noto Sans Mono","Courier New",monospace }
+code { color:inherit; font-weight:700; font-size:inherit }
+pre > code { font-weight:400 }
+pre code::before { content:"" }
+pre code::after{ content:"" }
+
+
+nav { border-radius:8px }
+/* Copied from W.S.Toh: https://code-boxx.com/simple-responsive-pure-css-hamburger-menu */
+#hamnav {	/* [ON BIG SCREENS] (A) WRAPPER */
+	/*width: var(--klmwidth);*/
+	background: Lightgray;
+	/* Optional */
+	position: sticky;
+	top: 0;
+}
+
+#hamitems { display:flex }	/* (B) HORIZONTAL MENU ITEMS */
+#hamitems a {
+	flex-grow: 2;
+	/*flex-basis: 0;*/
+	padding: 6px;
+	/*color: white;*/
+	text-decoration: none;
+	margin-left: 0rem;
+	text-align: left;
+	font-size:1.6rem;
+}
+/*#hamitems a:hover { background:Sandybrown }*/
+
+#hamnav label, #hamburger { display:none }	/* (C) HIDE HAMBURGER */
+
+.grid-container {	/* Holy Grail Layout */
+	display:grid;
+	grid-template-areas:
+		'header'
+		'main'
+		'aside'
+		'footer';
+	gap: 0.1rem;
+	justify-content:center;
+	text-wrap:wrap;
+	text-align:left;
+}
+
+header { grid-area:header }
+main { grid-area:main }
+aside { grid-area:aside }
+footer { grid-area:footer }
+
+@media screen and (min-width:95rem) {
+	.grid-container {
+		display: grid;
+		width: 100%;
+		grid-template-columns: 40rem 47rem;
+		grid-template-areas:
+			'header header'
+			'aside main'
+			'footer footer';
+		gap: 2rem 4rem;
+		background-color: var(--bgSurrounding);
+		padding: 0.8rem;
+	}
+}
+
+@media screen and (max-width: 50rem) {	/* [ON SMALL SCREENS] */
+	#hamitems a {	/* (A) BREAK INTO VERTICAL MENU */
+		box-sizing: border-box;
+		display: block;
+		/*width: 100%;*/
+		border-top: 1px solid #333;
+	}
+	#hamnav label {	/* (B) SHOW HAMBURGER ICON */
+		display: inline-block;
+		color: white;
+		background: DarkGreen;	/*#a02620;*/
+		font-style: normal;
+		font-size: 1.2em;
+		padding: 10px;
+	}
+	#hamitems { display:none }	/* (C) TOGGLE SHOW/HIDE MENU */
+	#hamnav input:checked ~ #hamitems { display:block }
+}
+
+
+
+#search-placeholder {
+	height: calc(56px * var(--pagefind-ui-scale));
+	padding: 0 calc(70px * var(--pagefind-ui-scale)) 0 calc(54px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-background);
+	border: var(--pagefind-ui-border-width) solid var(--pagefind-ui-border);
+	border-radius: var(--pagefind-ui-border-radius);
+	font-size: calc(17px * var(--pagefind-ui-scale));
+	font-weight: 500;
+	font-family: var(--pagefind-ui-font);
+	color: var(--pagefind-ui-text);
+	width: 100%;
+	box-sizing: border-box;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+#search-placeholder::placeholder { opacity: 0.2; color: var(--pagefind-ui-text); }
+
+#search-wrapper { position: relative; }
+#search-wrapper::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: calc(20px * var(--pagefind-ui-scale));
+	transform: translateY(-50%);
+	width: calc(18px * var(--pagefind-ui-scale));
+	height: calc(18px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-text);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+	z-index: 1;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body class=grid-container>
+
+<svg style="display:none">
+	<symbol id="homeIcon">
+		<g><path class="st0" d="M61.44,0L0,60.18l14.99,7.87L61.04,19.7l46.85,48.36l14.99-7.87L61.44,0L61.44,0z M18.26,69.63L18.26,69.63 L61.5,26.38l43.11,43.25h0v0v42.43H73.12V82.09H49.49v29.97H18.26V69.63L18.26,69.63L18.26,69.63z"/></g>
+	</symbol>
+	<symbol id="musicIcon" viewBox="0 0 104.23 122.88">
+		<g><path class="st0" d="M87.9,78.04c2.74-0.48,5.33-0.4,7.6,0.13V24.82L39.05,41.03v61.95c0.03,0.34,0.05,0.69,0.05,1.03 c0,0,0,0.01,0,0.01c0,8.34-8.75,16.62-19.55,18.49C8.76,124.37,0,119.12,0,110.77c0-8.34,8.76-16.62,19.55-18.48 c4.06-0.7,7.84-0.39,10.97,0.71l0-76.26h0.47L104.04,0v85.92c0.13,0.63,0.2,1.27,0.2,1.91c0,0,0,0,0,0.01 c0,6.97-7.32,13.89-16.33,15.44c-9.02,1.56-16.33-2.83-16.33-9.8C71.57,86.51,78.88,79.59,87.9,78.04L87.9,78.04L87.9,78.04z"/></g>
+	</symbol>
+	<symbol id="galleryIcon" viewBox="0 0 122.88 90.78">
+		<g><path class="st0" d="M46.86,0.05h43.63l9.94,17.7h20.48c1.09,0,1.98,0.92,1.98,1.98v69.08c0,1.06-0.91,1.98-1.98,1.98H1.98 C0.92,90.78,0,89.89,0,88.81l0-69.08c0-1.09,0.89-1.98,1.98-1.98h9.21V11.4h11.38v6.35h12.36c2.57-5.08,5.14-10.15,7.71-15.23 C44.2-0.57,43.34,0.05,46.86,0.05L46.86,0.05z M110.07,26.5c3.26,0,5.9,2.64,5.9,5.9c0,3.26-2.64,5.9-5.9,5.9 c-3.26,0-5.9-2.64-5.9-5.9C104.18,29.14,106.82,26.5,110.07,26.5L110.07,26.5L110.07,26.5z M66.64,33.37 c9.87,0,17.88,8.01,17.88,17.88c0,9.87-8.01,17.88-17.88,17.88c-9.87,0-17.88-8.01-17.88-17.88 C48.76,41.38,56.77,33.37,66.64,33.37L66.64,33.37z M66.64,21.73c16.31,0,29.53,13.22,29.53,29.53c0,16.3-13.22,29.53-29.53,29.53 c-16.3,0-29.53-13.23-29.53-29.53C37.12,34.95,50.34,21.73,66.64,21.73L66.64,21.73z"/></g>
+	</symbol>
+	<symbol id="yearOverviewIcon" viewBox="0 0 122.88 121">
+		<path class="cls-1" d="M11.52,6.67h99.84a11.57,11.57,0,0,1,11.52,11.52V44.94H0V18.19A11.56,11.56,0,0,1,11.52,6.67Zm24.79,9.75A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Zm49.79,0a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-2" d="M111.36,121H11.52A11.57,11.57,0,0,1,0,109.48V40H122.88v69.46A11.56,11.56,0,0,1,111.36,121Z"/><path class="cls-3" d="M12.75,117.31h97.38a9.1,9.1,0,0,0,9.06-9.06V40H3.69v68.23a9.09,9.09,0,0,0,9.06,9.06Z"/><path class="cls-4" d="M39.54,100.77V66H32.29V58.42l8.6-3.69H51.47v46Zm19.46,0V91.31L73.2,76.8a28.28,28.28,0,0,0,2.27-2.52A11.27,11.27,0,0,0,76.91,72a5.21,5.21,0,0,0,.53-2.27A4.18,4.18,0,0,0,77,67.61a2.82,2.82,0,0,0-1.51-1.2A7.94,7.94,0,0,0,72.83,66H59.73V56.58q3-.69,6.73-1.26a56.19,56.19,0,0,1,8.64-.59,20.11,20.11,0,0,1,8.52,1.48A8.86,8.86,0,0,1,88,60.57a17,17,0,0,1,1.32,7.07,16.89,16.89,0,0,1-3.1,10.08A31.85,31.85,0,0,1,82.6,82l-7.87,8.06H90.59v10.69Z"/><path class="cls-5" d="M86.1,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.06,11.06,0,0,1,7.74-3.16Zm0,1.79a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-5" d="M36.31,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.08,11.08,0,0,1,7.74-3.16Zm0,1.79A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-4" d="M80.54,4.56C80.54,2,83,0,86.1,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/><path class="cls-4" d="M30.75,4.56C30.75,2,33.24,0,36.31,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/>
+	</symbol>
+	<symbol id="moonIcon">
+		<g><path d="M49.06,1.27c2.17-0.45,4.34-0.77,6.48-0.98c2.2-0.21,4.38-0.31,6.53-0.29c1.21,0.01,2.18,1,2.17,2.21 c-0.01,0.93-0.6,1.72-1.42,2.03c-9.15,3.6-16.47,10.31-20.96,18.62c-4.42,8.17-6.1,17.88-4.09,27.68l0.01,0.07 c2.29,11.06,8.83,20.15,17.58,25.91c8.74,5.76,19.67,8.18,30.73,5.92l0.07-0.01c7.96-1.65,14.89-5.49,20.3-10.78 c5.6-5.47,9.56-12.48,11.33-20.16c0.27-1.18,1.45-1.91,2.62-1.64c0.89,0.21,1.53,0.93,1.67,1.78c2.64,16.2-1.35,32.07-10.06,44.71 c-8.67,12.58-22.03,21.97-38.18,25.29c-16.62,3.42-33.05-0.22-46.18-8.86C14.52,104.1,4.69,90.45,1.27,73.83 C-2.07,57.6,1.32,41.55,9.53,28.58C17.78,15.57,30.88,5.64,46.91,1.75c0.31-0.08,0.67-0.16,1.06-0.25l0.01,0l0,0L49.06,1.27 L49.06,1.27z"/></g>
+	</symbol>
+	<symbol id="brightSunIcon" viewBox="0 0 233 233">
+		<g><path d="M58.57,25.81c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8l9.88,17.1c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8L58.57,25.81L58.57,25.81z M120,51.17c19.01,0,36.21,7.7,48.67,20.16 C181.12,83.79,188.83,101,188.83,120c0,19.01-7.7,36.21-20.16,48.67c-12.46,12.46-29.66,20.16-48.67,20.16 c-19.01,0-36.21-7.7-48.67-20.16C58.88,156.21,51.17,139.01,51.17,120c0-19.01,7.7-36.21,20.16-48.67 C83.79,58.88,101,51.17,120,51.17L120,51.17z M158.27,81.73c-9.79-9.79-23.32-15.85-38.27-15.85c-14.95,0-28.48,6.06-38.27,15.85 c-9.79,9.79-15.85,23.32-15.85,38.27c0,14.95,6.06,28.48,15.85,38.27c9.79,9.79,23.32,15.85,38.27,15.85 c14.95,0,28.48-6.06,38.27-15.85c9.79-9.79,15.85-23.32,15.85-38.27C174.12,105.05,168.06,91.52,158.27,81.73L158.27,81.73z M113.88,7.71c0-4.26,3.45-7.71,7.71-7.71c4.26,0,7.71,3.45,7.71,7.71v19.75c0,4.26-3.45,7.71-7.71,7.71 c-4.26,0-7.71-3.45-7.71-7.71V7.71L113.88,7.71z M170.87,19.72c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48 l-9.88,17.1c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48L170.87,19.72L170.87,19.72z M214.19,58.57 c3.67-2.13,8.38-0.87,10.51,2.8c2.13,3.67,0.88,8.38-2.8,10.51l-17.1,9.88c-3.67,2.13-8.38,0.87-10.51-2.8 c-2.13-3.67-0.88-8.38,2.8-10.51L214.19,58.57L214.19,58.57z M232.29,113.88c4.26,0,7.71,3.45,7.71,7.71 c0,4.26-3.45,7.71-7.71,7.71h-19.75c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71H232.29L232.29,113.88z M220.28,170.87 c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83l-17.1-9.88c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83L220.28,170.87L220.28,170.87z M181.43,214.19c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8l-9.88-17.1c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8L181.43,214.19 L181.43,214.19z M126.12,232.29c0,4.26-3.45,7.71-7.71,7.71c-4.26,0-7.71-3.45-7.71-7.71v-19.75c0-4.26,3.45-7.71,7.71-7.71 c4.26,0,7.71,3.45,7.71,7.71V232.29L126.12,232.29z M69.13,220.28c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48 l9.88-17.1c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48L69.13,220.28L69.13,220.28z M25.81,181.43 c-3.67,2.13-8.38,0.87-10.51-2.8c-2.13-3.67-0.88-8.38,2.8-10.51l17.1-9.88c3.67-2.13,8.38-0.87,10.51,2.8 c2.13,3.67,0.88,8.38-2.8,10.51L25.81,181.43L25.81,181.43z M7.71,126.12c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71 h19.75c4.26,0,7.71,3.45,7.71,7.71c0,4.26-3.45,7.71-7.71,7.71H7.71L7.71,126.12z M19.72,69.13c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83l17.1,9.88c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83L19.72,69.13L19.72,69.13z"/></g>
+	</symbol>
+	<symbol id="inkPenIcon" viewBox="0 0 315 512.196">
+	<!-- shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" -->
+		<path fill="#FFCD4F" d="M315 240.051l-63.896 108.307H65.033L0 240.051 146.464 0v207.997c-18.346 6.865-22.853 30.982-8.287 45.549 10.821 10.82 28.373 10.82 39.2-.006 14.328-14.329 7.909-40.198-9.72-46.299V0L315 240.051z"/>
+		<path fill="#F5C555" d="M264.767 325.199l-13.663 23.159H65.033l-13.905-23.159z"/>
+		<path fill="#495059" d="M255.143 401.613V508.73c0 1.9-1.568 3.466-3.467 3.466H63.325a3.48 3.48 0 01-3.467-3.466V401.613h195.285z"/>
+		<path fill="#424851" d="M255.143 401.613v21.104H59.858v-21.104z"/>
+		<path fill="#495059" d="M47.965 348.358h219.071c3.724 0 6.77 3.049 6.77 6.769v39.717c0 3.72-3.05 6.769-6.77 6.769H47.965c-3.719 0-6.77-3.044-6.77-6.769v-39.717c0-3.724 3.046-6.769 6.77-6.769z"/>
+	</symbol>
+	<symbol id="ballpointPenIcon" viewBox="0 0 507 512.006">
+		  <path fill="black" d="M473.388 6.154l27.459 27.459c8.204,8.204 8.204,21.74 0,29.944l-21.574 21.574 12.092 12.092c8.36,8.36 12.54,19.373 12.54,30.381 0,11.008 -4.181,22.022 -12.54,30.382l-116.752 116.751c-2.377,2.377 -6.233,2.377 -8.61,0 -0.392,-0.392 -0.719,-0.825 -0.982,-1.285l-12.344 -12.345c-2.377,-2.377 -2.377,-6.232 0,-8.609l6.335 -6.336c2.931,-2.931 6.789,-4.397 10.641,-4.397 3.851,0 7.708,1.466 10.64,4.397l2.838 2.838 99.625 -99.623c5.981,-5.982 8.972,-13.876 8.972,-21.773 0,-7.897 -2.991,-15.79 -8.972,-21.772l-4.754 -4.753 -0.025 0.038 -0.107 0.16 -0.109 0.159 -0.111 0.158 -0.113 0.157 -0.116 0.155 -0.118 0.155 -0.12 0.153 -0.122 0.152 -0.125 0.151 -0.127 0.15 -0.129 0.148 -0.131 0.147 -0.133 0.146 -0.136 0.145 -0.138 0.143 -0.139 0.141 -355.775 355.775c-0.63,0.63 -1.362,1.093 -2.146,1.388l-105.519 50.449c-2.34,1.395 -5.413,1.087 -7.427,-0.927l-3.364 -3.364 0.009 -0.008c-1.7,-1.703 -2.293,-4.33 -1.294,-6.68l46.784 -110.042c0.292,-0.848 0.776,-1.644 1.453,-2.32l0.153 -0.148 320.186 -320.186 0.022 -0.023 35.416 -35.415c3.009,-3.009 6.97,-4.515 10.925,-4.515 1.903,0 3.806,0.349 5.605,1.045l22.412 -22.412c8.205,-8.205 21.741,-8.205 29.945,0zm-4.304 7.133l24.63 24.63c5.866,5.866 5.865,15.471 0,21.336l-20.074 20.072 -45.874 -45.875 -0.092 -0.09 20.074 -20.073c5.867,-5.867 15.47,-5.865 21.336,0zm-38.521 124.251l-310.333 310.333 -60.063 -60.063 310.333 -310.332 60.063 60.062 0 0zm-316.054 316.055l-60.064 -60.063 -34.672 81.553c1.493,0.634 14.964,13.548 16.171,16.07l0 0.001 78.565 -37.561z"/>
+	</symbol>
+	<symbol id="usesIcon" viewBox="0 0 1024 1024">
+		<path d="M864 128l-704 0C140.8 128 128 140.8 128 160l0 512C128 691.2 140.8 704 160 704l236.8 0 0 128L256 832l0 64 512 0 0-64L627.2 832l0-128 236.8 0c19.2 0 32-12.8 32-32l0-512C896 140.8 883.2 128 864 128zM864 640c0 19.2-12.8 32-32 32L192 672c-19.2 0-32-12.8-32-32L160 192c0-19.2 12.8-32 32-32l640 0c19.2 0 32 12.8 32 32L864 640z"/>
+	</symbol>
+	<symbol id="blogrollIcon">
+		<g><path d="M455.482,198.184L326.829,326.832c-35.535,35.54-93.108,35.54-128.646,0l-42.881-42.886l42.881-42.876l42.884,42.876
+			c11.845,11.822,31.064,11.846,42.886,0l128.644-128.643c11.816-11.831,11.816-31.066,0-42.9l-42.881-42.881
+			c-11.822-11.814-31.064-11.814-42.887,0l-45.928,45.936c-21.292-12.531-45.491-17.905-69.449-16.291l72.501-72.526
+			c35.535-35.521,93.136-35.521,128.644,0l42.886,42.881C491.018,105.045,491.018,162.663,455.482,198.184z M201.206,366.698
+			l-45.903,45.9c-11.845,11.846-31.064,11.817-42.881,0l-42.884-42.881c-11.845-11.821-11.845-31.041,0-42.886l128.646-128.648
+			c11.819-11.814,31.069-11.814,42.884,0l42.886,42.886l42.876-42.886l-42.876-42.881c-35.54-35.521-93.113-35.521-128.65,0
+			L26.655,283.946c-35.538,35.545-35.538,93.146,0,128.652l42.883,42.882c35.51,35.54,93.11,35.54,128.646,0l72.496-72.499
+			C246.724,384.578,222.588,379.197,201.206,366.698z"/></g>
+	</symbol>
+	<symbol id="sitemapIcon">
+		<path class="cls-2" d="M1.78,4,.18,7.55H44.23L42.61,4H23a1.17,1.17,0,0,1-1.18-1.17V0H5.05V2.81A1.17,1.17,0,0,1,3.87,4Zm67.7,95.21,2.88,22.22a1.49,1.49,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77L69.66,97h44l-1.62-3.57H92.44a1.17,1.17,0,0,1-1.18-1.17V89.44H74.52v2.81a1.17,1.17,0,0,1-1.17,1.17ZM66.87,55.49l2.89,22.22a1.48,1.48,0,0,0,1.35,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77-1.6,3.57H111.1l-1.62-3.57H89.83a1.17,1.17,0,0,1-1.17-1.18v-2.8H71.92v2.81a1.18,1.18,0,0,1-1.18,1.17ZM25.18,62.65H58.7v6H25.18v42H58.37v6H19.18V37.71h6V62.65ZM0,9.75,2.88,32a1.5,1.5,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5L44.36,9.75Z"/>
+	</symbol>
+	<symbol id="categoriesIcon">
+		<g><path class="st0" d="M53.79,29.73c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78S51,34.05,51,32.52S52.25,29.73,53.79,29.73 L53.79,29.73z M58.1,118.65l0.06,0h0.31c0.48-0.01,0.57-0.06,0.94-0.3l0.36-0.23c4.77-3.01,7.04-7.46,7.57-12.92 c0.56-5.8-0.8-12.77-3.26-20.4l0,0c-0.01-0.03-0.02-0.06-0.03-0.09L57.9,62.32c-0.6,0.26-1.19,0.51-1.79,0.75 c-2.35,0.98-4.77,1.71-7.24,2.22c-2.66,0.57-5.33,0.88-8.01,0.93c-5.72,0.09-11.44-1.04-17.17-3.4l-3.65,14.36 c-0.7,2.74-1.28,5.17-1.76,7.36c-0.51,2.32-0.97,4.58-1.39,6.88c-0.21,1.13-0.33,1.75-0.45,2.38c-1.33,6.85-2.74,14.15,1.09,19.9 c1.09,1.64,2.5,2.85,4.2,3.66c1.74,0.82,3.8,1.25,6.16,1.31c0.05,0,0.09,0,0.14,0h2.79V95.37c0-1.18,0.96-2.14,2.14-2.14 c1.18,0,2.14,0.96,2.14,2.14v23.28h11.49V95.37c0-1.18,0.96-2.14,2.14-2.14c1.18,0,2.14,0.96,2.14,2.14v23.28H58.1L58.1,118.65z M14.21,1.45l8.09,7.7c6-2.42,12.05-3.72,18.15-3.78c6.12-0.05,12.26,1.16,18.43,3.77l9.05-8.46c0.86-0.8,2.2-0.76,3,0.1 c0.38,0.41,0.57,0.93,0.57,1.44h0l0.11,18.06c2.46,4.3,3.92,8.31,4.53,12.07l3.63-1.18c1.12-0.36,2.32,0.25,2.69,1.37 c0.36,1.12-0.25,2.32-1.37,2.69l-4.61,1.5c0,0.1,0,0.2-0.01,0.29c-0.08,3.19-0.8,6.16-2.04,8.95l2.92,0.39 c1.17,0.15,1.99,1.22,1.84,2.39c-0.15,1.17-1.22,1.99-2.39,1.84l-4.59-0.61c-0.29,0.44-0.6,0.87-0.92,1.3 c-2.73,3.67-5.99,6.62-9.57,8.89l6.42,23.33h0c2.62,8.14,4.06,15.66,3.44,22.1c-0.49,5.13-2.25,9.56-5.69,13.05h10.46h0.11v0.01 c6.98,0,12.4,0,17.7-5.14c3.08-2.98,4.37-6.8,4.26-10.6c-0.06-2.08-0.55-4.17-1.39-6.13c-0.85-1.97-2.05-3.79-3.54-5.33 c-2.92-3.01-6.97-4.97-11.68-4.83c-1.17,0.03-2.15-0.89-2.19-2.07c-0.03-1.17,0.89-2.15,2.07-2.19c6-0.18,11.15,2.29,14.85,6.11 c1.87,1.93,3.36,4.19,4.4,6.62c1.04,2.43,1.65,5.06,1.72,7.7c0.15,4.93-1.53,9.88-5.54,13.77c-6.55,6.34-12.71,6.34-20.67,6.34 v0.01h-0.11H58.56l-0.2,0h-9.12c-0.17,0.04-0.35,0.07-0.53,0.07c-0.18,0-0.36-0.02-0.53-0.07h-14.7c-0.17,0.04-0.35,0.07-0.53,0.07 c-0.18,0-0.36-0.02-0.53-0.07h-4.4c-0.08,0-0.15,0-0.23-0.01c-2.97-0.07-5.61-0.63-7.89-1.71c-2.41-1.14-4.4-2.85-5.94-5.16 c-4.79-7.2-3.21-15.37-1.72-23.05c0.19-0.96,0.37-1.91,0.45-2.34c0.42-2.3,0.89-4.61,1.43-7.03c0.56-2.54,1.15-5.01,1.78-7.49 l3.91-15.37c-4.32-2.53-7.98-5.91-10.53-10.02C9.14,50.51,9,50.28,8.87,50.06l-3.45,0.43c-1.17,0.14-2.23-0.69-2.38-1.86 c-0.14-1.17,0.69-2.23,1.86-2.38l2.05-0.25c-1.08-2.92-1.64-6.11-1.59-9.53l-3.78-1.23c-1.12-0.36-1.73-1.57-1.37-2.69 c0.36-1.12,1.57-1.73,2.69-1.37l2.85,0.93c0.6-3.71,1.9-7.65,4.02-11.8l0.84-17.41c0.06-1.17,1.05-2.08,2.23-2.03 C13.38,0.89,13.85,1.11,14.21,1.45L14.21,1.45L14.21,1.45z M20.37,13.2l-5.73-5.45l-0.64,13.21l0,0c-0.01,0.3-0.09,0.6-0.24,0.88 c-2.16,4.13-3.41,8.01-3.89,11.6l13.38,4.34c1.12,0.36,1.73,1.57,1.37,2.69c-0.36,1.12-1.57,1.73-2.69,1.37L9.66,37.85 c0.11,2.74,0.7,5.28,1.67,7.59l11.01-1.37c1.17-0.14,2.23,0.69,2.38,1.86c0.14,1.17-0.69,2.24-1.86,2.38l-9.3,1.16 c2.23,3.2,5.31,5.85,8.89,7.87c4.01,2.26,8.65,3.72,13.5,4.28c4.29,0.5,8.72,0.28,12.99-0.71c1.64-0.4,3.28-0.91,4.92-1.53 c5.15-2.03,9.86-5.33,13.55-10.06l-7.62-1.02c-1.17-0.15-1.99-1.22-1.84-2.39c0.15-1.17,1.22-1.99,2.39-1.84l9.64,1.29 c1.18-2.28,1.93-4.68,2.16-7.24l-11.42,3.7c-1.12,0.36-2.32-0.25-2.69-1.37c-0.36-1.12,0.25-2.32,1.37-2.69l12.63-4.1 c-0.47-3.57-1.88-7.47-4.38-11.75h0c-0.18-0.31-0.29-0.68-0.29-1.07L67.28,7.11l-6.43,6.02c-0.61,0.64-1.58,0.85-2.43,0.47 c-6.02-2.74-12-4.01-17.94-3.96c-5.94,0.05-11.87,1.43-17.8,3.98l0,0C21.92,13.94,21.01,13.8,20.37,13.2L20.37,13.2z M37.54,39.46 c-1.18,0-2.14-0.96-2.14-2.14s0.96-2.14,2.14-2.14h6.61c1.18,0,2.14,0.96,2.14,2.14s-0.96,2.14-2.14,2.14h-1.2 c0.08,1.25,0.3,2.35,0.63,3.28c0.49,1.4,1.23,2.42,2.12,3.07c0.87,0.64,1.91,0.97,3.03,0.99c0.86,0.02,1.77-0.14,2.71-0.47 c1.11-0.39,2.33,0.19,2.72,1.3c0.39,1.11-0.19,2.33-1.3,2.72c-1.41,0.5-2.83,0.74-4.22,0.71c-2-0.04-3.87-0.63-5.46-1.81 c-0.79-0.59-1.51-1.31-2.13-2.17c-0.55,0.89-1.2,1.59-1.95,2.15c-2.49,1.85-5.65,1.86-9.07,1.38c-1.17-0.16-1.98-1.24-1.82-2.4 c0.16-1.17,1.24-1.98,2.4-1.82c2.44,0.34,4.61,0.41,5.93-0.58c1.2-0.9,1.98-2.8,2.09-6.35H37.54L37.54,39.46z M28.12,29.73 c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78c-1.54,0-2.78-1.25-2.78-2.78S26.58,29.73,28.12,29.73L28.12,29.73z"/></g>
+	</symbol>
+	<symbol id="privacyPolicyIcon">
+		<path d="M162.62 21.9c-5.49 5.43-10.63 12.02-15.42 19.71-17.37 27.82-30.33 69.99-39.92 123.16-56.3 10.64-91.06 34.14-89.9 58.14 1.04 21.74 28.46 38.41 69.67 49.92-2.71 8.38-2.07 9.82 1.6 20.13-30.78 12.98-62.94 52.4-88.65 86.93l100.03 67.61-35.32 64.85h384.41l-37.26-64.85L511 378.63c-29.08-40.85-64.19-75.56-86.12-84.98 4.63-12.02 5.44-14.12 1.56-20.79 41.21-11.72 68.23-28.84 68.17-51.47-.06-24.68-35.5-48.38-88.31-56.62-12.64-53.5-25.22-95.62-41.23-123.27-2.91-5.02-5.93-9.57-9.09-13.62-47.66-61.12-64.36-2.69-98.14-2.76-39.17-.08-44.15-53.69-95.22-3.22zm67.12 398.37c-3.57 0-6.47-2.9-6.47-6.47s2.9-6.47 6.47-6.47h10.52c1.38 0 2.66.44 3.7 1.17 3.77 2.1 7.46 3.33 11.01 3.42 3.54.09 7.14-.96 10.8-3.45a6.515 6.515 0 0 1 3.61-1.11l12.78-.03c3.57 0 6.46 2.9 6.46 6.47s-2.89 6.47-6.46 6.47h-10.95c-5.46 3.27-10.98 4.67-16.54 4.53-5.44-.14-10.78-1.77-16.01-4.53h-8.92zm-69.12-140.78c60.43 21.74 120.87 21.38 181.3 1.83-58.45 4.75-122.79 3.62-181.3-1.83zm208.37-.86c20.89 70.63-68.53 106.5-101.95 27.98h-22.11c-34.12 78.28-122.14 44.17-102.16-28.94-7.31-.8-14.51-1.68-21.56-2.62l-.32 1.88-.59 3.56-3.48 20.87c-30.39-6.72-13.36 71.77 14.26 64.87 4.22 12.18 7.69 22.62 11.26 32.19 36.81 98.83 190.88 104.81 226.95 6.36 3.78-10.32 6.85-21.64 11.24-35.39 25.44 4.06 46.35-73.31 15.34-67.63l-3.19-21.05-.55-3.65-.23-1.54c-7.47 1.16-15.12 2.2-22.91 3.11zM123.7 176.34l7.43-25.43c48.16 40.42 214.59 34.09 250.87 0l6.26 25.43c-42.31 44.75-219.33 38.67-264.56 0z"/>
+	</symbol>
+	<symbol id="greenCircle">
+		<circle cx="16" cy="16" r="14" fill="green"/>
+	</symbol>
+	<symbol id="rssIcon" viewBox="0 -960 960 960">
+		<path d="M200-120q-33 0-56.5-23.5T120-200q0-33 23.5-56.5T200-280q33 0 56.5 23.5T280-200q0 33-23.5 56.5T200-120Zm480 0q0-117-44-218.5T516-516q-76-76-177.5-120T120-680v-120q142 0 265 53t216 146q93 93 146 216t53 265H680Zm-240 0q0-67-25-124.5T346-346q-44-44-101.5-69T120-440v-120q92 0 171.5 34.5T431-431q60 60 94.5 139.5T560-120H440Z"/>
+	</symbol>
+</svg>
+
+	<header> 
+		<nav id=hamnav>	<!-- (A) MENU WRAPPER -->
+		<label for=hamburger>&#9776;</label><!-- (B) THE HAMBURGER -->
+			<input type=checkbox id=hamburger>
+		<div id=hamitems>	<!-- (C) MENU ITEMS -->
+			<a href="/blog" title="Home page of blog"><svg width=32 height=32 x=0 y=0 viewBox="0 0 122.88 112.07" style="enable-background:new 0 0 122.88 112.07"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#homeIcon"></use></svg></a>
+			<a href="/aux/about" title="About this blog">About</a>
+			<a href="/music" title="Music"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 104.23 122.88; fill:Navy" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#musicIcon"></use></svg></a>
+			<a href="/gallery" title="Gallery"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 122.88 90.78; fill:black" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#galleryIcon"></use></svg></a>
+			<a href="/aux/yearOverview" title="Year Overview"><svg height=32 width=32><defs><style>.cls-1{fill:#ef4136;}.cls-1,.cls-3,.cls-5{fill-rule:evenodd;}.cls-2{fill:gray;}.cls-3{fill:#e6e6e6;}.cls-4{fill:#1a1a1a;}.cls-5{fill:#c72b20;}</style></defs><title>Year Overview</title><use href="#yearOverviewIcon"></use></svg></a>
+			<a onclick="return darkLightToggle()" title="Switch between light and dark mode"><svg id="darkLightIcon" height="32" width="32" x="0px" y="0px" viewBox="0 0 122.8 122.8" style="enable-background:new 0 0 240 240"><use href="#moonIcon"></use></svg></a>
+			<a href="/aux/uses" title="Uses"><svg width=34 height=34 viewBox="0 0 122.88 121" style="vertical-align:middle; fill:DarkGreen; overflow:hidden"><use href="#usesIcon"></use></svg></a>
+			<a href="/aux/blogroll" title="Blogroll"><svg x=0 y=0 width=32 height=32 viewBox="0 0 482.136 482.135" style="enable-background:new 0 0 482.136 482.135; fill:Navy"><use href="#blogrollIcon"></use></svg></a>
+			<a href="/sitemap.html" title="Sitemap"><svg data-name="Layer 1" height=32 width=32 viewBox="0 0 113.84 122.88"><defs><style>.cls-2{fill-rule:evenodd;}</style></defs><title>Sitemap</title><use href="#sitemapIcon"></use></svg></a>
+			<a href="/aux/categories" title="Categories"><svg height=32 width=32 x="0px" y="0px" viewBox="0 0 102.78 123.1" style="enable-background:new 0 0 102.78 123.1"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;stroke:#000000;stroke-width:0.216;stroke-miterlimit:2.6131;}</style><use href="#categoriesIcon"></use></svg></a>
+			<a href="/aux/privacy-policy" title="Privacy Policy"><svg height=32 width=32 viewBox="0 0 511 512.35" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"><use href="#privacyPolicyIcon"></use></svg></a>
+			<a onclick="return googleFontToggle()" title="Disable or enable Google fonts"><svg id="GoogleFont" width=32 height=32><use href="#ballpointPenIcon"></use></svg></a>
+			<a href="https://hetrixtools.com/report/uptime/fd05b0a2d6d5494045844c9fc63c822c/" title="Uptime"><svg height=32 width=32><use href="#greenCircle"></use></svg></a>
+			<a href="/feed.xml" title="RSS Feed"><svg height=32 width=32 style="background-color:orange; fill:white"><use href="#rssIcon"></use></svg></a>
+		</div>
+		</nav>
+	</header>
+
+	<main>
+
+<div id="search">
+	<div id="search-wrapper">
+	<input type="search"
+		id="search-placeholder"
+		class="pagefind-ui__search-input"
+		placeholder="Search"
+		autocomplete="off"
+		autocapitalize="none"
+		enterkeyhint="search">
+	</div>
+</div>
+
+<script>
+let pfLoaded = false;
+
+function loadPagefindUI() {
+	if (pfLoaded) return;
+	pfLoaded = true;
+
+	const link = document.createElement("link");	// 1. Load the CSS dynamically
+	link.rel = "stylesheet";
+	link.href = "/pagefind/pagefind-ui.css";
+	document.head.appendChild(link);
+
+	const script = document.createElement("script");	// Load the JS
+	script.src = "/pagefind/pagefind-ui.js";
+	script.onload = () => {
+		const container = document.getElementById("search");
+		container.innerHTML = "";	// this removes the placeholder
+		new PagefindUI({ element: "#search", showSubResults: true, autofocus: true });
+	};
+	document.head.appendChild(script);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+	const placeholder = document.getElementById("search-placeholder");
+	if (placeholder) {
+		placeholder.addEventListener("focus", loadPagefindUI, { once: true });
+		placeholder.addEventListener("click", loadPagefindUI, { once: true });
+	}
+});
+</script>
+
+
+
+	<article>
+	<p class=dimmedColor><time datetime="2026-04-12 15:00:00">12th April 2026</time>, 30 min read</p>
+<h1>Häufig vorkommende Test-Differentialgleichungen</h1>
+<p>Original post is here <a href="https://eklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen">eklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen</a>.</p>
+<br>
+<ul>
+<li><a href="#STDTST">1. Die steifen Gleichungen aus STDTST</a></li>
+<li><a href="#NSDTST">2. Die nicht-steifen Gleichungen aus NSDTST</a></li>
+<li><a href="#WeitereDgl">3. Weitere Testgleichungen</a></li>
+<li><a href="#Literatur">4. Literatur</a></li>
+</ul>
+<blockquote>
+<p>The fragments of theory available for stiff problems give a great
+deal of attention to model problems.</p>
+<p><a href="https://doi.org/10.1137/0901005">L.F. Shampine (1980)</a></p>
+</blockquote>
+<blockquote>
+<p>Es [das Buch] zeigt auch, wie der Numeriker abstrakte Theorie,
+die Untersuchung spezieller Situationen und Modellprobleme,
+heuristische Vorgehensweise und sorgfältige Versuche vermischen
+muß, um effektive Codes zu produzieren.</p>
+<p><a href="https://www.amazon.de/-/en/Computer-Solution-Ordinary-Differential-Equations/dp/0716704617">L.F. Shampine, M.K. Gordon (1984)</a></p>
+</blockquote>
+<p>In diesem Abschnitt sollen kurz diejenigen Testgleichungen angeschrieben
+werden, an denen vielfach verschiedene Implementierungen, verschiedene
+Formeln und Programme einander gegenübergestellt und miteinander
+verglichen werden.
+Öfters haben die angegebenen Differentialgleichungen keine angebbare
+formelmässige Lösung, was nichts Ungewöhnliches ist, insbesondere bei der
+praktischen Lösung.
+In diesem Falle werden bei einem Vergleich einfach Integrierroutinen
+genommen, welche man mit sehr hoher Genauigkeitsanforderung auf das zu
+untersuchende Problem ansetzt.
+Dies ist natürlich stellenweise nicht ganz vollständig einsichtig, da ja
+unter anderem die Genauigkeit gerade ein Kriterium ist, welches mitbewertet
+wird.
+Dennoch hat sich diese Praxis durchgesetzt.</p>
+<p>Zu der Problematik der Wahl von solchen Testgleichungen äußert sich
+<a href="https://dl.acm.org/doi/10.1145/355972.355973">Shampine (1981b)</a>
+in sehr ausführlicher Form.</p>
+<p>Es gibt eine Reihe von Schwierigkeiten bei dem Vergleich von
+verschiedenen Programmen.
+Man denke an den Fall, daß eine Differentialgleichung von dem einen
+Programm nicht gelöst wird, während die Gleichung von dem anderen
+Programm doch gelöst wird,
+jedoch in einem anderem Fall, die Genauigkeiten sehr zu Ungunsten
+des letztgenannten Programmes ausfallen.
+Dennoch, die Gleichungen liefern ein gutes Indiz, in welchem
+Problembereich der Integrator gut und zuverlässig arbeitet.</p>
+<p>Deutlich werden auch grundsätzliche Effizienzunterschiede.
+Zu diesem Abschnitt vergleiche man auch die Aufsätze von
+<a href="https://doi.org/10.1137/0709052">Enright/Hull/Fellen/Sedgwick (1972)</a>,
+<a href="https://doi.org/10.1007/BF01932994">Enright/Hull/Lindberg (1975)</a>
+und <a href="https://dl.acm.org/doi/epdf/10.1145/23002.27645">Enright/Pryce (1987)</a>.</p>
+<p>Die Differentialgleichungen A1 bis F5, NA1 bis NE5 sind vielfach verwendete
+Testgleichungen.
+Weiterhin werden auch Differentialgleichungen aus den Anwendungen angegeben.</p>
+<h2>1. Die steifen Gleichungen aus STDTST<a id=STDTST></a></h2>
+<p>Es werden zuerst die 30 steifen Differentialgleichungen aufgeführt.</p>
+<p><a href="https://doi.org/10.1137/0906063">Gupta (1985)</a> äußert sich bei dem Vergleich seines
+Programmes DSTIFF mit LSODE zu den folgenden Gleichungen qualitativ.</p>
+<p>Die Lösungsformel für lineare, zeitinvariante Differentialgleichungen
+der Form</p>
+<div class=math>
+$$
+    \dot y = Ay + b, \qquad y(t_0) = y_0\in\mathbb{R}^n
+$$
+</div>
+<p>lautet</p>
+<div class=math>
+$$
+    y = X\mathop{\rm diag}_i\left(e^{\lambda_i(t-t_0}\right)X^{-1}y_0 +
+        X\mathop{\rm diag}\left[\left(e^{\lambda_i(t-t_0}-1\right)/\lambda_i\right]X^{-1}b ,
+$$
+</div>
+<p>falls $A$ diagonalähnlich mit den $n$, nicht notwendig verschiedenen,
+Eigenwerten $\lambda_i$ ($i=1,\ldots,n$) ist.</p>
+<p><strong>A.</strong> Problemklasse A: Diese 4 Differentialgleichungen sind sämtlich
+linear, und die Eigenwerte der Jacobimatrix sind konstant,
+alle reell und stets negativ.</p>
+<p>A1:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -0.5 & 0  & 0    & 0\cr
+        0    & -1 & 0    & 0\cr
+        0    & 0  & -100 & 0\cr
+        0    & 0  & 0    & -90\cr} y, \qquad
+    y(0) = \pmatrix{1\cr 1\cr 1\cr 1\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,20],\cr
+             & h_0=10^{-2}.\cr}
+    \right.
+$$
+</div>
+<p>A2:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1800 & 900    &        &        & 0\cr
+            1 & -2     & 1      &        & \cr
+              & \ddots & \ddots & \ddots & \cr
+              &        & 1      & -2     & 1\cr
+            0 &        &        & 1000   &-2000\cr} y
+    + \pmatrix{0\cr 0\cr \vdots\cr 0\cr 1000\cr}, \quad
+    y(0) = \pmatrix{0\cr 0\cr \vdots\cr 0\cr 0\cr}, \quad
+    \left\{
+    \eqalign{& t\in[0,120], \cr
+             & h_0=5\cdot 10^{-4}, \cr
+             & y(t)\in\mathbb{R}^9.\cr}
+    \right.
+$$
+</div>
+<p>A3:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -10^4 & 100   & -10 & 1\cr
+            0 & -10^3 &  10 & -10\cr
+            0 &   0   &  -1 & 10\cr
+            0 &   0   &   0 & -0.1\cr} y, \qquad
+    y(0) = \pmatrix{1\cr 1\cr 1\cr 1\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,20], \cr
+             & h_0=10^{-5}.\cr}
+    \right.
+$$
+</div>
+<p>A4:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1^5 &      &        & 0\cr
+             & -2^5 &        & \cr
+             &      & \ddots & \cr
+         0   &      &        & -10^5\cr} y, \qquad
+    y(0) = \pmatrix{1\cr 1\cr \vdots\cr 1\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,1],\cr
+             & h_0=10^{-5},\cr
+             & y(t)\in\mathbb{R}^{10}.\cr}
+    \right.
+$$
+</div>
+<p><strong>B.</strong> Die Problemklasse B enthält 5, sehr ähnlich aufgebaute, wiederum
+lineare Gleichungen, wobei die Eigenwerte der Jacobimatrix zwar
+alle konstant sind, jedoch nicht mehr reell sind.
+Sie liegen stets in der linken Halbebene.
+Integriert wird immer von $t=0$ bis $t=20$.</p>
+<p>B1:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1   & 1  &  0    & 0\cr
+        -100 & -1 &  0    & 0\cr
+          0  & 0  & -100  & 1\cr
+          0  & 0  & -10^4 & -100\cr} y, \qquad
+    y(0) = \pmatrix{ 1\cr 0\cr 1\cr 0\cr}, \quad h_0 = 7\cdot 10^{-3}
+$$
+</div>
+<p>B2:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -10     & +\alpha &  0 &  0 &  0   & 0\cr
+        -\alpha & -10     &  0 &  0 &  0   & 0\cr
+          0     &   0     & -4 &  0 &  0   & 0\cr
+          0     &   0     &  0 & -1 &  0   & 0\cr
+          0     &   0     &  0 &  0 & -0.5 & 0\cr
+          0     &   0     &  0 &  0 &  0   & -0.1\cr} y, \qquad
+    y(0) = \pmatrix{1\cr 1\cr 1\cr 1\cr 1\cr 1\cr}, \qquad
+    \left\{
+    \eqalign{& \alpha = 3,\cr
+             & h_0 = 10^{-2}.\cr}
+    \right.
+$$
+</div>
+<p>B3: Wie B2, jedoch mit $\alpha=8$.</p>
+<p>B4: Wie B2, jedoch mit $\alpha=25$.</p>
+<p>B5: Wie B2, jedoch mit $\alpha=100$.</p>
+<p><strong>C.</strong> Die Problemklasse C besteht nun aus nichtlinearen
+Differentialgleichungssystemen, die stets die Dimension 4 haben, also
+relativ klein sind.
+Integriert wird wie schon bei der Problemgruppe B immer vom
+Zeitpunkt $t=0$ bis zur Zeit $t=20$.
+Es sei darauf hingewiesen, daß untere Indices stets die Komponenten
+eines Vektors bezeichnen und obere Indices stets Exponenten.
+Startschrittweite ist hier immer $h_0=10^{-2}$.</p>
+<p>C1:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 &  0  &  0  & 0\cr
+         0 & -10 &  0  & 0\cr
+         0 &  0  & -40 & 0\cr
+         0 &  0  &  0  & -100\cr} y +
+    \pmatrix{y_2^2 + y_3^2 + y_4^2\cr 10(y_3^2 + y_4^2)\cr 40y_4^2\cr 2\cr},
+    \qquad y(0) = \pmatrix{1\cr 1\cr 1\cr 1\cr} %, \quad h_0 = 10^{-2}
+$$
+</div>
+<p>C2:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 &   0 &   0 & 0\cr
+         0 & -10 &   0 & 0\cr
+         0 &   0 & -40 & 0\cr
+         0 &   0 &   0 & -100\cr} y +
+    \pmatrix{2\cr \beta y_1^2\cr 4\beta(y_1^2 + y_2^2)\cr
+        10\beta(y_1^2 + y_2^2 + y_3^2)\cr}, \qquad
+    y(0) = \pmatrix{1\cr 1\cr 1\cr 1\cr}, \quad
+    \beta=0.1
+    % \eqalign{& \beta=0.1\cr
+    %          & h_0 = 10^{-2}\cr}
+$$
+</div>
+<p>C3: Wie C2, jedoch mit $\beta=1$.</p>
+<p>C4: Wie C2, jedoch mit $\beta=10$.</p>
+<p>C5: Wie C2, jedoch mit $\beta=20$.</p>
+<p><strong>D.</strong> Die Problemgruppe D besteht aus relativ kleinen, nichtlinearen
+Testgleichungen, wobei die Eigenwerte der Jacobimatrix stets reell sind.</p>
+<p>D1:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -0.2 & 0.2\cr
+         10  & t/8-60\cr} y +
+    \pmatrix{0\cr t/8\cr}, \qquad
+    y(0) = \pmatrix{0\cr 0\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,400],\cr
+             & h_0 = 0.017 {\mskip 3mu}.\cr}
+    \right.
+$$
+</div>
+<p>D2:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -0.04 &  0.01 & 0\cr
+         400  & -100  & -100\cr
+         0    &  0    & 1\cr}
+    \pmatrix{y_1\cr y_2y_3\cr 30y_2^2\cr}, \qquad
+    y(0) = \pmatrix{1\cr 0\cr 0\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,40],\cr
+             & h_0 = 10^{-5}.\cr}
+    \right.
+$$
+</div>
+<p>D3:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 &  0 &  1 & 0\cr
+        -1 & -2 &  1 & 2\cr
+         1 &  0 & -1 & 0\cr
+         0 &  1 &  0 & -1\cr}
+    \pmatrix{100y_1y_2\cr 10^4y_2^2\cr y_3\cr y_4\cr}, \qquad
+    y(0) = \pmatrix{1\cr 1\cr 0\cr 0\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,20],\cr
+             & h_0 = 25\cdot 10^{-6}.\cr}
+    \right.
+$$
+</div>
+<p>D4:</p>
+<div class=math>
+$$
+    \dot y = - \pmatrix{
+        1 & 1 & 0\cr
+        0 & 0 & 1\cr
+        1 & 1 & 1\cr}
+    \pmatrix{0.013y_1\cr 1000y_1y_3\cr 2500y_2y_3\cr}, \qquad
+    y(0) = \pmatrix{1\cr 1\cr 0\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,50],\cr
+             & h_0 = 29\cdot 10^{-5}.\cr}
+    \right.
+$$
+</div>
+<p>D5:</p>
+<div class=math>
+$$
+    \dot y = -k \pmatrix{
+        1 + (y_1+1000)(y_1+1)\cr
+        1 + y_2^2\cr}
+    + \pmatrix{0.01\cr 0.01\cr}, \quad
+    y(0) = \pmatrix{0\cr 0\cr}, \quad
+    \left\{
+    \eqalign{& k = (0.01 + y_1 + y_2),\cr
+             & t\in[0,100],\cr
+             & h_0 = 10^{-4}.\cr}
+    \right.
+$$
+</div>
+<p>D6:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -y_1 + 10^8y_3(1-y_1)\cr
+        -10y_2 + 3\cdot 10^7y_3(1-y_2)\cr
+        -\dot y_1 - \dot y_2\cr}, \qquad
+    y(0) = \pmatrix{1\cr 0\cr 0\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,1],\cr
+             & h_0 = 33\cdot 10^{-9}.\cr}
+    \right.
+$$
+</div>
+<p><strong>E.</strong> Die Problemgruppe E besteht wie die vorhergehende Klasse D
+aus nichtlinearen, relativ kleinen Testdifferentialgleichungen.
+Dabei sind die Eigenwerte der Jacobimatrix nicht mehr reell.
+Wie schon bei der Problemgruppe D ändern sich diese Eigenwerte mit
+fortschreitender Zeit $t$.</p>
+<p>E1:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        0 & 1 & 0 & 0\cr
+        0 & 0 & 1 & 0\cr
+        0 & 0 & 0 & 1\cr
+        a & b & c & d\cr} y
+    + \pmatrix{0\cr 0\cr 0\cr 1\cr}, \quad
+    y(0) = \pmatrix{0\cr 0\cr 0\cr 0\cr}, \quad
+    \left\{
+    \eqalign{& t\in[0,1],\cr
+             & h_0 = 68\cdot 10^{-4},\cr}
+    \right.
+$$
+</div>
+<p>wobei</p>
+<div class=math>
+$$
+    \pmatrix{a\cr b\cr c\cr d\cr} = \pmatrix{
+        y_1^2 - \sin y_1 - 10^8\cr
+        y_2y_3/(y_1^2+1) - 4\cdot 10^6\cr
+        1 - 6\cdot 10^4\cr
+        10\exp(-y_4^2) - 400\cr} .
+$$
+</div>
+<p>E2: <a href="https://de.wikipedia.org/wiki/Balthasar_van_der_Pol">van der Pol</a> <a href="https://en.wikipedia.org/wiki/Van_der_Pol_oscillator">Oszillator</a></p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        y_2\cr
+        5(1 - y_1^2)y_2 - y_1\cr}, \qquad
+    y(0) = \pmatrix{2\cr 0\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,1],\cr
+             & h_0 = 10^{-3}.\cr}
+    \right.
+$$
+</div>
+<p>E3:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -(55 + y_3)y_1 + 65y_2\cr
+        0.0785(y_1 - y_2)\cr
+        0.1y_1\cr}, \qquad
+    y(0) = \pmatrix{1\cr 1\cr 0\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,500],\cr
+             & h_0 = 0.02{\mskip 3mu}.\cr}
+    \right.
+$$
+</div>
+<p>E4:</p>
+<div class=math>
+$$
+    \dot y = -U^T \pmatrix{
+        -10 & -10 &    0 & 0\cr
+         10 & -10 &    0 & 0\cr
+          0 &   0 & 1000 & 0\cr
+          0 &   0 &    0 & 0.01\cr} Uy + G(y), \qquad
+    y(0) = \pmatrix{0\cr -2\cr -1\cr -1\cr}, \quad
+    \left\{
+    \eqalign{& t\in [0,1000],\cr
+             & h_0 = 10^{-3},\cr}
+    \right.
+$$
+</div>
+<p>wobei</p>
+<div class=math>
+$$
+    U = {1\over2} \pmatrix{
+        -1 &  1 &  1 &  1\cr
+         1 & -1 &  1 &  1\cr
+         1 &  1 & -1 &  1\cr
+         1 &  1 &  1 & -1\cr}, \qquad
+    G(y) = U^T \pmatrix{(z_1^2 -  z_2^2)/2\cr z_1z_2\cr z_3^2\cr z_4^2\cr},
+    \quad z=Uy .  %y = U^{-1} \pmatrix{z_1\cr z_2\cr z_3\cr z_4\cr} .
+$$
+</div>
+<p>E5:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 & -1 &  0 & 0\cr
+         1 &  0 & -1 & 0\cr
+         1 & -1 & -1 & 1\cr
+         0 &  1 &  0 & 1\cr}
+    \pmatrix{
+        789\cdot 10^{-12}y_1\cr
+        11\cdot 10^6y_1y_3\cr
+        113\cdot 10^7y_2y_3\cr
+        1130y_4\cr}, \qquad
+    y(0) = \pmatrix{0.176\cr 0\cr 0\cr 0\cr}, \quad
+    \left\{
+    \eqalign{& t\in[0,1000],\cr
+             & h_0 = 5\cdot 10^{-5}.\cr}
+    \right.
+$$
+</div>
+<p><strong>F.</strong> Die letzte Gruppe an steifen Testgleichungen kam erst später zu
+den obigen steifen Gleichungen hinzu.
+Die Differentialgleichungen entstammen aus der chemischen Kinetik.
+Ihre Dimension ist ebenfalls gering.
+Die Gleichungen sind nichtlinear und stellen hohe Ansprüche an den
+Integrator, wenn es darum geht den globalen Fehler gering zu halten.</p>
+<p>F1:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1.3 & 10400k     & 1.3  & 0\cr
+         0   & -1880(1+k) & 0    & 1880\cr
+         267 & 0          & -269 & 0\cr
+         0   & 320        & 0    & -321\cr} y, \quad
+    y(0) = \pmatrix{761\cr 0\cr 600\cr 0.1\cr}, \quad
+    \left\{
+    \eqalign{& k = \exp\left(20.7 - {1500\over y_1}\right),\cr
+             & t\in[0,1000],\cr
+             & h_0 = 10^{-4}.\cr}
+    \right.
+$$
+</div>
+<p>F2:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 & -1 & 294\cr
+        1/98 & -1/98 & -3\cr}
+    \pmatrix{y_1\cr y_1y_2\cr y_2\cr}, \qquad
+    y(0) = \pmatrix{1\cr 0\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,240],\cr
+             & h_0 = 0.01{\mskip 3mu}.\cr}
+    \right.
+$$
+</div>
+<p>F3:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 &  10    &  0 & 0\cr
+        -1 &  10    & -1 & 10\cr
+         1 & -10010 &  0 & 0.001\cr
+         0 &  10000 &  1 & 10.001\cr
+         0 &  0     & -1 & 10\cr}
+    \pmatrix{10^7y_1y_2\cr y_3\cr 10^7y_2y_5\cr y_4\cr}, \quad
+    y(0) = \pmatrix{4\cdot10^{-6}\cr 10^{-6}\cr 0\cr 0\cr 0\cr}, \quad
+    \left\{
+    \eqalign{& t\in[0,100],\cr
+             & h_0 = 10^{-6}.\cr}
+    \right.
+$$
+</div>
+<p>F4: Dies ist die Gleichung von Field-Noyes für chemische Oszillationen von
+Richard J. Field und Richard M. Noyes.
+Diese Gleichung beschreibt einen chemischen Oszillator, weil die
+Konzentrationen der chemischen Ingredienzen periodisch in der Zeit
+variieren.</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        a & a    & 0   & ab & -a\cr
+        0 & -1/a & 1/a & 0  & -1/a\cr
+        c & 0    & -c  & 0  & 0\cr}
+    \pmatrix{y_1\cr y_2\cr y_3\cr y_1^2\cr y_1y_2\cr}, \quad
+    y(0) = \pmatrix{4\cr 1.1\cr 4\cr}, \quad
+    \left\{
+    \eqalign{& a = 77.27,\cr
+             & b = -8.375\cdot10^{-6},\cr
+             & c = 0.161{\mskip 3mu},\cr
+             & t\in[0,300],\cr
+             & h_0 = 0.001{\mskip 3mu}.\cr}
+    \right.
+$$
+</div>
+<p>F5:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 & -1 & 12\cr
+        -1 &  0 & 2\cr
+         0 & -1 & 10\cr
+         1 &  1 & 12\cr}
+    \pmatrix{3\cdot 10^{11}y_1y_2\cr 9\cdot 10^{11}y_1y_3\cr 10^7y_4\cr}, \qquad
+    y(0) = \pmatrix{3.365\cdot 10^{-7}\cr 8.261\cdot 10^{-3}\cr
+        1.642\cdot 10^{-3}\cr 9.38\cdot 10^{-6}\cr}, \qquad
+    \left\{
+    \eqalign{& t\in[0,100],\cr
+             & h_0 = 10^{-7}.\cr}
+    \right.
+$$
+</div>
+<p><strong>G.</strong> Diese Problemklasse ist nicht in STDTST, jedoch wird sie vielfach
+im Zusammenhang mit Problemen aus stiff DETEST benutzt.
+Die Gleichungen gehen auf <a href="https://de.wikipedia.org/wiki/Heinz-Otto_Kreiss">H.O. Kreiss</a> zurück.
+Die Grundgleichung lautet</p>
+<div class=math>
+$$
+    \dot y = R(t) D R^{-1}(t), \qquad y(0)=\pmatrix{1\cr 26/10\cr},
+    \qquad t\in[0,1],
+$$
+</div>
+<p>wobei</p>
+<div class=math>
+$$
+    R(t) = \pmatrix{\cos\vartheta t & \sin\vartheta t\cr
+                     -\sin\vartheta t & \cos\vartheta t\cr},  \qquad
+    D = \pmatrix{-\zeta & 0\cr  0 & -1\cr}.
+$$
+</div>
+<p>G1: Hier ist $\zeta=10$ und $\vartheta=0$.</p>
+<p>G2: Hier ist $\zeta=10$ und $\vartheta=-1$.</p>
+<p>G3: Hier ist $\zeta=10$ und $\vartheta=-4$.</p>
+<p>G4: Hier ist $\zeta=10000$ und $\vartheta=0$.</p>
+<p>G5: Hier ist $\zeta=10000$ und $\vartheta=-1$.</p>
+<p>G6: Hier ist $\zeta=10000$ und $\vartheta=-4$.</p>
+<p>Die Problematik dieser einfachen Differentialgleichung liegt darin, daß
+sich die Jacobimatrix stark ändert und zwar umso heftiger, je
+größer $\vartheta$ ist.
+ROW-Verfahren und Verfahren mit Ableitungen haben hiermit große
+Schwierigkeiten, d.h. die Rechenzeiten werden schnell inakzeptabel.
+Bei dem Programm LSODE, basierend auf den BDF (lineare Mehrschrittverfahren),
+und seinen Varianten konnte man diesen Effekt <em>nicht</em> beobachten.</p>
+<h2>2. Die nicht-steifen Gleichungen aus NSDTST<a id=NSDTST></a></h2>
+<p>Es folgen nun die 30 nicht-steifen Gleichungen.</p>
+<p><strong>NA.</strong> Die erste Problemgruppe A setzt sich aus sehr einfachen, skalaren
+Gleichungen zusammen.
+Startzeitpunkt ist bei allen 5 folgenden Problem $t=0$, wie immer,
+und es wird bis zum Endpunkt $t=20$ integriert.</p>
+<p>NA1:</p>
+<div class=math>
+$$
+    \dot y = -y, \qquad y(0)=1 .
+$$
+</div>
+<p>NA2:</p>
+<div class=math>
+$$
+    \dot y = -{1\over2}y^3, \qquad y(0)=1 .
+$$
+</div>
+<p>NA3:</p>
+<div class=math>
+$$
+    \dot y = y\cos t, \qquad y(0)=1 .
+$$
+</div>
+<p>NA4:</p>
+<div class=math>
+$$
+    \dot y = {1\over4}\left(1-{y\over20}\right)y, \qquad y(0)=1 .
+$$
+</div>
+<p>NA5:</p>
+<div class=math>
+$$
+    \dot y = {y - t\over y + t}, \qquad y(0)=4 .
+$$
+</div>
+<p><strong>NB.</strong> Die Problemgruppe NB besteht aus kleineren Systemen.
+Integriert wird hier ebenfalls immer von $t=0$ bis $t=20$.</p>
+<p>NB1:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        2 & 0\cr
+        0 & -1\cr} y
+    + y_1y_2 \pmatrix{1\cr 1\cr}, \qquad
+    y(0) = \pmatrix{1\cr 3\cr} .
+$$
+</div>
+<p>NB2:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 &  1 & 0\cr
+         1 & -2 & 1\cr
+         0 &  1 & -1\cr} y, \qquad
+    y(0) = \pmatrix{2\cr 0\cr 1\cr} .
+$$
+</div>
+<p>NB3:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 & 0\cr
+         1 & -1\cr
+         0 & 1\cr}
+    \pmatrix{y_1\cr y_2^2\cr}, \qquad
+    y(0) = \pmatrix{1\cr 0\cr 0\cr} .
+$$
+</div>
+<p>NB4:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -y_2 - y_1y_2/r\cr
+         y_1 - y_2y_3/r\cr
+         y_1/r\cr}, \qquad
+    y(0) = \pmatrix{3\cr 0\cr 0\cr}, \quad
+    r = \sqrt{y_1^2 + y_2^2} .
+$$
+</div>
+<p>NB5: <a href="https://grokipedia.com/page/Euler%27s_equations_(rigid_body_dynamics)">Eulersche Gleichungen der Bewegung eines starren Körpers</a> ohne
+äußere Kräfte.</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        1 &  0 & 0\cr
+        0 & -1 & 0\cr
+        0 &  0 & -0.51\cr}
+    \pmatrix{y_2y_3\cr y_1y_3\cr y_1y_2\cr}, \qquad
+    y(0) = \pmatrix{0\cr 1\cr 1\cr} .
+$$
+</div>
+<p>Die exakten Lösungen sind die <a href="https://de.wikipedia.org/wiki/Jacobische_elliptische_Funktionen">Jacobischen elliptischen Funktionen</a>.</p>
+<p><strong>NC.</strong> Klasse NC enthält schon recht große Differentialgleichungssysteme.
+Die Probleme NC1 bis NC4 haben alle Bandstruktur und sind linear, homogen
+und autonom.
+Dennoch sollte man bei diesen Gleichungen eine $LU$-Zerlegung natürlich
+vermeiden.
+Startintegrationszeit ist hier wie immer $t=0$, und es soll bis zum
+Zeitpunkt $t=20$ hin integriert werden.</p>
+<p>NC1:</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+        1 & -1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+        0 & 1 & -1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+        0 & 0 & 1 & -1 & 0 & 0 & 0 & 0 & 0 & 0\cr
+        0 & 0 & 0 & 1 & -1 & 0 & 0 & 0 & 0 & 0\cr
+        0 & 0 & 0 & 0 & 1 & -1 & 0 & 0 & 0 & 0\cr
+        0 & 0 & 0 & 0 & 0 & 1 & -1 & 0 & 0 & 0\cr
+        0 & 0 & 0 & 0 & 0 & 0 & 1 & -1 & 0 & 0\cr
+        0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & -1 & 0\cr
+        0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0\cr} y, \quad
+    y(0) = \pmatrix{1\cr 0\cr 0\cr \vdots\cr 0\cr 0\cr}, \quad
+    y(t)\in\mathbb{R}^{10} .
+$$
+</div>
+<p>NC2: Radioaktive Zerfallsreihe.
+Erfüllt ein Erhaltungsgesetz der Form $v{\mskip 3mu}y(t)\equiv\hbox{const}$,
+da $v{\mskip 3mu}\dot y\equiv0$, hier mit $v=(1,\ldots,1)$ und $\hbox{const}=1$.</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+        1 & -2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+        0 & 2 & -3 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+        0 & 0 & 3 & -4 & 0 & 0 & 0 & 0 & 0 & 0\cr
+        0 & 0 & 0 & 4 & -5 & 0 & 0 & 0 & 0 & 0\cr
+        0 & 0 & 0 & 0 & 5 & -6 & 0 & 0 & 0 & 0\cr
+        0 & 0 & 0 & 0 & 0 & 6 & -7 & 0 & 0 & 0\cr
+        0 & 0 & 0 & 0 & 0 & 0 & 7 & -8 & 0 & 0\cr
+        0 & 0 & 0 & 0 & 0 & 0 & 0 & 8 & -9 & 0\cr
+        0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 9 & 0\cr} y, \qquad
+    y(0) = \pmatrix{1\cr 0\cr 0\cr \vdots\cr 0\cr 0\cr}, \quad
+    y(t)\in\mathbb{R}^{10} .
+$$
+</div>
+<p>NC3: Semidiskretisierte Wärmeleitungsgleichung in einer Raumrichtung,
+$u_t=u_{xx}$.</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -2 &  1     &        &        & 0\cr
+         1 & -2     & 1      &        & \cr
+           & \ddots & \ddots & \ddots & \cr
+           &        & 1      & -2     & 1\cr
+         0 &        &        &  1     & -2\cr} y, \qquad
+    y(0) = \pmatrix{1\cr 0\cr \vdots\cr 0\cr 0\cr}, \quad
+    y(t)\in\mathbb{R}^{10} .
+$$
+</div>
+<p>NC4: Wie NC3, jedoch mit 51 Gleichungen, d.h. also $y(t)\in\mathbb{R}^{51}$.</p>
+<p>NC5: Dies ist das 5 Körper Problem.
+Die Differentialgleichungen beschreiben die Bewegung der 5 <em>äußeren</em>
+Planeten um die Sonne, also Jupiter, Saturn, Uranus, Neptun und
+Pluto um die Sonne.
+Merkur, Venus, Erde, Mars und Meteoritengürtel werden zur Sonne
+hinzugezählt.
+Die drei räumlichen Koordinaten $x$, $y$ und $z$ des $j$-ten Körpers
+seien $p_{xj}$, $p_{yj}$ und $p_{zj}$, für $j=1,2,3,4,5$.
+Jede der $5\times3=15$ Koordinaten erfüllt nun die folgende
+Differentialgleichung zweiter Ordnung:</p>
+<div class=math>
+$$
+    \ddot p_{xj} = \gamma\Biggl(-{(m_0 + m_j)p_{xj}\over r_j^3} +
+        \sum_{\scriptstyle k=1\atop\scriptstyle k\ne j}^5
+            m_k \biggl[ {p_{xk} - p_{xj}\over d_{jk}^3}
+                - {p_{xk}\over r_k^3} \biggr]
+        \Biggr),
+    \qquad\hbox{für}\quad j=1,\ldots,5
+$$
+</div>
+<p>und die analogen 2 Gleichungen für $\ddot p_{yj}$ und $\ddot p_{zj}$.
+Es ist $r_j$ der Abstand des $j$-ten Planeten vom Ursprung, hier der
+Sonne, also</p>
+<div class=math>
+$$
+    r_j = \sqrt{p_{xj}^2 + p_{yj}^2 + p_{zj}^2},
+    \qquad\hbox{für}\quad j=1,\ldots,5,
+$$
+</div>
+<p>und $d_{kj}$ (in der obigen Summe der Differentialgleichung)
+ist die Distanz des $k$-ten Planeten vom $j$-ten Planeten, somit</p>
+<div class=math>
+$$
+    d_{kj} = \sqrt{(p_{xk} - p_{xj})^2 + (p_{yk} - p_{yj})^2 + (p_{zk} - p_{zj})^2},
+    \qquad\hbox{für}\quad k,j=1,\ldots,5 .
+$$
+</div>
+<p>Schreibt man diese Differentialgleichung um auf ein System erster
+Ordnung, so resultiert ein System in 30 Dimensionen.
+Die Gravitationskonstante $\gamma$ ist nun</p>
+<div class=math>
+$$
+    \gamma = 2.959 122 082 86 .
+$$
+</div>
+<p>Die Massen der Planeten in Sonnenmassen sind:</p>
+<div class=math>
+$$
+\begin{array}{ll}
+    m_0 = 1.000\ 005\ 976\ 82            & \text{Sonne und vier innere Planeten}\cr
+    m_1 = 0.000\ 954\ 786\ 104\ 043      & \text{Jupiter}\cr
+    m_2 = 0.000\ 285\ 583\ 733\ 151      & \text{Saturn}\cr
+    m_3 = 0.000\ 043\ 727\ 316\ 454\ 6   & \text{Uranus}\cr
+    m_4 = 0.000\ 051\ 775\ 913\ 844\ 9   & \text{Neptun}\cr
+    m_5 = 0.000\ 002\ 777\ 777\ 777\ 78  & \text{Pluto}\cr
+\end{array}
+$$
+</div>
+<p>Für Jupiter sind nun Anfangskoordinaten und Anfangsgeschwindigkeit bekannt
+und lauten wie folgt</p>
+<div class=math>
+$$
+    p_1 = \pmatrix{
+        3.429 474 151 89\cr 3.353 869 597 11\cr 1.354 949 171 15\cr},
+    \qquad \dot p_1 = \pmatrix{
+        -0.557 160 570 446\cr 0.505 696 783 289\cr 0.230 578 543 901\cr}.
+$$
+</div>
+<p>Für Saturn sind Anfangskoordinaten und Anfangsgeschwindigkeit</p>
+<div class=math>
+$$
+    p_2 = \pmatrix{
+        6.641 455 425 50\cr 5.971 569 578 78\cr 2.182 314 997 28\cr},
+    \qquad \dot p_2 = \pmatrix{
+        -0.415 570 776 342\cr 0.365 682 722 812\cr 0.169 143 213 293\cr}.
+$$
+</div>
+<p>Der Planet Uranus nun hat Koordinaten und Anfangsgeschwindigkeit wie folgt</p>
+<div class=math>
+$$
+    p_3 = \pmatrix{
+        11.263 043 720 7\cr 14.695 257 679 4\cr 6.279 605 250 67\cr},
+    \qquad \dot p_3 = \pmatrix{
+        -0.325 325 669 158\cr 0.189 706 021 964\cr 0.087 726 532 278\cr}.
+$$
+</div>
+<p>Neptun schließlich hat Koordinaten und Anfangsgeschwindigkeit</p>
+<div class=math>
+$$
+    p_4 = \pmatrix{
+        -30.155 226 875 9\cr 1.656 999 664 04\cr 1.437 857 527 21\cr},
+    \qquad \dot p_4 = \pmatrix{
+        -0.024 047 625 417 0\cr -0.287 659 532 608\cr -0.117 219 543 175\cr}.
+$$
+</div>
+<p>Zum Schluß hat der äußerste, bisher bekannte <a href="https://de.wikipedia.org/wiki/Pluto">Zwergplanet Pluto</a> die
+Anfangskoordinaten und Anfangsgeschwindigkeit von</p>
+<div class=math>
+$$
+    p_5 = \pmatrix{
+        -21.123 835 338 0\cr 28.446 509 814 2\cr 15.388 265 967 9\cr},
+    \qquad \dot p_5 = \pmatrix{
+        -0.176 860 753 121\cr -0.216 393 453 025\cr -0.014 864 789 309 0\cr}.
+$$
+</div>
+<p>Integriert wird von $t=0$ bis $t=20$.</p>
+<p>Die Herleitung der obigen Differentialgleichung und qualitative Theorie
+findet man bei <a href="https://www.amazon.com/Himmelsmechanik-Zweikorperproblem-Methoden-Bahnbestimmung-Planeten/dp/B0059P708G">Stumpff (1959)</a>
+und <a href="https://books.google.de/books/about/Himmelsmechanik.html?id=L0RNDQEACAAJ&amp;redir_esc=y">Stumpff (1965)</a>.
+Bei sehr starker Annäherung der Planeten untereinander oder aber bei sehr
+nahem Aphel, werden sehr kleine Schrittweiten nötig; die
+Differentialgleichung ist dann fast singulär.</p>
+<p><strong>ND.</strong> Der Problemkreis ND enthält Orbit-Gleichungen.
+Anfangsintegrationszeit ist $t=0$, wie immer, und Endzeit ist $t=20$.
+Die Gleichungen variieren alle nur in einem Parameter, der
+Ellipsenexzentrizität $\varepsilon$.
+Die Grundgleichung lautet:</p>
+<div class=math>
+$$
+\displaylines{
+        \dot y_1 = y_3, \quad
+        \dot y_2 = y_4, \qquad
+        \dot y_3 = -{y_1\over \sqrt{(y_1^2 + y_2^2)^3}}, \quad
+        \dot y_4 = -{y_2\over \sqrt{(y_1^2 + y_2^2)^3}}, \cr
+        y_1(0) = 1-\varepsilon, \quad
+        y_2(0) = 0, \quad
+        y_3(0) = 0, \quad
+        y_4(0) = \sqrt{1+\varepsilon \over 1-\varepsilon} . \cr
+}
+$$
+</div>
+<p>Die exakte Lösung ist</p>
+<div class=math>
+$$
+    \eqalign{
+        y_1 &= a(\cos u-\varepsilon),\cr
+        y_2 &= {-\sin u\over 1-\varepsilon\cos u},\cr
+    } \qquad
+    \eqalign{
+        y_3 &= b\sin u,\cr
+        y_4 &= {b\cos u\over 1-\varepsilon\cos u},\cr
+    }
+$$
+</div>
+<p>wobei sich $u$ als Lösung der Keplerschen Gleichung ergibt:</p>
+<div class=math>
+$$
+    a = 1, \quad
+    b = a \sqrt{1 - \varepsilon^2},\qquad
+    u - \varepsilon\sin u = t.
+$$
+</div>
+<p>ND1: Hier ist $\varepsilon=0.1$.</p>
+<p>ND2: Hier ist $\varepsilon=0.3$.</p>
+<p>ND3: Hier ist $\varepsilon=0.5$.</p>
+<p>ND4: Hier ist $\varepsilon=0.7$.</p>
+<p>ND5: Hier ist $\varepsilon=0.9$.</p>
+<p><strong>NE.</strong> Die Problemklasse NE enthält ausschließlich
+Differentialgleichungen zweiter Ordnung, die auf Systeme erster
+Ordnung umgeschrieben wurden.
+Gestartet wird die Integration von $t=0$ und endet bei allen Gleichungen
+bei $t=20$.
+Über Besselfunktionen gibt es eigene Bücher,
+siehe <a href="https://www.amazon.de/-/en/Treatise-Functions-Cambridge-Mathematical-Library/dp/0521483913">Watson (1966)</a>.
+Eine Herleitung der <a href="https://en.wikipedia.org/wiki/Duffing_equation">van der Polschen</a>
+und der <a href="https://en.wikipedia.org/wiki/Duffing_equation">Duffingschen Gleichung</a> findet
+man z.B. bei <a href="https://www.amazon.de/Nichtlineare-Regelungen-Grundbegriffe-Zustandsebene-Automatisierungstechnik/dp/3486245279">Föllinger (1978)</a>.
+In <a href="https://doi.org/10.1007/978-3-642-70338-6">Werner/Arndt (1986)</a> §3.2,
+und in <a href="https://doi.org/10.1007/978-3-540-78862-1">Hairer/Wanner/Nørsett (2008)</a> §I.16,
+wird die van der Polsche Differentialgleichung ebenfalls besprochen.</p>
+<p>NE1: <a href="https://en.wikipedia.org/wiki/Bessel_function">Besselsche Differentialgleichung</a>.</p>
+<div class=math>
+$$
+    \eqalign{
+        \dot y_1 &= y_2,\cr
+        \dot y_2 &= -{y_2\over t+1} -
+            \left(1 - {1\over 4(t+1)^2}\right)y_2,\cr}\qquad
+    y(0) = \pmatrix{J_{1/2}(1)\cr \dot J_{1/2}(1)\cr}
+         \approx \pmatrix{0.671 396 707 141 803 0\cr
+                    0.095 400 514 447 474 46\cr} .
+$$
+</div>
+<p>NE2: <a href="https://de.wikipedia.org/wiki/Balthasar_van_der_Pol">van der Pol</a> <a href="https://en.wikipedia.org/wiki/Van_der_Pol_oscillator">Oszillator</a>.</p>
+<div class=math>
+$$
+    \eqalign{
+        \dot y_1 &= y_2,\cr
+        \dot y_2 &= (1-y_1^2)y_2 - y_1,\cr}\qquad
+    y(0) = \pmatrix{2\cr 0\cr} .
+$$
+</div>
+<p>NE3: <a href="https://en.wikipedia.org/wiki/Duffing_equation">Duffing</a>.</p>
+<div class=math>
+$$
+    \eqalign{
+        \dot y_1 &= y_2,\cr
+        \dot y_2 &= {1\over6}y_1^3 - y_1 + 2\sin (2.78535t),\cr}\qquad
+    y(0) = \pmatrix{0\cr 0\cr} .
+$$
+</div>
+<p>NE4:</p>
+<div class=math>
+$$
+    \eqalign{
+        \dot y_1 &= y_2,\cr
+        \dot y_2 &= 0.032 - 0.4y_2^2,\cr}\qquad
+    y(0) = \pmatrix{30\cr 0\cr} .
+$$
+</div>
+<p>NE5:</p>
+<div class=math>
+$$
+    \eqalign{
+        \dot y_1 &= y_2,\cr
+        \dot y_2 &= {\sqrt{1+y_2^2}\over 25-t},\cr}\qquad
+    y(0) = \pmatrix{0\cr 0\cr} .
+$$
+</div>
+<p><strong>NF.</strong> Die letzte Klasse NF enthält Differentialgleichungen mit
+Unstetigkeiten erster Art.</p>
+<p>Es ist die Unstetigkeit der Gleichungen, die das hauptsächliche
+Problem darstellt für jeden automatischen Integrator.
+Die Funktionsausdrücke sind vergleichsweise schnell auszuwerten.
+Auch hier wird stets von $t=0$ bis $t=20$ integriert.</p>
+<p>NF1:</p>
+<div class=math>
+$$
+    \dot y_1 = y_2,\quad
+    \dot y_2 = 2ay_2 - (\pi^2+a^2)y_1 + \cases{
+        +1, & für $\lfloor t\rfloor$ gerade,\cr
+        -1, & für $\lfloor t\rfloor$ ungerade,\cr}
+    \qquad  a = 0.1 .
+$$
+</div>
+<p>NF2:</p>
+<div class=math>
+$$
+    \dot y = 55 - y\cases{
+        1.5, & für $\lfloor t\rfloor$ gerade,\cr
+        0.5, & für $\lfloor t\rfloor$ ungerade,\cr}
+    \qquad y(0) = 110 .
+$$
+</div>
+<p>NF3:</p>
+<div class=math>
+$$
+    \eqalign{
+        \dot y_1 &= y_2,\cr
+        \dot y_2 &= 0.01y_2(1-y_1^2) - y_1 - \mathopen|\sin\pi t\mathclose|,\cr}
+    \qquad y(0) = \pmatrix{0\cr 0\cr} .
+$$
+</div>
+<p>NF4:</p>
+<div class=math>
+$$
+\dot y = \begin{cases}
+        \displaystyle -{2\over 21} - {120(t-5)\over 1+4(t-5)^2}, & \text{für } t \le 10,\\[6pt]
+        -2y, & \text{für } t\gt 10,
+    \end{cases}
+\qquad\quad y(0) = 1 .
+$$
+</div>
+<p>NF5:</p>
+<div class=math>
+$$
+    \dot y = {\dot p(t)\over c}y, \quad y(0)=1, \qquad
+    p(t) = \sum_{i=1}^{19} \root 3\of {(t-i)^4}, \quad
+    c = p(0) = \sum_{i=1}^{19} \root 3\of {i^4} .
+$$
+</div>
+<h2>3. Weitere Testgleichungen<a id=WeitereDgl></a></h2>
+<p><strong>1.</strong> <a href="https://doi.org/10.1016/0021-9991(87)90001-5">Byrne/Hindmarsh (1987)</a> geben
+eine Reihe von steifen Differentialgleichungen an, wie sie auch häufig in
+der Praxis auftauchen.
+Vom Problembereich her entstammen sie der Chemie.</p>
+<p>P1: Das Problem von Robertson.
+Diese Gleichungen beschreiben die folgende chemische Reaktion</p>
+<div class=math>
+$$
+\begin{array}{ccl}
+    A_1     &\longrightarrow& A_2     & \qquad 0.04\cr
+    A_2+A_3 &\longrightarrow& A_1+A_3 & \qquad 10^4\cr
+    2A_2    &\longrightarrow& 2A_3    & \qquad 1.5\cdot 10^7\cr
+\end{array}
+$$
+</div>
+<p>Dies führt dann schließlich auf eine Differentialgleichung der Form</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -0.04 &  10^4 & 0\cr
+         0.04 & -10^4 & -3\cdot 10^7\cr
+           0  &   0   &  3\cdot 10^7\cr}
+        \pmatrix{y_1\cr y_2y_3\cr y_2^2\cr}, \qquad
+    y(0) = \pmatrix{1\cr 0\cr 0\cr} .
+$$
+</div>
+<p>Man kann zeigen, daß die ersten beiden Komponenten nach unendlich langer
+Reaktionszeit verschwinden und die letzte Komponente gegen eins strebt,
+es gilt also</p>
+<div class=math>
+$$
+\def\mapright#1{\mathop{\longrightarrow}\limits^{#1}}
+    % y_1(t) \mapright{(t\to\infty)}0, \qquad
+    % y_2(t) \mapright{(t\to\infty)}0, \qquad
+    % y_3(t) \mapright{(t\to\infty)}1.
+    y(t) \mapright{(t\to\infty)} \pmatrix{0\cr 0\cr 1\cr}.
+$$
+</div>
+<p>Nach längerer Zeit dominiert bei dieser Gleichung hier $\dot y_2=-10^4y_2$.
+Für jede Wahl der Anfangswerte beschreibt die Lösung eine stark
+gedämpfte Exponentialfunktion.</p>
+<p>P2: Dies entspricht der Gleichung F4 von oben.</p>
+<p>P3: Wieder wird eine chemische, täglich ablaufende Reaktion beschrieben.</p>
+<div class=math>
+$$
+\begin{array}{cccl}
+    O+O_2 & \mapright{M}    & O_3   & \qquad k_1\cr
+    O+O_3 & \mapright{}     & 2O_2  & \qquad k_2\cr
+      O_2 & \mapright{h\nu} & 2O    & \qquad k_3\cr
+      O_3 & \mapright{h\nu} & O+O_2 & \qquad k_4\cr
+\end{array}
+$$
+</div>
+<p>Hierbei sind</p>
+<ul>
+<li>$k_i$ die Reaktionsraten,</li>
+<li>$M$ bezeichnet irgendein Molekül zum Abtransport der freiwerdenden Energie,</li>
+<li>$h\nu$ zeigt eine photochemische Reaktion an, und</li>
+<li>$O$, $O_2$ und $O_3$ bezeichnen entsprechend das Sauerstoff Einzelatom, Sauerstoffmolekül und Ozon.</li>
+</ul>
+<p>In diesem Beispiel wird die Konzentration von $O_2$ konstant gelassen,
+also $k_1$ und $k_2$ sind feste Größen, während $k_3$ und $k_4$ sich
+täglich verändern.
+Es ist $y_1=[O]$, $y_2=[O_3]$ und $y_3=[O_2]\equiv 3.7\cdot 10^{16}$,
+und man erhält dann das Differentialgleichungsproblem</p>
+<div class=math>
+$$
+    \dot y = R(y_1,y_2,t) = \pmatrix{
+        -k_1 & k_2  & k_4\cr
+         k_1 & -k_2 & -k_4\cr}
+        \pmatrix{y_1y_3\cr y_1y_2\cr y_2\cr} + \pmatrix{2k_3y_3\cr 0\cr},
+    \quad y(0) = \pmatrix{10^6\cr 10^{12}\cr}, \quad
+    t\in[0,864000] .
+$$
+</div>
+<p>Die Reaktion wird also 10 Tage${}={}$864000 Sekunden lang beobachtet.
+Die Konstanten $k_i$ sind nun</p>
+<div class=math>
+$$
+    \eqalign{k_1 &= 1.63\cdot 10^{-16},\cr  k_2 &= 4.66\cdot 10^{-16},\cr} \qquad
+    k_i = \cases{
+        \displaystyle\exp{-a_i\over\sin\omega t}, & falls $\sin\omega t \gt  0$,\cr
+        0, & falls $\sin\omega t\le 0$,\cr}
+    \quad i\in\{3,4\}, \qquad\left\{
+    \eqalign{a_3 &= 22.62,\cr   a_4 &= 7.601,\cr   \omega &= \pi/43200.\cr}
+    \right.
+$$
+</div>
+<p>Die Funktionen $k_3$ und $k_4$ enthalten eine Unstetigkeit.
+Alle Zeitangaben werden in Sekunden gemessen, darum auch die Zahl
+43200 Sekunden = 12 Stunden.</p>
+<p>Diese Gleichung wird von <a href="https://doi.org/10.1137/0901005">Shampine (1980)2</a> als Beispiel dafür angeführt,
+daß die Konvergenztests in den Programmen GEAR und EPISODE nicht zur vollen
+Zufriedenheit arbeiten, da die veröffentlichten Daten von
+<a href="https://doi.org/10.1016/0098-1354(77)80018-5">Byrne/Hindmarsh/Jackson/Brown (1977)</a>
+hierauf Hinweise gaben.</p>
+<p>P4: Diese Gleichung geht auf <a href="https://en.wikipedia.org/wiki/Ivo_Babu%C5%A1ka">Ivo Babuška</a> zurück.
+In seiner ursprünglichen Form handelte es sich hierbei um eine
+Randwertaufgabe.</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        a y_1/y_2\cr
+        -a\cr
+        (0.9 + b - ay_3)/y_4\cr
+        a\cr
+        -b/10\cr}, \qquad
+    y(0) = \pmatrix{1\cr 1\cr 1\cr u\cr -10\cr}, % \quad\hbox{mit }
+    \qquad\left\{
+    \eqalign{&a = 100(y_3-y_1),\cr  &b = 1000(y_5-y_3),\cr
+        &t\in[0,1],\cr    &u\in\{0.990268835, 0.99, 0.9\}.\cr}
+    \right.
+$$
+</div>
+<p>Für den ersten Wert $u$ ist das Differentialgleichungsproblem nicht-steif,
+für die beiden letzten Werte jedoch steif.
+Diese Gleichung verdeutlicht den Nutzen von schaltfähigen Programmen
+ganz besonders.</p>
+<p>Im Rahmen eines Schießverfahrens ist der Anfangswert der gewöhnlichen
+Differentialgleichung nicht bekannt, bestenfalls ein Bereich.
+Der Typus der Differentialgleichung kann also von einer Komponente des
+Anfangswertes empfindlich abhängen.</p>
+<p>P5: Die folgende Gleichung beschreibt einen Rubin-Laser-Oszillator.</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        -1.5\cdot 10^{-18} & 2.5\cdot 10^{-6} & 0\cr
+              0.6          &    0.016         & -0.18\cr}
+        \pmatrix{y_1y_2\cr y_1\cr y_2\cr} +
+        \pmatrix{2.1\cdot 10^{-6}\cr 0.016\cr}, \qquad
+    y(0) = \pmatrix{-1\cr 0\cr}, \quad t\in[0, 0.7\cdot 10^6] .
+$$
+</div>
+<p>Das Verhalten dieser Gleichung ist am Anfang steif, anschließend gedämpft
+und oszillatorisch zum Schluß.
+Man kann zeigen, daß</p>
+<div class=math>
+$$
+    y(t) \mapright{(t\to\infty)}
+        \pmatrix{0.3 - 1.155\cdot 10^{-14}\cr  3\cdot 10^{12}+0.1798\cr} .
+$$
+</div>
+<p>Die Zeit wird hier in Nanosekunden gemessen;
+$0.7\cdot 10^6{{\mskip 3mu}\rm ns} = 0.7{{\mskip 3mu}\rm ms}$.</p>
+<p>P6: Dies ist die zeitabhängige, partielle Differentialgleichung von Burger,
+wobei</p>
+<div class=math>
+$$
+    U_t = \nu U_{xx} - UU_x,
+    \qquad\hbox{für}\quad x\in[0,1] \quad\hbox{und}\quad t\ge 0,
+$$
+</div>
+<p>mit der exakten Lösung</p>
+<div class=math>
+$$
+    U(t,x) = {1\over\displaystyle
+        1 + \exp\left({x\over2\nu} - {t\over4\nu}\right)
+    },
+$$
+</div>
+<p>von der auch die Dirichletsche Randbedingung und die Anfangswerte entnommen
+werden.</p>
+<p>Die Funktion $U(t,x)$ beschreibt eine wandernde Welle mit der
+Geschwindigkeit $\dot x=1/2$.
+Nach uniformer Diskretisierung der räumlichen Variablen $x$ erhält man
+ein System gewöhnlicher Differentialgleichungen.
+Die räumlichen Ableitungen werden durch zentrierte endliche Differenzen
+ersetzt, und man setzt ferner</p>
+<div class=math>
+$$
+    \Delta={1\over N+1}, \qquad u_i(t)\approx U(t, i\Delta),
+    \quad\hbox{für}\quad i=0,\ldots,N+1.
+$$
+</div>
+<p>Es ergibt sich dann</p>
+<div class=math>
+$$
+    \dot u_i = \nu{u_{i+1}-2u_i+u_{i-1} \over\Delta^2}
+        - u_i{u_{i+1}-u_{i-1} \over \Delta}, \qquad\hbox{für}\quad
+    i=1,\ldots,N,
+$$
+</div>
+<p>und für die Anfangswerte und Randwerte setzt man</p>
+<div class=math>
+$$
+    u_i(0) = U(0, i\Delta), \qquad\hbox{für}\quad i=1,\ldots,N,
+$$
+</div>
+<p>und für die beiden Randpunkte ist</p>
+<div class=math>
+$$
+    u_0(t) = U(t,0) \qquad\hbox{und}\qquad u_{N+1} = U(t,1).
+$$
+</div>
+<p>Wichtig ist zu vermerken, daß man zwar die exakte Lösung der partiellen
+Differentialgleichung kennt, nicht jedoch die Lösung des diskretisierten
+Problems.
+Die Jacobimatrix $J$ der obigen, diskretisierten Gleichung hat
+Tridiagonalgestalt.
+Die Differentialgleichung von Burger findet man als Testproblem auch
+beschrieben bei <a href="https://doi.org/10.1016/0098-1354(77)80018-5">Byrne/Hindmarsh/Jackson/Brown (1977)</a>.</p>
+<p>Die Probleme P7, P8, P9 und P10 seien hier stellenweise verkürzt angegeben.
+Die Herleitung dieser Gleichungen ist langwieriger.
+Zudem erfordern diese Gleichungen, wie auch schon die letzte angegebene,
+eine Erweiterung der linearen Algebra Routinen in dem Programm
+TENDLER, wenn man sie ökonomisch lösen möchte.</p>
+<p>P7: Gelöst wird hier eine PDE, die durch Semidiskretisierung in eine
+gewöhnliche Differentialgleichung überführt werden kann.
+Die PDE lautet</p>
+<div class=math>
+$$
+    {\partial c_i\over\partial t} = {\partial\over\partial z}\biggl[
+        K(z){\partial c_i\over\partial z}\biggr] + R_i(c_1,c_2,t),
+    \qquad\hbox{für}\quad i=1,\ldots,I,
+$$
+</div>
+<p>mit $I=2$, $K(z)=10^{-8}\exp(z/5)$, $t\in[0,86400]$ (ein Tag in Sekunden)
+und $x\in[30,50]$.
+Der Reaktionsterm $R_i(c_1,c_2,t)$ ist genau wie bei Problem P3.
+Die Anfangswerte sind</p>
+<div class=math>
+$$
+\displaylines{
+    c_1(z,0)=10^6{\mskip 3mu}\gamma(z),\qquad c_2(z,0)=10^{12}{\mskip 3mu}\gamma(z),\cr
+    \gamma(z)=1-\left(z-40\over10\right)^2+{1\over2}\left(z-40\over10\right)^4,\cr
+}
+$$
+</div>
+<p>und die Randwerte lauten</p>
+<div class=math>
+$$
+    {\partial c_i\over\partial z}(30,t) = {\partial c_i\over\partial z}(50,t) = 0,
+    \qquad i=1,2.
+$$
+</div>
+<p>P8: Auch hier wird erneut eine PDE durch Semidiskretisierung auf ein System
+gewöhnlicher Differentialgleichungen zurückgeführt.
+Die gekoppelten Gleichungen lauten</p>
+<div class=math>
+$$
+    {\partial c_i\over\partial t} = K_h{\partial^2c_i\over\partial x^2} +
+        {\partial\over\partial z}
+        \biggl[K_v(z){\partial c_1\over\partial z}\biggr] +
+        R_i(c_1,c_2,t), \qquad\hbox{für}\quad i=1,2,
+$$
+</div>
+<p>mit $K_h=4\cdot 10^{-6}$, $K_v=10^{-8}\exp(z/5)$, $t\in[0,86400]$ und mit
+$R_i(c_1,c_2,t)$ wie bei Problem P3 (siehe oben), und es ist $R=(R_1,R_2)$.</p>
+<p>Die Differentialgleichung beschreibt ein einfaches Modell der
+Ozonproduktion in der Stratosphäre.
+Anfangs- und Randwerte werden durch Polynome gegeben, und die Neumann
+Randbedingungen sind homogen.
+Im einzelnen sind: Die homogene Neumann Randbedingung lautet</p>
+<div class=math>
+$$
+\displaylines{
+    {\partial c_i\over\partial x}=0,\qquad\hbox{bei $x=0$ und $x=20$,}\cr
+    {\partial c_i\over\partial z}=0,\qquad\hbox{bei $z=30$ und $z=50$.}\cr
+}
+$$
+</div>
+<p>Die Anfangswerte sind durch Polynome gegeben, welche “in der Mitte” einen
+stärkeren Anstieg zeigen.
+Diese Polynome sind mit den Randbedingungen konsistent und lauten</p>
+<div class=math>
+$$
+\displaylines{
+    c_1(x,z,0) =10^6\alpha(x)\beta(z), \qquad  c_2(x,z,0) = 10^{12}\alpha(x)\beta(z),\cr
+    \alpha(x) = 1-\left({x\over10}-1\right)^2 + {1\over2}\left({x\over10}-1\right)^4,\cr
+    \beta(z) = 1-\left({z\over10}-1\right)^2+{1\over2}\left({z\over10}-1\right)^4.\cr
+}
+$$
+</div>
+<p>Diese Anfangswerte wurden so bestimmt, daß sie mit tatsächlichen
+Beobachtungen gut übereinstimmen.</p>
+<p>P9: Hier handelt es sich um eine differential-algebraische Gleichung in zwei
+Dimensionen.
+Die erste Gleichung ist</p>
+<div class=math>
+$$
+    a_1(r-y_1)^2k\bigl[a_2\ln(a_3y_1k-a_4)+a_5\bigr] -
+        \biggl(a_6+{a_7\over y_2}\biggr) = 0 ,
+$$
+</div>
+<p>und die zweite Bedingung, die zu erfüllen ist, lautet</p>
+<div class=math>
+$$
+    a_8k\bigl\{(a_9y_1-a_{10}y_1^2)\ln(a_{11}y_1k-5)+a_{12}y_1+a_{13}y_1^2+a_{14}k\bigr\}+a_{15} = 0 .
+$$
+</div>
+<p>Hierbei ist $k = \sqrt{-y_2&#x27;}$, und die folgenden 15 Konstanten $a_i$ sind
+festgelegt durch</p>
+<div class=math>
+$$
+\begin{array}{rlrlrl}
+a_1 &= \pi\sqrt{r\over2\rho} &
+a_2 &= 2.5 &
+a_3 &= \sqrt{\rho r\over2}\cr
+a_4 &= 5 &
+a_5 &= 10.5 &
+a_6 &= bQ_{CO}\cr
+a_7 &= P_0Q_{CO}(1-b) &
+a_8 &= 2\pi\sqrt{r\over2\rho} &
+a_9 &= 2.5r\cr
+a_{10} &= 1.25 &
+a_{11} &= \sqrt{\rho r\over2} &
+a_{12} &= 3r\cr
+a_{13} &= -2.125 &
+a_{14} &= 13.6r\mu\sqrt{2\over r\rho} &
+a_{15} &= Q_a\cr
+\end{array}
+$$
+</div>
+<p>Gesucht sind $y_1$, $y_2$ und $y_2&#x27;$ in dem Intervall $x\in[0,10^7]$.
+Die Werte $r$, $\rho$, $\mu$, $P_0$, $Q_a$, $Q_{CO}$ und $b$ sind feste
+Konstanten, die das Modell beschreiben.</p>
+<p>P10: Dies ist die Randwertaufgabe von Troesch.
+Im Intervall $x\in[0,1]$ ist zu lösen</p>
+<div class=math>
+$$
+    u_{xx} - 10\sinh(10u), \qquad\hbox{mit }
+    \cases{u(0)=0,&\cr u(1)=1.&\cr}
+$$
+</div>
+<p>Diese Randwertaufgabe wird ersetzt durch eine zeitabhängige Gleichung</p>
+<div class=math>
+$$
+    u_t = u_{xx}-10\sinh(10u), \qquad\hbox{mit }
+    \cases{u(0,x)=0,&für $x\in[0,1]$,\cr u(1,0)=0.&\cr}
+$$
+</div>
+<p>Durch Semidiskretisierung erhält man erneut ein System von gewöhnlichen
+Differentialgleichungen.
+In diesem Falle wird jedoch keine uniforme Semidiskretisierung gewählt,
+aufgrund eines starken Anstieges von $u(x)$ bei $x\approx1$.</p>
+<p><strong>2.</strong> Weitere Differentialgleichungen aus der chemischen Kinetik findet
+man u.a. bei <a href="https://doi.org/10.1016/0021-9991(81)90205-9">Karasalo/Kurylo (1981)</a>,
+wo auch Modifikationen an Vielzweck-Integratoren vorgeschlagen werden.
+Hiermit erreicht man deutlich bessere Laufzeitverhalten für diese
+Klasse von speziellen Differentialgleichungen aus der Chemie.
+U.a. findet man dort auch Erfahrungsberichte über</p>
+<ol>
+<li>Enright&#x27;s update technique, man vgl. hierzu
+<a href="https://dl.acm.org/doi/10.1145/355780.355784">Enright (1978)</a>,</li>
+<li>abgeschwächte Schrittweitenbegrenzungen;
+bis auf Ausnahmen bei Fehlertestversagen sind Schrittweitenerhöhungen
+um den Faktor 10000 jederzeit erlaubt, falls möglich,</li>
+<li>Speicherung von 10 Iterationsmatrizen $W$ in
+Hessenbergzerlegung und 10 Pivotvektoren,</li>
+<li>und weitere Modifikationen.</li>
+</ol>
+<p>Hier würde man auch erkennen, welche Vorteile ein schaltfähiges Programm
+bieten kann.
+Wie <a href="https://doi.org/10.1016/0021-9991(81)90205-9">Karasalo/Kurylo (1981)</a> bemerken, stammt ein großer Teil der
+Jacobimatrixauswertungen aus der Startphase, da sich hier die Schrittweite $h$
+schnell über mehrere Größenordnungen ändert und damit sich ebenfalls
+auch die Iterationsmatrix $W=I-h\gamma J$ ändert, was bei dem verwendeten
+Hindmarsh-Test zu einer Neuauswertung von sowohl $J$ und $W$ führt.
+Bei “rein steifen” Differentialgleichungen erzielen schaltfähige Programme
+gerade in der Startphase die größten Gewinne.
+Der Rest der Integration stellt sich dann anschliessend natürlich als
+in etwa gleich aufwendig dar.
+Dabei hat das schaltfähige Programm allerdings den Vorteil, bei
+sehr kleinen Schrittweiten und nur schwach steifem Verhalten, ebenfalls
+noch in den nicht-steifen Integrationsmodus überwechseln zu können.</p>
+<p>Die oben von Karasalo und Kurylo durchgeführten Veränderungen an dem
+Programm GEAR, wären mit dem Programm TENDLER leichter durchführbar, da
+sie z.T. schon ansatzweise mitberücksichtigt sind.
+Insbesondere die Speicherung mehrerer Iterationsmatrizen und der Einbau
+weiterer Iterationsarten ist einfach und schon vorbereitet.</p>
+<p><strong>3.</strong> <a href="https://doi.org/10.1016/0020-0190(86)90149-3">Webster/Baker (1986)</a> schlagen jeweils
+ähnlich aufgebaute Systeme von gewöhnlichen Differentialgleichungen vor.
+Insbesondere haben diese Gleichungen die Eigenschaft, daß man durch
+Verändern nur weniger Parameter, das Verhältnis von minimal benutzter
+Schrittweite zu maximal benutzter Schrittweite in weiten Bereichen
+verändern kann.
+U.a. schlagen sie vor</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+             0      & f(y_1,y_2)\cr
+        -f(y_1,y_2) & 0\cr} \pmatrix{y_1\cr y_2\cr}, \qquad
+    y(0) = \pmatrix{1\cr 0\cr}, \quad t\in[0,40] ,
+$$
+</div>
+<p>mit</p>
+<div class=math>
+$$
+    f(y_1,y_2) =
+        a + ka \Bigl[ \bigl(1 - (y_1^2-y_2^2)^2\bigr)^{2c} + y_1^{2c} \Bigr] .
+$$
+</div>
+<p>Beabsichtigt man zu demonstrieren, welchen Vorteil Programme mit
+Schrittweitensteuerung gegenüber Programmen ohne Schrittweitensteuerung
+haben, so sollte man große $k$-Werte mit großen $c$-Werten kombinieren.
+Die Lösungen dieser Gleichungen sind stets periodisch und sinusförmig.</p>
+<p>Als Testprobleme werden jetzt gewählt</p>
+<ol>
+<li>VSS1: $a=0.157080$, $k=0$ und $c=0$.
+Dies entspricht dem harmonischen Oszillator.</li>
+<li>VSS2: $a=0.012717$, $k=100$ und $c=1$.</li>
+<li>VSS3: $a=0.018092$, $k=1000$ und $c=2$.</li>
+<li>VSS4: $a=0.028915$, $k=10 000$ und $c=4$.</li>
+</ol>
+<p>Die Schrittweitenverhältnisse bewegen sich dann priodisch hin und her
+zwischen den Werten</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>VSS1</th>
+<th>VSS2</th>
+<th>VSS3</th>
+<th>VSS4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Max : Min</td>
+<td>1.1</td>
+<td>62.2</td>
+<td>1027.6</td>
+<td>45 871.7</td>
+</tr>
+</tbody>
+</table>
+<p>Die obigen Werte wurden mit dem Programm <a href="https://www.netlib.org/ode/rkf45.f">RKF45</a> auf einer Rechenanlage
+vom Typ VAX 11/780 ermittelt, wobei eine Genauigkeitsanforderung von
+$\varepsilon=10^{-8}$ gewählt wurde.</p>
+<p><strong>4.</strong> <a href="https://d-nb.info/850568145">Hoyer (1984)</a> untersucht im Rahmen der Roboterkinematik
+die Differentialgleichung</p>
+<div class=math>
+$$
+    \dot y = \pmatrix{
+        y_2\cr
+        (y_1 - m\ell/2M)y_4^2\cr
+        y_4\cr
+        (m\ell - 2My_1)y_2y_4/N\cr
+        y_6\cr
+        0\cr}
+    + \pmatrix{
+        0   &  0  &  0\cr
+        1/M &  0  &  0\cr
+        0   &  0  &  0\cr
+        0   & 1/N &  0\cr
+        0   &  0  &  0\cr
+        0   &  0  & 1/M\cr}
+    \pmatrix{u_1\cr u_2\cr u_3\cr}
+$$
+</div>
+<p>mit dem Steuervektor $u=(u_1,u_2,u_3)^\top$.
+Hierbei ist zur Abkürzung verwendet worden:</p>
+<div class=math>
+$$
+\eqalign{
+    N &= \vartheta + \frac{1}{3}m\ell^2 - m\ell y_1 + My_1^2,\cr
+    M &= 20+15 = 35\quad ({\rm kg}),\cr
+} \qquad
+\eqalign{
+    \vartheta &= 0.8\quad ({\rm kg m^2}),\cr
+    \ell &= 1.6\quad ({\rm m}).\cr
+}
+$$
+</div>
+<p><strong>5.</strong> Bei {Day, William B.}Day (1987)!William findet man die
+folgende Differentialgleichung, welche die Verschiebung des Rotorzentrums
+von seinem Gleichgewichtszustand in einem kartesischen
+Inertialsystem $(y,z)$ beschreibt.
+Die Welle des Rotors liege in der $x$-Ebene.
+Man erhält für den linearen Teil dann die Gleichungen</p>
+<div class=math>
+$$
+\eqalign{
+    m\ddot y &= -C_s\dot y-K_sy-Q_sz+mu\omega^2\cos\omega t,\cr
+    m\ddot z &= -C_s\dot z+Q_sy-K_sz+mu\omega^2\sin\omega t.\cr
+}
+$$
+</div>
+<p>Dies ist der lineare Anteil der <a href="https://grokipedia.com/page/Rotordynamics">Jeffcott-Gleichung</a>.
+Hierbei bedeuten</p>
+<div class=math>
+$$
+\eqalign{
+    m   &= \hbox{Masse},\cr
+    C_s &= \hbox{Verschlußdämpfung},\cr
+    K_s &= \hbox{Verschlußsteifigkeit},\cr
+    Q_s &= \hbox{Zwischenkopplung der Verschlußsteifigkeit},\cr
+    u   &= \hbox{Verschiebung des Massenzentrums der Welle vom geometrischen Zentrum},\cr
+    \omega &= \hbox{Winkelgeschwindigkeit der Welle}.\cr
+}
+$$
+</div>
+<p>Soll das Modell auch Achskräfte berücksichtigen, welche den Rotor in seiner
+Position halten, so hat man zu den beiden oben angegebenen
+Differentialgleichungen entsprechend zu addieren</p>
+<div class=math>
+$$
+    -K_b\left(y-{y\delta\over r}\right) + \mu K_b\left(z-{z\delta\over r}\right),
+$$
+</div>
+<p>beziehungsweise</p>
+<div class=math>
+$$
+    -\mu K_b\left(y-{y\delta\over r}\right) - K_b\left(z-{z\delta\over r}\right).
+$$
+</div>
+<p>Hierbei ist</p>
+<div class=math>
+$$
+\eqalign{
+    r &= \sqrt{y^2+z^2},\cr
+    K_b &=\hbox{Achssteifigkeit},\cr
+    \delta &=\hbox{Bodenfreiheit zwischen Gehäuse und Achse},\cr
+    \mu &=\hbox{Reibungskoeffizient zwischen Gehäuse und Achse}.\cr
+}
+$$
+</div>
+<p>Typische Werte sind beispielsweise in dimensionsloser Form</p>
+<div class=math>
+$$
+\eqalign{
+    m &= 1,\cr  C &= 240,\cr  K_s &= 0,\cr  K_b &= 1 350 000,\cr
+}\qquad
+\eqalign{
+    u &= 3\delta/2,\cr  Q_s &= 200 000,\cr  \delta &= 0.000 028 5,\cr  \omega &= 500.\cr
+}
+$$
+</div>
+<p>Dabei ist</p>
+<div class=math>
+$$
+    C = {C_s\over m\sigma}, \qquad  \sigma^2 = K_s+K_b.
+$$
+</div>
+<p>Das Verhalten der Differentialgleichung ist oszillatorisch.
+Aufgrund des Vorhandenseins der trigonometrischen Funktionen, ist eine
+Funktionsauswertung vergleichsweise teuer.
+Der in der Einleitung beschriebene “Trick” der Vermeidung von
+Besselfunktionen, lässt sich hier entsprechend ebenfalls gut benutzen.</p>
+<h2>4. Literatur<a id=Literatur></a></h2>
+<ol>
+<li><a href="https://mathgenealogy.org/id.php?id=35442">Arndt, Herbert</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Friedrich_Wilhelm_Bessel">Bessel, Friedrich Wilhelm (1784–1846)</a></li>
+<li><a href="https://www.mathgenealogy.org/id.php?id=66">Byrne, George Dennis</a></li>
+<li>Byrne, George D. und Hindmarsh, Alan C. und Jackson, Kenneth R. und Brown, H. Gordon:
+“<a href="https://doi.org/10.1016/0098-1354(77)80018-5">A Comparison of two ODE Codes: GEAR and EPISODE</a>”&quot;,
+Computers and Chemical Engineering, Vol 1, 1977, pp.133–147</li>
+<li>Byrne, George D. und Hindmarsh, Alan C.:
+“<a href="https://doi.org/10.1016/0021-9991(87)90001-5">Stiff ODE Solvers: A Review of Current and Coming Attractions</a>”,
+Journal of Computational Physics, Vol 70, No 1,
+May 1987, pp.5—62</li>
+<li>Enright, Wayne H.: “<a href="https://dl.acm.org/doi/10.1145/355780.355784">Improving the Efficiency of Matrix Operations
+in the Numerical Solution of Stiff Ordinary Differential Equations</a>”,
+ACM TOMS, Vol 4, No 2, June 1978, pp.127–136</li>
+<li>Enright, W.H. und Hull, Tom E. und Fellen, B.M. und Sedgwick, A.E.: “<a href="https://doi.org/10.1137/0709052">Comparing Numerical Methods for Ordinary
+Differential Equations</a>”, SIAM Journal on Numerical Analysis,
+Vol 9, No 13, 1972, pp.603–637</li>
+<li>Enright, Wayne H. und Hull, Tom E. und Lindberg, B.: “<a href="https://doi.org/10.1007/BF01932994">Comparing Numerical Methods
+for Stiff Systems of ODE&#x27;s</a>”, BIT, Vol 15, 1975, pp.10–48</li>
+<li>Enright, Wayne H. und Pryce, J.D.: “<a href="https://dl.acm.org/doi/epdf/10.1145/23002.27645">Two Fortran Packages for
+Assessing Initial Value Methods</a>”, ACM TOMS, Vol 13, No 1,
+March 1987, pp.1–27</li>
+<li><a href="https://de.wikipedia.org/wiki/Leonhard_Euler">Euler, Leonhard (1707–1783)</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Otto_F%C3%B6llinger">Föllinger, Otto (1924–1999)</a></li>
+<li>Föllinger, Otto: “<a href="https://www.amazon.de/Nichtlineare-Regelungen-Grundbegriffe-Zustandsebene-Automatisierungstechnik/dp/3486245279">Nichtlineare Regelungen I — Grundlagen und
+Harmonische Balance</a>)”,
+Oldenbourgh Verlag, München Wien, 2. verbesserte und erweiterte Auflage, 1978</li>
+<li>Gupta, Gopal K.: “<a href="https://doi.org/10.1137/0906063">Description and Evaluation of a Stiff ODE Code DSTIFF</a>”,
+SIAM Journal on Scientific and Statistical Computing, Vol 6, No 4, October 1985, pp.939–950</li>
+<li><a href="https://de.wikipedia.org/wiki/Ernst_Hairer">Hairer, Ernst (*1949)</a></li>
+<li>Hairer, E., Wanner, G., Nørsett, S.: <a href="https://doi.org/10.1007/978-3-540-78862-1">Solving Ordinary Differential Equations I – Nonstiff Problems</a>.
+Springer Berlin, Heidelberg (2008), <a href="https://doi.org/10.1007/978-3-540-78862-1">https://doi.org/10.1007/978-3-540-78862-1</a></li>
+<li>Hairer, E., Wanner, G.: <a href="https://doi.org/10.1007/978-3-642-05221-7">Solving Ordinary Differential Equations II – Stiff and Differential-Algebraic Problems</a>.</li>
+<li><a href="https://history.siam.org/pdfs2/Hindmarsh_returned_%20SIAM_copy.pdf">Hindmarsh, Alan C.</a> (*1942)</li>
+<li><a href="https://de.wikipedia.org/wiki/Helmut_Hoyer_(Elektrotechniker)">Hoyer, Helmut (*1950)</a></li>
+<li>Hoyer, Helmut: “<a href="https://d-nb.info/850568145">Verfahren zur automatischen Kollisionsvermeidung von Robotern im koordinierten Betrieb</a>”, Dissertation, Fernuniversität Hagen, 1984, <em>ii</em>+178 S.</li>
+<li><a href="https://de.wikipedia.org/wiki/Carl_Gustav_Jacob_Jacobi">Jacobi, Carl Gustav (1804–1851)</a></li>
+<li>Jeffcott, H.H.</li>
+<li>Karasalo, Ilkka und Kurylo, John: “<a href="https://doi.org/10.1016/0021-9991(81)90205-9">On Solving the Stiff
+ODE&#x27;s of the Kinetics of Chemically Reacting Gas Flow</a>”,
+Journal of Computational Physics, Vol 40, No 1, March 1981, pp.167–182</li>
+<li><a href="https://de.wikipedia.org/wiki/Heinz-Otto_Kreiss">Kreiss, Heinz Otto (1930–2015)</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Syvert_Paul_N%C3%B8rsett">Nørsett, Syvert Paul (1944–2025)</a></li>
+<li>Shampine, Lawrence F.: “<a href="https://doi.org/10.1137/0901005">Implementation of Implicit Formulas
+for the Solution of ODEs</a>”,
+SIAM Journal on Scientific and Statistical Computing,
+Vol 1, No 1, March 1980, pp.103–118</li>
+<li>Shampine, Lawrence F.: “<a href="https://dl.acm.org/doi/10.1145/355972.355973">Evaluation of a Test Set for Stiff
+ODE Solvers</a>”, ACM TOMS, Vol 7, No 4, December 1981, pp.409–420</li>
+<li>Städter, P., Schälte, Y., Schmiester, L., Hasenauer, J., Stapor, P.L.: <a href="https://doi.org/10.1038/s41598-021-82196-2">Benchmarking of numerical integration methods for ODE models of biological systems</a>.
+Scientific Reports 11, 2696 (2021)</li>
+<li><a href="https://de.wikipedia.org/wiki/Karl_Stumpff_(Astronom)">Stumpff, Karl (1895–1970)</a></li>
+<li>Stumpff, Karl: “<a href="https://www.amazon.com/Himmelsmechanik-Zweikorperproblem-Methoden-Bahnbestimmung-Planeten/dp/B0059P708G">Himmelsmechanik Band I — Das Zweikörperproblem
+und die Methode der Bahnbestimmung</a>”,
+VEB Deutscher Verlag der Wissenschaften, Berlin, 1959, 508 S.</li>
+<li>Stumpff, Karl: “<a href="https://books.google.de/books/about/Himmelsmechanik.html?id=L0RNDQEACAAJ&amp;redir_esc=y">Himmelsmechanik Band II — Das
+Dreikörperproblem</a>”,
+VEB Deutscher Verlag der Wissenschaften, Berlin, 1965, 682 S.</li>
+<li><a href="https://de.wikipedia.org/wiki/Gerhard_Wanner_(Mathematiker)">Wanner, Gerhard (*1942)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/G._N._Watson">Watson, George Neville (1886–1965)</a></li>
+<li>Watson, George Neville: “<a href="https://www.amazon.de/-/en/Treatise-Functions-Cambridge-Mathematical-Library/dp/0521483913">A Treatise on the Theory of Bessel Functions</a>”,
+<a href="https://dn790007.ca.archive.org/0/items/treatiseontheory00watsuoft/treatiseontheory00watsuoft.pdf">PDF 1922 edition</a>,
+Cambridge University Press, Cambridge, second edition, 1966, <em>viii</em>+804 S.</li>
+<li>Webster, Max B. und Baker, Paul W.: “<a href="https://doi.org/10.1016/0020-0190(86)90149-3">A Class of
+Differential Equations for Testing Variable Step-Size Integration</a>”,
+Information Processing Letters, Vol 22, No 2. January 1986, pp.103–107</li>
+<li><a href="https://de.wikipedia.org/wiki/Helmut_Werner_(Mathematiker)">Werner, Helmut (1931–1985)</a></li>
+</ol>
+	</article>
+	</main>
+
+	<br><br>
+	<aside>
+	<p>Share via
+	<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen" title="Post on Facebook" target=_blank>Facebook</a>,
+	<a href="https://twitter.com/intent/tweet?text=H%C3%A4ufig+vorkommende+Test-Differentialgleichungen%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen" title="Post on Twitter" target=_blank>Twitter/&Xopf;</a>,
+	<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen" title="Post on LinkedIn" target=_blank>LinkedIn</a>,
+	<a href="https://www.xing.com/spi/shares/new?url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen" title="Post on Xing" target=_blank>Xing</a>,
+	<a href="https://share.flipboard.com/bookmarklet/popout?v=2&amp;title=H%C3%A4ufig+vorkommende+Test-Differentialgleichungen&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen" title="Post on Flipboard" target=_blank>Flipboard</a>,
+	<a href="https://reddit.com/submit?&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen&amp;title=H%C3%A4ufig+vorkommende+Test-Differentialgleichungen" title="Post on Reddit" target=_blank>Reddit</a>,
+	<a href="mailto:?subject=H%C3%A4ufig+vorkommende+Test-Differentialgleichungen&amp;body=https%3A%2F%2Feklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen" title="Send via e-mail">e-mail</a>,
+	<a href="whatsapp://send?text=H%C3%A4ufig+vorkommende+Test-Differentialgleichungen%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen" title="Post on WhatsApp">WhatsApp</a>
+	</p>
+
+	<p>
+	<br><strong><a href=/aux/categories>Categories</a>: </strong><a href=/aux/categories/#mathematics>mathematics</a>
+	<br><strong><a href=/aux/tags>Tags</a>: </strong><a href=/aux/tags/#DETEST>DETEST</a>, <a href=/aux/tags/#Stiff+DETEST>Stiff DETEST</a>
+	<br><strong>Author: </strong>Elmar Klausmeier
+	</p>
+	<p><a href="/blog/2026">Index for the year 2026.</a></p>
+	<p>Blog posts with the same categories.</p>
+	<p><i>mathematics:</i></p>
+	<ol>
+		<li><a href="/blog/2011/08-14-mainframe-rehosting">2011-08-14: Mainframe Rehosting</a></li>
+		<li><a href="/blog/2013/01-07-number-of-combinations-for-german-tax-id">2013-01-07: Number of Combinations for German Tax Id</a></li>
+		<li><a href="/blog/2013/04-30-0x5f3759df-calculating-inverse-square-root">2013-04-30: 0x5f3759df - calculating inverse square root</a></li>
+		<li><a href="/blog/2013/06-01-vasily-volkov-uc-berkeley-unrolling-parallel-loops">2013-06-01: Vasily Volkov (UC Berkeley): Unrolling parallel loops</a></li>
+		<li><a href="/blog/2013/07-27-sundials-suite-of-nonlinear-and-differentialalgebraic-equation-solvers">2013-07-27: SUNDIALS (SUite of Nonlinear and DIfferential/ALgebraic equation Solvers)</a></li>
+		<li><a href="/blog/2013/08-11-design-notes-on-system-for-the-analysis-of-order-and-stepsize-changes-for-cyclic-composite-multistep-methods">2013-08-11: Design Notes on System for the Analysis of Order- and Stepsize Changes for Cyclic Composite Multistep Methods</a></li>
+		<li><a href="/blog/2013/08-21-average-size-of-web-pages-plus-prediction">2013-08-21: Average Size of Web Pages plus Prediction</a></li>
+		<li><a href="/blog/2013/09-13-torricellis-trumpet-infinite-surface-area-but-finite-volume">2013-09-13: Torricelli's Trumpet: Infinite Surface Area but Finite Volume</a></li>
+		<li><a href="/blog/2013/09-16-line-integral-of-a-vector-field">2013-09-16: Line Integral of a Vector Field</a></li>
+		<li><a href="/blog/2013/09-27-gil-kalai-on-zhangs-breakthrough-in-number-theory">2013-09-27: Gil Kalai on Zhang's Breakthrough in Number Theory</a></li>
+		<li><a href="/blog/2013/09-30-electronic-mathematical-journals">2013-09-30: Electronic Mathematical Journals</a></li>
+		<li><a href="/blog/2014/01-02-effort-estimation-using-learning-curves">2014-01-02: Effort Estimation Using Learning Curves</a></li>
+		<li><a href="/blog/2014/05-10-simple-exercises-for-a-c-programming-language-course">2014-05-10: Simple Exercises for a C Programming Language Course</a></li>
+		<li><a href="/blog/2014/07-16-day-1-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-16: Day 1, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/07-17-day-2-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-17: Day 2, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2015/02-07-announcement-11th-international-conference-on-parallel-programming-and-applied-mathematics">2015-02-07: Announcement: 11th International Conference on Parallel Programming and Applied Mathematics</a></li>
+		<li><a href="/blog/2015/03-15-on-differential-forms-2">2015-03-15: On Differential Forms</a></li>
+		<li><a href="/blog/2015/06-13-methods-of-proof-diagonalization">2015-06-13: Methods of Proof — Diagonalization</a></li>
+		<li><a href="/blog/2016/10-08-why-does-deep-and-cheap-learning-work-so-well">2016-10-08: Why does deep and cheap learning work so well?</a></li>
+		<li><a href="/blog/2017/06-05-five-value-theorem-of-nevanlinna">2017-06-05: Five-Value Theorem of Nevanlinna</a></li>
+		<li><a href="/blog/2017/11-30-optimal-product-portfolio">2017-11-30: Optimal Product Portfolio</a></li>
+		<li><a href="/blog/2020/06-30-reply-to-neural-network-back-propagation-revisited-with-ordinary-differential-equations">2020-06-30: Reply to: Neural Network Back-Propagation Revisited with Ordinary Differential Equations</a></li>
+		<li><a href="/blog/2020/10-15-online-dial-a-ride">2020-10-15: Online Dial-A-Ride</a></li>
+		<li><a href="/blog/2021/02-09-poisson-log-normal-distributed-random-numbers">2021-02-09: Poisson Log-Normal Distributed Random Numbers</a></li>
+		<li><a href="/blog/2021/07-25-diagonal-of-squared-jacobian">2021-07-25: Diagonal of Squared Jacobian</a></li>
+		<li><a href="/blog/2023/01-29-price-s-law">2023-01-29: Price's Law</a></li>
+		<li><a href="/blog/2023/06-06-theorem-of-stein-rosenberg">2023-06-06: Theorem of Stein and Rosenberg</a></li>
+		<li><a href="/blog/2023/06-07-neural-networking-training-using-stiff-ode-solvers">2023-06-07: Neural Network Training using Stiff ODE Solvers</a></li>
+		<li><a href="/blog/2023/07-01-steve-jobs-on-bicycles">2023-07-01: Steve Jobs on Bicycles</a></li>
+		<li><a href="/blog/2023/08-03-a-parsec-scale-galactic-3d-dust-map-out-to-1-25-kpc-from-the-sun">2023-08-03: A Parsec-Scale Galactic 3D Dust Map out to 1.25 kpc from the Sun</a></li>
+		<li><a href="/blog/2024/01-23-matrixpolynome">2024-01-23: Matrixpolynome</a></li>
+		<li><a href="/blog/2024/01-29-aeusseres-produkt-und-determinanten">2024-01-30: Das äußere Produkt und Determinanten</a></li>
+		<li><a href="/blog/2024/01-31-elementarsymmetrische-polynome">2024-01-31: Elementarsymmetrische Polynome</a></li>
+		<li><a href="/blog/2024/02-03-hermitesche-unitaere-und-normale-matrizen">2024-02-03: Hermitesche, unitäre und normale Matrizen</a></li>
+		<li><a href="/blog/2024/02-04-die-spur-einer-matrix">2024-02-04: Die Spur einer Matrix</a></li>
+		<li><a href="/blog/2024/02-05-stetigkeit-der-eigenwerte-in-abhaengigkeit-der-matrixkomponenten">2024-02-05: Stetigkeit der Eigenwerte in Abhängigkeit der Matrixkomponenten</a></li>
+		<li><a href="/blog/2024/02-06-holomorphe-matrixfunktionen">2024-02-06: Holomorphe Matrixfunktionen</a></li>
+		<li><a href="/blog/2024/02-07-differentiation-von-matrizen-und-determinanten">2024-02-07: Differentiation von Matrizen und Determinanten</a></li>
+		<li><a href="/blog/2024/02-08-taylorformel-fuer-vektorfunktionen">2024-02-08: Taylorformel für Vektorfunktionen</a></li>
+		<li><a href="/blog/2024/02-09-formel-von-faa-di-bruno">2024-02-09: Die Formel von Faà di Bruno</a></li>
+		<li><a href="/blog/2024/02-10-stabilitaet-und-polynome">2024-02-10: Stabilität und Polynome</a></li>
+		<li><a href="/blog/2024/06-09-projektionsmatrix-eines-raumes">2024-06-09: Projektionsmatrix eines Raumes</a></li>
+		<li><a href="/blog/2024/06-10-loesung-linearer-gleichungssysteme">2024-06-10: Lösung linearer Gleichungssysteme</a></li>
+		<li><a href="/blog/2024/06-11-konvergenzresultate-fuer-feste-schrittweiten">2024-06-11: Konvergenzresultate für feste Schrittweiten</a></li>
+		<li><a href="/blog/2024/06-17-divergenz-und-korrektoriteration-theorie-und-experimente">2024-06-17: Divergenz der Korrektoriteration: Theorie und Experimente</a></li>
+		<li><a href="/blog/2024/06-18-stabilitaetsfunktionale-und-semistabilitaetsfunktionale">2024-06-18: Stabilitätsfunktionale und Semistabilitätsfunktionale</a></li>
+		<li><a href="/blog/2024/07-01-das-fehlerverhalten-zusammengesetzter-linearer-mehrschrittformeln">2024-07-01: Das Fehlerverhalten zusammengesetzer linearer Mehrschrittformeln</a></li>
+		<li><a href="/blog/2024/08-13-recursive-generation-of-runge-kutta-formulas">2024-08-13: Recursive Generation of Runge-Kutta Formulas</a></li>
+		<li><a href="/blog/2024/09-03-directed-st-connectivity-with-few-paths-is-in-quantum-logspace">2024-09-03: Direct st-connectivity with few paths is in quantum logspace</a></li>
+		<li><a href="/blog/2024/10-08-on-the-stability-of-the-solar-system">2024-10-08: On The Stability Of The Solar System</a></li>
+		<li><a href="/blog/2025/01-07-praktische-gewinnung-zyklischer-steif-stabiler-verfahren">2025-01-07: Praktische Gewinnung zyklischer, steif-stabiler Verfahren</a></li>
+		<li><a href="/blog/2025/03-09-stiffness-in-neural-networks">2025-03-09: Stiffness in Neural Networks</a></li>
+		<li><a href="/blog/2025/03-17-difjmt-history">2025-03-17: DIFJTM history</a></li>
+		<li><a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">2025-03-24: Die verwendeten zyklischen Formeln im Programm TENDLER</a></li>
+		<li><a href="/blog/2025/04-03-a-stability-and-composite-multistep-methods">2025-04-03: A-Stability and Composite Multistep Methods</a></li>
+		<li><a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/04-04-text-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: Text: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/05-20-computing-generalized-eigenvalues-with-lapack">2025-05-20: Computing Generalized Eigenvalues with LAPACK</a></li>
+		<li><a href="/blog/2025/06-01-stability-regions-for-bdf-and-tendlers-formulas">2025-06-01: Stability Regions for BDF and Tendler's Formulas</a></li>
+		<li><a href="/blog/2025/06-19-stability-regions-for-tischers-formulas">2025-06-19: Stability Regions for Tischer's Formulas</a></li>
+		<li><a href="/blog/2025/07-06-stability-regions-for-mihelcics-formulas">2025-07-06: Stability Regions for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-09-stability-regions-for-donelson-hansen-formulas">2025-07-09: Stability Regions for Donelson and Hansen Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf1">2025-07-14: Stability Mountains for BDF1</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf2">2025-07-14: Stability Mountains for BDF2</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf3">2025-07-14: Stability Mountains for BDF3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf4">2025-07-14: Stability Mountains for BDF4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf5">2025-07-14: Stability Mountains for BDF5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf6">2025-07-14: Stability Mountains for BDF6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-donelson-hansen1-6">2025-07-14: Stability Mountains for Donelson &amp; Hansen 1-6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-mihelcics-formulas">2025-07-14: Stability Mountains for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler3">2025-07-14: Stability Mountains for Tendler3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler4">2025-07-14: Stability Mountains for Tendler4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler5">2025-07-14: Stability Mountains for Tendler5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler6">2025-07-14: Stability Mountains for Tendler6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler7">2025-07-14: Stability Mountains for Tendler7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer3">2025-07-14: Stability Mountains for Tischer3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer4">2025-07-14: Stability Mountains for Tischer4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer5">2025-07-14: Stability Mountains for Tischer5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer6">2025-07-14: Stability Mountains for Tischer6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer7">2025-07-14: Stability Mountains for Tischer7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer8">2025-07-14: Stability Mountains for Tischer8</a></li>
+		<li><a href="/blog/2025/10-06-readings-in-quantum-computing">2025-10-06: Readings in Quantum Computing</a></li>
+		<li><a href="/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren">2025-10-26: Weitere zyklische und blockimplizite lineare Mehrschritt-Verfahren</a></li>
+		<li><a href="/blog/2025/10-28-praediktor-korrektor-verfahren-und-verallgemeinerungen">2025-10-28: Prädiktor-Korrektor-Verfahren und Verallgemeinerungen</a></li>
+		<li><a href="/blog/2025/11-03-erfahrungsmaterial-mit-bisherigen-loesern">2025-11-03: Erfahrungsmaterial mit bisherigen Lösern</a></li>
+		<li><a href="/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">2025-11-16: TENDLER: 1. Grobaufbau und prinzipielle Überlegungen</a></li>
+		<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">2025-11-17: TENDLER: 2. Benutzung des Programmes</a></li>
+		<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">2025-11-18: TENDLER: 3. Der Prädiktor</a></li>
+		<li><a href="/blog/2025/11-30-tendler-4-die-korrektoriteration">2025-11-30: TENDLER: 4. Die Korrektoriteration</a></li>
+		<li><a href="/blog/2025/12-05-parasitic-roots-of-bdf-and-tendlers-formulas">2025-12-05: Parasitic roots of BDF and Tendler's formulas</a></li>
+		<li><a href="/blog/2025/12-06-parasitic-roots-of-various-cyclic-linear-multistep-methods">2025-12-06: Parasitic roots of various cyclic linear multistep methods</a></li>
+		<li><a href="/blog/2025/12-14-searching-for-tendler-like-formulas">2025-12-14: Searching for Tendler-like formulas</a></li>
+		<li><a href="/blog/2025/12-17-comparing-bdf-vs-tendler-vs-tischer">2025-12-17: Comparing BDF vs. Tendler vs. Tischer formulas</a></li>
+		<li><a href="/blog/2025/12-28-stability-regions-for-etendler-formulas">2025-12-28: Stability Regions for eTendler Formulas</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler3">2025-12-29: Stability Mountain for eTendler3</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler4">2025-12-29: Stability Mountain for eTendler4</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler5">2025-12-29: Stability Mountain for eTendler5</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler6">2025-12-29: Stability Mountain for eTendler6</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler7">2025-12-29: Stability Mountain for eTendler7</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler8">2025-12-29: Stability Mountain for eTendler8</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler9">2025-12-29: Stability Mountain for eTendler9</a></li>
+		<li><a href="/blog/2026/01-11-comparing-bdf-vs-tendler-vs-tischer-p2">2026-01-11: Comparing BDF vs. Tendler vs. Tischer formulas, #2</a></li>
+		<li><a href="/blog/2026/01-18-converting-markdown-to-springer-nature-latex-format">2026-01-18: Converting Markdown to Springer Nature LaTeX Format</a></li>
+		<li><a href="/blog/2026/01-19-computing-error-constants-in-high-precision">2026-01-19: Computing Error Constants in High Precision</a></li>
+		<li><a href="/blog/2026/01-20-tendler-like-formulas-for-stiff-odes">2026-01-20: Tendler-like Formulas for Stiff ODEs</a></li>
+		<li><a href="/blog/2026/02-01-rubin-4-th-order-method-is-neither-a-stable-nor-d-stable">2026-02-01: Rubin's 4-th Order Method is Neither A-stable Nor D-stable</a></li>
+		<li><a href="/blog/2026/02-07-searching-for-tendler-like-formulas-p2">2026-02-07: Searching for Tendler-like formulas, #2</a></li>
+		<li><a href="/blog/2026/02-17-searching-for-tendler-like-formulas-p3">2026-02-17: Searching for Tendler-like formulas, #3</a></li>
+		<li><a href="/blog/2026/02-18-stability-mountain-for-majid-suleiman-omar">2026-02-18: Stability Mountain for Majid/Suleiman/Omar</a></li>
+		<li><a href="/blog/2026/03-10-tendler-5-die-fehlerkontrolle">2026-03-10: TENDLER: 5. Die Fehlerkontrolle</a></li>
+		<li><a href="/blog/2026/04-04-tendler-6-die-schrittweiten-und-ordnungssteuerung">2026-04-04: TENDLER: 6. Die Schrittweiten- und Ordnungssteuerung</a></li>
+		<li><a href="/blog/2026/04-07-tendler-7-start-statistiken-und-schalten">2026-04-07: TENDLER: 7. Start, Statistiken und Schalten</a></li>
+		<li><a href="/blog/2026/04-14-das-schalten-im-programm-lsoda">2026-04-14: Das Schalten im Programm LSODA</a></li>
+		<li><a href="/blog/2026/04-15-das-schalten-im-programm-deasy">2026-04-15: Das Schalten im Programm DEASY</a></li>
+		<li><a href="/blog/2026/04-21-das-schalten-im-programm-rkf4rw">2026-04-21: Das Schalten im Programm RKF4RW</a></li>
+		<li><a href="/blog/2026/04-22-das-schalten-im-programm-nti-simple">2026-04-22: Das Schalten im Programm NTI/SIMPLE</a></li>
+		<li><a href="/blog/2026/04-23-das-schalten-im-programm-pai4">2026-04-23: Das Schalten im Programm PAI4</a></li>
+		<li><a href="/blog/2026/04-25-tendler-8-ausblick">2026-04-25: TENDLER: 8. Ausblick</a></li>
+		<li><a href="/blog/2026/04-26-texts-on-machine-learning">2026-04-26: Texts on Machine Learning</a></li>
+		<li><a href="/blog/2026/05-09-cyclic-combination-of-bdf">2026-05-09: Cyclic Combination of BDF</a></li>
+		<li><a href="/blog/2026/06-01-stability-mountain-for-runge-kutta-4">2026-06-01: Stability Mountain for Runge-Kutta 4</a></li>
+		<li><a href="/blog/2026/06-09-stability-mountain-for-fredebeul">2026-06-09: Stability Mountains for Fredebeul's Formulas</a></li>
+		<li><a href="/blog/2026/06-16-stability-mountain-for-hansen">2026-06-16: Stability Mountains for Hansen's Formulas</a></li>
+		<li><a href="/blog/2026/06-23-computing-generalized-eigenvalues-using-guptri">2026-06-23: Computing Generalized Eigenvalues using GUPTRI</a></li>
+		<li><a href="/blog/2026/10-11-stability-mountain-for-cryer">2026-10-11: Stability Mountain for Cryer's Formula</a></li>
+		<li><a href="/blog/2026/10-12-stability-regions-for-varahs-formulas">2026-10-12: Stability Regions for Varah's Formulas</a></li>
+		<li><a href="/blog/2026/10-13-stability-mountains-for-varah">2026-10-13: Stability Mountains for Varah 7-12</a></li>
+		<li><a href="/blog/2026/10-30-the-cyclic-use-of-linear-multistep-formulas-for-the-solution-of-stiff-differential-equations">2026-10-30: The Cyclic Use of Linear Multistep Formulas for the Solution of Stiff Differential Equations</a></li>
+		<li><a href="/blog/2026/11-03-stability-mountain-for-tendler-rubin-formula">2026-11-03: Stability Mountain for Tendler-Rubin's Formula</a></li>
+		<li><a href="/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator">2026-11-06: STINT: STiff ordinary differential equations INTegrator &mdash; Program and User Manual</a></li>
+		<li><a href="/blog/2026/11-28-metodos-de-discretizacao">2026-11-28: Metodos de Discretizacao</a></li>
+		<li><a href="/blog/2026/11-29-interationsverfahren-fuer-lineare-systeme-mit-anwendungen">2026-11-29: Iterationsverfahren für lineare Systeme mit Anwendungen</a></li>
+		<li><a href="/blog/2026/12-01-stability-mountain-for-explicit-implicit-euler-cycle">2026-12-01: Stability Mountain for Explicit-Implicit Euler Cycle</a></li>
+	</ol>
+	</aside>
+
+
+	<footer>
+		<p><br><br>Generated 02-Dec-26 11:55 CET (Europe/Berlin) using <a href="/blog/2021/10-31-simplified-saaze">Simplified Saaze</a><br><br>
+		</p>
+	</footer>
+
+
+<script>
+const darkLightIcon = document.querySelector("#darkLightIcon");
+function darkLightToggle(setLocal=1) {
+	if (setLocal) {
+		let dts = localStorage.getItem("dark-theme") ?? 0;
+		if (dts != 1 && dts != 0) dts = 0;	// in case the user has tampered with localStorage
+		localStorage.setItem("dark-theme", 1 - dts);
+	}
+	document.body.classList.toggle("dark-mode");
+	darkLightIcon.innerHTML = document.body.classList.contains("dark-mode") ?
+		'<use href="#brightSunIcon"></use>' : '<use href="#moonIcon"></use>';
+}
+
+const googleFontIcon = document.querySelector("#GoogleFont");
+function googleFontToggle(setLocal=1) {
+	if (setLocal) {
+		disableGoogleFonts = (disableGoogleFonts == 1) ? 0 : 1;
+		localStorage.setItem('disableGoogleFonts', disableGoogleFonts);
+		window.location.reload();
+		return;
+	}
+	googleFontIcon.innerHTML = (disableGoogleFonts == 1) ?
+		'<use href="#inkPenIcon"></use>' : '<use href="#ballpointPenIcon"></use>';
+}
+
+addEventListener('load', (event) => {
+	googleFontToggle(0);
+	let dst = localStorage.getItem("dark-theme");
+	if (dst == 1	// explicit user request
+	|| (dst == null && window.matchMedia('(prefers-color-scheme: dark)').matches )) { // as per Browser setting
+		darkLightToggle(0);
+	} else {
+		document.body.classList.remove('dark-mode');
+	}
+});
+</script>
+
+	<script>
+		window.MathJax = {
+			tex: {
+				inlineMath: {'[+]': [['$', '$']]}
+			},
+			options: {
+				// 1. Shut down the rendering hooks
+				enableEnrichment: false,
+				enableExplorer: false,
+				enableSpeech: false,
+				
+				// 2. Shut down the menu engine's permission to boot the worker
+				menuOptions: {
+					settings: {
+						enrich: false
+					}
+				}
+			}
+		};
+	</script>
+	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+
+
+</body>
+</html>

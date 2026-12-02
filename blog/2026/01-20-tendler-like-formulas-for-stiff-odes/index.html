@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<link href="data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbklEQVQ4T2OUn/2+loGRoZqR4T87AwngPwPjT4b/DK2M8nPe/yBVM8wekCGMCnPe/SfBYgylKAYk67AzMCEp2ff4N4O+KAvDtz//GXY8+M1gKcnCoCHEzDD/6k+4KhQD7iQKMDAyMjD8h7qp6OBXhgx9DoZX3/4zJOz8wrDMk4eBn52RwXvDZ9wGgExvPfUdrmBbIC/YgKojXxkOhvEzzLz0g6Hn7A/SDPj48z/Dz7//GcwlWBmc1nxkeP4VEWwYXgB6l+EnkJh75QfDpAs/GUAu0BRiYfgH9FfZoa8Ma+/8RglIDAMuvfnLcPTZb4aTz/8wHHn2B8WAEqAB6wkZgC0MQF74/ZeBwUSChcFp9UeGF8AwgQEMF+AKxNpjXxn2h/AzTAcGYi++QMQXjSu8eBh42fBEY7ouOzgdwMDeR78ZDKAJaev93wzWUiwMWsCENPsKjoRETpKmPDOBsjPQ2dXABExSdmYA5kRg0mgFAI5W3Y01yGITAAAAAElFTkSuQmCC" rel="icon" type="image/x-icon">
+
+	<link rel="canonical" href="https://eklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes">
+	<link rel="alternate" type="application/rss+xml" title="RSS" href="https://eklausmeier.goip.de/feed.xml">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Noto+Sans+Mono:wght@100..900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<script>
+	var disableGoogleFonts = localStorage.getItem('disableGoogleFonts');
+	if (disableGoogleFonts == 1) {
+		var links = document.querySelectorAll('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]');
+		for (var i=0; i<links.length; i++) links[i].parentNode.removeChild(links[i]);
+	}
+</script>
+
+	<meta name="description" content="Convergence proof, new cyclic linear multistep formulas for the numerical solution of ordinary differential equations">
+	<meta name="author" content="Elmar Klausmeier">
+	<meta name="copyright" content="Elmar Klausmeier">
+	<meta name="generator" content="Simplified Saaze">
+	<meta name="twitter:site" content="@eklausmeier">
+	<meta name="twitter:creator" content="@eklausmeier">
+
+
+
+	<title>Tendler-like Formulas for Stiff ODEs - Elmar Klausmeier's Blog on Computers, Programming, and Mathematics</title>
+
+<style>
+/* CSS for Elmar Klausmeier's blog
+   09-Aug-2021: Initial revision
+   25-Aug-2021: Added transformed anchor a
+   27-Jun-2022: dark/light switcher, see https://ihuoma.hashnode.dev/darklight-mode-switcher
+   11-Jul-2022: p+ul+ol same font
+   09-Aug-2022: fixed <a...> on tablets, removed commented-out stuff
+   28-May-2023: centered content, added background color
+   16-Oct-2023: added Google fonts
+   23-Oct-2023: added pagefind dark mode
+   16-Nov-2023: added kbd
+   04-Nov-2024: centered tables, aside on the left side
+   04-Sep-2026: added pagefind placeholder from Grok AI
+*/
+
+/*@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Mono:wght@400;700&family=UnifrakturMaguntia&display=swap");*/
+
+:root { --bgSurrounding:#fffff6; --bgAcolor:white; color:black; --h1Color:DarkBlue; --liMarker:Navy; --thColor:LightBlue; --asideColor:moccasin;  --nthChild:#f2f2f2; --klmwidth:46rem;
+	--pagefind-ui-scale: 1;
+	--pagefind-ui-primary: #034ad8;
+	--pagefind-ui-text: #393939;
+	--pagefind-ui-background: #ffffff;
+	--pagefind-ui-border: #eeeeee;
+	--pagefind-ui-border-width: 2px;
+	--pagefind-ui-border-radius: 8px;
+	--pagefind-ui-font: sans-serif;
+}
+.dark-mode { --bgSurrounding:#22160B; color:white; --bgAcolor:black; --h1Color:LightBlue; --liMarker:Linen; --thColor:DarkBlue; --asideColor:Chocolate; --nthChild:#935116;
+	--pagefind-ui-primary: #eeeeee; --pagefind-ui-text: #eeeeee; --pagefind-ui-background: #152028; --pagefind-ui-border: #152028; --pagefind-ui-tag: #152028;
+}
+body {
+	background-color: var(--bgSurrounding);
+	font-family:Merriweather,Georgia,"Times New Roman",ui-serif,Cambria,Times,serif;
+	/*font-display:optional;*/
+	/*font-size: 28px;  font-weight: 400;*/
+	margin: auto;
+	width:var(--klmwidth)
+}
+h1::first-letter, h2::first-letter { font-family:UnifrakturMaguntia; color:brown }
+h1 { margin-block:0 }
+li::marker { color:var(--liMarker) }
+article { background-color: var(--bgAcolor); border-radius:8px }
+aside { background-color:var(--asideColor); border-radius:8px }
+
+a { color:inherit }
+a:hover { background-color:sandybrown }
+strong { font-weight:900 }
+.symbols { font-family:'Noto Sans Symbols 2'; font-size:36px }
+
+
+img[alt=Photo] { width:var(--klmwidth) }
+
+table { margin-left:auto; margin-right:auto }
+img { border-radius:8px; margin-left:auto; margin-right:auto; display:block }
+blockquote { font-style:italic; padding-left:0.4rem; border-left:2px solid #ccc }
+td { border:1px solid Black; border-collapse:collapse; padding:0.3rem 0.5rem 0.3rem 0.5rem }
+th { border:1px solid Black; background-color:var(--thColor); padding:0.3rem 0.5rem 0.3rem 0.5rem; position:sticky; top:0; border-radius:0.4em }
+tr:nth-child(even) { background-color:var(--nthChild); }
+
+kbd {   /* https://www.rgagnon.com/jsdetails/js-nice-effect-the-KBD-tag.html */
+	margin: 0px 0.1em;
+	padding: 0.1em 0.6em;
+	border-radius: 3px;
+	border: 1px solid rgb(204, 204, 204);
+	color: rgb(51, 51, 51);
+	line-height: 1.4;
+	font-family: Arial,Helvetica,sans-serif;
+	font-size: 16px;
+	display: inline-block;
+	box-shadow: 0px 1px 0px rgba(0,0,0,0.2), inset 0px 0px 0px 2px #ffffff;
+	background-color: rgb(247, 247, 247);
+	/*
+	-moz-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-webkit-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	*/
+	text-shadow: 0 1px 0 #fff;
+}
+
+.admonition-title { font-weight:900; text-transform:capitalize }
+.admonition-note {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Olive
+}
+.admonition-tip {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:yellow; background-color:silver
+}
+.admonition-important {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:black; background-color:yellow
+}
+.admonition-warning {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:red
+}
+.admonition-caution {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Purple
+}
+
+@media screen and (min-width:50rem) {
+	main, aside { max-width:46rem }
+	h1 { font-size:3em; color:var(--h1Color) }
+	h2 { font-size:2.7em; color:var(--h1Color) }
+	h3 { font-size:2.2em; color:var(--h1Color) }
+	h4 { font-size:2em; color:var(--h1Color) }
+	p { line-height:1.7; font-size:1.3rem }
+	blockquote { line-height:1.5; font-size:1.3rem }
+	ul, ol { line-height:1.5; font-size:1.3rem }
+	li { margin-bottom:0.6rem }
+	pre { border-radius:0.4rem; overflow-x:auto; padding:1.4rem }
+	pre code { line-height:1.8; font-size:1.1rem; font-weight:400; }
+	code[class*="language-"], pre[class*="language-"] { line-height:1.5; font-size:1.15rem }
+}
+@media screen and (max-width:50rem) {
+	main, aside, header, footer { max-width:46rem; margin-left:0.3rem; margin-right:0.3rem }
+	/*body { width:100% }*/
+	h1 { font-size:2.2em; color:var(--h1Color) }
+	h2 { font-size:1.7em; color:var(--h1Color) }
+	h3 { font-size:1.4em; color:var(--h1Color) }
+	h4 { font-size:1.2em; color:var(--h1Color) }
+	p { line-height:1.5; font-size:1.0rem }
+	ul, ol { line-height:1.4; font-size:1.0rem }
+	li { margin-bottom:0.4rem }
+	pre { border-radius:0.4rem; overflow-x:auto }
+	pre code { line-height:1.3; font-size:1em }
+}
+@media screen and (max-width:46rem) {
+	body, main, aside, header, footer { max-width:45rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:34rem) {
+	body, main, aside, header, footer { max-width:33rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:24rem) {
+	body, main, aside, header, footer { max-width:23rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:20rem) {
+	body, main, aside, header, footer { max-width:19rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+
+.dimmedColor { color:Gray }
+footer { font-family:sans-serif; color:Gray }
+.chartarea { height:600px; width:600px }
+.chartareaBig { height:1200px; width:1200px }
+
+/* Adapted from TailwindCSS 2.0 typography.min.css
+code::before { content:"`" }
+code::after { content:"`" }
+*/
+pre { background-color:#2d3748 }
+pre, code { color:#e2e8f0; font-family:"Noto Sans Mono","Courier New",monospace }
+code { color:inherit; font-weight:700; font-size:inherit }
+pre > code { font-weight:400 }
+pre code::before { content:"" }
+pre code::after{ content:"" }
+
+
+nav { border-radius:8px }
+/* Copied from W.S.Toh: https://code-boxx.com/simple-responsive-pure-css-hamburger-menu */
+#hamnav {	/* [ON BIG SCREENS] (A) WRAPPER */
+	/*width: var(--klmwidth);*/
+	background: Lightgray;
+	/* Optional */
+	position: sticky;
+	top: 0;
+}
+
+#hamitems { display:flex }	/* (B) HORIZONTAL MENU ITEMS */
+#hamitems a {
+	flex-grow: 2;
+	/*flex-basis: 0;*/
+	padding: 6px;
+	/*color: white;*/
+	text-decoration: none;
+	margin-left: 0rem;
+	text-align: left;
+	font-size:1.6rem;
+}
+/*#hamitems a:hover { background:Sandybrown }*/
+
+#hamnav label, #hamburger { display:none }	/* (C) HIDE HAMBURGER */
+
+.grid-container {	/* Holy Grail Layout */
+	display:grid;
+	grid-template-areas:
+		'header'
+		'main'
+		'aside'
+		'footer';
+	gap: 0.1rem;
+	justify-content:center;
+	text-wrap:wrap;
+	text-align:left;
+}
+
+header { grid-area:header }
+main { grid-area:main }
+aside { grid-area:aside }
+footer { grid-area:footer }
+
+@media screen and (min-width:95rem) {
+	.grid-container {
+		display: grid;
+		width: 100%;
+		grid-template-columns: 40rem 47rem;
+		grid-template-areas:
+			'header header'
+			'aside main'
+			'footer footer';
+		gap: 2rem 4rem;
+		background-color: var(--bgSurrounding);
+		padding: 0.8rem;
+	}
+}
+
+@media screen and (max-width: 50rem) {	/* [ON SMALL SCREENS] */
+	#hamitems a {	/* (A) BREAK INTO VERTICAL MENU */
+		box-sizing: border-box;
+		display: block;
+		/*width: 100%;*/
+		border-top: 1px solid #333;
+	}
+	#hamnav label {	/* (B) SHOW HAMBURGER ICON */
+		display: inline-block;
+		color: white;
+		background: DarkGreen;	/*#a02620;*/
+		font-style: normal;
+		font-size: 1.2em;
+		padding: 10px;
+	}
+	#hamitems { display:none }	/* (C) TOGGLE SHOW/HIDE MENU */
+	#hamnav input:checked ~ #hamitems { display:block }
+}
+
+
+
+#search-placeholder {
+	height: calc(56px * var(--pagefind-ui-scale));
+	padding: 0 calc(70px * var(--pagefind-ui-scale)) 0 calc(54px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-background);
+	border: var(--pagefind-ui-border-width) solid var(--pagefind-ui-border);
+	border-radius: var(--pagefind-ui-border-radius);
+	font-size: calc(17px * var(--pagefind-ui-scale));
+	font-weight: 500;
+	font-family: var(--pagefind-ui-font);
+	color: var(--pagefind-ui-text);
+	width: 100%;
+	box-sizing: border-box;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+#search-placeholder::placeholder { opacity: 0.2; color: var(--pagefind-ui-text); }
+
+#search-wrapper { position: relative; }
+#search-wrapper::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: calc(20px * var(--pagefind-ui-scale));
+	transform: translateY(-50%);
+	width: calc(18px * var(--pagefind-ui-scale));
+	height: calc(18px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-text);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+	z-index: 1;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body class=grid-container>
+
+<svg style="display:none">
+	<symbol id="homeIcon">
+		<g><path class="st0" d="M61.44,0L0,60.18l14.99,7.87L61.04,19.7l46.85,48.36l14.99-7.87L61.44,0L61.44,0z M18.26,69.63L18.26,69.63 L61.5,26.38l43.11,43.25h0v0v42.43H73.12V82.09H49.49v29.97H18.26V69.63L18.26,69.63L18.26,69.63z"/></g>
+	</symbol>
+	<symbol id="musicIcon" viewBox="0 0 104.23 122.88">
+		<g><path class="st0" d="M87.9,78.04c2.74-0.48,5.33-0.4,7.6,0.13V24.82L39.05,41.03v61.95c0.03,0.34,0.05,0.69,0.05,1.03 c0,0,0,0.01,0,0.01c0,8.34-8.75,16.62-19.55,18.49C8.76,124.37,0,119.12,0,110.77c0-8.34,8.76-16.62,19.55-18.48 c4.06-0.7,7.84-0.39,10.97,0.71l0-76.26h0.47L104.04,0v85.92c0.13,0.63,0.2,1.27,0.2,1.91c0,0,0,0,0,0.01 c0,6.97-7.32,13.89-16.33,15.44c-9.02,1.56-16.33-2.83-16.33-9.8C71.57,86.51,78.88,79.59,87.9,78.04L87.9,78.04L87.9,78.04z"/></g>
+	</symbol>
+	<symbol id="galleryIcon" viewBox="0 0 122.88 90.78">
+		<g><path class="st0" d="M46.86,0.05h43.63l9.94,17.7h20.48c1.09,0,1.98,0.92,1.98,1.98v69.08c0,1.06-0.91,1.98-1.98,1.98H1.98 C0.92,90.78,0,89.89,0,88.81l0-69.08c0-1.09,0.89-1.98,1.98-1.98h9.21V11.4h11.38v6.35h12.36c2.57-5.08,5.14-10.15,7.71-15.23 C44.2-0.57,43.34,0.05,46.86,0.05L46.86,0.05z M110.07,26.5c3.26,0,5.9,2.64,5.9,5.9c0,3.26-2.64,5.9-5.9,5.9 c-3.26,0-5.9-2.64-5.9-5.9C104.18,29.14,106.82,26.5,110.07,26.5L110.07,26.5L110.07,26.5z M66.64,33.37 c9.87,0,17.88,8.01,17.88,17.88c0,9.87-8.01,17.88-17.88,17.88c-9.87,0-17.88-8.01-17.88-17.88 C48.76,41.38,56.77,33.37,66.64,33.37L66.64,33.37z M66.64,21.73c16.31,0,29.53,13.22,29.53,29.53c0,16.3-13.22,29.53-29.53,29.53 c-16.3,0-29.53-13.23-29.53-29.53C37.12,34.95,50.34,21.73,66.64,21.73L66.64,21.73z"/></g>
+	</symbol>
+	<symbol id="yearOverviewIcon" viewBox="0 0 122.88 121">
+		<path class="cls-1" d="M11.52,6.67h99.84a11.57,11.57,0,0,1,11.52,11.52V44.94H0V18.19A11.56,11.56,0,0,1,11.52,6.67Zm24.79,9.75A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Zm49.79,0a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-2" d="M111.36,121H11.52A11.57,11.57,0,0,1,0,109.48V40H122.88v69.46A11.56,11.56,0,0,1,111.36,121Z"/><path class="cls-3" d="M12.75,117.31h97.38a9.1,9.1,0,0,0,9.06-9.06V40H3.69v68.23a9.09,9.09,0,0,0,9.06,9.06Z"/><path class="cls-4" d="M39.54,100.77V66H32.29V58.42l8.6-3.69H51.47v46Zm19.46,0V91.31L73.2,76.8a28.28,28.28,0,0,0,2.27-2.52A11.27,11.27,0,0,0,76.91,72a5.21,5.21,0,0,0,.53-2.27A4.18,4.18,0,0,0,77,67.61a2.82,2.82,0,0,0-1.51-1.2A7.94,7.94,0,0,0,72.83,66H59.73V56.58q3-.69,6.73-1.26a56.19,56.19,0,0,1,8.64-.59,20.11,20.11,0,0,1,8.52,1.48A8.86,8.86,0,0,1,88,60.57a17,17,0,0,1,1.32,7.07,16.89,16.89,0,0,1-3.1,10.08A31.85,31.85,0,0,1,82.6,82l-7.87,8.06H90.59v10.69Z"/><path class="cls-5" d="M86.1,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.06,11.06,0,0,1,7.74-3.16Zm0,1.79a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-5" d="M36.31,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.08,11.08,0,0,1,7.74-3.16Zm0,1.79A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-4" d="M80.54,4.56C80.54,2,83,0,86.1,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/><path class="cls-4" d="M30.75,4.56C30.75,2,33.24,0,36.31,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/>
+	</symbol>
+	<symbol id="moonIcon">
+		<g><path d="M49.06,1.27c2.17-0.45,4.34-0.77,6.48-0.98c2.2-0.21,4.38-0.31,6.53-0.29c1.21,0.01,2.18,1,2.17,2.21 c-0.01,0.93-0.6,1.72-1.42,2.03c-9.15,3.6-16.47,10.31-20.96,18.62c-4.42,8.17-6.1,17.88-4.09,27.68l0.01,0.07 c2.29,11.06,8.83,20.15,17.58,25.91c8.74,5.76,19.67,8.18,30.73,5.92l0.07-0.01c7.96-1.65,14.89-5.49,20.3-10.78 c5.6-5.47,9.56-12.48,11.33-20.16c0.27-1.18,1.45-1.91,2.62-1.64c0.89,0.21,1.53,0.93,1.67,1.78c2.64,16.2-1.35,32.07-10.06,44.71 c-8.67,12.58-22.03,21.97-38.18,25.29c-16.62,3.42-33.05-0.22-46.18-8.86C14.52,104.1,4.69,90.45,1.27,73.83 C-2.07,57.6,1.32,41.55,9.53,28.58C17.78,15.57,30.88,5.64,46.91,1.75c0.31-0.08,0.67-0.16,1.06-0.25l0.01,0l0,0L49.06,1.27 L49.06,1.27z"/></g>
+	</symbol>
+	<symbol id="brightSunIcon" viewBox="0 0 233 233">
+		<g><path d="M58.57,25.81c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8l9.88,17.1c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8L58.57,25.81L58.57,25.81z M120,51.17c19.01,0,36.21,7.7,48.67,20.16 C181.12,83.79,188.83,101,188.83,120c0,19.01-7.7,36.21-20.16,48.67c-12.46,12.46-29.66,20.16-48.67,20.16 c-19.01,0-36.21-7.7-48.67-20.16C58.88,156.21,51.17,139.01,51.17,120c0-19.01,7.7-36.21,20.16-48.67 C83.79,58.88,101,51.17,120,51.17L120,51.17z M158.27,81.73c-9.79-9.79-23.32-15.85-38.27-15.85c-14.95,0-28.48,6.06-38.27,15.85 c-9.79,9.79-15.85,23.32-15.85,38.27c0,14.95,6.06,28.48,15.85,38.27c9.79,9.79,23.32,15.85,38.27,15.85 c14.95,0,28.48-6.06,38.27-15.85c9.79-9.79,15.85-23.32,15.85-38.27C174.12,105.05,168.06,91.52,158.27,81.73L158.27,81.73z M113.88,7.71c0-4.26,3.45-7.71,7.71-7.71c4.26,0,7.71,3.45,7.71,7.71v19.75c0,4.26-3.45,7.71-7.71,7.71 c-4.26,0-7.71-3.45-7.71-7.71V7.71L113.88,7.71z M170.87,19.72c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48 l-9.88,17.1c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48L170.87,19.72L170.87,19.72z M214.19,58.57 c3.67-2.13,8.38-0.87,10.51,2.8c2.13,3.67,0.88,8.38-2.8,10.51l-17.1,9.88c-3.67,2.13-8.38,0.87-10.51-2.8 c-2.13-3.67-0.88-8.38,2.8-10.51L214.19,58.57L214.19,58.57z M232.29,113.88c4.26,0,7.71,3.45,7.71,7.71 c0,4.26-3.45,7.71-7.71,7.71h-19.75c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71H232.29L232.29,113.88z M220.28,170.87 c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83l-17.1-9.88c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83L220.28,170.87L220.28,170.87z M181.43,214.19c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8l-9.88-17.1c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8L181.43,214.19 L181.43,214.19z M126.12,232.29c0,4.26-3.45,7.71-7.71,7.71c-4.26,0-7.71-3.45-7.71-7.71v-19.75c0-4.26,3.45-7.71,7.71-7.71 c4.26,0,7.71,3.45,7.71,7.71V232.29L126.12,232.29z M69.13,220.28c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48 l9.88-17.1c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48L69.13,220.28L69.13,220.28z M25.81,181.43 c-3.67,2.13-8.38,0.87-10.51-2.8c-2.13-3.67-0.88-8.38,2.8-10.51l17.1-9.88c3.67-2.13,8.38-0.87,10.51,2.8 c2.13,3.67,0.88,8.38-2.8,10.51L25.81,181.43L25.81,181.43z M7.71,126.12c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71 h19.75c4.26,0,7.71,3.45,7.71,7.71c0,4.26-3.45,7.71-7.71,7.71H7.71L7.71,126.12z M19.72,69.13c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83l17.1,9.88c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83L19.72,69.13L19.72,69.13z"/></g>
+	</symbol>
+	<symbol id="inkPenIcon" viewBox="0 0 315 512.196">
+	<!-- shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" -->
+		<path fill="#FFCD4F" d="M315 240.051l-63.896 108.307H65.033L0 240.051 146.464 0v207.997c-18.346 6.865-22.853 30.982-8.287 45.549 10.821 10.82 28.373 10.82 39.2-.006 14.328-14.329 7.909-40.198-9.72-46.299V0L315 240.051z"/>
+		<path fill="#F5C555" d="M264.767 325.199l-13.663 23.159H65.033l-13.905-23.159z"/>
+		<path fill="#495059" d="M255.143 401.613V508.73c0 1.9-1.568 3.466-3.467 3.466H63.325a3.48 3.48 0 01-3.467-3.466V401.613h195.285z"/>
+		<path fill="#424851" d="M255.143 401.613v21.104H59.858v-21.104z"/>
+		<path fill="#495059" d="M47.965 348.358h219.071c3.724 0 6.77 3.049 6.77 6.769v39.717c0 3.72-3.05 6.769-6.77 6.769H47.965c-3.719 0-6.77-3.044-6.77-6.769v-39.717c0-3.724 3.046-6.769 6.77-6.769z"/>
+	</symbol>
+	<symbol id="ballpointPenIcon" viewBox="0 0 507 512.006">
+		  <path fill="black" d="M473.388 6.154l27.459 27.459c8.204,8.204 8.204,21.74 0,29.944l-21.574 21.574 12.092 12.092c8.36,8.36 12.54,19.373 12.54,30.381 0,11.008 -4.181,22.022 -12.54,30.382l-116.752 116.751c-2.377,2.377 -6.233,2.377 -8.61,0 -0.392,-0.392 -0.719,-0.825 -0.982,-1.285l-12.344 -12.345c-2.377,-2.377 -2.377,-6.232 0,-8.609l6.335 -6.336c2.931,-2.931 6.789,-4.397 10.641,-4.397 3.851,0 7.708,1.466 10.64,4.397l2.838 2.838 99.625 -99.623c5.981,-5.982 8.972,-13.876 8.972,-21.773 0,-7.897 -2.991,-15.79 -8.972,-21.772l-4.754 -4.753 -0.025 0.038 -0.107 0.16 -0.109 0.159 -0.111 0.158 -0.113 0.157 -0.116 0.155 -0.118 0.155 -0.12 0.153 -0.122 0.152 -0.125 0.151 -0.127 0.15 -0.129 0.148 -0.131 0.147 -0.133 0.146 -0.136 0.145 -0.138 0.143 -0.139 0.141 -355.775 355.775c-0.63,0.63 -1.362,1.093 -2.146,1.388l-105.519 50.449c-2.34,1.395 -5.413,1.087 -7.427,-0.927l-3.364 -3.364 0.009 -0.008c-1.7,-1.703 -2.293,-4.33 -1.294,-6.68l46.784 -110.042c0.292,-0.848 0.776,-1.644 1.453,-2.32l0.153 -0.148 320.186 -320.186 0.022 -0.023 35.416 -35.415c3.009,-3.009 6.97,-4.515 10.925,-4.515 1.903,0 3.806,0.349 5.605,1.045l22.412 -22.412c8.205,-8.205 21.741,-8.205 29.945,0zm-4.304 7.133l24.63 24.63c5.866,5.866 5.865,15.471 0,21.336l-20.074 20.072 -45.874 -45.875 -0.092 -0.09 20.074 -20.073c5.867,-5.867 15.47,-5.865 21.336,0zm-38.521 124.251l-310.333 310.333 -60.063 -60.063 310.333 -310.332 60.063 60.062 0 0zm-316.054 316.055l-60.064 -60.063 -34.672 81.553c1.493,0.634 14.964,13.548 16.171,16.07l0 0.001 78.565 -37.561z"/>
+	</symbol>
+	<symbol id="usesIcon" viewBox="0 0 1024 1024">
+		<path d="M864 128l-704 0C140.8 128 128 140.8 128 160l0 512C128 691.2 140.8 704 160 704l236.8 0 0 128L256 832l0 64 512 0 0-64L627.2 832l0-128 236.8 0c19.2 0 32-12.8 32-32l0-512C896 140.8 883.2 128 864 128zM864 640c0 19.2-12.8 32-32 32L192 672c-19.2 0-32-12.8-32-32L160 192c0-19.2 12.8-32 32-32l640 0c19.2 0 32 12.8 32 32L864 640z"/>
+	</symbol>
+	<symbol id="blogrollIcon">
+		<g><path d="M455.482,198.184L326.829,326.832c-35.535,35.54-93.108,35.54-128.646,0l-42.881-42.886l42.881-42.876l42.884,42.876
+			c11.845,11.822,31.064,11.846,42.886,0l128.644-128.643c11.816-11.831,11.816-31.066,0-42.9l-42.881-42.881
+			c-11.822-11.814-31.064-11.814-42.887,0l-45.928,45.936c-21.292-12.531-45.491-17.905-69.449-16.291l72.501-72.526
+			c35.535-35.521,93.136-35.521,128.644,0l42.886,42.881C491.018,105.045,491.018,162.663,455.482,198.184z M201.206,366.698
+			l-45.903,45.9c-11.845,11.846-31.064,11.817-42.881,0l-42.884-42.881c-11.845-11.821-11.845-31.041,0-42.886l128.646-128.648
+			c11.819-11.814,31.069-11.814,42.884,0l42.886,42.886l42.876-42.886l-42.876-42.881c-35.54-35.521-93.113-35.521-128.65,0
+			L26.655,283.946c-35.538,35.545-35.538,93.146,0,128.652l42.883,42.882c35.51,35.54,93.11,35.54,128.646,0l72.496-72.499
+			C246.724,384.578,222.588,379.197,201.206,366.698z"/></g>
+	</symbol>
+	<symbol id="sitemapIcon">
+		<path class="cls-2" d="M1.78,4,.18,7.55H44.23L42.61,4H23a1.17,1.17,0,0,1-1.18-1.17V0H5.05V2.81A1.17,1.17,0,0,1,3.87,4Zm67.7,95.21,2.88,22.22a1.49,1.49,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77L69.66,97h44l-1.62-3.57H92.44a1.17,1.17,0,0,1-1.18-1.17V89.44H74.52v2.81a1.17,1.17,0,0,1-1.17,1.17ZM66.87,55.49l2.89,22.22a1.48,1.48,0,0,0,1.35,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77-1.6,3.57H111.1l-1.62-3.57H89.83a1.17,1.17,0,0,1-1.17-1.18v-2.8H71.92v2.81a1.18,1.18,0,0,1-1.18,1.17ZM25.18,62.65H58.7v6H25.18v42H58.37v6H19.18V37.71h6V62.65ZM0,9.75,2.88,32a1.5,1.5,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5L44.36,9.75Z"/>
+	</symbol>
+	<symbol id="categoriesIcon">
+		<g><path class="st0" d="M53.79,29.73c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78S51,34.05,51,32.52S52.25,29.73,53.79,29.73 L53.79,29.73z M58.1,118.65l0.06,0h0.31c0.48-0.01,0.57-0.06,0.94-0.3l0.36-0.23c4.77-3.01,7.04-7.46,7.57-12.92 c0.56-5.8-0.8-12.77-3.26-20.4l0,0c-0.01-0.03-0.02-0.06-0.03-0.09L57.9,62.32c-0.6,0.26-1.19,0.51-1.79,0.75 c-2.35,0.98-4.77,1.71-7.24,2.22c-2.66,0.57-5.33,0.88-8.01,0.93c-5.72,0.09-11.44-1.04-17.17-3.4l-3.65,14.36 c-0.7,2.74-1.28,5.17-1.76,7.36c-0.51,2.32-0.97,4.58-1.39,6.88c-0.21,1.13-0.33,1.75-0.45,2.38c-1.33,6.85-2.74,14.15,1.09,19.9 c1.09,1.64,2.5,2.85,4.2,3.66c1.74,0.82,3.8,1.25,6.16,1.31c0.05,0,0.09,0,0.14,0h2.79V95.37c0-1.18,0.96-2.14,2.14-2.14 c1.18,0,2.14,0.96,2.14,2.14v23.28h11.49V95.37c0-1.18,0.96-2.14,2.14-2.14c1.18,0,2.14,0.96,2.14,2.14v23.28H58.1L58.1,118.65z M14.21,1.45l8.09,7.7c6-2.42,12.05-3.72,18.15-3.78c6.12-0.05,12.26,1.16,18.43,3.77l9.05-8.46c0.86-0.8,2.2-0.76,3,0.1 c0.38,0.41,0.57,0.93,0.57,1.44h0l0.11,18.06c2.46,4.3,3.92,8.31,4.53,12.07l3.63-1.18c1.12-0.36,2.32,0.25,2.69,1.37 c0.36,1.12-0.25,2.32-1.37,2.69l-4.61,1.5c0,0.1,0,0.2-0.01,0.29c-0.08,3.19-0.8,6.16-2.04,8.95l2.92,0.39 c1.17,0.15,1.99,1.22,1.84,2.39c-0.15,1.17-1.22,1.99-2.39,1.84l-4.59-0.61c-0.29,0.44-0.6,0.87-0.92,1.3 c-2.73,3.67-5.99,6.62-9.57,8.89l6.42,23.33h0c2.62,8.14,4.06,15.66,3.44,22.1c-0.49,5.13-2.25,9.56-5.69,13.05h10.46h0.11v0.01 c6.98,0,12.4,0,17.7-5.14c3.08-2.98,4.37-6.8,4.26-10.6c-0.06-2.08-0.55-4.17-1.39-6.13c-0.85-1.97-2.05-3.79-3.54-5.33 c-2.92-3.01-6.97-4.97-11.68-4.83c-1.17,0.03-2.15-0.89-2.19-2.07c-0.03-1.17,0.89-2.15,2.07-2.19c6-0.18,11.15,2.29,14.85,6.11 c1.87,1.93,3.36,4.19,4.4,6.62c1.04,2.43,1.65,5.06,1.72,7.7c0.15,4.93-1.53,9.88-5.54,13.77c-6.55,6.34-12.71,6.34-20.67,6.34 v0.01h-0.11H58.56l-0.2,0h-9.12c-0.17,0.04-0.35,0.07-0.53,0.07c-0.18,0-0.36-0.02-0.53-0.07h-14.7c-0.17,0.04-0.35,0.07-0.53,0.07 c-0.18,0-0.36-0.02-0.53-0.07h-4.4c-0.08,0-0.15,0-0.23-0.01c-2.97-0.07-5.61-0.63-7.89-1.71c-2.41-1.14-4.4-2.85-5.94-5.16 c-4.79-7.2-3.21-15.37-1.72-23.05c0.19-0.96,0.37-1.91,0.45-2.34c0.42-2.3,0.89-4.61,1.43-7.03c0.56-2.54,1.15-5.01,1.78-7.49 l3.91-15.37c-4.32-2.53-7.98-5.91-10.53-10.02C9.14,50.51,9,50.28,8.87,50.06l-3.45,0.43c-1.17,0.14-2.23-0.69-2.38-1.86 c-0.14-1.17,0.69-2.23,1.86-2.38l2.05-0.25c-1.08-2.92-1.64-6.11-1.59-9.53l-3.78-1.23c-1.12-0.36-1.73-1.57-1.37-2.69 c0.36-1.12,1.57-1.73,2.69-1.37l2.85,0.93c0.6-3.71,1.9-7.65,4.02-11.8l0.84-17.41c0.06-1.17,1.05-2.08,2.23-2.03 C13.38,0.89,13.85,1.11,14.21,1.45L14.21,1.45L14.21,1.45z M20.37,13.2l-5.73-5.45l-0.64,13.21l0,0c-0.01,0.3-0.09,0.6-0.24,0.88 c-2.16,4.13-3.41,8.01-3.89,11.6l13.38,4.34c1.12,0.36,1.73,1.57,1.37,2.69c-0.36,1.12-1.57,1.73-2.69,1.37L9.66,37.85 c0.11,2.74,0.7,5.28,1.67,7.59l11.01-1.37c1.17-0.14,2.23,0.69,2.38,1.86c0.14,1.17-0.69,2.24-1.86,2.38l-9.3,1.16 c2.23,3.2,5.31,5.85,8.89,7.87c4.01,2.26,8.65,3.72,13.5,4.28c4.29,0.5,8.72,0.28,12.99-0.71c1.64-0.4,3.28-0.91,4.92-1.53 c5.15-2.03,9.86-5.33,13.55-10.06l-7.62-1.02c-1.17-0.15-1.99-1.22-1.84-2.39c0.15-1.17,1.22-1.99,2.39-1.84l9.64,1.29 c1.18-2.28,1.93-4.68,2.16-7.24l-11.42,3.7c-1.12,0.36-2.32-0.25-2.69-1.37c-0.36-1.12,0.25-2.32,1.37-2.69l12.63-4.1 c-0.47-3.57-1.88-7.47-4.38-11.75h0c-0.18-0.31-0.29-0.68-0.29-1.07L67.28,7.11l-6.43,6.02c-0.61,0.64-1.58,0.85-2.43,0.47 c-6.02-2.74-12-4.01-17.94-3.96c-5.94,0.05-11.87,1.43-17.8,3.98l0,0C21.92,13.94,21.01,13.8,20.37,13.2L20.37,13.2z M37.54,39.46 c-1.18,0-2.14-0.96-2.14-2.14s0.96-2.14,2.14-2.14h6.61c1.18,0,2.14,0.96,2.14,2.14s-0.96,2.14-2.14,2.14h-1.2 c0.08,1.25,0.3,2.35,0.63,3.28c0.49,1.4,1.23,2.42,2.12,3.07c0.87,0.64,1.91,0.97,3.03,0.99c0.86,0.02,1.77-0.14,2.71-0.47 c1.11-0.39,2.33,0.19,2.72,1.3c0.39,1.11-0.19,2.33-1.3,2.72c-1.41,0.5-2.83,0.74-4.22,0.71c-2-0.04-3.87-0.63-5.46-1.81 c-0.79-0.59-1.51-1.31-2.13-2.17c-0.55,0.89-1.2,1.59-1.95,2.15c-2.49,1.85-5.65,1.86-9.07,1.38c-1.17-0.16-1.98-1.24-1.82-2.4 c0.16-1.17,1.24-1.98,2.4-1.82c2.44,0.34,4.61,0.41,5.93-0.58c1.2-0.9,1.98-2.8,2.09-6.35H37.54L37.54,39.46z M28.12,29.73 c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78c-1.54,0-2.78-1.25-2.78-2.78S26.58,29.73,28.12,29.73L28.12,29.73z"/></g>
+	</symbol>
+	<symbol id="privacyPolicyIcon">
+		<path d="M162.62 21.9c-5.49 5.43-10.63 12.02-15.42 19.71-17.37 27.82-30.33 69.99-39.92 123.16-56.3 10.64-91.06 34.14-89.9 58.14 1.04 21.74 28.46 38.41 69.67 49.92-2.71 8.38-2.07 9.82 1.6 20.13-30.78 12.98-62.94 52.4-88.65 86.93l100.03 67.61-35.32 64.85h384.41l-37.26-64.85L511 378.63c-29.08-40.85-64.19-75.56-86.12-84.98 4.63-12.02 5.44-14.12 1.56-20.79 41.21-11.72 68.23-28.84 68.17-51.47-.06-24.68-35.5-48.38-88.31-56.62-12.64-53.5-25.22-95.62-41.23-123.27-2.91-5.02-5.93-9.57-9.09-13.62-47.66-61.12-64.36-2.69-98.14-2.76-39.17-.08-44.15-53.69-95.22-3.22zm67.12 398.37c-3.57 0-6.47-2.9-6.47-6.47s2.9-6.47 6.47-6.47h10.52c1.38 0 2.66.44 3.7 1.17 3.77 2.1 7.46 3.33 11.01 3.42 3.54.09 7.14-.96 10.8-3.45a6.515 6.515 0 0 1 3.61-1.11l12.78-.03c3.57 0 6.46 2.9 6.46 6.47s-2.89 6.47-6.46 6.47h-10.95c-5.46 3.27-10.98 4.67-16.54 4.53-5.44-.14-10.78-1.77-16.01-4.53h-8.92zm-69.12-140.78c60.43 21.74 120.87 21.38 181.3 1.83-58.45 4.75-122.79 3.62-181.3-1.83zm208.37-.86c20.89 70.63-68.53 106.5-101.95 27.98h-22.11c-34.12 78.28-122.14 44.17-102.16-28.94-7.31-.8-14.51-1.68-21.56-2.62l-.32 1.88-.59 3.56-3.48 20.87c-30.39-6.72-13.36 71.77 14.26 64.87 4.22 12.18 7.69 22.62 11.26 32.19 36.81 98.83 190.88 104.81 226.95 6.36 3.78-10.32 6.85-21.64 11.24-35.39 25.44 4.06 46.35-73.31 15.34-67.63l-3.19-21.05-.55-3.65-.23-1.54c-7.47 1.16-15.12 2.2-22.91 3.11zM123.7 176.34l7.43-25.43c48.16 40.42 214.59 34.09 250.87 0l6.26 25.43c-42.31 44.75-219.33 38.67-264.56 0z"/>
+	</symbol>
+	<symbol id="greenCircle">
+		<circle cx="16" cy="16" r="14" fill="green"/>
+	</symbol>
+	<symbol id="rssIcon" viewBox="0 -960 960 960">
+		<path d="M200-120q-33 0-56.5-23.5T120-200q0-33 23.5-56.5T200-280q33 0 56.5 23.5T280-200q0 33-23.5 56.5T200-120Zm480 0q0-117-44-218.5T516-516q-76-76-177.5-120T120-680v-120q142 0 265 53t216 146q93 93 146 216t53 265H680Zm-240 0q0-67-25-124.5T346-346q-44-44-101.5-69T120-440v-120q92 0 171.5 34.5T431-431q60 60 94.5 139.5T560-120H440Z"/>
+	</symbol>
+</svg>
+
+	<header> 
+		<nav id=hamnav>	<!-- (A) MENU WRAPPER -->
+		<label for=hamburger>&#9776;</label><!-- (B) THE HAMBURGER -->
+			<input type=checkbox id=hamburger>
+		<div id=hamitems>	<!-- (C) MENU ITEMS -->
+			<a href="/blog" title="Home page of blog"><svg width=32 height=32 x=0 y=0 viewBox="0 0 122.88 112.07" style="enable-background:new 0 0 122.88 112.07"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#homeIcon"></use></svg></a>
+			<a href="/aux/about" title="About this blog">About</a>
+			<a href="/music" title="Music"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 104.23 122.88; fill:Navy" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#musicIcon"></use></svg></a>
+			<a href="/gallery" title="Gallery"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 122.88 90.78; fill:black" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#galleryIcon"></use></svg></a>
+			<a href="/aux/yearOverview" title="Year Overview"><svg height=32 width=32><defs><style>.cls-1{fill:#ef4136;}.cls-1,.cls-3,.cls-5{fill-rule:evenodd;}.cls-2{fill:gray;}.cls-3{fill:#e6e6e6;}.cls-4{fill:#1a1a1a;}.cls-5{fill:#c72b20;}</style></defs><title>Year Overview</title><use href="#yearOverviewIcon"></use></svg></a>
+			<a onclick="return darkLightToggle()" title="Switch between light and dark mode"><svg id="darkLightIcon" height="32" width="32" x="0px" y="0px" viewBox="0 0 122.8 122.8" style="enable-background:new 0 0 240 240"><use href="#moonIcon"></use></svg></a>
+			<a href="/aux/uses" title="Uses"><svg width=34 height=34 viewBox="0 0 122.88 121" style="vertical-align:middle; fill:DarkGreen; overflow:hidden"><use href="#usesIcon"></use></svg></a>
+			<a href="/aux/blogroll" title="Blogroll"><svg x=0 y=0 width=32 height=32 viewBox="0 0 482.136 482.135" style="enable-background:new 0 0 482.136 482.135; fill:Navy"><use href="#blogrollIcon"></use></svg></a>
+			<a href="/sitemap.html" title="Sitemap"><svg data-name="Layer 1" height=32 width=32 viewBox="0 0 113.84 122.88"><defs><style>.cls-2{fill-rule:evenodd;}</style></defs><title>Sitemap</title><use href="#sitemapIcon"></use></svg></a>
+			<a href="/aux/categories" title="Categories"><svg height=32 width=32 x="0px" y="0px" viewBox="0 0 102.78 123.1" style="enable-background:new 0 0 102.78 123.1"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;stroke:#000000;stroke-width:0.216;stroke-miterlimit:2.6131;}</style><use href="#categoriesIcon"></use></svg></a>
+			<a href="/aux/privacy-policy" title="Privacy Policy"><svg height=32 width=32 viewBox="0 0 511 512.35" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"><use href="#privacyPolicyIcon"></use></svg></a>
+			<a onclick="return googleFontToggle()" title="Disable or enable Google fonts"><svg id="GoogleFont" width=32 height=32><use href="#ballpointPenIcon"></use></svg></a>
+			<a href="https://hetrixtools.com/report/uptime/fd05b0a2d6d5494045844c9fc63c822c/" title="Uptime"><svg height=32 width=32><use href="#greenCircle"></use></svg></a>
+			<a href="/feed.xml" title="RSS Feed"><svg height=32 width=32 style="background-color:orange; fill:white"><use href="#rssIcon"></use></svg></a>
+		</div>
+		</nav>
+	</header>
+
+	<main>
+
+<div id="search">
+	<div id="search-wrapper">
+	<input type="search"
+		id="search-placeholder"
+		class="pagefind-ui__search-input"
+		placeholder="Search"
+		autocomplete="off"
+		autocapitalize="none"
+		enterkeyhint="search">
+	</div>
+</div>
+
+<script>
+let pfLoaded = false;
+
+function loadPagefindUI() {
+	if (pfLoaded) return;
+	pfLoaded = true;
+
+	const link = document.createElement("link");	// 1. Load the CSS dynamically
+	link.rel = "stylesheet";
+	link.href = "/pagefind/pagefind-ui.css";
+	document.head.appendChild(link);
+
+	const script = document.createElement("script");	// Load the JS
+	script.src = "/pagefind/pagefind-ui.js";
+	script.onload = () => {
+		const container = document.getElementById("search");
+		container.innerHTML = "";	// this removes the placeholder
+		new PagefindUI({ element: "#search", showSubResults: true, autofocus: true });
+	};
+	document.head.appendChild(script);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+	const placeholder = document.getElementById("search-placeholder");
+	if (placeholder) {
+		placeholder.addEventListener("focus", loadPagefindUI, { once: true });
+		placeholder.addEventListener("click", loadPagefindUI, { once: true });
+	}
+});
+</script>
+
+
+
+	<article>
+	<p class=dimmedColor><time datetime="2026-01-20 17:20:00">20th January 2026</time>, 45 min read</p>
+<h1>Tendler-like Formulas for Stiff ODEs</h1>
+<p>Original post is here <a href="https://eklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes">eklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes</a>.</p>
+<br>
+<p><strong>Abstract.</strong>
+This paper proves a convergence result for a general class of methods for the solution of ordinary differential equations (initial value problems).
+The proof uses standard results from the theory of matrix polynomials.
+We present new cyclic linear multistep formulas of orders 3 to 9 for stiff equations.
+The formulas of order 3 to 7 outperform the cyclic composite multistep methods of Tendler with respect to the Widlund-wedge angle and Widlund-distance.
+The Tendler formulas had already outperformed the BDF order by order.
+Previously, there were no Tendler formulas of order 8 and 9.
+We present numerical accuracy comparisons on Dahlquist’s and Runge’s test equations with the BDF, the original Tendler, the new methods, and the Tischer methods.
+The Tischer methods still have better Widlund-wedge angles and Widlund-distances.</p>
+<p><em>Subject Classification:</em> Mathematics Subject Classification 65L04 65L06; CR: G.1.7.</p>
+<ul>
+<li><a href="#introduction">1. Introduction</a></li>
+<li><a href="#consistency">2. Consistency and stability</a></li>
+<li><a href="#convergence">3. Convergence result</a></li>
+<li><a href="#formulas">4. New cyclic linear multistep formulas</a></li>
+<li><a href="#numericalresults">5. Numerical results</a></li>
+<li><a href="#summary">6. Summary and conclusions</a></li>
+<li><a href="#references">7. References</a></li>
+</ul>
+<h2>1. Introduction<a id=introduction></a></h2>
+<p>We consider the numerical solution of the ordinary differential equation, the initial value problem</p>
+<div class=math>
+$$
+    \dot y(t) = f(t,y(t)), \quad y(t_0)=y_0\in\mathbb{C}^n, \quad t\in[t_0,t_\text{end}]\subset\mathbb{R}.
+$$
+</div>
+<p>Assume that $f:[t_0,t_\text{end}]\times\mathbb{C}^n \to \mathbb{C}^n$ is Lipschitz-continuous in $y$ for all $t$, and continuous in $t$.
+We will use cyclic linear multistep methods for this, i.e., we will employ a fixed set of linear multistep methods and cycle through them.</p>
+<p>Cyclic linear multistep methods are attractive for a number of reasons:</p>
+<ol>
+<li>They are not subject to Dahlquist&#x27;s first and second barriers.</li>
+<li>They share the same low overhead per step as linear multistep methods.</li>
+<li>They offer more parameters to attain desirable stability or accuracy properties than linear multistep methods.</li>
+</ol>
+<p>Below is an example of an order-four cyclic composite method, which we call eTendler4 (enhanced Tendler4).
+It cycles through three different linear multistep methods for some fixed step size $h\in\mathbb{R}$, $m=1,2,\ldots$:</p>
+<div class=math>
+$$
+\begin{array}{l}
+3y_{3m-3}-16y_{3m-2}+36y_{3m-1}-48y_{3m}+25y_{3m+1}\\
+    \hspace{16.5em} = 12h\dot y_{3m+1},\\
+\hspace{4em} 16y_{3m-2}-90y_{3m-1}+234y_{3m}-214y_{3m+1}+54y_{3m+2}\\
+    \hspace{16.5em} =-84h\dot y_{3m+1}+ 36h\dot y_{3m+2},\\
+\hspace{9em} 15y_{3m-1}-94y_{3m}+162y_{3m+1}-114y_{3m+2}+31y_{3m+3} \\
+    \hspace{16.5em} =48h\dot y_{3m+1}-60h\dot y_{3m+2}+24h\dot y_{3m+3}.
+\end{array}
+$$
+</div>
+<p>The first stage of eTendler4 is the standard BDF4 (the classic backward differentiation formula of order 4).
+Each stage is a 4-step linear multistep formula.</p>
+<p>In addition to the initial value $y_0$, the above difference method needs three starting values $y_1$, $y_2$, and $y_3$ and will then produce discrete values $y_k$ for $k=4,5,\ldots$, as approximations of order ${\mathcal O}(h^4)$ to the desired function $y$,
+$\dot y_k = f(t_k,y_k)$, $t_k=t_0+kh$.
+These starting values can be generated using lower-order methods with fewer required starting values and a smaller step size $|h|$.</p>
+<p>In a later chapter it will be shown that the above method converges for sufficiently small $|h|$ for a wide range of functions $f$.</p>
+<p>The difference equation above can be expressed in matrix-vector form:</p>
+<div class=math>
+$$
+    A_2 Y_m + A_1 Y_{m-1} + A_0 Y_{m-2} = h \left( B_2 \dot Y_m + B_1 \dot Y_{m-1} + B_0 \dot Y_{m-2} \right),
+$$
+</div>
+<p>with</p>
+<div class=math>
+$$
+    A_0 = \begin{pmatrix} 0 & 0 & 3\\ 0 & 0 & 0\\ 0 & 0 & 0 \end{pmatrix}, \,
+    A_1 = \begin{pmatrix} -16 & 36 & -48\\ 16 & -90 & 234\\ 0 & 15 & -94 \end{pmatrix}, \,
+    A_2 = \begin{pmatrix} 25 & 0 & 0\\ -214 & 54 & 0\\ 162 & -114 & 31 \end{pmatrix},
+$$
+</div>
+<p>and</p>
+<div class=math>
+$$
+    B_0 = \mathbf{0}, \quad
+    B_1 = \mathbf{0}, \quad
+    B_2 = \begin{pmatrix} 12 & 0 & 0\\ -84 & 36 & 0\\ 48 & -60 & 24 \end{pmatrix},
+$$
+</div>
+<p>and</p>
+<div class=math>
+$$
+    Y_{m-2} = \begin{pmatrix} y_{3m-5}\\ y_{3m-4}\\ y_{3m-3} \end{pmatrix}, \quad
+    Y_{m-1} = \begin{pmatrix} y_{3m-2}\\ y_{3m-1}\\ y_{3m} \end{pmatrix}, \quad
+    Y_m = \begin{pmatrix} y_{3m+1}\\ y_{3m+2}\\ y_{3m+3} \end{pmatrix},
+$$
+</div>
+<p>similarly</p>
+<div class=math>
+$$
+    \dot Y_m = \begin{pmatrix} f(t_{3m+1},y_{3m+1})\\ f(t_{3m+2},y_{3m+2})\\ f(t_{3m+3},y_{3m+3}) \end{pmatrix}.
+$$
+</div>
+<p>Stability of this cyclic method is now governed by the two matrix polynomials</p>
+<div class=math>
+$$
+    \rho(\mu) = A_2 \mu^2 + A_1 \mu + A_0, \quad
+    \sigma(\mu) = B_2 \mu^2 + B_1 \mu + B_0.
+$$
+</div>
+<p>All stages in eTendler4 are implicit and must therefore be solved iteratively (fixed-point or Newton).</p>
+<p>The stages of a composite method might be explicit or implicit.
+They might have different orders,
+and might require a different number of starting values.</p>
+<h2>2. Consistency and stability<a id=consistency></a></h2>
+<p><strong>1.</strong> Consider the multistep method</p>
+<div class=math>
+$$
+    L(y,t_0,h) = \sum_{i=0}^k \left(\alpha_i y(t_0+ih)
+        - h\beta_i\dot y(t_0+ih)\right) \in \mathbb{C}^n.
+$$
+</div>
+<p>and the two <em>generating polynomials</em></p>
+<div class=math>
+$$
+    \rho(\mu) := \sum_{i=0}^k \alpha_i\mu^i \in\mathbb{C},\qquad
+    \sigma(\mu) := \sum_{i=0}^k \beta_i\mu^i \in\mathbb{C}.
+$$
+</div>
+<p>The consistency conditions are:</p>
+<div class=math>
+$$
+    C_{p,k}\cdot\begin{pmatrix}\alpha\\ \beta \end{pmatrix}
+    = \begin{pmatrix} A{\mskip 3mu}|{\mskip 3mu}B \end{pmatrix} \begin{pmatrix} \alpha\\ \beta \end{pmatrix} = 0.
+$$
+</div>
+<p>The consistency matrix $C_{p,k}$ for a linear $k$-step method of
+consistency order $p$ is given by the following equation</p>
+<div class=math>
+$$
+\left( \begin{array}{cccccc|cccccc}
+1&   1&   1&   1& \ldots&   1 & 0&        0&        0&        0& \ldots&         0\\
+0&   1&   2&   3& \ldots&   k &-1&       -1&       -1&       -1& \ldots&        -1\\
+0& 1^2& 2^2& 3^2& \ldots& k^2 & 0& -2\cdot1& -2\cdot2& -2\cdot3& \ldots& -2\cdot k\\
+0& 1^3& 2^3& 3^3& \ldots& k^3 & 0& -3\cdot1^2& -3\cdot2^2& -3\cdot3^2& \ldots& -3\cdot k^2\\
+\vdots & \vdots & \vdots & \vdots & \ddots&\vdots     & \vdots & \vdots & \vdots & \vdots & \ddots&\vdots\\
+0& 1^p& 2^p& 3^p& \ldots& k^p & 0& -p1^{p-1}& -p2^{p-1} & -p3^{p-1}& \ldots& -pk^{p-1}
+\end{array} \right)
+    \cdot
+    \begin{pmatrix} \alpha_0\\ \alpha_1\\ \vdots\\ \alpha_{k-1}\\ \alpha_k\\
+             \beta_0\\  \beta_1\\  \vdots\\ \beta_{k-1}\\   \beta_k \end{pmatrix}
+    =
+    \begin{pmatrix} 0\\ 0\\ 0\\ 0\\ \vdots\\ 0 \end{pmatrix}.
+$$
+</div>
+<p>The matrix $C_{p,k}$ has maximal rank as the determinant of the left part, $A$, is the determinant of the <a href="https://grokipedia.com/page/Vandermonde_matrix">Vandermonde matrix</a>.</p>
+<p><strong>2. Theorem:</strong>
+The following eight propositions are equivalent. Therefore any of these statements can be used as a definition for <em>consistency of order</em> $p$.</p>
+<p><strong>(1)</strong> $C_{p,k} \binom{\alpha}{\beta}= {\bf0}$,
+so $(\alpha,\beta)^\top\in\ker C_{p,k}$.</p>
+<p><strong>(2)</strong> $\sum_{i=0}^k \alpha_i i^q = q\sum_{i=0}^k \beta_i i^{q-1}$,
+for $q=0,1,\ldots,p$.
+Assuming $i^{(-1)}$ to be zero in this case.</p>
+<p><strong>(3)</strong> $\rho(e^h)-h\sigma(e^h)={\mathcal O}(h^{p+1})$, for $h\to 0$.</p>
+<p><strong>(4)</strong> $\zeta=1$ is a zero of multiplicity at least $p$ of the function</p>
+<div class=math>
+$$
+    \zeta \mapsto \frac{\rho(\zeta)}{\ln\zeta}-\sigma(\zeta),
+$$
+</div>
+<p>so
+$\rho(\zeta)/\ln\zeta=\sigma(\zeta)+{\mathcal O}\bigl((\zeta-1)^p\bigr)$,
+for $\zeta\to 1$.</p>
+<p><strong>(5)</strong> $L(f,t,h)={\mathcal O}(h^{p+1}),\quad\forall f\in C^{p+2}(G\subseteq\mathbb{R},\mathbb{C}{})$.</p>
+<p><strong>(6)</strong> The monomials up to the degree $p$ lie in the kernel of the $h=1$ cut
+of $L$; therefore $L(t^i,t_0,1)=0$, for $i=0,1,\ldots,p$.</p>
+<p><strong>(7)</strong> $L(f,t_0,h)={\mathcal O}(h^{p+1})$, for the special function
+$t\mapsto f(t)=e^t$.</p>
+<p><strong>(8)</strong> $L(y,t_0,h)=c_{p+1}h^{p+1}y^{(p+1)}(t_0)+{\mathcal O}(h^{p+2})$ with</p>
+<div class=math>
+$$c_{p+1} = \frac{1}{(p+1)!} \sum_{i=0}^k\bigl(\alpha_ii^{p+1}-(p+1)\beta_ii^p\bigr).$$
+</div>
+<p>The factor $c_{p+1}$ is called the <em>unscaled error constant</em>.</p>
+<p><em>Proof:</em> Mostly trivial reformulations.
+See <a href="https://doi.org/10.1007/978-3-540-78862-1">Hairer/Wanner/Nørsett (2008)</a>, Thm. III.2.4.     ☐</p>
+<p><strong>3.</strong> Our composite method is</p>
+<div class=math>
+$$
+    \sum_{i=0}^\kappa A_i Y_{n+i} = h\, \varphi(Y_{n+\kappa},\ldots,Y_n) = h\cdot \left( \sum_{i=0}^\kappa B_i \dot Y_{n+i} \right),
+    \quad n=0,1,2,\ldots .
+$$
+</div>
+<p>$\varphi(\cdot)$ also depends on $h$, $t_{n+i}$, and $f$, but for brevity we omit that.
+This general method is called <em>general linear method</em> in <a href="https://doi.org/10.1002/9781119121534">Butcher (2016)</a>
+and <a href="https://doi.org/10.1007/978-3-540-78862-1">Hairer/Wanner/Nørsett (2008)</a>.
+The bivariate characteristic polynomial is</p>
+<div class=math>
+$$
+    \det Q(\mu,H) := \det\Biggl\{\sum_{i=0}^\kappa (A_i  -  H B_i) \mu^i
+        \Biggr\}.
+$$
+</div>
+<p>The <em>stability region</em> ${\mathcal H}$ of a method is the area</p>
+<div class=math>
+$$
+    {\mathcal H} := \left\{H\in\mathbb{C}: \max\{|\mu|: \det Q(\mu,H)=0 \land |\mu|\lt 1\} \right\}.
+$$
+</div>
+<p>It is the set of all $H\in\mathbb{C}$, where the spectral radius of $Q(\cdot,H)$ is strictly lower than one.
+This set is not necessarily connected, i.e., it might contain holes.
+See, for example, the two block-implicit methods of order 8 and 10 from <a href="https://doi.org/10.1007/BF01951938">Bickart/Picel (1973)</a>.</p>
+<p>The <em>stability mountain</em> is the set</p>
+<div class=math>
+$$
+    \left\{ (H,\max|\mu|)\in\mathbb{C}\times\mathbb{R^\ge}: \det Q(\mu,H)=0 \right\}.
+$$
+</div>
+<p>This stability mountain is interesting for observing how fast the spectral radius of $Q(\cdot,H)$ decays, i.e., the gradient.</p>
+<p><strong>4. Definition.</strong> Slightly deviating and expanding from <a href="https://doi.org/10.1145/356502.356495">Tendler/Bickart/Picel (1978)</a>.
+For real values $\alpha\ge0$, $\delta\ge0$, $r\ge0$, let</p>
+<div class=math>
+$$
+\begin{align*}
+    {\mathcal A}[\alpha] &= \{ z\in\mathbb{C}^-: |\arg(-z)| \le\alpha \land z\ne0 \}, \\
+    {\mathcal S}[\delta] &= \{ z\in\mathbb{C}: \mathop{\rm Re}z \le -\delta\le0 \land z\ne0 \} .
+\end{align*}
+$$
+</div>
+<p>Above two sets exclude $z=0$ as $Q(\mu,0)$ must have a zero at 1 for consistency reason, see previous theorem.</p>
+<ol>
+<li>A method is called $D$-stable if the Jordan triple for the matrix polynomial $Q(\mu,0)$ has all its eigenvalues in the closed unit disc with all eigenvalues of magnitude 1 lying in $1\times1$ blocks, see <a href="https://doi.org/10.1002/9781119121534">Butcher (2016)</a>, Thm 142C.</li>
+<li>The eigenvalues not equal to 1 for $Q(\mu,0)$ with the greatest magnitude are called the parasitic roots.</li>
+<li>A method is $A[\alpha]$-stable if ${\mathcal A}[\alpha]$ is a subset of the stability region ${\mathcal H}$.</li>
+<li>The largest $\alpha$ for which a method is $A[\alpha]$-stable is called the Widlund-wedge angle $\alpha$.</li>
+<li>A method is $S[\delta]$-stable if ${\mathcal S}[\delta]$ is a subset of the stability region ${\mathcal H}$.</li>
+<li>The smallest $\delta$ for which a method is $S[\delta]$-stable is called the Widlund-distance $\delta$.</li>
+<li>If $\alpha=90^\circ$ or $\delta=0$ then the method is called $A$-stable.</li>
+<li>An $A[\alpha]$-stable method with the additional property that for
+$\mathop{\rm Re}\nolimits H\to-\infty$ all $|\mu|&lt;r$ is called $A_\infty^r[\alpha]$-stable.
+The smallest $r$ is of interest.</li>
+<li>An $S[\delta]$-stable method with the additional property that for
+$\mathop{\rm Re}\nolimits H\to-\infty$ all $|\mu|&lt;r$ is called $S_\infty^r[\delta]$-stable.</li>
+<li>For $r&lt;1$ we abbreviate with $A_\infty[\alpha]$- and $S_\infty[\delta]$-stable.
+For $r=0$ the limit $r\to 0$ is meant.
+An $A_\infty^0[90^\circ]$-stable method is called $L$-stable, see <a href="https://doi.org/10.1007/978-3-642-05221-7">Hairer/Wanner (2010)</a>, definition 3.7.</li>
+</ol>
+<p><strong>5. Examples.</strong>
+The above stability characteristics manifest in all shapes and forms.</p>
+<ol>
+<li>The explicit Euler method, $y_{n+1} = y_n + h f(t_n,y_n)$, is $D$-stable but not $A$-stable, nor $A[\alpha]$-stable.</li>
+<li>The implicit Euler method (=BDF1), $y_{n+1} = y_n + h f(t_{n+1},y_{n+1})$, and the BDF2 are $D$-stable and $A$-stable.</li>
+<li>The BDF$i$ are $D$-stable for $i=1,\ldots,6$, and are unstable for all $i\ge7$, see
+<a href="https://doi.org/10.1007/978-3-540-78862-1">Hairer/Wanner/Nørsett (2008)</a>, III.3, Thm 3.4.</li>
+<li>The BDF$i$ ($i=1,\ldots,6$) are $A_\infty^0[\alpha]$-stable with $\alpha$ being
+90°, 90°, 86.03°, 73.35°, 51.84°, 17.84°, respectively,
+see <a href="https://doi.org/10.1007/s10543-019-00768-1">Akrivis/Katsoprinakis (2020)</a> or <a href="https://doi.org/10.1007/s11075-019-00775-x">Lóczi (2020)</a>.</li>
+<li>All Tischer cyclic composite formulas, see <a href="https://doi.org/10.26180/14929947">Tischer (1983)</a> and <a href="https://doi.org/10.1137/0904051">Tischer/Sacks-Davis (1983)</a>, are
+$A_\infty^0[\alpha]$-stable and $S_\infty^0[\delta]$-stable and have equal to zero parasitic roots.
+These properties are highly desirable for the integration of stiff systems.</li>
+<li>The 5-step cyclic linear multistep method with 5 stages of order seven from <a href="https://doi.org/10.1002/zamm.19810610609">Mihelcic/Wingerath (1981)</a> is $A[44.8^\circ]$- and $S[6]$-stable. The $\alpha$ given in <a href="https://doi.org/10.1002/zamm.19810610609">Mihelcic/Wingerath (1981)</a> is slightly smaller.</li>
+<li>The three cyclic linear multistep methods from Fredebeul, see <a href="https://doi.org/10.1016/0096-3003(89)90108-2">Albrecht (1989)</a>,
+of order 3, 4, and 3 are
+$A_\infty^{0.855}[88.17^\circ]$-stable,
+$A_\infty^{0.884}[77.35^\circ]$-stable, and
+$A_\infty^{0.941}[61.53^\circ]$-stable respectively.
+Similarly, these formulas are
+$S_\infty^{0.855}[0.028]$-stable,
+$S_\infty^{0.884}[0.377]$-stable, and
+$S_\infty^{0.941}[1.047]$-stable respectively.
+They are all 3-stage cycles.</li>
+<li>The linear multistep formula of order nine from <a href="https://doi.org/10.1137/0906063">Gupta (1985)</a> used in DSTIFF is $S_\infty^{0.989}[2.086]$-stable.</li>
+<li>The DSTIFF formula of order 10 from <a href="https://doi.org/10.1137/0906063">Gupta (1985)</a> is $A_\infty^{0.878}[63.74^\circ]$-stable.</li>
+<li>The new formulas eTendler8 and eTendler9 are $S_\infty^0[\delta]$-stable but not $A[\alpha]$-stable.</li>
+</ol>
+<h2>3. Convergence result<a id=convergence></a></h2>
+<p>The proof of the convergence result is conducted in the setting of matrix polynomials, see
+<a href="https://www.sciencedirect.com/science/article/pii/0024379578900265/pdfft?pid=1-s2.0-0024379578900265-main.pdf">Gohberg/Lancaster/Rodman (1978)</a>
+or <a href="https://doi.org/10.1137/1.9780898719024">Gohberg/Lancaster/Rodman (2009)</a>.</p>
+<p>For the differential equation we can confine ourselves to the scalar case $n=1$, i.e., $\mathbb{C}$ instead of $\mathbb{C}^n$.
+Otherwise we would have to add $A_i\otimes I_{n\times n}$, and $B_i\otimes I_{n\times n}$, etc. everywhere.</p>
+<p><strong>6. Notation.</strong>
+Let $(P_1,C_1,R_1)$ be the first companion triple
+for the <a href="/blog/2024/01-23-matrixpolynome">matrix polynomial</a></p>
+<div class=math>
+$$
+    \rho(\mu) := I\mu^\ell+A_{\ell-1}\mu^{\ell-1}+\cdots+A_1\mu+A_0 \in \mathbb{C}^{k\times k},
+$$
+</div>
+<p>of degree $\ell\ge1$.</p>
+<p>Let $\mathopen|t_\text{end} - t_0\mathclose|\ne0$.
+The step size $h$ is such that
+$\mathopen|t_\text{end}-t_0\mathclose| / \mathopen|h\mathclose|$ is an integer.
+$N$ is defined by $N\mathopen|h\mathclose| = \mathopen|t_\text{end} - t_0\mathclose|$.</p>
+<p>Let</p>
+<div class=math>
+$$
+\def\dcol{\mathop{\rm col\vphantom {dg}}}
+\def\drow{\mathop{\rm row\vphantom {dg}}}
+\def\diag{\mathop{\rm diag\vphantom {dg}}}
+\def\bov#1#2{\overline{\bf #1}_{#2}} % boldface and overlined
+\def\bopo{\bov P1} \def\boro{\bov R1} \def\bfR{{\bf R}}
+\def\bovy#1{\bov Y{\!#1}} \def\ovbf#1{\overline{\bf #1}}
+    P_1 := \begin{pmatrix} I&0&\ldots&0 \end{pmatrix} \in\mathbb{C}^{k\times k\ell},\qquad
+    R_1 := \begin{pmatrix} 0\\ \vdots\\ 0\\ I \end{pmatrix} \in\mathbb{C}^{k\ell\times k}.
+$$
+</div>
+<p>Let $I=I_{k\times k}$. The first companion matrix is</p>
+<div class=math>
+$$
+    C_1 := \begin{pmatrix}
+        0 & I & 0 & \ldots & 0\\
+        0 & 0 & I & \ldots & 0\\
+        \vdots & \vdots & \vdots & \ddots & \vdots\\
+         & & & \ldots & I\\
+        -A_0 & -A_1 & & \ldots & -A_{\ell-1} \end{pmatrix}
+    \in\mathbb{C}^{k\ell\times k\ell}.
+$$
+</div>
+<p>Further with $\bopo \in\mathbb{C}^{(N+1)k\times(N+1)k\ell}$ defined as</p>
+<div class=math>
+$$
+  \bopo := \diag_{\nu=0}^N P_1 = \begin{pmatrix}
+      I & 0 & \ldots & 0 &   &   &        &   &        &   &   &        & \\
+        &   &        &   & I & 0 & \ldots & 0 &        &   &   &        & \\
+        &   &        &   &   &   &        &   & \ddots &   &   &        & \\
+        &   &        &   &   &   &        &   &        & I & 0 & \ldots & 0 \end{pmatrix},
+$$
+</div>
+<p>and</p>
+<div class=math>
+$$
+    \boro := \diag\left(I_{k\ell\times k\ell},{\mskip 3mu} \diag_{\nu=1}^N R_1\right)
+    = \begin{pmatrix}
+    I_{k\ell\times k\ell} &&&\\
+    & 0      &&\\
+    & \vdots &&\\
+    & 0      &&\\
+    & I      &&\\
+    & & \ddots &\\
+    & && 0\\
+    & && \vdots\\
+    & && 0\\
+    & && I \end{pmatrix} \in\mathbb{C}^{(N+1)k\ell\times(N+\ell)k}.
+$$
+</div>
+<p>Let</p>
+<div class=math>
+$$
+    \bfR := \dcol_{\nu=0}^{N+\ell-1} r_\nu =
+    \begin{pmatrix} r_0\\ \vdots\\ r_{N+\ell-1} \end{pmatrix} \in\mathbb{C}^{(N+\ell)k}.
+$$
+</div>
+<p><strong>7. Definition.</strong>  Let $T$ be an arbitrary square matrix of size $k\times k$.
+The <em>bidiagonal operator</em> $[T]$ for the matrix $T$ of size
+$(N+1)k\times(N+1)k$, is defined as follows:</p>
+<div class=math>
+$$
+    \left[T\right] := \begin{pmatrix}
+        I  &   & & \\
+        -T & I & & \\
+           &\ddots&\ddots&\\
+           &   & -T & I \end{pmatrix}, \qquad
+    \left[T\right]^{-1} = \begin{pmatrix}
+        I      &         &        & \\
+        T      & I       &        & \\
+        \vdots & \vdots  & \ddots & \\
+        T^N    & T^{N-1} & \ldots & I \end{pmatrix}.
+$$
+</div>
+<p>See <a href="https://www.researchgate.net/publication/243095661_Analysis_of_Fixed-Stepsize_Methods">Skeel (1976)</a>.</p>
+<p>For the product we have:
+$[C_1]^{-1} \boro \in \mathbb{C}^{(N+1)k\ell \times (N+\ell)k}$.</p>
+<p>Let $(X,T,Y)$ be an arbitrary standard triple.
+Due to biorthogonality we have</p>
+<div class=math>
+$$
+    \left( \dcol_{i=0}^{\ell-1} XT^i \right)^{-1} =
+    \left( \drow_{i=0}^{\ell-1} T^iY \right) B,
+$$
+</div>
+<p>with the block-Hankel-matrix $B$</p>
+<div class=math>
+$$
+    B = \begin{pmatrix}
+        A_1    & \ldots & A_\ell\\
+        \vdots & \unicode{x22F0} & \\
+        A_\ell &        & \\
+    \end{pmatrix}, \qquad A_\ell = I.
+$$
+</div>
+<p>See <a href="https://doi.org/10.1137/1.9780898719024">Gohberg/Lancaster/Rodman (2009)</a>, Prop. 2.1.</p>
+<p>Further</p>
+<div class=math>
+$$
+    \ovbf X := \diag_{\nu=0}^N X = \begin{pmatrix}
+        X&&&\\ &X&&\\ &&\ddots&\\ &&&X \end{pmatrix}
+$$
+</div>
+<p>and</p>
+<div class=math>
+$$
+    \ovbf Y := \diag\left[\left(\dcol_{i=0}^{\ell-1}
+    XT^i\right)^{-1}, \diag_{\nu=1}^N Y\right] = \begin{pmatrix}
+        \left(\dcol_{i=0}^{\ell-1} XT^i\right)^{-1} &&&\\
+        &Y&&\\ &&\ddots&\\ &&&Y \end{pmatrix}.
+$$
+</div>
+<p>The special handling of the block matrix for $\boro$ and $\ovbf Y$
+in the first “diagonal element” has its root in the
+solution representation of the difference equation for <a href="/blog/2024/01-23-matrixpolynome">matrix polynomials</a> of the form</p>
+<div class=math>
+$$
+    x_n = XJ^n\left(\dcol_{i=0}^{\ell-1} XJ^i\right)\begin{pmatrix} y_0\\ \vdots\\ y_{\ell-1} \end{pmatrix}
+        + X \sum_{\nu=0}^{n-1} J^{n-1-\nu} Y y_{\nu+\ell}.
+$$
+</div>
+<p>For the case $\ell=1$ we have $\rho(\mu)=I\mu-A$ and the two matrices $P_1$ and $R_1$ reduce to the identity matrices of size $n\times n$.
+The biorthogonality relation reduces to $X=Y^{-1}$ or $X^{-1}=Y$.</p>
+<p><strong>8. Theorem:</strong>  (Discrete Lemma of Gronwall)
+Let $0\le\eta_0\le\eta_1\le\ldots\le\eta_m$ be $(m+1)$ positive numbers.
+Furthermore let $\delta\ge0$, $h_j\ge0$ and $x_{j+1}=x_j+h_j$.
+Assume</p>
+<div class=math>
+$$
+    \varepsilon_0\le\eta_0\qquad\text{and}\qquad
+    \varepsilon_{j+1}\le \eta_{j+1} + \delta\sum_{\nu=0}^j h_\nu\varepsilon_\nu,
+        \qquad j=0,\ldots,m-1.
+$$
+</div>
+<p>Then</p>
+<div class=math>
+$$
+    \varepsilon_j\le \eta_j{\mskip 3mu}e^{\delta\cdot(x_j-x_0)},\qquad j=0,\ldots,m.
+$$
+</div>
+<p><em>Proof:</em> See <a href="https://www.amazon.de/Gew%C3%B6hnliche-Differentialgleichungen-Einf%C3%BChrung-Theorie-Hochschultext/dp/3540152881/">Werner/Arndt (1986)</a>.
+The case $\delta=0$ is simple, due to $e^0=1$.
+Hence, let $\delta&gt;0$.
+Starting the induction with $j=0$ is obvious, again due to $e^0=1$.
+We perform induction from $j$ to $j+1$, assuming $\delta&gt;0$.
+We have</p>
+<div class=math>
+$$
+\begin{align*}
+  \varepsilon_{j+1} &{}\le\eta_{j+1}+\delta\sum_{\nu=0}^j h_\nu{\mskip 3mu}\varepsilon_\nu\\
+      &{}\le\eta_{j+1}+\delta\sum_{\nu=0}^j h_\nu{\mskip 3mu}\eta_\nu{\mskip 3mu}e^{\delta\cdot(x_\nu-x_0)}\\
+      &{}\le\eta_{j+1}\cdot\left(1+\delta\sum_{\nu=0}^j h_\nu{\mskip 3mu}e^{\delta\cdot(x_\nu-x_0)}\right)\\
+      &{}\le\eta_{j+1} {\mskip 5mu} e^{\delta\cdot(x_{j+1}-x_0)}.\\
+\end{align*}
+$$
+</div>
+<p>This is so because for the sum in parentheses we can estimate (the sum of a strictly monotonically increasing function)</p>
+<div class=math>
+$$
+    \sum_{\nu=0}^j h_\nu{\mskip 3mu}e^{\delta\cdot(x_\nu-x_0)}
+    \le \int_{x_0}^{x_{j+1}} e^{\delta\cdot(t-x_0)}{\mskip 3mu}dt
+    =   \frac{1}{\delta} \left( e^{\delta(x_{j+1}-x_0)}-1 \right).
+$$
+</div>
+<p>    ☐</p>
+<p><strong>9. Theorem:</strong>  (Properties of $\dcol$, $\drow$, $\diag$, $[\cdot]$)
+We have</p>
+<ol>
+<li>$\dcol A_\nu B_\nu = \diag A_\nu{\mskip 5mu}\dcol B_\nu$.</li>
+<li>$\dcol A_\nu B = \left(\dcol A_\nu\right) B$;
+  right distributivity of $\dcol$-operator.</li>
+<li>$\drow A_\nu B_\nu = \drow A_\nu{\mskip 5mu}\diag B_\nu$.</li>
+<li>$\drow AB_\nu = A{\mskip 3mu} \drow B_\nu$;
+  left distributivity of $\drow$-operator.</li>
+<li>$\diag A_\nu B_\nu = \diag A_\nu{\mskip 5mu}\diag B_\nu$.</li>
+<li>$\left[S^{-1}TS\right] = \diag S^{-1}{\mskip 3mu} \left[T\right]{\mskip 3mu} \diag S$.</li>
+<li>$\left[S^{-1}TS\right]^{-1} = \diag S^{-1}{\mskip 5mu}\left[T\right]^{-1} \diag S$.</li>
+</ol>
+<p><em>Proof:</em> Trivial computations.     ☐</p>
+<p><strong>10. Theorem:</strong> (Solution of difference equation)
+The general solution of the difference equation</p>
+<div class=math>
+$$
+    x_{n+\ell}+A_{\ell-1}x_{n+\ell-1}+\cdots+A_0x_n = y_n, \qquad
+    n=0,1,\ldots,
+$$
+</div>
+<p>is</p>
+<div class=math>
+$$
+    x_n = P_1 C_1^n z_0  +  P_1 \sum_{\nu=0}^{n-1} C_1^{n-1-\nu} R_1 y_\nu.
+$$
+</div>
+<p><em>Proof:</em> See <a href="https://doi.org/10.1137/1.9780898719024">Gohberg/Lancaster/Rodman (2009)</a>, Thm. 1.6.
+    ☐</p>
+<p><strong>11. Theorem:</strong>  (Representation theorem) Prerequisites:
+$\hat u_n$ and $u_n$ are the solutions of the two difference equations</p>
+<div class=math>
+$$
+\begin{split}
+    \hat u_{n+\ell}+A_{\ell-1}\hat u_{n+\ell-1}+\cdots+A_0\hat u_n
+        &= h{\mskip 3mu}\varphi(\hat u_{n+\ell},\ldots,\hat u_n)+r_{n+\ell} \\
+    u_{n+\ell}+A_{\ell-1}u_{n+\ell-1}+\cdots+A_0u_n
+        &= h{\mskip 3mu}\varphi(u_{n+\ell},\ldots,u_n)
+\end{split}
+\Bigg\} \; n=0,1,\ldots,N-\ell.
+$$
+</div>
+<p>The “disturbances” $r_{n+\ell}$ correspond to $\hat u_{n+\ell}$.
+We will use</p>
+<div class=math>
+$$
+\begin{split}
+    \delta_{n+\ell} &:= \hat u_{n+\ell} - u_{n+\ell}, \\
+    \hat\delta_{n+\ell} &:= \varphi(\hat u_{n+\ell},\ldots,\hat u_n) -
+        \varphi(u_{n+\ell},\ldots,u_n) \\
+\end{split} \Bigg\} \quad n=0,\ldots,N-\ell.
+$$
+</div>
+<p>The difference equation for $\hat u_n$ has the starting values
+$\hat u_i := u_i + r_i$, for $i=0,\ldots,\ell-1$.
+Let $\delta_i := r_i$, for $i=0,\ldots,\ell-1$,
+and $r_\nu := \delta_\nu := \hat\delta_\nu := 0$, for $\nu&gt;N$.</p>
+<p>Proposition:</p>
+<div class=math>
+$$
+\begin{split}
+     \delta_n &= P_1 C_1^n \begin{pmatrix} \delta_0\\ \vdots\\ \delta_{\ell-1} \end{pmatrix}
+          + P_1 \sum_{\nu=0}^{n-\ell} C_1^{n-1-\nu} R_1
+               \left( r_{\nu+\ell} + h \hat\delta_{\nu+\ell} \right) \\
+      &= P_1 C_1^n \begin{pmatrix} \delta_0\\ \vdots\\ \delta_{\ell-1} \end{pmatrix}
+          + P_1 \sum_{\nu=0}^{n-\ell} C_1^{n-1-\nu} R_1 r_{\nu+\ell}
+          + h\,P_1 \sum_{\nu=0}^{n-\ell} C_1^{n-1-\nu} R_1
+          \hat\delta_{\nu+\ell}. \\
+\end{split}
+$$
+</div>
+<p><em>Proof:</em>  Follows immediately from the previous theorem.     ☐</p>
+<p><strong>12. Theorem:</strong>  Prerequisite: Let
+$C_1^i := {\bf0} \in \mathbb{C}^{k\ell\times k\ell}$, when $i&lt;0$.</p>
+<p>Proposition: The reduced stability functional is norm-equivalent to the original stability functional, i.e.,</p>
+<div class=math>
+$$
+    \left| [C_1]^{-1} \boro \bfR \right| \sim
+    \left| \bopo [C_1]^{-1} \boro \bfR \right|.
+$$
+</div>
+<p><em>Proof:</em>  In two parts.
+We estimate each against the other.</p>
+<p>(1) The estimation $\left|\bopo [C_1]^{-1} \boro \bfR\right| \le
+\left|\bopo\right| \left|[C_1]^{-1} \boro \bfR\right|$ is obvious.
+The row-norm of $\bopo$ is independent of $N$.</p>
+<p>(2) We use</p>
+<div class=math>
+$$
+    \left| C_1^n z_0 \right| \le
+    \left| C_1^{\ell-1} \right| {\mskip 3mu} \left| C_1^{n-\ell+1} z_0 \right| =
+    \left| C_1^{\ell-1} \right| {\mskip 3mu}
+         \max_{i=0}^{\ell-1} \left| P_1 C_1^{n+i-\ell+1} z_0 \right|,
+$$
+</div>
+<p>due to</p>
+<div class=math>
+$$
+     \left| C_1^n z_0 \right| =
+     \max_{i=0}^{\ell-1} \left| P_1 C_1^{n+i} z_0 \right|.
+$$
+</div>
+<p>We can &quot;extract&quot; $C_1^{\ell-1}$ because the $\sup$-norm for $\left| \bopo [C_1]^{-1} \boro \bfR \right|$
+still goes over all rows.
+Finally</p>
+<div class=math>
+$$
+\begin{align*}
+    \left| C_1^{n-1-\nu} R_1 r_{\nu+\ell} \right|
+    &\le \left| C_1^{\ell-1} \right| {\mskip 3mu}
+        \left| C_1^{n-\ell-\nu} R_1 r_{\nu+\ell} \right| \\
+    &= \left| C_1^{\ell-1} \right| {\mskip 3mu}
+        \max_{i=0}^{\ell-1} \left| P_1 C_1^{n-\ell-\nu+i} R_1 r_{\nu+\ell} \right|, \\
+\end{align*}
+$$
+</div>
+<p>due to $r_\nu := 0$, for $\nu&gt;N$.
+    ☐</p>
+<p><strong>13. Theorem:</strong>  (Estimation theorem)  Prerequisite:
+Let $\varphi(\cdot)$ be Lipschitz-continuous in each component with
+Lipschitz constant $K_i$.
+The values $\delta_{\nu+\ell}$ and $\hat\delta_{\nu+\ell}$ are as above.</p>
+<p>Proposition: For $n\ge\ell$:</p>
+<div class=math>
+$$
+\begin{split}
+    \sum_{\nu=0}^{n-\ell} \mathopen| \hat\delta_{\nu+\ell} \mathclose| &\le
+        K_\ell\mathopen|\delta_n\mathclose| + \left(\sum_{i=0}^\ell K_i\right)
+        \left(\sum_{\nu=0}^{n-1} \mathopen|\delta_\nu\mathclose|\right)\\
+    & \le \left(\sum_{i=0}^\ell K_i\right)
+        \left(\sum_{\nu=0}^n \mathopen|\delta_\nu\mathclose|\right)\\
+    & \le (\ell+1)\cdot\left(
+        \max_{i=0}^\ell K_i\right)\sum_{\nu=0}^n \mathopen|\delta_\nu\mathclose|.\\
+\end{split}
+$$
+</div>
+<p><em>Proof:</em>  For $\nu=0,\ldots,n-\ell$ we have</p>
+<div class=math>
+$$
+\begin{split}
+     \mathopen| \hat\delta_{\nu+\ell} \mathclose|
+     &= \left| \varphi(\hat u_{\nu+\ell},\ldots,\hat u_\nu)
+          - \varphi(u_{\nu+\ell},\ldots,u_\nu) \right|\\
+     &\le K_0 \mathopen|\delta_\nu\mathclose|  +  K_1 \mathopen|\delta_{\nu+1}\mathclose|
+          +  \cdots  +  K_\ell \mathopen|\delta_{\nu+\ell}\mathclose|.\\
+\end{split}
+$$
+</div>
+<p>For ease of notation $\delta_\nu \gets \mathopen|\delta_\nu\mathclose|$
+and $\hat\delta_\nu \gets \mathopen|\hat\delta_\nu\mathclose|$.
+Hence,</p>
+<div class=math>
+$$
+\begin{split}
+    \sum_{\nu=0}^{n-\ell} \hat\delta_{\nu+\ell} &\le
+        \left(K_0\delta_0+\cdots+K_\ell\delta_\ell\right)+
+        \left(K_0\delta_1+\cdots+K_\ell\delta_{\ell+1}\right)\\
+    &   \qquad\qquad\quad +\cdots+
+        \left(K_0\delta_{n-\ell}+\cdots+K_\ell\delta_n\right)\\
+    &= K_0\left(\delta_0+\cdots+\delta_{n-\ell}\right)\\
+    & \qquad+K_1\left(\delta_1+\cdots+\delta_{n-\ell+1} \right)\\
+    & \qquad\qquad+\qquad\cdots\\
+    & \qquad\qquad\qquad+K_\ell\left(\delta_\ell+\cdots+\delta_n\right).\\
+\end{split}
+$$
+</div>
+<p>Summation and estimate shows the first claim.
+The second estimate follows from the first.
+    ☐</p>
+<p><strong>14. Main theorem:</strong>  Prerequisites:
+The function $\varphi$ is Lipschitz-continuous in each component with
+Lipschitz constants $K_i$, i.e.,</p>
+<div class=math>
+$$
+    \left|\varphi(u_\ell,\ldots,\hat u_i,\ldots,u_0)-
+        \varphi(u_\ell,\ldots,u_i,\ldots,u_0)\right|
+    \le K_i\cdot\left|\hat u_i-u_i\right|, \text{ for } i=0,\ldots,\ell.
+$$
+</div>
+<p>The powers of the matrix $C_1$ are bounded by $D$,
+$\left|C_1^\nu\right|\le D$, $\forall\nu\in\mathbb{N}$.
+Let $\xi$ and $\hat\xi$ be</p>
+<div class=math>
+$$
+    \xi := \left|P_1\right| D \left|R_1\right| K_\ell,\qquad
+    \hat\xi := \left|P_1\right| D \left|R_1\right|
+        \left(\sum_{i=0}^\ell K_i\right).
+$$
+</div>
+<p>The value $\hat\xi$ is a multivariate function:
+$\hat\xi=\hat\xi(P_1,D,R_1,K_0,\ldots,K_\ell)$.</p>
+<p>Assume</p>
+<div class=math>
+$$
+    \mathopen|h\mathclose| \lt  \begin{cases}
+        1/\xi,&\text{if } \xi\gt 0;\\ \infty,&\text{if } \xi=0. \end{cases}
+$$
+</div>
+<p>Proposition: (1) The two difference equations</p>
+<div class=math>
+$$
+\begin{split}
+    \hat u_{n+\ell}+A_{\ell-1}\hat u_{n+\ell-1}+\cdots+A_0\hat u_n
+        &= h{\mskip 3mu}\varphi(\hat u_{n+\ell},\ldots,\hat u_n)+r_{n+\ell}\\
+    u_{n+\ell}+A_{\ell-1}u_{n+\ell-1}+\cdots+A_0u_n
+        &= h{\mskip 3mu}\varphi(u_{n+\ell},\ldots,u_n)\\
+\end{split}
+$$
+</div>
+<p>have a unique solution $u_{n+\ell}$ for each $n$ ,
+and $\hat u_{n+\ell}$.</p>
+<p>(2) For the maximal norm deviation $\left|\hat u_n-u_n\right|$
+we have the two-sided estimate with respect to the error terms $r_n$,</p>
+<div class=math>
+$$
+    c_1 \left| \bopo [C_1]^{-1} \boro \bfR \right|
+    \le \left| \hat U-U\right|
+    \le c_2 \left| \bopo [C_1]^{-1} \boro \bfR \right|
+    \le c_3 N \left| \bfR \right| .
+$$
+</div>
+<p>We use $U=(u_1,\ldots,u_N)$, and $\hat U=(\hat u_1,\ldots,\hat u_N)$.</p>
+<p>(3) The positive constants $c_i$, for $i=1,2,3$, are given by</p>
+<div class=math>
+$$
+    c_1 = \frac{1}{1+\hat\xi\mathopen|t_\text{end}-t_0\mathclose|},\quad
+    c_2 = \frac{1}{1-\mathopen|h\mathclose|\xi}
+        \exp \frac{ \hat\xi\,\mathopen|t_\text{end}-t_0\mathclose| }{1-\mathopen|h\mathclose|\xi},\quad
+    c_3 = c_2 \left|P_1\right| D \left|R_1\right|.
+$$
+</div>
+<p>(4) The estimate by (2) is independent from the choice of standard triple, i.e.,</p>
+<div class=math>
+$$
+    \bov X1 [T_1]^{-1} \bovy1 \bfR = \bov X2 [T_2]^{-1} \bovy2 \bfR,
+$$
+</div>
+<p>for two arbitrary standard triples $(X_1,T_1,Y_1)$ and $(X_2,T_2,Y_2)$
+for the <a href="/blog/2024/01-23-matrixpolynome">matrix polynomial</a> $\rho$.</p>
+<p>(5) The reduced functional $\left|[C_1]^{-1} \boro \bfR \right|$
+is also a stability functional and equivalent to the unreduced
+functional, independent of $N$, i.e.,</p>
+<div class=math>
+$$
+    \left| \bopo [C_1]^{-1} \boro \bfR \right| \sim
+    \left| [C_1]^{-1} \boro \bfR \right|.
+$$
+</div>
+<p>(6) Reduced stability functionals are each equivalent when changing standard triples.
+They are not necessarily equal.
+We have</p>
+<div class=math>
+$$
+    \left| [T_1]^{-1} \bovy1 \bfR \right| \sim
+    \left| [T_2]^{-1} \bovy2 \bfR \right|.
+$$
+</div>
+<p><em>Proof:</em>  For abbreviation, we use</p>
+<div class=math>
+$$
+    \delta_{n+\ell} := \hat u_{n+\ell} - u_{n+\ell},\qquad
+    \hat\delta_{n+\ell} := \varphi(\hat u_{n+\ell},\ldots,\hat u_n) -
+        \varphi(u_{n+\ell},\ldots,u_n).
+$$
+</div>
+<p>For (1): For each $n$ both difference equations can be written as</p>
+<div class=math>
+$$
+    \hat u_{n+\ell} = \hat F(\hat u_{n+\ell}) := h\varphi(\hat u_{n+\ell},\ldots{\mskip 5mu})+\hat\psi,
+$$
+</div>
+<p>resp.</p>
+<div class=math>
+$$
+    u_{n+\ell} = F(u_{n+\ell}) := h\varphi(u_{n+\ell},\ldots{\mskip 5mu})+\psi,
+$$
+</div>
+<p>These are contractive if $\mathopen|h\mathclose| K_\ell &lt; 1$.
+Therefore, we have uniqueness due to $\mathopen|h\mathclose|\xi&lt;1$.</p>
+<p>For (2): a) According to the representation theorem</p>
+<div class=math>
+$$
+\begin{align*}
+    \Biggl\lvert P_1 C_1^n \begin{pmatrix} r_0\\ \vdots\\ r_{\ell-1} \end{pmatrix} &+
+        P_1 \sum_{\nu=0}^{n-1} C_1^{n-1-\nu} R_1 r_{\nu+\ell} \Biggr\vert \\
+    &\le \mathopen|\delta_n\mathclose| +
+        \mathopen|h\mathclose| \left|P_1\right| D \left|R_1\right|
+        \sum_{\nu=0}^{n-\ell} \left|\hat\delta_{\nu+\ell}\right| \\
+    &\le \mathopen|\delta_n\mathclose| + \mathopen|h\mathclose| \left|P_1\right| D \left|R_1\right|
+        \left(\sum_{i=0}^\ell K_i\right)
+        \sum_{\nu=0}^{n-1} \mathopen|\delta_\nu\mathclose| \\
+    &\le \mathopen|\delta_n\mathclose| + \mathopen|t_\text{end}-t_0\mathclose| \left|P_1\right|
+        D \left|R_1\right| \left(\sum_{i=0}^\ell K_i\right)
+        \sup_{\nu=0}^{n-1} \mathopen|\delta_\nu\mathclose| \\
+    &\le \sup_{\nu=0}^n \mathopen|\delta_\nu\mathclose| + \mathopen|t_\text{end}-t_0\mathclose|
+        \left|P_1\right| D \left|R_1\right| \left(\sum_{i=0}^\ell K_i\right)
+        \sup_{\nu=0}^n \mathopen|\delta_\nu\mathclose| \\
+    &= \left( 1+\hat\xi\mathopen|t_\text{end}-t_0\mathclose| \right)
+        \sup_{\nu=0}^n \mathopen|\delta_\nu\mathclose| . \\
+\end{align*}
+$$
+</div>
+<p>Here we used</p>
+<div class=math>
+$$
+    \sum_{\nu=0}^{n-\ell} \left|\hat\delta_{\nu+\ell}\right| \le
+        K_\ell \mathopen|\delta_n\mathclose| + \left(\sum_{i=0}^{\ell-1} K_i\right)
+        \left(\sum_{\nu=0}^{n-1} \mathopen|\delta_\nu\mathclose|\right)
+$$
+</div>
+<p>of the above estimation theorem.
+We employed
+$N\mathopen|h\mathclose| = \mathopen|t_\text{end}-t_0\mathclose|$ and finally
+$\sum_{\nu=0}^n \mathopen|\delta_\nu\mathclose| \le
+N\sup_{\nu=0}^{n-1} \mathopen|\delta_\nu\mathclose|$.
+Multiplying by</p>
+<div class=math>
+$$
+    \frac{ 1 }{ 1 + \hat\xi\, \mathopen|t_\text{end}-t_0\mathclose| }
+$$
+</div>
+<p>then this gives the first inequality from (2), and also gives $c_1$.</p>
+<p>b) Again using the representation theorem and using norms</p>
+<div class=math>
+$$
+\begin{split}
+    \mathopen|\delta_n\mathclose| &\le \mathopen|h\mathclose|{\mskip 3mu}\left|P_1\right| D \left|R_1\right|
+        \sum_{\nu=0}^{n-\ell} \left|\hat\delta_{\nu+\ell}\right| +
+        \left| P_1 C_1^n \begin{pmatrix} r_0\\ \vdots\\ r_{\ell-1} \end{pmatrix}
+            + P_1 \sum_{\nu=0}^{n-1} C_1^{n-1-\nu} R_1
+            r_{\nu+\ell} \right| \\
+    &\le \mathopen|h\mathclose| {\mskip 3mu} \underbrace{ \left|P_1\right| D \left|R_1\right|
+            \left( \sum_{i=0}^\ell K_i \right) }_{\displaystyle{{}=\hat\xi}}
+        \sum_{\nu=0}^{n-1} \mathopen|\delta_\nu\mathclose| + \mathopen|h\mathclose| {\mskip 3mu}
+        \underbrace{ \left|P_1\right| D \left|R_1\right| K_\ell }
+            _{\displaystyle{{}=\xi}} \mathopen|\delta_n\mathclose| +
+        \left| \bopo [C_1]^{-1} \boro \bfR \right|, \\
+\end{split}
+$$
+</div>
+<p>We make use of the estimation theorem once more</p>
+<div class=math>
+$$
+    \left(1-\mathopen|h\mathclose|\xi\right) \mathopen|\delta_n\mathclose| \le \mathopen|h\mathclose|\hat\xi
+        \sum_{\nu=0}^{n-1} \mathopen|\delta_\nu\mathclose| +
+        \left| \bopo [C_1]^{-1} \boro \bfR \right|.
+$$
+</div>
+<p>As $\mathopen|h\mathclose|&lt;1/\xi$,
+we have $1-\mathopen|h\mathclose|\xi&gt;0$.
+Using the discrete lemma of Gronwall and using</p>
+<div class=math>
+$$
+    \varepsilon_{j+1} \gets \mathopen|\delta_n\mathclose|,\qquad
+    \eta_j \gets \frac{\left|\bopo[C_1]^{-1}\boro\bfR\right|}{1-\mathopen|h\mathclose|\xi},
+    \qquad
+    \delta \gets \frac{\hat\xi}{1-\mathopen|h\mathclose|\xi},\qquad
+    h_\nu \gets \mathopen|h\mathclose|,
+$$
+</div>
+<p>we get the estimate</p>
+<div class=math>
+$$
+    \mathopen|\delta_n\mathclose| \le
+    \frac{ \left|\bopo[C_1]^{-1}\boro\bfR\right| }{ 1-\mathopen|h\mathclose|\xi }
+        \exp \frac{\hat\xi\,\mathopen|t_\text{end}-t_0\mathclose|}{1-\mathopen|h\mathclose|\xi}.
+$$
+</div>
+<p>This shows the constant $c_2$.
+The constant $c_3$ results from a typical estimation.</p>
+<p>For (4): The standard triple $(X_1,T_1,Y_1)$ is similar to the
+standard triple $(X_2,T_2,Y_2)$ iff</p>
+<div class=math>
+$$
+    X_2=X_1S,\qquad T_2=S^{-1}T_1S,\qquad Y_2=S^{-1}Y_1,
+$$
+</div>
+<p>or</p>
+<div class=math>
+$$
+    X_1 = X_2 S^{-1}, \qquad T_1 = S T_2 S^{-1}, \qquad Y_1 = S Y_2.
+$$
+</div>
+<p>Now we have</p>
+<div class=math>
+$$
+\begin{align*}
+    & \bov X1 [T_1]^{-1} \bovy1 \bfR \\
+    &= \left(\diag_{\nu=0}^N X_1\right) [T_1]^{-1}
+          \diag\left[ \left(\drow_{i=0}^{\ell-1} T_1^iY\right) B, {\mskip 3mu}
+          \diag_{\nu=1}^N Y_1 \right] \bfR \\
+    &= \left(\diag_{\nu=0}^N(X_2S^{-1})\right) [ST_2S^{-1}]^{-1}
+          \diag\left\{ \drow_{i=0}^{\ell-1}\left[
+          \left(ST_2S^{-1}\right)^i SY_2\right] B, {\mskip 3mu}
+          \diag_{\nu=1}^N (SY_2) \right\} \bfR \\
+    &= \left(\diag_{\nu=0}^N X_2\right) [T_2]^{-1}
+          \diag\left[ \left(\drow_{i=0}^{\ell-1} T_2^iY\right) B, {\mskip 3mu}
+          \diag_{\nu=1}^N Y_2 \right] \bfR \\
+    &= \bov X2 [T_2]^{-1} \bovy2 \bfR. \\
+\end{align*}
+$$
+</div>
+<p>For (5): This was already proved.</p>
+<p>For (6): As in (4)</p>
+<div class=math>
+$$
+\begin{split}
+    [T_1]^{-1} \bovy1 \bfR
+    &= [ST_2S^{-1}]^{-1} \diag\left\{ \drow_{i=0}^{\ell-1}\left[
+       \left(ST_2S^{-1}\right)^i SY_2\right] B, {\mskip 3mu}
+       \diag_{\nu=1}^N SY_2 \right\} \bfR \\
+    &= \left(\diag_{\nu=0}^N S\right) [T_2]^{-1} \diag\left[
+       \drow_{i=0}^{\ell-1} \left(T_2^iY_2\right) B,{\mskip 3mu} \diag_{\nu=1}^N Y_2
+       \right] \bovy2 \bfR \\
+    &= \left(\diag_{\nu=0}^N S\right) [T_2]^{-1} \bovy2 \bfR . \\
+\end{split}
+$$
+</div>
+<p>Multiplying from the left with $\diag_{\nu=0}^N S^{-1}$ then this gives</p>
+<div class=math>
+$$
+    [T_2]^{-1} \bovy2 \bfR =
+    \left(\diag_{\nu=0}^N S^{-1}\right) [T_1]^{-1} \bovy1 \bfR.
+$$
+</div>
+<p>Therefore, both stability functionals are equivalent.
+    ☐</p>
+<p>Similar results can be found in <a href="https://doi.org/10.1007/BF02252202">Albrecht (1978)</a> and <a href="https://doi.org/10.1007/BF01389876">Albrecht (1985)</a>,
+who also analyzes the left eigenvectors, which under some circumstances allow a higher convergence rate.</p>
+<p>With the main theorem we now have the promised convergence result for a consistent method, i.e., we have the classical result:</p>
+<ul>
+<li>Consistency + $D$-Stability $\Rightarrow$ Convergence.</li>
+</ul>
+<h2>4. New cyclic linear multistep formulas<a id=formulas></a></h2>
+<p>We now stick to cyclic linear multistep methods of the form</p>
+<div class=math>
+$$
+    \sum_{j=-k+1}^\ell \left[ \alpha_{ij} y_{m\ell+j} - h \beta_{ij} \dot y_{m\ell+j} \right] = 0, \quad i=1,\ldots,\ell.
+$$
+</div>
+<p>Building on the work of <a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">Tendler (1973)</a>
+we combine the base formulas given in his chapter 4.2 and use the same restrictions R1-R4.
+Linear combinations of elements in the kernel of $C_{p,k}$ are also in the kernel.</p>
+<p><strong>15. Restrictions.</strong> Now for $i=1,\ldots,\ell$:</p>
+<ul>
+<li>R1. $\alpha_{ij} = \beta_{ij} = 0,$ for $i&lt;j$</li>
+<li>R2. $\beta_{ij} = 0$ for $j\le0$ and $\beta_{ii}\ne0$</li>
+<li>R3. $\alpha_{ij} = 0$ for $j &lt; -k + i$</li>
+<li>R4. $p_i \ge k$, where $p_i$ is the consistency order of the $i$-th stage</li>
+</ul>
+<p>By design of R1-R4 all Tendler-like cycles start with the BDF of the same order.</p>
+<p><strong>16. Theorem:</strong> If a Tendler-like formula is $A[\alpha]$-stable, it is also automatically $A_\infty^0[\alpha]$-stable.</p>
+<p><em>Proof:</em> See <a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">Tendler (1973)</a> chapter 4.2.
+If $H$ in the bivariate characteristic polynomial $Q(\mu,H)$ approaches infinity, then the zeros $\mu$ of $Q(\mu,H)$ tend to the zeros of</p>
+<div class=math>
+$$
+    \det\left( \sum_{i=0}^\kappa B_i\mu^i \right).
+$$
+</div>
+<p>The $B_i$ are all zero for $i&lt;\kappa$, and $\det B_\kappa\ne0$ as the diagonal elements of $B_\kappa$ are non-zero and $B_\kappa$ is lower diagonal.
+Therefore we are left with the zeros of $\det(B_\kappa) \mu^{\kappa\ell}$.
+    ☐</p>
+<p>Restriction R3 has its origin in an implementation detail of <a href="https://doi.org/10.1145/356502.356495">STINT</a>, where the predictor for $y_{m\ell+i}$ for each stage $i$  in the cycle is built <em>only</em> from the backward differences of $y_{m\ell+i-1}$,
+see <a href="/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator">Tendler/Bickart/Picel (1976)</a>.
+In principle, however, at each stage $i&gt;1$, all the previous values are available.
+In contrast, the Tischer formulas are not subject to the restriction R3.</p>
+<p><strong>17. Search procedure.</strong> While Tendler apparently searched in an entirely manual way, we searched in an incremental and random <a href="https://github.com/eklausme/c/blob/master/stabregion3.c">machine-assisted</a> way.
+I.e., we searched in a hypercube of the parameter space by either providing a starting point, or letting those starting points be chosen by a random number generator.
+Our search criteria were Widlund-wedge $\alpha$, Widlund-distance $\delta$, and parasitic root modulus.</p>
+<p>For each order $k$ we have $k$ base formulas, i.e., consistent linear multistep methods.
+One of them being the BDF$k$.
+The first stage is BDF$k$ — no free parameter.
+The second stage is a linear combination of two base formulas — one free parameter.
+The third stage is a linear combination of three base formulas — two free parameters.
+And so on.</p>
+<p>These free parameters could be set either</p>
+<ol>
+<li>fixed</li>
+<li>randomly, or</li>
+<li>wobbled within a range by providing start, stop, and increment</li>
+</ol>
+<p>As this procedure provides lots of possible result formulas, the search routine can discard results which do not match criteria based on:</p>
+<ol>
+<li>minimum Widlund-wedge angle</li>
+<li>stage error constant</li>
+</ol>
+<p>This reduces the mass of possible result formulas.
+The reduced set is then manually checked for parasitic roots, good Widlund-wedge, good Widlund-distance.</p>
+<p>The program uses the QZ- or GUPTRI-algorithm, see <a href="https://doi.org/10.1145/152613.152616">Demmel/Kagstrom (1993)</a>, to solve the generalized eigenvalue problem, depending on a command-line flag.
+The random numbers are from a flat uniform distribution.
+The random runs used sample sizes in the range of $10^9$.
+That meant run times for the search of a few hours.
+In addition, multiple runs were started.
+Program usage, source code, and documented results can be found in <a href="https://eklausmeier.goip.de/blog">Klausmeier (2026)</a>, search for <code>stabregion</code>.</p>
+<p><strong>18. Characteristics.</strong> The new cyclic linear multistep formulas are called eTendler3–9 (enhanced Tendler3–9).
+These kind of formulas are a natural extension of the BDF to cyclic form.
+From an implementation viewpoint, they are advantageous because each cycle requires no derivatives from the previous cycle.
+Therefore, no interpolation and storage for $f(t_n,y_n)$-values is required.
+In contrast, Tischer&#x27;s formulas need storage and interpolation for both, $y_n$ and $f(t_n,y_n)$.</p>
+<p>It is worth noting that although the new formulas all start with BDF$i$ and the BDF$i$ are not $D$-stable for $i\ge7$, the new cyclic formulas are all $D$-stable.
+In a cyclic method one or all constituent multistep methods might be unstable, nevertheless the cycle itself can be $D$-stable.</p>
+<p>For Tischer&#x27;s formulas see <a href="https://doi.org/10.26180/14929947">Tischer (1983)</a>, <a href="https://doi.org/10.1137/0904051">Tischer/Sacks-Davis (1983)</a>, and <a href="https://dl.acm.org/doi/10.1145/214408.214417">Tischer/Gupta (1985)</a>.
+All Tischer formulas have a cycle length of two.</p>
+<p>The formulas from Tendler from 1973 were our baseline.
+Clearly, we wanted to improve them, or at least find possible limits.
+So in table 1 we summarize their characteristics:</p>
+<ul>
+<li>$p$ is the <a href="/blog/2024/06-11-konvergenzresultate-fuer-feste-schrittweiten">convergence order</a></li>
+<li>$\ell$ is the <a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">cycle length</a> of the Tendler formulas</li>
+<li>abs(root) is the magnitude of the parasitic root</li>
+<li>$\alpha$ is the Widlund-wedge angle</li>
+<li>$\delta$ is the Widlund-distance</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>$p$</th>
+<th>$\ell$</th>
+<th>abs(root)</th>
+<th>$\alpha$(Tendler)</th>
+<th>$\delta$(Tendler)</th>
+<th></th>
+<th>$\alpha$(Tischer)</th>
+<th>$\delta$(Tischer)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>90°</td>
+<td>0</td>
+<td></td>
+<td>90°</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>0.333333333</td>
+<td>90°</td>
+<td>0</td>
+<td></td>
+<td>90°</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>0.55371901</td>
+<td>89.427°</td>
+<td>0.004776</td>
+<td></td>
+<td>90°</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>0.35406989</td>
+<td>80.882047°</td>
+<td>0.244157</td>
+<td></td>
+<td>90°</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4</td>
+<td>0.42931855</td>
+<td>77.477315°</td>
+<td>1.421472</td>
+<td></td>
+<td>86.649352°</td>
+<td>0.040844</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4</td>
+<td>0.52827598</td>
+<td>63.245842°</td>
+<td>2.933167</td>
+<td></td>
+<td>76.311756°</td>
+<td>0.280752</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4</td>
+<td>0.66669430</td>
+<td>33.531759°</td>
+<td>10.179501</td>
+<td></td>
+<td>57.663061°</td>
+<td>0.959187</td>
+</tr>
+<tr>
+<td>8</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td></td>
+<td>22.149242°</td>
+<td>2.534082</td>
+</tr>
+</tbody>
+</table>
+<p>The new cyclic linear multistep formulas have better stability characteristics order by order than the original Tendler formulas for order 3 to 7.
+They in turn have better stability characteristics than the BDF.</p>
+<table>
+<thead>
+<tr>
+<th>$p$</th>
+<th>$\ell$</th>
+<th>abs(root)</th>
+<th>$\alpha$(new)</th>
+<th>$\delta$(new)</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>0.70756795</td>
+<td>89.72423°</td>
+<td>0.00164</td>
+<td>worse root modulus, better $\delta$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>0.28351644</td>
+<td>84.91216°</td>
+<td>0.07106</td>
+<td>better modulus, better $\alpha$, better $\delta$</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>3</strong></td>
+<td>0.48870093</td>
+<td>77.81321°</td>
+<td>0.42370</td>
+<td>shorter cycle length, better $\alpha$, better $\delta$</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4</td>
+<td>0.29026688</td>
+<td>71.63806°</td>
+<td>1.03854</td>
+<td>better modulus, better $\alpha$, better $\delta$</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4</td>
+<td>0.57300425</td>
+<td>55.13529°</td>
+<td>3.87902</td>
+<td>better modulus, better $\alpha$, better $\delta$</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>0.61600197</td>
+<td>none</td>
+<td>15.05503</td>
+<td>no other formula with $\alpha&gt;0.1$ found</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>5</strong></td>
+<td>0.76270334</td>
+<td>none</td>
+<td>38.22753</td>
+<td>$\ell &gt; 4$ seems to be required for $\delta&lt;50$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>19. Cost per step.</strong>
+An implicit stage within a cyclic linear multistep method incurs the same cost as a linear linear multistep methods with regard to the iteration matrix</p>
+<div class=math>
+$$
+    W_\nu := I - h{\beta_{ii}\over\alpha_{ii}} f_y(t_{m\ell+i},y^\nu_{m\ell+i})
+        \in \mathbb{C}^{n\times n}.
+$$
+</div>
+<p>It is common in ODE solvers:</p>
+<ul>
+<li>to not evaluate the Jacobian $J=f_y$ at each iteration step,</li>
+<li>to not recalculate the iteration matrix when the ratio $h{\beta_{ii}\over\alpha_{ii}}$ changes, i.e., for either changing step sizes, changing order, or different cycle.</li>
+</ul>
+<p>The iteration matrix is kept constant over long intervals of the entire numerical integration.
+Therefore, the number of LU-decomposition of $W_\nu$ is kept low.
+For example, for the stiff DETEST problem set the ratio of steps to LU-factorization is very roughly 10:1 for both EPISODE and GEAR,
+see <a href="https://doi.org/10.1145/356502.356495">Tendler/Bickart/Picel (1978)</a>, tables XVB+XVC and tables XVIB+XVIC.
+STINT refactors $W$ roughly every second or third cycle.
+STINT has cycle lengths of three and four.
+Or, similarly, LSODE and ODIOUS are evaluating the Jacobian roughly every sixth step, see <a href="https://dl.acm.org/doi/10.1145/214408.214417">Tischer/Gupta (1985)</a>.
+Analogous results for DSTIFF, LSODE, and LSODA in <a href="https://doi.org/10.1137/0906063">Gupta (1985)</a> and <a href="https://doi.org/10.1137/0904010">Petzold (1983)</a>.
+This is all in line with the findings of <a href="https://doi.org/10.1137/0901005">Shampine (1980)</a>.</p>
+<p><strong>20. Higher order.</strong>
+While a formula not being $A[\alpha]$-stable is of limited value for a pure stiff ODE solver, it is nevertheless of interest for a
+type-insensitive code, see <a href="https://doi.org/10.2307/2007622">Shampine (1982)</a> and <a href="https://doi.org/10.1007/BF01933714">Norsett/Thomsen (1986)</a>, switching between fixed point and Newton iteration.
+The type-insensitive code LSODA from <a href="https://doi.org/10.1137/0904010">Petzold (1983)</a> has been found useful and competitive in <a href="https://doi.org/10.1038/s41598-021-82196-2">Städter et al (2021)</a>.
+Higher order methods are required for orbit calculations with higher precision, see <a href="https://doi.org/10.1007/978-3-642-58351-3">Montenbruck/Gill (2000)</a> chapter 4.1.6.</p>
+<p>The stability mountain of the new order 3 method eTendler3 is shown in the first figure.
+Note that for general cyclic methods for large $|H|$ the mountain does not need to decrease monotonically.</p>
+<p><img src="/img/eTendler3-StabilityMountain.jpg" alt="" title="Stability mountain of eTendler3"></p>
+<p>Our search results based on restrictions R1-R4 are as follows:</p>
+<ol>
+<li>We didn&#x27;t find any formula of order 8 and higher with an $\alpha$ of any significance, even when allowing for a huge number of stages.
+It is therefore conjectured that there aren&#x27;t any methods of this kind.</li>
+<li>We didn&#x27;t find any formula of order 3 and 4 which actually is $A$-stable, in contrast to Tischer&#x27;s results.
+We conjecture that there isn&#x27;t any.</li>
+</ol>
+<p><strong>21. The formulas.</strong>
+$c_{i,p+1}$ is the unscaled error constant of the $i$-th stage.
+$\eta_{i,p+1}$ is the <em>scaled error constant</em> for the eTendler formulas.
+Likewise, $\eta^o_{i,p+1}$ are the scaled error constants for the original Tendler formulas,
+and $\eta^T_{i,p+1}$ are the scaled error constants for the Tischer formulas.</p>
+<div class=math>
+$$
+    \eta_{i,p+1} = -\frac{1}{\alpha_{ii}} c_{i,p+1}
+$$
+</div>
+<p>The minus-sign is only there as most formulas in this manuscript have negative values.</p>
+<p>For linear multistep methods and cyclic methods the $\alpha_{ii}$ cannot be zero.
+However, for a block-implicit method the $\alpha_{ii}$ can be zero,
+see the order 2, 4, 6, 8 and 10 methods in <a href="https://doi.org/10.1007/BF01951938">Bickart/Picel (1973)</a>.
+More on the scaled error constant in <a href="https://doi.org/10.26180/14929947">Tischer (1983)</a>, appendix B, and <a href="https://doi.org/10.1007/BF01389876">Albrecht (1985)</a>, chapter 6.</p>
+<p>The error constants are rounded to five digits after the decimal point.
+The coefficients of the formulas are exact.</p>
+<p>Order 3 and 4.</p>
+<div class=math>
+$$
+\begin{array}{r|rrr}
+p=3 & 1 & 2 & 3\\
+\hline
+-2 &   -2 &    0 &    0\\
+-1 &    9 & -153 &    0\\
+0 &  -18 &  750 &  -23\\
+1 &   11 & -1131 &  966\\
+2 &    0 &  534 & -1365\\
+3 &    0 &    0 &  422\\
+\hline
+-2 &    0 &    0 &    0\\
+-1 &    0 &    0 &    0\\
+0 &    0 &    0 &    0\\
+1 &    6 & -246 & -384\\
+2 &    0 &  336 & -378\\
+3 &    0 &    0 &  264\\
+\hline
+\eta_{i,p+1} & 0.13636 & 0.19569 & 0.15521 \\
+\eta^o_{i,p+1} & 0.13636 & 0.13636 & 0.16667 \\
+\eta^T_{i,p+1} & 1.24411 & -0.56732 \\ 
+\end{array}
+\quad
+\begin{array}{r|rrr}
+p=4 & 1 & 2 & 3\\
+\hline
+-3 &    3 &    0 &    0\\
+-2 &  -16 &   16 &    0\\
+-1 &   36 &  -90 &   15\\
+0 &  -48 &  234 &  -94\\
+1 &   25 & -214 &  162\\
+2 &    0 &   54 & -114\\
+3 &    0 &    0 &   31\\
+\hline
+-3 &    0 &    0 &    0\\
+-2 &    0 &    0 &    0\\
+-1 &    0 &    0 &    0\\
+0 &    0 &    0 &    0\\
+1 &   12 &  -84 &   48\\
+2 &    0 &   36 &  -60\\
+3 &    0 &    0 &   24\\
+\hline
+\eta_{i,p+1} & 0.096 & 0.21111 & 0.30323 \\
+\eta^o_{i,p+1} & 0.096 & 0.096 & 0.10753 \\
+\eta^T_{i,p+1} & 1.25579 & -1.30782 \\
+\end{array}
+$$
+</div>
+<p>Order 5.
+$\eta^o_{4,p+1} = 0.10320$ for $p=5$ where Tendler&#x27;s formula needs four stages.</p>
+<div class=math>
+$$
+\begin{array}{r|rrr}
+p=5 & 1 & 2 & 3\\
+\hline
+-4 &  -12 &    0 &    0\\
+-3 &   75 &  -66 &    0\\
+-2 & -200 &  425 &  -93\\
+-1 &  300 & -1200 &  615\\
+0 & -300 & 2100 & -1880\\
+1 &  137 & -1550 & 2460\\
+2 &    0 &  291 & -1515\\
+3 &    0 &    0 &  413\\
+\hline
+-4 &    0 &    0 &    0\\
+-3 &    0 &    0 &    0\\
+-2 &    0 &    0 &    0\\
+-1 &    0 &    0 &    0\\
+0 &    0 &    0 &    0\\
+1 &   60 & -600 &  540\\
+2 &    0 &  180 & -540\\
+3 &    0 &    0 &  240\\
+\hline
+\eta_{i,p+1} & 0.07299 & 0.17182 & 0.16223 \\
+\eta^o_{i,p+1} & 0.07299 & 0.07299 & 0.07210 \\
+\eta^T_{i,p+1} & 1.13388 & -1.34700 \\
+\end{array}
+$$
+</div>
+<p>Order 6.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrr}
+p=6 & 1 & 2 & 3 & 4\\
+\hline
+-5 &   10 &    0 &    0 &    0\\
+-4 &  -72 &   38 &    0 &    0\\
+-3 &  225 & -276 &  145 &    0\\
+-2 & -400 &  875 & -1054 &   41\\
+-1 &  450 & -1600 & 3350 & -289\\
+0 & -360 & 1950 & -6200 &  830\\
+1 &  147 & -1388 & 7075 & -1880\\
+2 &    0 &  401 & -4970 & 2935\\
+3 &    0 &    0 & 1654 & -1991\\
+4 &    0 &    0 &    0 &  354\\
+\hline
+-5 &    0 &    0 &    0 &    0\\
+-4 &    0 &    0 &    0 &    0\\
+-3 &    0 &    0 &    0 &    0\\
+-2 &    0 &    0 &    0 &    0\\
+-1 &    0 &    0 &    0 &    0\\
+0 &    0 &    0 &    0 &    0\\
+1 &   60 & -240 &  300 &  300\\
+2 &    0 &  180 & -600 & -240\\
+3 &    0 &    0 &  720 & -600\\
+4 &    0 &    0 &    0 &  180\\
+\hline
+\eta_{i,p+1} & 0.05831 & 0.07838 & 0.07255 & 0.10048 \\
+\eta^o_{i,p+1} & 0.05831 & 0.05900 & 0.05736 & 0.10557 \\
+\eta^T_{i,p+1} & 0.94952 & -0.92618 \\
+\end{array}
+$$
+</div>
+<p>Order 7.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrr}
+p=7 & 1 & 2 & 3 & 4\\
+\hline
+-6 &  -60 &    0 &    0 &    0\\
+-5 &  490 & -280 &    0 &    0\\
+-4 & -1764 & 2310 & -270 &    0\\
+-3 & 3675 & -8442 & 2233 & -474\\
+-2 & -4900 & 18025 & -8197 & 3920\\
+-1 & 4410 & -25200 & 17675 & -14413\\
+0 & -2940 & 25830 & -25550 & 31430\\
+1 & 1089 & -14910 & 23695 & -42770\\
+2 &    0 & 2667 & -12383 & 36904\\
+3 &    0 &    0 & 2797 & -20615\\
+4 &    0 &    0 &    0 & 6018\\
+\hline
+-6 &    0 &    0 &    0 &    0\\
+-5 &    0 &    0 &    0 &    0\\
+-4 &    0 &    0 &    0 &    0\\
+-3 &    0 &    0 &    0 &    0\\
+-2 &    0 &    0 &    0 &    0\\
+-1 &    0 &    0 &    0 &    0\\
+0 &    0 &    0 &    0 &    0\\
+1 &  420 & -4200 & 2100 & -1680\\
+2 &    0 & 1260 & -2940 & 3360\\
+3 &    0 &    0 & 1260 & -2940\\
+4 &    0 &    0 &    0 & 2520\\
+\hline
+\eta_{i,p+1} & 0.04821 & 0.08718 & 0.07955 & 0.06539 \\
+\eta^o_{i,p+1} & 0.04821 & 0.04821 & 0.06281 & 0.06765 \\
+\eta^T_{i,p+1} & 0.82959 & -0.70538 \\
+\end{array}
+$$
+</div>
+<p>Order 8.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrr}
+p=8 & 1 & 2 & 3 & 4\\
+\hline
+-7 &  105 &    0 &    0 &    0\\
+-6 & -960 & 10560 &    0 &    0\\
+-5 & 3920 & -96740 & 4350 &    0\\
+-4 & -9408 & 396116 & -40060 & 11580\\
+-3 & 14700 & -954618 & 165256 & -106094\\
+-2 & -15680 & 1501850 & -402822 & 434406\\
+-1 & 11760 & -1623860 & 646450 & -1046346\\
+0 & -6720 & 1267140 & -731500 & 1640450\\
+1 & 2283 & -701166 & 591360 & -1801730\\
+2 &    0 & 200718 & -290706 & 1438794\\
+3 &    0 &    0 & 57672 & -782406\\
+4 &    0 &    0 &    0 & 211346\\
+\hline
+-7 &    0 &    0 &    0 &    0\\
+-6 &    0 &    0 &    0 &    0\\
+-5 &    0 &    0 &    0 &    0\\
+-4 &    0 &    0 &    0 &    0\\
+-3 &    0 &    0 &    0 &    0\\
+-2 &    0 &    0 &    0 &    0\\
+-1 &    0 &    0 &    0 &    0\\
+0 &    0 &    0 &    0 &    0\\
+1 &  840 & -56280 & 25200 & 21000\\
+2 &    0 & 76440 & -64680 & 2520\\
+3 &    0 &    0 & 24360 & -81480\\
+4 &    0 &    0 &    0 & 81480\\
+\hline
+\eta_{i,p+1} & 0.04088 & 0.04621 & 0.06424 & 0.04804 \\
+\eta^T_{i,p+1} & 0.73907 & -0.55211 \\
+\end{array}
+$$
+</div>
+<p>Order 9.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrr}
+p=9 & 1 & 2 & 3 & 4 & 5\\
+\hline
+-8 & -280 &    0 &    0 &    0 &    0\\
+-7 & 2835 & -5285 &    0 &    0 &    0\\
+-6 & -12960 & 53730 & -13715 &    0 &    0\\
+-5 & 35280 & -246960 & 138885 & -24780 &    0\\
+-4 & -63504 & 677376 & -634992 & 250764 & -22331\\
+-3 & 79380 & -1233036 & 1728720 & -1145544 & 225768\\
+-2 & -70560 & 1569960 & -3111108 & 3115434 & -1029642\\
+-1 & 45360 & -1446480 & 3883740 & -5600364 & 2789808\\
+0 & -22680 & 1028160 & -3422160 & 6991530 & -4946214\\
+1 & 7129 & -486351 & 2295792 & -6110664 & 6531756\\
+2 &    0 & 88886 & -1194345 & 3889494 & -5933718\\
+3 &    0 &    0 & 329183 & -2019384 & 3364992\\
+4 &    0 &    0 &    0 & 653514 & -1609983\\
+5 &    0 &    0 &    0 &    0 & 629564\\
+\hline
+-8 &    0 &    0 &    0 &    0 &    0\\
+-7 &    0 &    0 &    0 &    0 &    0\\
+-6 &    0 &    0 &    0 &    0 &    0\\
+-5 &    0 &    0 &    0 &    0 &    0\\
+-4 &    0 &    0 &    0 &    0 &    0\\
+-3 &    0 &    0 &    0 &    0 &    0\\
+-2 &    0 &    0 &    0 &    0 &    0\\
+-1 &    0 &    0 &    0 &    0 &    0\\
+0 &    0 &    0 &    0 &    0 &    0\\
+1 & 2520 & -98280 & -80640 & -40320 & -241920\\
+2 &    0 & 35280 & -63000 & -73080 & -168840\\
+3 &    0 &    0 & 118440 & 35280 & 171360\\
+4 &    0 &    0 &    0 & 229320 & 171360\\
+5 &    0 &    0 &    0 &    0 & 216720\\
+\hline
+\eta_{i,p+1} & 0.03535 & 0.05198 & 0.03743 & 0.03425 & 0.03217 \\
+\end{array}
+$$
+</div>
+<h2>5. Numerical results<a id=numericalresults></a></h2>
+<p>We will now use various formulas and conduct more than 5000 numerical tests.
+Before implementing new formulas in a variable step size and variable order computer code
+with convergence tests, nonlinear equation solver, interpolation, dozens of heuristics, type-insensitive switching logic, etc., we want to ascertain that the formulas work as intended.
+Creating such a computer code is a substantial software development effort, <a href="https://doi.org/10.2307/2007655">Shampine (1981)</a>, chapter 6.</p>
+<p>The first parameterized differential equation tests the resilience against stiffness.
+The second differential equations tests for accuracy in the presence of large modulus of the higher derivatives.
+The second equation is not related to stiffness.</p>
+<p>We use exact starting values from the known solution.
+No iteration error is present, as all implicit equations are solved exactly.
+All test runs in all floating-point precisions and rotatable graphics can be found in <a href="https://eklausmeier.goip.de/blog">Klausmeier (2026)</a>, search for <code>Comparing BDF</code>.</p>
+<p><strong>22. Dahlquist&#x27;s equation.</strong> We tested the BDF, <a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">Tendler&#x27;s formulas</a>, new Tendler-like formulas, and <a href="/blog/2025/06-19-stability-regions-for-tischers-formulas">Tischer&#x27;s formulas</a> on the classical test equation</p>
+<div class=math>
+$$
+    \dot y(t) = \lambda\, y(t) \in \mathbb{C}, \quad y(t_0) = e^{\lambda t_0}, \quad t\in[t_0, t_\text{end}].
+$$
+</div>
+<p>We used</p>
+<div class=math>
+$$
+    \lambda = r e^{i \varphi}, \quad t_0=0, \quad t_\text{end}=-40, \quad h\lt 0.
+$$
+</div>
+<p>The radius is fixed to $r=100$, and $\varphi$ varies from 5° to 90° in steps of 5°.
+The angle $\varphi$ directly tests the Widlund-wedge angle of the formula.</p>
+<p>The step size $h$ for each formula is chosen as $h=-0.1$, then $h=-0.01$, finally $h=-0.001$.</p>
+<p>The above differential equation is now solved with the following formulas:</p>
+<ol>
+<li>BDF of order 1–6</li>
+<li>Original Tendler formulas of order 3–7. Note: Tendler&#x27;s formulas of order 1 and 2 are just the BDF1 and BDF2.</li>
+<li>New <a href="/blog/2025/12-14-searching-for-tendler-like-formulas">Tendler-like formulas</a> of order 3–9</li>
+<li>Tischer&#x27;s formulas of order 2–8 using $s=0$, see <a href="https://doi.org/10.1137/0904051">Tischer/Sacks-Davis (1983)</a> for the meaning of $s$</li>
+</ol>
+<p>This creates 1350 data points.
+Multiplying by two hardware architectures and two precisions yields 5400 records.</p>
+<p><strong>23. Global error.</strong> We report the <em>summed global error</em> computed as</p>
+<div class=math>
+$$
+    g_\text{err} = \sum_{i=0}^n |y(t_i) - y_i|, \quad n = \frac{t_\text{end}-t_0}{h}.
+$$
+</div>
+<p>Computations were done in double precision (<code>double complex</code> in the C programming language).</p>
+<p>Results are <a href="/blog/2025/12-17-comparing-bdf-vs-tendler-vs-tischer">here</a>.</p>
+<p>As the global error $|y(t_i) - y_i|$ per step varies wildly between $10^{-324}$ and $10^{+304}$, we computed</p>
+<div class=math>
+$$
+    \hat g_\text{err} = \begin{cases}
+        5, & \text{if } g_\text{err} \gt  30 \text{ or NaN}\\
+        \log_{10} g_\text{err}, & \text{else}
+    \end{cases}
+$$
+</div>
+<p>Less is better.
+That is what is shown in the second figure.</p>
+<p><img src="/img/BDFvsTendlervsTischer.jpg" alt="" title="Accuracy of BDF vs. Tendler vs. New vs. Tischer"></p>
+<p>One can clearly see that the higher-order methods quickly lose precision when a higher Widlund-wedge angle is required.
+This is the reason why <em>none</em> of the computer codes <a href="https://computing.llnl.gov/sites/default/files/dgearbi.f">GEAR</a>,
+<a href="https://www.netlib.org/ode/epsode.f">EPISODE</a>, <a href="https://computing.llnl.gov/sites/default/files/dlsode.f">LSODE</a>
+and <a href="https://github.com/LLNL/sundials/releases/download/v7.5.0/cvode-7.5.0.tar.gz">CVODE</a> use BDF6.</p>
+<ul>
+<li>GEARBI: search for <code>lmax</code> and <code>maxder</code> in <a href="https://computing.llnl.gov/sites/default/files/dgearbi.f">Hindmarsh (2002)</a></li>
+<li>EPISODE: search for <code>lmax</code> and <code>maxder</code> in <a href="https://netlib.org/ode/epsode.f">Byrne/Hindmarsh (1975)</a></li>
+<li>LSODE: search for <code>maxord</code> in <a href="https://computing.llnl.gov/sites/default/files/dlsode.f">Hindmarsh (2024)</a> subroutine</li>
+<li>CVODE: search for <code>CVodeSetMaxOrd()</code> in <a href="https://sundials.readthedocs.io/en/latest/cvode">Hindmarsh et al. (2026)</a></li>
+</ul>
+<p>However, in reality, this is mainly a problem for the step size and order control segment to properly switch order.
+The importance of this segment cannot be overstated as can be seen by the entirely different performance of computer codes using <em>identical</em> formulas.
+This goes so far that one code solves a problem while the other code fails on the same problem.
+The step size and order control segment is highly discontinuous.</p>
+<p>The second figure also demonstrates that the Tischer formulas produce larger global errors.
+This is to be attributed to the error constants being an order of magnitude larger than the error constants of the Tendler formulas.
+That explains why the program ODIOUS, which uses the Tischer formulas, needs a smaller step size, and therefore needs more steps.
+This is reflected in the results in <a href="https://dl.acm.org/doi/10.1145/214408.214417">Tischer/Gupta (1985)</a>.</p>
+<p><strong>24. Floating-point precision.</strong>
+<a href="https://dl.acm.org/doi/pdf/10.1145/356068.356073">Gaffney (1984)</a> noted a sensitivity regarding the chosen precision, especially in <a href="https://doi.org/10.1145/356502.356495">STINT</a>, which implements Tendler&#x27;s formulas.
+Therefore we repeated the above tests in single precision (<code>float complex</code> in the C language) and on two CPU architectures (AMD Ryzen 5700 and ARM Cortex A77).
+The qualitative results did not differ in any way.
+We therefore conclude that the discontinuity and sensitivity of the step size and order control segment are the reason for the observed behavior
+in line with the remarks in <a href="https://dl.acm.org/doi/pdf/10.1145/356068.356073">Gaffney (1984)</a>.</p>
+<p>Depending on the compiler and standard library, the C programming language supports <code>float</code>, <code>double</code>, and <code>long double</code> floating point precision.
+Their sizes are 32-bit, 64-bit, and 128-bit, respectively.
+We used gcc on AMD and clang on ARM for our tests.
+However, for gcc on AMD only 80-bits are used for <code>long double</code>.
+clang on ARM uses the full 128-bit IEEE 754 quad precision in that case.</p>
+<p><strong>25. Runge&#x27;s equation.</strong>
+The test equation is</p>
+<div class=math>
+$$
+    \dot y(t) = \frac{-2 t}{(1+t^2)^2} \in \mathbb{R}, \quad
+    y(t_0) = \frac{1}{1+t_0^2}, \quad t\in[t_0, t_\text{end}], \quad t_0=-5, t_\text{end}=5.
+$$
+</div>
+<p>It has the exact solution $y(t) = 1/(1+t^2)$.</p>
+<p>This is a numerical quadrature problem and not really a differential equation.
+This is Runge&#x27;s function showcasing <a href="https://en.wikipedia.org/wiki/Runge%27s_phenomenon">Runge&#x27;s phenomenon</a>.
+We use it to test the accuracy of the formulas in the presence of large derivatives.</p>
+<p>For the numerical solution we used the step sizes $h=0.1$, $h=0.01$, and $h=0.001$.</p>
+<p>Running the same formulas from above creates 75 data points.
+Multiplying by two precisions gives 150 records.</p>
+<p>All formulas produce accurate results and the error is always considerably smaller than one.
+We therefore show</p>
+<div class=math>
+$$
+    \hat g_\text{err} = -\log_{10} g_\text{err}.
+$$
+</div>
+<p>Higher is better.
+The third image shows the results for quadruple precision (<code>long double</code>).</p>
+<p><img src="/img/BDFvsTendlervsTischerRunge.jpg" alt="" title="Runge: Accuracy of BDF vs. Tendler vs. New vs. Tischer"></p>
+<p>From an accuracy point of view the formulas eTendler6-9 are outperformed by BDF6 and Tendler7 for the step size $h=0.001$.
+For $h=0.01$ eTendler8 shows the best accuracy.</p>
+<p>The Tischer formulas again fall short of expectations and produce larger errors than all the other methods.
+This is to be explained by their larger error constants multiplied by the large magnitude of the higher derivatives of the Runge function.
+This is in line with the results reported in <a href="https://dl.acm.org/doi/10.1145/214408.214417">Tischer/Gupta (1985)</a> where the ODIOUS program
+on average needs 50%-100% more steps and function evaluations than LSODE (based on BDF) excluding problem B5.</p>
+<h2>6. Summary and conclusions<a id=summary></a></h2>
+<p>We have given a convergence proof for general linear methods in the setting of matrix polynomials.
+Matrix polynomials are a versatile medium to analyze cyclic linear multistep methods.</p>
+<p>We have extended the work of Tendler and found new cyclic linear multistep formulas with enhanced Widlund-wedge angle and Widlund-distance for order 3 to 7.
+Formulas for order 8 and 9 were presented, although these two formulas are not $A[\alpha]$-stable.
+For formulas of order 3 to 8 Widlund-wedge angle and Widlund-distance is below the values achieved by Tischer.
+It is conjectured that by lifting restriction R3 we might find even more enhanced formulas.</p>
+<p>By comparing the error constants we explain why the Tischer formulas produce larger global errors.</p>
+<p><strong>Acknowledgements.</strong> The author wants to thank the referee for his meticulous analysis and detailed report.</p>
+<h2>7. References<a id=references></a></h2>
+<ol>
+<li>Akrivis, G., Katsoprinakis, E.: <a href="https://doi.org/10.1007/s10543-019-00768-1">Maximum angles of $A(\vartheta)$-stability of backward difference formulae</a>.
+BIT Numer. Math. <strong>60</strong>, 93–99 (2020), <a href="https://doi.org/10.1007/s10543-019-00768-1">https://doi.org/10.1007/s10543-019-00768-1</a></li>
+<li>Albrecht, P.: <a href="https://doi.org/10.1007/BF02252202">Explicit, optimal stability functionals and their application to cyclic discretization methods</a>.
+Computing <strong>19</strong>, 233–249 (1978), <a href="https://doi.org/10.1007/BF02252202">https://doi.org/10.1007/BF02252202</a></li>
+<li>Albrecht, P.: <a href="https://doi.org/10.1007/BF01389876">Numerical treatment of O.D.Es.: The theory of A-methods</a>. Numer. Math. <strong>47</strong>, 59–87 (1985), <a href="https://doi.org/10.1007/BF01389876">https://doi.org/10.1007/BF01389876</a></li>
+<li>Albrecht, P.: <a href="https://doi.org/10.1016/0096-3003%2889%2990108-2">Elements of a General Theory of Composite Integration Methods</a>,
+Appl. Math. Comp. <strong>31</strong>, 1–17 (1989), https://doi.org/10.1016/0096-3003(89)90108-2</li>
+<li>Bickart, T.A., Picel, Z.: <a href="https://doi.org/10.1007/BF01951938">High order stiffly stable composite multistep methods for numerical integration of stiff differential equations</a>. BIT Numer. Math. <strong>13</strong>, 272–286 (1973), <a href="https://doi.org/10.1007/BF01951938">https://doi.org/10.1007/BF01951938</a></li>
+<li>Butcher, J.C.: <a href="https://doi.org/10.1002/9781119121534">Numerical Methods for Ordinary Differential Equations</a>.
+John Wiley &amp; Sons, Chichester (2016), <a href="https://doi.org/10.1002/9781119121534">https://doi.org/10.1002/9781119121534</a></li>
+<li>Byrne, G.D., Hindmarsh, A.C.: <a href="https://netlib.org/ode/epsode.f"><code>ode/episode.f</code></a>,
+1975, <a href="https://netlib.org/ode/epsode.f">https://netlib.org/ode/epsode.f</a></li>
+<li>Demmel, J., Kagstrom, B.: <a href="https://doi.org/10.1145/152613.152616">The Generalized Schur Decomposition of an Arbitrary Pencil $A-\lambda B$: Robust Software with Error Bounds and Applications. Part II: Software and Applications</a>,
+ACM Trans. Math. Softw. <strong>19</strong>(2), 175–201 (1993), <a href="https://doi.org/10.1145/152613.152616">https://doi.org/10.1145/152613.152616</a></li>
+<li>Gaffney, P.: <a href="https://doi.org/10.1145/356068.356073">A Performance Evaluation of Some FORTRAN Subroutines for the Solution of Stiff Oscillatory Ordinary Differential Equations</a>. ACM Trans. Math. Softw. <strong>10</strong>(1), 58–72 (1984), <a href="https://doi.org/10.1145/356068.356073">https://doi.org/10.1145/356068.356073</a></li>
+<li>Gohberg, I., Lancaster, P., Rodman, L.: <a href="https://doi.org/10.1016/0024-3795%2878%2990026-5">Spectral Analysis of Matrix Polynomials — I. Canonical Forms and Divisors</a>.
+Linear Algebra Its Appl. <strong>20</strong>, 1–44 (1978), <a href="https://doi.org/10.1016/0024-3795%2878%2990026-5">https://doi.org/10.1016/0024-3795%2878%2990026-5</a></li>
+<li>Gohberg, I., Lancaster, P., Rodman, L.: <a href="https://doi.org/10.1137/1.9780898719024">Matrix Polynomials</a>.
+Society for Industrial and Applied Mathematics (2009), <a href="https://doi.org/10.1137/1.9780898719024">https://doi.org/10.1137/1.9780898719024</a></li>
+<li>Gupta, G.: <a href="https://doi.org/10.1137/0906063">Description and Evaluation of a Stiff ODE Code DSTIFF</a>.
+SIAM J. Sci. Stat. Comput <strong>6</strong>(4), 939–950 (1985), <a href="https://doi.org/10.1137/0906063">https://doi.org/10.1137/0906063</a></li>
+<li>Hairer, E., Wanner, G., Nørsett, S.: <a href="https://doi.org/10.1007/978-3-540-78862-1">Solving Ordinary Differential Equations I – Nonstiff Problems</a>.
+Springer Berlin, Heidelberg (2008), <a href="https://doi.org/10.1007/978-3-540-78862-1">https://doi.org/10.1007/978-3-540-78862-1</a></li>
+<li>Hairer, E., Wanner, G.: <a href="https://doi.org/10.1007/978-3-642-05221-7">Solving Ordinary Differential Equations II – Stiff and Differential-Algebraic Problems</a>.
+Springer Berlin, Heidelberg (2010), <a href="https://doi.org/10.1007/978-3-642-05221-7">https://doi.org/10.1007/978-3-642-05221-7</a></li>
+<li>Hindmarsh, A.C.: <a href="https://computing.llnl.gov/sites/default/files/dgearbi.f">subroutine <code>drivbi.f</code></a>,
+2002, <a href="https://computing.llnl.gov/sites/default/files/dgearbi.f">https://computing.llnl.gov/sites/default/files/dgearbi.f</a></li>
+<li>Hindmarsh, A.C.: <a href="https://computing.llnl.gov/sites/default/files/dlsode.f">subroutine <code>dlsode.f</code></a>,
+20240626, Lawrence Livermore National Laboratory, <a href="https://computing.llnl.gov/sites/default/files/dlsode.f">https://computing.llnl.gov/sites/default/files/dlsode.f</a></li>
+<li>Hindmarsh, A.C., Serban, R., Balos, C.J., Gardner, D.J., Reynolds, D.R., Woodward, C.S: <a href="https://sundials.readthedocs.io/en/latest/cvode">User Documentation for CVODE</a>,
+2026, v.7.9.0, <a href="https://sundials.readthedocs.io/en/latest/cvode">https://sundials.readthedocs.io/en/latest/cvode</a></li>
+<li>Klausmeier, E.: <a href="https://eklausmeier.goip.de/blog">Elmar Klausmeier&#x27;s Blog on Computers, Programming, and Mathematics</a>,
+2026, <a href="https://eklausmeier.goip.de/blog">https://eklausmeier.goip.de/blog</a></li>
+<li>Lóczi, L.: <a href="https://doi.org/10.1007/s11075-019-00775-x">Optimal subsets in the stability regions of multistep methods</a>.
+Numer. Algor. <strong>84</strong>, 679–715 (2020), <a href="https://doi.org/10.1007/s11075-019-00775-x">https://doi.org/10.1007/s11075-019-00775-x</a></li>
+<li>Mihelčić, M., Wingerath, K.: <a href="https://doi.org/10.1002/zamm.19810610609">$A(\alpha)$-Stable Cyclic Composite Multistep Methods of Orders 6 and 7 for Numerical Integration of Stiff Ordinary Differential Equations</a>.
+ZAMM <strong>61</strong>, 261–264 (1981), <a href="https://doi.org/10.1002/zamm.19810610609">https://doi.org/10.1002/zamm.19810610609</a></li>
+<li>Montenbruck, O., Gill, E.: <a href="https://doi.org/10.1007/978-3-642-58351-3">Satellite Orbits</a>.
+Springer Berlin, Heidelberg (2000), <a href="https://doi.org/10.1007/978-3-642-58351-3">https://doi.org/10.1007/978-3-642-58351-3</a></li>
+<li>Nørsett, S., Thomsen, P.G.: <a href="https://doi.org/10.1007/BF01933714">Switching between modified Newton and fix-point iteration for implicit ode-solvers</a>.
+BIT Numer. Math. <strong>26</strong>, 339–348 (1986), <a href="https://doi.org/10.1007/BF01933714">https://doi.org/10.1007/BF01933714</a></li>
+<li>Petzold, L.: <a href="https://doi.org/10.1137/0904010">Automatic Selection of Methods for Solving Stiff and Nonstiff Systems of Ordinary Differential Equations</a>.
+SIAM J. Sci. Stat. Comput. <strong>4</strong>(1), 136–148 (1983), <a href="https://doi.org/10.1137/0904010">https://doi.org/10.1137/0904010</a></li>
+<li>Shampine, L.F.: <a href="https://doi.org/10.1137/0901005">Implementation of Implicit Formulas for the Solution of ODEs</a>,
+SIAM J. Sci. Stat. Comput. <strong>1</strong>(1), 101–118 (1980), <a href="https://doi.org/10.1137/0901005">https://doi.org/10.1137/0901005</a></li>
+<li>Shampine, L.F.: <a href="https://doi.org/10.2307/2007655">Type-Insensitive ODE Codes Based on Implicit $A$-Stable Formulas</a>,
+Math. Comput. <strong>36</strong>(154), 499–510 (1981), <a href="https://doi.org/10.2307/2007655">https://doi.org/10.2307/2007655</a></li>
+<li>Shampine, L.F.: <a href="https://doi.org/10.2307/2007622">Type-sensitive ODE codes based on implicit $A(\alpha)$-stable formulas</a>.
+Math. Comput. <strong>39</strong>(159), 109–123 (1982), <a href="https://doi.org/10.2307/2007622">https://doi.org/10.2307/2007622</a></li>
+<li>Skeel, R.: <a href="https://doi.org/10.1137/0713055">Analysis of Fixed-Stepsize Methods</a>.
+SIAM J. Numer. Anal. <strong>13</strong>(5), 664–685 (1976), <a href="https://doi.org/10.1137/0713055">https://doi.org/10.1137/0713055</a></li>
+<li>Städter, P., Schälte, Y., Schmiester, L., Hasenauer, J., Stapor, P.L.: <a href="https://doi.org/10.1038/s41598-021-82196-2">Benchmarking of numerical integration methods for ODE models of biological systems</a>.
+Scientific Reports 11, 2696 (2021), <a href="https://doi.org/10.1038/s41598-021-82196-2">https://doi.org/10.1038/s41598-021-82196-2</a></li>
+<li>Tendler, J.M.: <a href="https://eklausmeier.goip.de/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">A Stiffly Stable Integration Process Using Cyclic Composite Methods</a>.
+Ph.D. thesis, Syracuse University, Syracuse, New York (1973), <a href="https://eklausmeier.goip.de/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">https://eklausmeier.goip.de/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods</a></li>
+<li>Tendler, J.M., Bickart, T.A., Picel, Z.: <a href="https://eklausmeier.goip.de/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator">STINT: STiff ordinary differential equations INTegrator.  Program and User Manual.</a>
+Electrical and Computer Engineering Department, Syracuse University,
+Syracuse, New York 13210, USA, and Department of Electrical Engineering,
+Delft University of Technology, Delft, The Netherlands,
+Technical Report TR-76-12 (1976), <a href="https://eklausmeier.goip.de/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator">https://eklausmeier.goip.de/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator</a></li>
+<li>Tendler, J.M., Bickart, T.A., Picel, Z.: <a href="https://doi.org/10.1145/356502.356495">A Stiffly Stable Integration Process Using Cyclic Composite Methods</a>.
+ACM Trans. Math. Softw. <strong>4</strong>(4), 339–368 (1978), <a href="https://doi.org/10.1145/356502.356495">https://doi.org/10.1145/356502.356495</a></li>
+<li>Tischer, P.: <a href="https://eklausmeier.goip.de/blog/2026/10-30-the-cyclic-use-of-linear-multistep-formulas-for-the-solution-of-stiff-differential-equations">The Cyclic Use of Linear Multistep Formulas for the Solution of Stiff Differential Equations</a>.
+Ph.D. thesis, Department of Computer Science, Monash University, Clayton, Victoria, Australia (1983), <a href="https://eklausmeier.goip.de/blog/2026/10-30-the-cyclic-use-of-linear-multistep-formulas-for-the-solution-of-stiff-differential-equations">https://eklausmeier.goip.de/blog/2026/10-30-the-cyclic-use-of-linear-multistep-formulas-for-the-solution-of-stiff-differential-equations</a></li>
+<li>Tischer, P., Sacks-Davis, R.: <a href="https://doi.org/10.1137/0904051">A New Class of Cyclic Multistep Formulae for Stiff Systems</a>.
+SIAM J. Sci. Stat. Comput. <strong>4</strong>(4), 733–747 (1983), <a href="https://doi.org/10.1137/0904051">https://doi.org/10.1137/0904051</a></li>
+<li>Tischer, P., Gupta, G.: <a href="https://dl.acm.org/doi/10.1145/214408.214417">An evaluation of some new cyclic linear multistep formulas for stiff ODEs</a>.
+ACM Trans. Math. Softw. <strong>11</strong>(3), 263–270 (1985), <a href="https://doi.org/10.1145/214408.214417">https://doi.org/10.1145/214408.214417</a></li>
+<li>Werner, H., Arndt, H.: <a href="https://doi.org/10.1007/978-3-642-70338-6">Gewöhnliche Differentialgleichungen</a>.
+Springer Berlin, Heidelberg (1986), <a href="https://doi.org/10.1007/978-3-642-70338-6">https://doi.org/10.1007/978-3-642-70338-6</a></li>
+</ol>
+	</article>
+	</main>
+
+	<br><br>
+	<aside>
+	<p>Share via
+	<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes" title="Post on Facebook" target=_blank>Facebook</a>,
+	<a href="https://twitter.com/intent/tweet?text=Tendler-like+Formulas+for+Stiff+ODEs%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes" title="Post on Twitter" target=_blank>Twitter/&Xopf;</a>,
+	<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes" title="Post on LinkedIn" target=_blank>LinkedIn</a>,
+	<a href="https://www.xing.com/spi/shares/new?url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes" title="Post on Xing" target=_blank>Xing</a>,
+	<a href="https://share.flipboard.com/bookmarklet/popout?v=2&amp;title=Tendler-like+Formulas+for+Stiff+ODEs&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes" title="Post on Flipboard" target=_blank>Flipboard</a>,
+	<a href="https://reddit.com/submit?&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes&amp;title=Tendler-like+Formulas+for+Stiff+ODEs" title="Post on Reddit" target=_blank>Reddit</a>,
+	<a href="mailto:?subject=Tendler-like+Formulas+for+Stiff+ODEs&amp;body=https%3A%2F%2Feklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes" title="Send via e-mail">e-mail</a>,
+	<a href="whatsapp://send?text=Tendler-like+Formulas+for+Stiff+ODEs%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2026/01-20-tendler-like-formulas-for-stiff-odes" title="Post on WhatsApp">WhatsApp</a>
+	</p>
+
+	<p>
+	<br><strong><a href=/aux/categories>Categories</a>: </strong><a href=/aux/categories/#mathematics>mathematics</a>
+	<br><strong><a href=/aux/tags>Tags</a>: </strong><a href=/aux/tags/#stiff+ordinary+differential+equations>stiff ordinary differential equations</a>, <a href=/aux/tags/#Tendler>Tendler</a>, <a href=/aux/tags/#BDF>BDF</a>, <a href=/aux/tags/#Tischer>Tischer</a>
+	<br><strong>Author: </strong>Elmar Klausmeier
+	</p>
+	<p><a href="/blog/2026">Index for the year 2026.</a></p>
+	<p>Blog posts with the same categories.</p>
+	<p><i>mathematics:</i></p>
+	<ol>
+		<li><a href="/blog/2011/08-14-mainframe-rehosting">2011-08-14: Mainframe Rehosting</a></li>
+		<li><a href="/blog/2013/01-07-number-of-combinations-for-german-tax-id">2013-01-07: Number of Combinations for German Tax Id</a></li>
+		<li><a href="/blog/2013/04-30-0x5f3759df-calculating-inverse-square-root">2013-04-30: 0x5f3759df - calculating inverse square root</a></li>
+		<li><a href="/blog/2013/06-01-vasily-volkov-uc-berkeley-unrolling-parallel-loops">2013-06-01: Vasily Volkov (UC Berkeley): Unrolling parallel loops</a></li>
+		<li><a href="/blog/2013/07-27-sundials-suite-of-nonlinear-and-differentialalgebraic-equation-solvers">2013-07-27: SUNDIALS (SUite of Nonlinear and DIfferential/ALgebraic equation Solvers)</a></li>
+		<li><a href="/blog/2013/08-11-design-notes-on-system-for-the-analysis-of-order-and-stepsize-changes-for-cyclic-composite-multistep-methods">2013-08-11: Design Notes on System for the Analysis of Order- and Stepsize Changes for Cyclic Composite Multistep Methods</a></li>
+		<li><a href="/blog/2013/08-21-average-size-of-web-pages-plus-prediction">2013-08-21: Average Size of Web Pages plus Prediction</a></li>
+		<li><a href="/blog/2013/09-13-torricellis-trumpet-infinite-surface-area-but-finite-volume">2013-09-13: Torricelli's Trumpet: Infinite Surface Area but Finite Volume</a></li>
+		<li><a href="/blog/2013/09-16-line-integral-of-a-vector-field">2013-09-16: Line Integral of a Vector Field</a></li>
+		<li><a href="/blog/2013/09-27-gil-kalai-on-zhangs-breakthrough-in-number-theory">2013-09-27: Gil Kalai on Zhang's Breakthrough in Number Theory</a></li>
+		<li><a href="/blog/2013/09-30-electronic-mathematical-journals">2013-09-30: Electronic Mathematical Journals</a></li>
+		<li><a href="/blog/2014/01-02-effort-estimation-using-learning-curves">2014-01-02: Effort Estimation Using Learning Curves</a></li>
+		<li><a href="/blog/2014/05-10-simple-exercises-for-a-c-programming-language-course">2014-05-10: Simple Exercises for a C Programming Language Course</a></li>
+		<li><a href="/blog/2014/07-16-day-1-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-16: Day 1, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/07-17-day-2-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-17: Day 2, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2015/02-07-announcement-11th-international-conference-on-parallel-programming-and-applied-mathematics">2015-02-07: Announcement: 11th International Conference on Parallel Programming and Applied Mathematics</a></li>
+		<li><a href="/blog/2015/03-15-on-differential-forms-2">2015-03-15: On Differential Forms</a></li>
+		<li><a href="/blog/2015/06-13-methods-of-proof-diagonalization">2015-06-13: Methods of Proof — Diagonalization</a></li>
+		<li><a href="/blog/2016/10-08-why-does-deep-and-cheap-learning-work-so-well">2016-10-08: Why does deep and cheap learning work so well?</a></li>
+		<li><a href="/blog/2017/06-05-five-value-theorem-of-nevanlinna">2017-06-05: Five-Value Theorem of Nevanlinna</a></li>
+		<li><a href="/blog/2017/11-30-optimal-product-portfolio">2017-11-30: Optimal Product Portfolio</a></li>
+		<li><a href="/blog/2020/06-30-reply-to-neural-network-back-propagation-revisited-with-ordinary-differential-equations">2020-06-30: Reply to: Neural Network Back-Propagation Revisited with Ordinary Differential Equations</a></li>
+		<li><a href="/blog/2020/10-15-online-dial-a-ride">2020-10-15: Online Dial-A-Ride</a></li>
+		<li><a href="/blog/2021/02-09-poisson-log-normal-distributed-random-numbers">2021-02-09: Poisson Log-Normal Distributed Random Numbers</a></li>
+		<li><a href="/blog/2021/07-25-diagonal-of-squared-jacobian">2021-07-25: Diagonal of Squared Jacobian</a></li>
+		<li><a href="/blog/2023/01-29-price-s-law">2023-01-29: Price's Law</a></li>
+		<li><a href="/blog/2023/06-06-theorem-of-stein-rosenberg">2023-06-06: Theorem of Stein and Rosenberg</a></li>
+		<li><a href="/blog/2023/06-07-neural-networking-training-using-stiff-ode-solvers">2023-06-07: Neural Network Training using Stiff ODE Solvers</a></li>
+		<li><a href="/blog/2023/07-01-steve-jobs-on-bicycles">2023-07-01: Steve Jobs on Bicycles</a></li>
+		<li><a href="/blog/2023/08-03-a-parsec-scale-galactic-3d-dust-map-out-to-1-25-kpc-from-the-sun">2023-08-03: A Parsec-Scale Galactic 3D Dust Map out to 1.25 kpc from the Sun</a></li>
+		<li><a href="/blog/2024/01-23-matrixpolynome">2024-01-23: Matrixpolynome</a></li>
+		<li><a href="/blog/2024/01-29-aeusseres-produkt-und-determinanten">2024-01-30: Das äußere Produkt und Determinanten</a></li>
+		<li><a href="/blog/2024/01-31-elementarsymmetrische-polynome">2024-01-31: Elementarsymmetrische Polynome</a></li>
+		<li><a href="/blog/2024/02-03-hermitesche-unitaere-und-normale-matrizen">2024-02-03: Hermitesche, unitäre und normale Matrizen</a></li>
+		<li><a href="/blog/2024/02-04-die-spur-einer-matrix">2024-02-04: Die Spur einer Matrix</a></li>
+		<li><a href="/blog/2024/02-05-stetigkeit-der-eigenwerte-in-abhaengigkeit-der-matrixkomponenten">2024-02-05: Stetigkeit der Eigenwerte in Abhängigkeit der Matrixkomponenten</a></li>
+		<li><a href="/blog/2024/02-06-holomorphe-matrixfunktionen">2024-02-06: Holomorphe Matrixfunktionen</a></li>
+		<li><a href="/blog/2024/02-07-differentiation-von-matrizen-und-determinanten">2024-02-07: Differentiation von Matrizen und Determinanten</a></li>
+		<li><a href="/blog/2024/02-08-taylorformel-fuer-vektorfunktionen">2024-02-08: Taylorformel für Vektorfunktionen</a></li>
+		<li><a href="/blog/2024/02-09-formel-von-faa-di-bruno">2024-02-09: Die Formel von Faà di Bruno</a></li>
+		<li><a href="/blog/2024/02-10-stabilitaet-und-polynome">2024-02-10: Stabilität und Polynome</a></li>
+		<li><a href="/blog/2024/06-09-projektionsmatrix-eines-raumes">2024-06-09: Projektionsmatrix eines Raumes</a></li>
+		<li><a href="/blog/2024/06-10-loesung-linearer-gleichungssysteme">2024-06-10: Lösung linearer Gleichungssysteme</a></li>
+		<li><a href="/blog/2024/06-11-konvergenzresultate-fuer-feste-schrittweiten">2024-06-11: Konvergenzresultate für feste Schrittweiten</a></li>
+		<li><a href="/blog/2024/06-17-divergenz-und-korrektoriteration-theorie-und-experimente">2024-06-17: Divergenz der Korrektoriteration: Theorie und Experimente</a></li>
+		<li><a href="/blog/2024/06-18-stabilitaetsfunktionale-und-semistabilitaetsfunktionale">2024-06-18: Stabilitätsfunktionale und Semistabilitätsfunktionale</a></li>
+		<li><a href="/blog/2024/07-01-das-fehlerverhalten-zusammengesetzter-linearer-mehrschrittformeln">2024-07-01: Das Fehlerverhalten zusammengesetzer linearer Mehrschrittformeln</a></li>
+		<li><a href="/blog/2024/08-13-recursive-generation-of-runge-kutta-formulas">2024-08-13: Recursive Generation of Runge-Kutta Formulas</a></li>
+		<li><a href="/blog/2024/09-03-directed-st-connectivity-with-few-paths-is-in-quantum-logspace">2024-09-03: Direct st-connectivity with few paths is in quantum logspace</a></li>
+		<li><a href="/blog/2024/10-08-on-the-stability-of-the-solar-system">2024-10-08: On The Stability Of The Solar System</a></li>
+		<li><a href="/blog/2025/01-07-praktische-gewinnung-zyklischer-steif-stabiler-verfahren">2025-01-07: Praktische Gewinnung zyklischer, steif-stabiler Verfahren</a></li>
+		<li><a href="/blog/2025/03-09-stiffness-in-neural-networks">2025-03-09: Stiffness in Neural Networks</a></li>
+		<li><a href="/blog/2025/03-17-difjmt-history">2025-03-17: DIFJTM history</a></li>
+		<li><a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">2025-03-24: Die verwendeten zyklischen Formeln im Programm TENDLER</a></li>
+		<li><a href="/blog/2025/04-03-a-stability-and-composite-multistep-methods">2025-04-03: A-Stability and Composite Multistep Methods</a></li>
+		<li><a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/04-04-text-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: Text: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/05-20-computing-generalized-eigenvalues-with-lapack">2025-05-20: Computing Generalized Eigenvalues with LAPACK</a></li>
+		<li><a href="/blog/2025/06-01-stability-regions-for-bdf-and-tendlers-formulas">2025-06-01: Stability Regions for BDF and Tendler's Formulas</a></li>
+		<li><a href="/blog/2025/06-19-stability-regions-for-tischers-formulas">2025-06-19: Stability Regions for Tischer's Formulas</a></li>
+		<li><a href="/blog/2025/07-06-stability-regions-for-mihelcics-formulas">2025-07-06: Stability Regions for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-09-stability-regions-for-donelson-hansen-formulas">2025-07-09: Stability Regions for Donelson and Hansen Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf1">2025-07-14: Stability Mountains for BDF1</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf2">2025-07-14: Stability Mountains for BDF2</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf3">2025-07-14: Stability Mountains for BDF3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf4">2025-07-14: Stability Mountains for BDF4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf5">2025-07-14: Stability Mountains for BDF5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf6">2025-07-14: Stability Mountains for BDF6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-donelson-hansen1-6">2025-07-14: Stability Mountains for Donelson &amp; Hansen 1-6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-mihelcics-formulas">2025-07-14: Stability Mountains for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler3">2025-07-14: Stability Mountains for Tendler3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler4">2025-07-14: Stability Mountains for Tendler4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler5">2025-07-14: Stability Mountains for Tendler5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler6">2025-07-14: Stability Mountains for Tendler6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler7">2025-07-14: Stability Mountains for Tendler7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer3">2025-07-14: Stability Mountains for Tischer3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer4">2025-07-14: Stability Mountains for Tischer4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer5">2025-07-14: Stability Mountains for Tischer5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer6">2025-07-14: Stability Mountains for Tischer6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer7">2025-07-14: Stability Mountains for Tischer7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer8">2025-07-14: Stability Mountains for Tischer8</a></li>
+		<li><a href="/blog/2025/10-06-readings-in-quantum-computing">2025-10-06: Readings in Quantum Computing</a></li>
+		<li><a href="/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren">2025-10-26: Weitere zyklische und blockimplizite lineare Mehrschritt-Verfahren</a></li>
+		<li><a href="/blog/2025/10-28-praediktor-korrektor-verfahren-und-verallgemeinerungen">2025-10-28: Prädiktor-Korrektor-Verfahren und Verallgemeinerungen</a></li>
+		<li><a href="/blog/2025/11-03-erfahrungsmaterial-mit-bisherigen-loesern">2025-11-03: Erfahrungsmaterial mit bisherigen Lösern</a></li>
+		<li><a href="/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">2025-11-16: TENDLER: 1. Grobaufbau und prinzipielle Überlegungen</a></li>
+		<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">2025-11-17: TENDLER: 2. Benutzung des Programmes</a></li>
+		<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">2025-11-18: TENDLER: 3. Der Prädiktor</a></li>
+		<li><a href="/blog/2025/11-30-tendler-4-die-korrektoriteration">2025-11-30: TENDLER: 4. Die Korrektoriteration</a></li>
+		<li><a href="/blog/2025/12-05-parasitic-roots-of-bdf-and-tendlers-formulas">2025-12-05: Parasitic roots of BDF and Tendler's formulas</a></li>
+		<li><a href="/blog/2025/12-06-parasitic-roots-of-various-cyclic-linear-multistep-methods">2025-12-06: Parasitic roots of various cyclic linear multistep methods</a></li>
+		<li><a href="/blog/2025/12-14-searching-for-tendler-like-formulas">2025-12-14: Searching for Tendler-like formulas</a></li>
+		<li><a href="/blog/2025/12-17-comparing-bdf-vs-tendler-vs-tischer">2025-12-17: Comparing BDF vs. Tendler vs. Tischer formulas</a></li>
+		<li><a href="/blog/2025/12-28-stability-regions-for-etendler-formulas">2025-12-28: Stability Regions for eTendler Formulas</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler3">2025-12-29: Stability Mountain for eTendler3</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler4">2025-12-29: Stability Mountain for eTendler4</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler5">2025-12-29: Stability Mountain for eTendler5</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler6">2025-12-29: Stability Mountain for eTendler6</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler7">2025-12-29: Stability Mountain for eTendler7</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler8">2025-12-29: Stability Mountain for eTendler8</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler9">2025-12-29: Stability Mountain for eTendler9</a></li>
+		<li><a href="/blog/2026/01-11-comparing-bdf-vs-tendler-vs-tischer-p2">2026-01-11: Comparing BDF vs. Tendler vs. Tischer formulas, #2</a></li>
+		<li><a href="/blog/2026/01-18-converting-markdown-to-springer-nature-latex-format">2026-01-18: Converting Markdown to Springer Nature LaTeX Format</a></li>
+		<li><a href="/blog/2026/01-19-computing-error-constants-in-high-precision">2026-01-19: Computing Error Constants in High Precision</a></li>
+		<li><a href="/blog/2026/02-01-rubin-4-th-order-method-is-neither-a-stable-nor-d-stable">2026-02-01: Rubin's 4-th Order Method is Neither A-stable Nor D-stable</a></li>
+		<li><a href="/blog/2026/02-07-searching-for-tendler-like-formulas-p2">2026-02-07: Searching for Tendler-like formulas, #2</a></li>
+		<li><a href="/blog/2026/02-17-searching-for-tendler-like-formulas-p3">2026-02-17: Searching for Tendler-like formulas, #3</a></li>
+		<li><a href="/blog/2026/02-18-stability-mountain-for-majid-suleiman-omar">2026-02-18: Stability Mountain for Majid/Suleiman/Omar</a></li>
+		<li><a href="/blog/2026/03-10-tendler-5-die-fehlerkontrolle">2026-03-10: TENDLER: 5. Die Fehlerkontrolle</a></li>
+		<li><a href="/blog/2026/04-04-tendler-6-die-schrittweiten-und-ordnungssteuerung">2026-04-04: TENDLER: 6. Die Schrittweiten- und Ordnungssteuerung</a></li>
+		<li><a href="/blog/2026/04-07-tendler-7-start-statistiken-und-schalten">2026-04-07: TENDLER: 7. Start, Statistiken und Schalten</a></li>
+		<li><a href="/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen">2026-04-12: Häufig vorkommende Test-Differentialgleichungen</a></li>
+		<li><a href="/blog/2026/04-14-das-schalten-im-programm-lsoda">2026-04-14: Das Schalten im Programm LSODA</a></li>
+		<li><a href="/blog/2026/04-15-das-schalten-im-programm-deasy">2026-04-15: Das Schalten im Programm DEASY</a></li>
+		<li><a href="/blog/2026/04-21-das-schalten-im-programm-rkf4rw">2026-04-21: Das Schalten im Programm RKF4RW</a></li>
+		<li><a href="/blog/2026/04-22-das-schalten-im-programm-nti-simple">2026-04-22: Das Schalten im Programm NTI/SIMPLE</a></li>
+		<li><a href="/blog/2026/04-23-das-schalten-im-programm-pai4">2026-04-23: Das Schalten im Programm PAI4</a></li>
+		<li><a href="/blog/2026/04-25-tendler-8-ausblick">2026-04-25: TENDLER: 8. Ausblick</a></li>
+		<li><a href="/blog/2026/04-26-texts-on-machine-learning">2026-04-26: Texts on Machine Learning</a></li>
+		<li><a href="/blog/2026/05-09-cyclic-combination-of-bdf">2026-05-09: Cyclic Combination of BDF</a></li>
+		<li><a href="/blog/2026/06-01-stability-mountain-for-runge-kutta-4">2026-06-01: Stability Mountain for Runge-Kutta 4</a></li>
+		<li><a href="/blog/2026/06-09-stability-mountain-for-fredebeul">2026-06-09: Stability Mountains for Fredebeul's Formulas</a></li>
+		<li><a href="/blog/2026/06-16-stability-mountain-for-hansen">2026-06-16: Stability Mountains for Hansen's Formulas</a></li>
+		<li><a href="/blog/2026/06-23-computing-generalized-eigenvalues-using-guptri">2026-06-23: Computing Generalized Eigenvalues using GUPTRI</a></li>
+		<li><a href="/blog/2026/10-11-stability-mountain-for-cryer">2026-10-11: Stability Mountain for Cryer's Formula</a></li>
+		<li><a href="/blog/2026/10-12-stability-regions-for-varahs-formulas">2026-10-12: Stability Regions for Varah's Formulas</a></li>
+		<li><a href="/blog/2026/10-13-stability-mountains-for-varah">2026-10-13: Stability Mountains for Varah 7-12</a></li>
+		<li><a href="/blog/2026/10-30-the-cyclic-use-of-linear-multistep-formulas-for-the-solution-of-stiff-differential-equations">2026-10-30: The Cyclic Use of Linear Multistep Formulas for the Solution of Stiff Differential Equations</a></li>
+		<li><a href="/blog/2026/11-03-stability-mountain-for-tendler-rubin-formula">2026-11-03: Stability Mountain for Tendler-Rubin's Formula</a></li>
+		<li><a href="/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator">2026-11-06: STINT: STiff ordinary differential equations INTegrator &mdash; Program and User Manual</a></li>
+		<li><a href="/blog/2026/11-28-metodos-de-discretizacao">2026-11-28: Metodos de Discretizacao</a></li>
+		<li><a href="/blog/2026/11-29-interationsverfahren-fuer-lineare-systeme-mit-anwendungen">2026-11-29: Iterationsverfahren für lineare Systeme mit Anwendungen</a></li>
+		<li><a href="/blog/2026/12-01-stability-mountain-for-explicit-implicit-euler-cycle">2026-12-01: Stability Mountain for Explicit-Implicit Euler Cycle</a></li>
+	</ol>
+	</aside>
+
+
+	<footer>
+		<p><br><br>Generated 02-Dec-26 11:55 CET (Europe/Berlin) using <a href="/blog/2021/10-31-simplified-saaze">Simplified Saaze</a><br><br>
+		</p>
+	</footer>
+
+
+<script>
+const darkLightIcon = document.querySelector("#darkLightIcon");
+function darkLightToggle(setLocal=1) {
+	if (setLocal) {
+		let dts = localStorage.getItem("dark-theme") ?? 0;
+		if (dts != 1 && dts != 0) dts = 0;	// in case the user has tampered with localStorage
+		localStorage.setItem("dark-theme", 1 - dts);
+	}
+	document.body.classList.toggle("dark-mode");
+	darkLightIcon.innerHTML = document.body.classList.contains("dark-mode") ?
+		'<use href="#brightSunIcon"></use>' : '<use href="#moonIcon"></use>';
+}
+
+const googleFontIcon = document.querySelector("#GoogleFont");
+function googleFontToggle(setLocal=1) {
+	if (setLocal) {
+		disableGoogleFonts = (disableGoogleFonts == 1) ? 0 : 1;
+		localStorage.setItem('disableGoogleFonts', disableGoogleFonts);
+		window.location.reload();
+		return;
+	}
+	googleFontIcon.innerHTML = (disableGoogleFonts == 1) ?
+		'<use href="#inkPenIcon"></use>' : '<use href="#ballpointPenIcon"></use>';
+}
+
+addEventListener('load', (event) => {
+	googleFontToggle(0);
+	let dst = localStorage.getItem("dark-theme");
+	if (dst == 1	// explicit user request
+	|| (dst == null && window.matchMedia('(prefers-color-scheme: dark)').matches )) { // as per Browser setting
+		darkLightToggle(0);
+	} else {
+		document.body.classList.remove('dark-mode');
+	}
+});
+</script>
+
+	<script>
+		window.MathJax = {
+			tex: {
+				inlineMath: {'[+]': [['$', '$']]}
+			},
+			options: {
+				// 1. Shut down the rendering hooks
+				enableEnrichment: false,
+				enableExplorer: false,
+				enableSpeech: false,
+				
+				// 2. Shut down the menu engine's permission to boot the worker
+				menuOptions: {
+					settings: {
+						enrich: false
+					}
+				}
+			}
+		};
+	</script>
+	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+
+
+</body>
+</html>

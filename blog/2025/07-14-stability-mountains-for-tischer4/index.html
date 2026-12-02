@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<link href="data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbklEQVQ4T2OUn/2+loGRoZqR4T87AwngPwPjT4b/DK2M8nPe/yBVM8wekCGMCnPe/SfBYgylKAYk67AzMCEp2ff4N4O+KAvDtz//GXY8+M1gKcnCoCHEzDD/6k+4KhQD7iQKMDAyMjD8h7qp6OBXhgx9DoZX3/4zJOz8wrDMk4eBn52RwXvDZ9wGgExvPfUdrmBbIC/YgKojXxkOhvEzzLz0g6Hn7A/SDPj48z/Dz7//GcwlWBmc1nxkeP4VEWwYXgB6l+EnkJh75QfDpAs/GUAu0BRiYfgH9FfZoa8Ma+/8RglIDAMuvfnLcPTZb4aTz/8wHHn2B8WAEqAB6wkZgC0MQF74/ZeBwUSChcFp9UeGF8AwgQEMF+AKxNpjXxn2h/AzTAcGYi++QMQXjSu8eBh42fBEY7ouOzgdwMDeR78ZDKAJaev93wzWUiwMWsCENPsKjoRETpKmPDOBsjPQ2dXABExSdmYA5kRg0mgFAI5W3Y01yGITAAAAAElFTkSuQmCC" rel="icon" type="image/x-icon">
+
+	<link rel="canonical" href="https://eklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4">
+	<link rel="alternate" type="application/rss+xml" title="RSS" href="https://eklausmeier.goip.de/feed.xml">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Noto+Sans+Mono:wght@100..900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<script>
+	var disableGoogleFonts = localStorage.getItem('disableGoogleFonts');
+	if (disableGoogleFonts == 1) {
+		var links = document.querySelectorAll('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]');
+		for (var i=0; i<links.length; i++) links[i].parentNode.removeChild(links[i]);
+	}
+</script>
+
+	<meta name="author" content="Elmar Klausmeier">
+	<meta name="copyright" content="Elmar Klausmeier">
+	<meta name="generator" content="Simplified Saaze">
+	<meta name="twitter:site" content="@eklausmeier">
+	<meta name="twitter:creator" content="@eklausmeier">
+
+
+
+	<title>Stability Mountains for Tischer4 - Elmar Klausmeier's Blog on Computers, Programming, and Mathematics</title>
+
+<style>
+/* CSS for Elmar Klausmeier's blog
+   09-Aug-2021: Initial revision
+   25-Aug-2021: Added transformed anchor a
+   27-Jun-2022: dark/light switcher, see https://ihuoma.hashnode.dev/darklight-mode-switcher
+   11-Jul-2022: p+ul+ol same font
+   09-Aug-2022: fixed <a...> on tablets, removed commented-out stuff
+   28-May-2023: centered content, added background color
+   16-Oct-2023: added Google fonts
+   23-Oct-2023: added pagefind dark mode
+   16-Nov-2023: added kbd
+   04-Nov-2024: centered tables, aside on the left side
+   04-Sep-2026: added pagefind placeholder from Grok AI
+*/
+
+/*@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Mono:wght@400;700&family=UnifrakturMaguntia&display=swap");*/
+
+:root { --bgSurrounding:#fffff6; --bgAcolor:white; color:black; --h1Color:DarkBlue; --liMarker:Navy; --thColor:LightBlue; --asideColor:moccasin;  --nthChild:#f2f2f2; --klmwidth:46rem;
+	--pagefind-ui-scale: 1;
+	--pagefind-ui-primary: #034ad8;
+	--pagefind-ui-text: #393939;
+	--pagefind-ui-background: #ffffff;
+	--pagefind-ui-border: #eeeeee;
+	--pagefind-ui-border-width: 2px;
+	--pagefind-ui-border-radius: 8px;
+	--pagefind-ui-font: sans-serif;
+}
+.dark-mode { --bgSurrounding:#22160B; color:white; --bgAcolor:black; --h1Color:LightBlue; --liMarker:Linen; --thColor:DarkBlue; --asideColor:Chocolate; --nthChild:#935116;
+	--pagefind-ui-primary: #eeeeee; --pagefind-ui-text: #eeeeee; --pagefind-ui-background: #152028; --pagefind-ui-border: #152028; --pagefind-ui-tag: #152028;
+}
+body {
+	background-color: var(--bgSurrounding);
+	font-family:Merriweather,Georgia,"Times New Roman",ui-serif,Cambria,Times,serif;
+	/*font-display:optional;*/
+	/*font-size: 28px;  font-weight: 400;*/
+	margin: auto;
+	width:var(--klmwidth)
+}
+h1::first-letter, h2::first-letter { font-family:UnifrakturMaguntia; color:brown }
+h1 { margin-block:0 }
+li::marker { color:var(--liMarker) }
+article { background-color: var(--bgAcolor); border-radius:8px }
+aside { background-color:var(--asideColor); border-radius:8px }
+
+a { color:inherit }
+a:hover { background-color:sandybrown }
+strong { font-weight:900 }
+.symbols { font-family:'Noto Sans Symbols 2'; font-size:36px }
+
+
+img[alt=Photo] { width:var(--klmwidth) }
+
+table { margin-left:auto; margin-right:auto }
+img { border-radius:8px; margin-left:auto; margin-right:auto; display:block }
+blockquote { font-style:italic; padding-left:0.4rem; border-left:2px solid #ccc }
+td { border:1px solid Black; border-collapse:collapse; padding:0.3rem 0.5rem 0.3rem 0.5rem }
+th { border:1px solid Black; background-color:var(--thColor); padding:0.3rem 0.5rem 0.3rem 0.5rem; position:sticky; top:0; border-radius:0.4em }
+tr:nth-child(even) { background-color:var(--nthChild); }
+
+kbd {   /* https://www.rgagnon.com/jsdetails/js-nice-effect-the-KBD-tag.html */
+	margin: 0px 0.1em;
+	padding: 0.1em 0.6em;
+	border-radius: 3px;
+	border: 1px solid rgb(204, 204, 204);
+	color: rgb(51, 51, 51);
+	line-height: 1.4;
+	font-family: Arial,Helvetica,sans-serif;
+	font-size: 16px;
+	display: inline-block;
+	box-shadow: 0px 1px 0px rgba(0,0,0,0.2), inset 0px 0px 0px 2px #ffffff;
+	background-color: rgb(247, 247, 247);
+	/*
+	-moz-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-webkit-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	*/
+	text-shadow: 0 1px 0 #fff;
+}
+
+.admonition-title { font-weight:900; text-transform:capitalize }
+.admonition-note {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Olive
+}
+.admonition-tip {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:yellow; background-color:silver
+}
+.admonition-important {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:black; background-color:yellow
+}
+.admonition-warning {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:red
+}
+.admonition-caution {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Purple
+}
+
+@media screen and (min-width:50rem) {
+	main, aside { max-width:46rem }
+	h1 { font-size:3em; color:var(--h1Color) }
+	h2 { font-size:2.7em; color:var(--h1Color) }
+	h3 { font-size:2.2em; color:var(--h1Color) }
+	h4 { font-size:2em; color:var(--h1Color) }
+	p { line-height:1.7; font-size:1.3rem }
+	blockquote { line-height:1.5; font-size:1.3rem }
+	ul, ol { line-height:1.5; font-size:1.3rem }
+	li { margin-bottom:0.6rem }
+	pre { border-radius:0.4rem; overflow-x:auto; padding:1.4rem }
+	pre code { line-height:1.8; font-size:1.1rem; font-weight:400; }
+	code[class*="language-"], pre[class*="language-"] { line-height:1.5; font-size:1.15rem }
+}
+@media screen and (max-width:50rem) {
+	main, aside, header, footer { max-width:46rem; margin-left:0.3rem; margin-right:0.3rem }
+	/*body { width:100% }*/
+	h1 { font-size:2.2em; color:var(--h1Color) }
+	h2 { font-size:1.7em; color:var(--h1Color) }
+	h3 { font-size:1.4em; color:var(--h1Color) }
+	h4 { font-size:1.2em; color:var(--h1Color) }
+	p { line-height:1.5; font-size:1.0rem }
+	ul, ol { line-height:1.4; font-size:1.0rem }
+	li { margin-bottom:0.4rem }
+	pre { border-radius:0.4rem; overflow-x:auto }
+	pre code { line-height:1.3; font-size:1em }
+}
+@media screen and (max-width:46rem) {
+	body, main, aside, header, footer { max-width:45rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:34rem) {
+	body, main, aside, header, footer { max-width:33rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:24rem) {
+	body, main, aside, header, footer { max-width:23rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:20rem) {
+	body, main, aside, header, footer { max-width:19rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+
+.dimmedColor { color:Gray }
+footer { font-family:sans-serif; color:Gray }
+.chartarea { height:600px; width:600px }
+.chartareaBig { height:1200px; width:1200px }
+
+/* Adapted from TailwindCSS 2.0 typography.min.css
+code::before { content:"`" }
+code::after { content:"`" }
+*/
+pre { background-color:#2d3748 }
+pre, code { color:#e2e8f0; font-family:"Noto Sans Mono","Courier New",monospace }
+code { color:inherit; font-weight:700; font-size:inherit }
+pre > code { font-weight:400 }
+pre code::before { content:"" }
+pre code::after{ content:"" }
+
+
+nav { border-radius:8px }
+/* Copied from W.S.Toh: https://code-boxx.com/simple-responsive-pure-css-hamburger-menu */
+#hamnav {	/* [ON BIG SCREENS] (A) WRAPPER */
+	/*width: var(--klmwidth);*/
+	background: Lightgray;
+	/* Optional */
+	position: sticky;
+	top: 0;
+}
+
+#hamitems { display:flex }	/* (B) HORIZONTAL MENU ITEMS */
+#hamitems a {
+	flex-grow: 2;
+	/*flex-basis: 0;*/
+	padding: 6px;
+	/*color: white;*/
+	text-decoration: none;
+	margin-left: 0rem;
+	text-align: left;
+	font-size:1.6rem;
+}
+/*#hamitems a:hover { background:Sandybrown }*/
+
+#hamnav label, #hamburger { display:none }	/* (C) HIDE HAMBURGER */
+
+.grid-container {	/* Holy Grail Layout */
+	display:grid;
+	grid-template-areas:
+		'header'
+		'main'
+		'aside'
+		'footer';
+	gap: 0.1rem;
+	justify-content:center;
+	text-wrap:wrap;
+	text-align:left;
+}
+
+header { grid-area:header }
+main { grid-area:main }
+aside { grid-area:aside }
+footer { grid-area:footer }
+
+@media screen and (min-width:95rem) {
+	.grid-container {
+		display: grid;
+		width: 100%;
+		grid-template-columns: 40rem 47rem;
+		grid-template-areas:
+			'header header'
+			'aside main'
+			'footer footer';
+		gap: 2rem 4rem;
+		background-color: var(--bgSurrounding);
+		padding: 0.8rem;
+	}
+}
+
+@media screen and (max-width: 50rem) {	/* [ON SMALL SCREENS] */
+	#hamitems a {	/* (A) BREAK INTO VERTICAL MENU */
+		box-sizing: border-box;
+		display: block;
+		/*width: 100%;*/
+		border-top: 1px solid #333;
+	}
+	#hamnav label {	/* (B) SHOW HAMBURGER ICON */
+		display: inline-block;
+		color: white;
+		background: DarkGreen;	/*#a02620;*/
+		font-style: normal;
+		font-size: 1.2em;
+		padding: 10px;
+	}
+	#hamitems { display:none }	/* (C) TOGGLE SHOW/HIDE MENU */
+	#hamnav input:checked ~ #hamitems { display:block }
+}
+
+
+
+#search-placeholder {
+	height: calc(56px * var(--pagefind-ui-scale));
+	padding: 0 calc(70px * var(--pagefind-ui-scale)) 0 calc(54px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-background);
+	border: var(--pagefind-ui-border-width) solid var(--pagefind-ui-border);
+	border-radius: var(--pagefind-ui-border-radius);
+	font-size: calc(17px * var(--pagefind-ui-scale));
+	font-weight: 500;
+	font-family: var(--pagefind-ui-font);
+	color: var(--pagefind-ui-text);
+	width: 100%;
+	box-sizing: border-box;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+#search-placeholder::placeholder { opacity: 0.2; color: var(--pagefind-ui-text); }
+
+#search-wrapper { position: relative; }
+#search-wrapper::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: calc(20px * var(--pagefind-ui-scale));
+	transform: translateY(-50%);
+	width: calc(18px * var(--pagefind-ui-scale));
+	height: calc(18px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-text);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+	z-index: 1;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body class=grid-container>
+
+<svg style="display:none">
+	<symbol id="homeIcon">
+		<g><path class="st0" d="M61.44,0L0,60.18l14.99,7.87L61.04,19.7l46.85,48.36l14.99-7.87L61.44,0L61.44,0z M18.26,69.63L18.26,69.63 L61.5,26.38l43.11,43.25h0v0v42.43H73.12V82.09H49.49v29.97H18.26V69.63L18.26,69.63L18.26,69.63z"/></g>
+	</symbol>
+	<symbol id="musicIcon" viewBox="0 0 104.23 122.88">
+		<g><path class="st0" d="M87.9,78.04c2.74-0.48,5.33-0.4,7.6,0.13V24.82L39.05,41.03v61.95c0.03,0.34,0.05,0.69,0.05,1.03 c0,0,0,0.01,0,0.01c0,8.34-8.75,16.62-19.55,18.49C8.76,124.37,0,119.12,0,110.77c0-8.34,8.76-16.62,19.55-18.48 c4.06-0.7,7.84-0.39,10.97,0.71l0-76.26h0.47L104.04,0v85.92c0.13,0.63,0.2,1.27,0.2,1.91c0,0,0,0,0,0.01 c0,6.97-7.32,13.89-16.33,15.44c-9.02,1.56-16.33-2.83-16.33-9.8C71.57,86.51,78.88,79.59,87.9,78.04L87.9,78.04L87.9,78.04z"/></g>
+	</symbol>
+	<symbol id="galleryIcon" viewBox="0 0 122.88 90.78">
+		<g><path class="st0" d="M46.86,0.05h43.63l9.94,17.7h20.48c1.09,0,1.98,0.92,1.98,1.98v69.08c0,1.06-0.91,1.98-1.98,1.98H1.98 C0.92,90.78,0,89.89,0,88.81l0-69.08c0-1.09,0.89-1.98,1.98-1.98h9.21V11.4h11.38v6.35h12.36c2.57-5.08,5.14-10.15,7.71-15.23 C44.2-0.57,43.34,0.05,46.86,0.05L46.86,0.05z M110.07,26.5c3.26,0,5.9,2.64,5.9,5.9c0,3.26-2.64,5.9-5.9,5.9 c-3.26,0-5.9-2.64-5.9-5.9C104.18,29.14,106.82,26.5,110.07,26.5L110.07,26.5L110.07,26.5z M66.64,33.37 c9.87,0,17.88,8.01,17.88,17.88c0,9.87-8.01,17.88-17.88,17.88c-9.87,0-17.88-8.01-17.88-17.88 C48.76,41.38,56.77,33.37,66.64,33.37L66.64,33.37z M66.64,21.73c16.31,0,29.53,13.22,29.53,29.53c0,16.3-13.22,29.53-29.53,29.53 c-16.3,0-29.53-13.23-29.53-29.53C37.12,34.95,50.34,21.73,66.64,21.73L66.64,21.73z"/></g>
+	</symbol>
+	<symbol id="yearOverviewIcon" viewBox="0 0 122.88 121">
+		<path class="cls-1" d="M11.52,6.67h99.84a11.57,11.57,0,0,1,11.52,11.52V44.94H0V18.19A11.56,11.56,0,0,1,11.52,6.67Zm24.79,9.75A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Zm49.79,0a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-2" d="M111.36,121H11.52A11.57,11.57,0,0,1,0,109.48V40H122.88v69.46A11.56,11.56,0,0,1,111.36,121Z"/><path class="cls-3" d="M12.75,117.31h97.38a9.1,9.1,0,0,0,9.06-9.06V40H3.69v68.23a9.09,9.09,0,0,0,9.06,9.06Z"/><path class="cls-4" d="M39.54,100.77V66H32.29V58.42l8.6-3.69H51.47v46Zm19.46,0V91.31L73.2,76.8a28.28,28.28,0,0,0,2.27-2.52A11.27,11.27,0,0,0,76.91,72a5.21,5.21,0,0,0,.53-2.27A4.18,4.18,0,0,0,77,67.61a2.82,2.82,0,0,0-1.51-1.2A7.94,7.94,0,0,0,72.83,66H59.73V56.58q3-.69,6.73-1.26a56.19,56.19,0,0,1,8.64-.59,20.11,20.11,0,0,1,8.52,1.48A8.86,8.86,0,0,1,88,60.57a17,17,0,0,1,1.32,7.07,16.89,16.89,0,0,1-3.1,10.08A31.85,31.85,0,0,1,82.6,82l-7.87,8.06H90.59v10.69Z"/><path class="cls-5" d="M86.1,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.06,11.06,0,0,1,7.74-3.16Zm0,1.79a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-5" d="M36.31,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.08,11.08,0,0,1,7.74-3.16Zm0,1.79A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-4" d="M80.54,4.56C80.54,2,83,0,86.1,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/><path class="cls-4" d="M30.75,4.56C30.75,2,33.24,0,36.31,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/>
+	</symbol>
+	<symbol id="moonIcon">
+		<g><path d="M49.06,1.27c2.17-0.45,4.34-0.77,6.48-0.98c2.2-0.21,4.38-0.31,6.53-0.29c1.21,0.01,2.18,1,2.17,2.21 c-0.01,0.93-0.6,1.72-1.42,2.03c-9.15,3.6-16.47,10.31-20.96,18.62c-4.42,8.17-6.1,17.88-4.09,27.68l0.01,0.07 c2.29,11.06,8.83,20.15,17.58,25.91c8.74,5.76,19.67,8.18,30.73,5.92l0.07-0.01c7.96-1.65,14.89-5.49,20.3-10.78 c5.6-5.47,9.56-12.48,11.33-20.16c0.27-1.18,1.45-1.91,2.62-1.64c0.89,0.21,1.53,0.93,1.67,1.78c2.64,16.2-1.35,32.07-10.06,44.71 c-8.67,12.58-22.03,21.97-38.18,25.29c-16.62,3.42-33.05-0.22-46.18-8.86C14.52,104.1,4.69,90.45,1.27,73.83 C-2.07,57.6,1.32,41.55,9.53,28.58C17.78,15.57,30.88,5.64,46.91,1.75c0.31-0.08,0.67-0.16,1.06-0.25l0.01,0l0,0L49.06,1.27 L49.06,1.27z"/></g>
+	</symbol>
+	<symbol id="brightSunIcon" viewBox="0 0 233 233">
+		<g><path d="M58.57,25.81c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8l9.88,17.1c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8L58.57,25.81L58.57,25.81z M120,51.17c19.01,0,36.21,7.7,48.67,20.16 C181.12,83.79,188.83,101,188.83,120c0,19.01-7.7,36.21-20.16,48.67c-12.46,12.46-29.66,20.16-48.67,20.16 c-19.01,0-36.21-7.7-48.67-20.16C58.88,156.21,51.17,139.01,51.17,120c0-19.01,7.7-36.21,20.16-48.67 C83.79,58.88,101,51.17,120,51.17L120,51.17z M158.27,81.73c-9.79-9.79-23.32-15.85-38.27-15.85c-14.95,0-28.48,6.06-38.27,15.85 c-9.79,9.79-15.85,23.32-15.85,38.27c0,14.95,6.06,28.48,15.85,38.27c9.79,9.79,23.32,15.85,38.27,15.85 c14.95,0,28.48-6.06,38.27-15.85c9.79-9.79,15.85-23.32,15.85-38.27C174.12,105.05,168.06,91.52,158.27,81.73L158.27,81.73z M113.88,7.71c0-4.26,3.45-7.71,7.71-7.71c4.26,0,7.71,3.45,7.71,7.71v19.75c0,4.26-3.45,7.71-7.71,7.71 c-4.26,0-7.71-3.45-7.71-7.71V7.71L113.88,7.71z M170.87,19.72c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48 l-9.88,17.1c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48L170.87,19.72L170.87,19.72z M214.19,58.57 c3.67-2.13,8.38-0.87,10.51,2.8c2.13,3.67,0.88,8.38-2.8,10.51l-17.1,9.88c-3.67,2.13-8.38,0.87-10.51-2.8 c-2.13-3.67-0.88-8.38,2.8-10.51L214.19,58.57L214.19,58.57z M232.29,113.88c4.26,0,7.71,3.45,7.71,7.71 c0,4.26-3.45,7.71-7.71,7.71h-19.75c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71H232.29L232.29,113.88z M220.28,170.87 c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83l-17.1-9.88c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83L220.28,170.87L220.28,170.87z M181.43,214.19c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8l-9.88-17.1c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8L181.43,214.19 L181.43,214.19z M126.12,232.29c0,4.26-3.45,7.71-7.71,7.71c-4.26,0-7.71-3.45-7.71-7.71v-19.75c0-4.26,3.45-7.71,7.71-7.71 c4.26,0,7.71,3.45,7.71,7.71V232.29L126.12,232.29z M69.13,220.28c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48 l9.88-17.1c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48L69.13,220.28L69.13,220.28z M25.81,181.43 c-3.67,2.13-8.38,0.87-10.51-2.8c-2.13-3.67-0.88-8.38,2.8-10.51l17.1-9.88c3.67-2.13,8.38-0.87,10.51,2.8 c2.13,3.67,0.88,8.38-2.8,10.51L25.81,181.43L25.81,181.43z M7.71,126.12c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71 h19.75c4.26,0,7.71,3.45,7.71,7.71c0,4.26-3.45,7.71-7.71,7.71H7.71L7.71,126.12z M19.72,69.13c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83l17.1,9.88c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83L19.72,69.13L19.72,69.13z"/></g>
+	</symbol>
+	<symbol id="inkPenIcon" viewBox="0 0 315 512.196">
+	<!-- shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" -->
+		<path fill="#FFCD4F" d="M315 240.051l-63.896 108.307H65.033L0 240.051 146.464 0v207.997c-18.346 6.865-22.853 30.982-8.287 45.549 10.821 10.82 28.373 10.82 39.2-.006 14.328-14.329 7.909-40.198-9.72-46.299V0L315 240.051z"/>
+		<path fill="#F5C555" d="M264.767 325.199l-13.663 23.159H65.033l-13.905-23.159z"/>
+		<path fill="#495059" d="M255.143 401.613V508.73c0 1.9-1.568 3.466-3.467 3.466H63.325a3.48 3.48 0 01-3.467-3.466V401.613h195.285z"/>
+		<path fill="#424851" d="M255.143 401.613v21.104H59.858v-21.104z"/>
+		<path fill="#495059" d="M47.965 348.358h219.071c3.724 0 6.77 3.049 6.77 6.769v39.717c0 3.72-3.05 6.769-6.77 6.769H47.965c-3.719 0-6.77-3.044-6.77-6.769v-39.717c0-3.724 3.046-6.769 6.77-6.769z"/>
+	</symbol>
+	<symbol id="ballpointPenIcon" viewBox="0 0 507 512.006">
+		  <path fill="black" d="M473.388 6.154l27.459 27.459c8.204,8.204 8.204,21.74 0,29.944l-21.574 21.574 12.092 12.092c8.36,8.36 12.54,19.373 12.54,30.381 0,11.008 -4.181,22.022 -12.54,30.382l-116.752 116.751c-2.377,2.377 -6.233,2.377 -8.61,0 -0.392,-0.392 -0.719,-0.825 -0.982,-1.285l-12.344 -12.345c-2.377,-2.377 -2.377,-6.232 0,-8.609l6.335 -6.336c2.931,-2.931 6.789,-4.397 10.641,-4.397 3.851,0 7.708,1.466 10.64,4.397l2.838 2.838 99.625 -99.623c5.981,-5.982 8.972,-13.876 8.972,-21.773 0,-7.897 -2.991,-15.79 -8.972,-21.772l-4.754 -4.753 -0.025 0.038 -0.107 0.16 -0.109 0.159 -0.111 0.158 -0.113 0.157 -0.116 0.155 -0.118 0.155 -0.12 0.153 -0.122 0.152 -0.125 0.151 -0.127 0.15 -0.129 0.148 -0.131 0.147 -0.133 0.146 -0.136 0.145 -0.138 0.143 -0.139 0.141 -355.775 355.775c-0.63,0.63 -1.362,1.093 -2.146,1.388l-105.519 50.449c-2.34,1.395 -5.413,1.087 -7.427,-0.927l-3.364 -3.364 0.009 -0.008c-1.7,-1.703 -2.293,-4.33 -1.294,-6.68l46.784 -110.042c0.292,-0.848 0.776,-1.644 1.453,-2.32l0.153 -0.148 320.186 -320.186 0.022 -0.023 35.416 -35.415c3.009,-3.009 6.97,-4.515 10.925,-4.515 1.903,0 3.806,0.349 5.605,1.045l22.412 -22.412c8.205,-8.205 21.741,-8.205 29.945,0zm-4.304 7.133l24.63 24.63c5.866,5.866 5.865,15.471 0,21.336l-20.074 20.072 -45.874 -45.875 -0.092 -0.09 20.074 -20.073c5.867,-5.867 15.47,-5.865 21.336,0zm-38.521 124.251l-310.333 310.333 -60.063 -60.063 310.333 -310.332 60.063 60.062 0 0zm-316.054 316.055l-60.064 -60.063 -34.672 81.553c1.493,0.634 14.964,13.548 16.171,16.07l0 0.001 78.565 -37.561z"/>
+	</symbol>
+	<symbol id="usesIcon" viewBox="0 0 1024 1024">
+		<path d="M864 128l-704 0C140.8 128 128 140.8 128 160l0 512C128 691.2 140.8 704 160 704l236.8 0 0 128L256 832l0 64 512 0 0-64L627.2 832l0-128 236.8 0c19.2 0 32-12.8 32-32l0-512C896 140.8 883.2 128 864 128zM864 640c0 19.2-12.8 32-32 32L192 672c-19.2 0-32-12.8-32-32L160 192c0-19.2 12.8-32 32-32l640 0c19.2 0 32 12.8 32 32L864 640z"/>
+	</symbol>
+	<symbol id="blogrollIcon">
+		<g><path d="M455.482,198.184L326.829,326.832c-35.535,35.54-93.108,35.54-128.646,0l-42.881-42.886l42.881-42.876l42.884,42.876
+			c11.845,11.822,31.064,11.846,42.886,0l128.644-128.643c11.816-11.831,11.816-31.066,0-42.9l-42.881-42.881
+			c-11.822-11.814-31.064-11.814-42.887,0l-45.928,45.936c-21.292-12.531-45.491-17.905-69.449-16.291l72.501-72.526
+			c35.535-35.521,93.136-35.521,128.644,0l42.886,42.881C491.018,105.045,491.018,162.663,455.482,198.184z M201.206,366.698
+			l-45.903,45.9c-11.845,11.846-31.064,11.817-42.881,0l-42.884-42.881c-11.845-11.821-11.845-31.041,0-42.886l128.646-128.648
+			c11.819-11.814,31.069-11.814,42.884,0l42.886,42.886l42.876-42.886l-42.876-42.881c-35.54-35.521-93.113-35.521-128.65,0
+			L26.655,283.946c-35.538,35.545-35.538,93.146,0,128.652l42.883,42.882c35.51,35.54,93.11,35.54,128.646,0l72.496-72.499
+			C246.724,384.578,222.588,379.197,201.206,366.698z"/></g>
+	</symbol>
+	<symbol id="sitemapIcon">
+		<path class="cls-2" d="M1.78,4,.18,7.55H44.23L42.61,4H23a1.17,1.17,0,0,1-1.18-1.17V0H5.05V2.81A1.17,1.17,0,0,1,3.87,4Zm67.7,95.21,2.88,22.22a1.49,1.49,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77L69.66,97h44l-1.62-3.57H92.44a1.17,1.17,0,0,1-1.18-1.17V89.44H74.52v2.81a1.17,1.17,0,0,1-1.17,1.17ZM66.87,55.49l2.89,22.22a1.48,1.48,0,0,0,1.35,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77-1.6,3.57H111.1l-1.62-3.57H89.83a1.17,1.17,0,0,1-1.17-1.18v-2.8H71.92v2.81a1.18,1.18,0,0,1-1.18,1.17ZM25.18,62.65H58.7v6H25.18v42H58.37v6H19.18V37.71h6V62.65ZM0,9.75,2.88,32a1.5,1.5,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5L44.36,9.75Z"/>
+	</symbol>
+	<symbol id="categoriesIcon">
+		<g><path class="st0" d="M53.79,29.73c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78S51,34.05,51,32.52S52.25,29.73,53.79,29.73 L53.79,29.73z M58.1,118.65l0.06,0h0.31c0.48-0.01,0.57-0.06,0.94-0.3l0.36-0.23c4.77-3.01,7.04-7.46,7.57-12.92 c0.56-5.8-0.8-12.77-3.26-20.4l0,0c-0.01-0.03-0.02-0.06-0.03-0.09L57.9,62.32c-0.6,0.26-1.19,0.51-1.79,0.75 c-2.35,0.98-4.77,1.71-7.24,2.22c-2.66,0.57-5.33,0.88-8.01,0.93c-5.72,0.09-11.44-1.04-17.17-3.4l-3.65,14.36 c-0.7,2.74-1.28,5.17-1.76,7.36c-0.51,2.32-0.97,4.58-1.39,6.88c-0.21,1.13-0.33,1.75-0.45,2.38c-1.33,6.85-2.74,14.15,1.09,19.9 c1.09,1.64,2.5,2.85,4.2,3.66c1.74,0.82,3.8,1.25,6.16,1.31c0.05,0,0.09,0,0.14,0h2.79V95.37c0-1.18,0.96-2.14,2.14-2.14 c1.18,0,2.14,0.96,2.14,2.14v23.28h11.49V95.37c0-1.18,0.96-2.14,2.14-2.14c1.18,0,2.14,0.96,2.14,2.14v23.28H58.1L58.1,118.65z M14.21,1.45l8.09,7.7c6-2.42,12.05-3.72,18.15-3.78c6.12-0.05,12.26,1.16,18.43,3.77l9.05-8.46c0.86-0.8,2.2-0.76,3,0.1 c0.38,0.41,0.57,0.93,0.57,1.44h0l0.11,18.06c2.46,4.3,3.92,8.31,4.53,12.07l3.63-1.18c1.12-0.36,2.32,0.25,2.69,1.37 c0.36,1.12-0.25,2.32-1.37,2.69l-4.61,1.5c0,0.1,0,0.2-0.01,0.29c-0.08,3.19-0.8,6.16-2.04,8.95l2.92,0.39 c1.17,0.15,1.99,1.22,1.84,2.39c-0.15,1.17-1.22,1.99-2.39,1.84l-4.59-0.61c-0.29,0.44-0.6,0.87-0.92,1.3 c-2.73,3.67-5.99,6.62-9.57,8.89l6.42,23.33h0c2.62,8.14,4.06,15.66,3.44,22.1c-0.49,5.13-2.25,9.56-5.69,13.05h10.46h0.11v0.01 c6.98,0,12.4,0,17.7-5.14c3.08-2.98,4.37-6.8,4.26-10.6c-0.06-2.08-0.55-4.17-1.39-6.13c-0.85-1.97-2.05-3.79-3.54-5.33 c-2.92-3.01-6.97-4.97-11.68-4.83c-1.17,0.03-2.15-0.89-2.19-2.07c-0.03-1.17,0.89-2.15,2.07-2.19c6-0.18,11.15,2.29,14.85,6.11 c1.87,1.93,3.36,4.19,4.4,6.62c1.04,2.43,1.65,5.06,1.72,7.7c0.15,4.93-1.53,9.88-5.54,13.77c-6.55,6.34-12.71,6.34-20.67,6.34 v0.01h-0.11H58.56l-0.2,0h-9.12c-0.17,0.04-0.35,0.07-0.53,0.07c-0.18,0-0.36-0.02-0.53-0.07h-14.7c-0.17,0.04-0.35,0.07-0.53,0.07 c-0.18,0-0.36-0.02-0.53-0.07h-4.4c-0.08,0-0.15,0-0.23-0.01c-2.97-0.07-5.61-0.63-7.89-1.71c-2.41-1.14-4.4-2.85-5.94-5.16 c-4.79-7.2-3.21-15.37-1.72-23.05c0.19-0.96,0.37-1.91,0.45-2.34c0.42-2.3,0.89-4.61,1.43-7.03c0.56-2.54,1.15-5.01,1.78-7.49 l3.91-15.37c-4.32-2.53-7.98-5.91-10.53-10.02C9.14,50.51,9,50.28,8.87,50.06l-3.45,0.43c-1.17,0.14-2.23-0.69-2.38-1.86 c-0.14-1.17,0.69-2.23,1.86-2.38l2.05-0.25c-1.08-2.92-1.64-6.11-1.59-9.53l-3.78-1.23c-1.12-0.36-1.73-1.57-1.37-2.69 c0.36-1.12,1.57-1.73,2.69-1.37l2.85,0.93c0.6-3.71,1.9-7.65,4.02-11.8l0.84-17.41c0.06-1.17,1.05-2.08,2.23-2.03 C13.38,0.89,13.85,1.11,14.21,1.45L14.21,1.45L14.21,1.45z M20.37,13.2l-5.73-5.45l-0.64,13.21l0,0c-0.01,0.3-0.09,0.6-0.24,0.88 c-2.16,4.13-3.41,8.01-3.89,11.6l13.38,4.34c1.12,0.36,1.73,1.57,1.37,2.69c-0.36,1.12-1.57,1.73-2.69,1.37L9.66,37.85 c0.11,2.74,0.7,5.28,1.67,7.59l11.01-1.37c1.17-0.14,2.23,0.69,2.38,1.86c0.14,1.17-0.69,2.24-1.86,2.38l-9.3,1.16 c2.23,3.2,5.31,5.85,8.89,7.87c4.01,2.26,8.65,3.72,13.5,4.28c4.29,0.5,8.72,0.28,12.99-0.71c1.64-0.4,3.28-0.91,4.92-1.53 c5.15-2.03,9.86-5.33,13.55-10.06l-7.62-1.02c-1.17-0.15-1.99-1.22-1.84-2.39c0.15-1.17,1.22-1.99,2.39-1.84l9.64,1.29 c1.18-2.28,1.93-4.68,2.16-7.24l-11.42,3.7c-1.12,0.36-2.32-0.25-2.69-1.37c-0.36-1.12,0.25-2.32,1.37-2.69l12.63-4.1 c-0.47-3.57-1.88-7.47-4.38-11.75h0c-0.18-0.31-0.29-0.68-0.29-1.07L67.28,7.11l-6.43,6.02c-0.61,0.64-1.58,0.85-2.43,0.47 c-6.02-2.74-12-4.01-17.94-3.96c-5.94,0.05-11.87,1.43-17.8,3.98l0,0C21.92,13.94,21.01,13.8,20.37,13.2L20.37,13.2z M37.54,39.46 c-1.18,0-2.14-0.96-2.14-2.14s0.96-2.14,2.14-2.14h6.61c1.18,0,2.14,0.96,2.14,2.14s-0.96,2.14-2.14,2.14h-1.2 c0.08,1.25,0.3,2.35,0.63,3.28c0.49,1.4,1.23,2.42,2.12,3.07c0.87,0.64,1.91,0.97,3.03,0.99c0.86,0.02,1.77-0.14,2.71-0.47 c1.11-0.39,2.33,0.19,2.72,1.3c0.39,1.11-0.19,2.33-1.3,2.72c-1.41,0.5-2.83,0.74-4.22,0.71c-2-0.04-3.87-0.63-5.46-1.81 c-0.79-0.59-1.51-1.31-2.13-2.17c-0.55,0.89-1.2,1.59-1.95,2.15c-2.49,1.85-5.65,1.86-9.07,1.38c-1.17-0.16-1.98-1.24-1.82-2.4 c0.16-1.17,1.24-1.98,2.4-1.82c2.44,0.34,4.61,0.41,5.93-0.58c1.2-0.9,1.98-2.8,2.09-6.35H37.54L37.54,39.46z M28.12,29.73 c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78c-1.54,0-2.78-1.25-2.78-2.78S26.58,29.73,28.12,29.73L28.12,29.73z"/></g>
+	</symbol>
+	<symbol id="privacyPolicyIcon">
+		<path d="M162.62 21.9c-5.49 5.43-10.63 12.02-15.42 19.71-17.37 27.82-30.33 69.99-39.92 123.16-56.3 10.64-91.06 34.14-89.9 58.14 1.04 21.74 28.46 38.41 69.67 49.92-2.71 8.38-2.07 9.82 1.6 20.13-30.78 12.98-62.94 52.4-88.65 86.93l100.03 67.61-35.32 64.85h384.41l-37.26-64.85L511 378.63c-29.08-40.85-64.19-75.56-86.12-84.98 4.63-12.02 5.44-14.12 1.56-20.79 41.21-11.72 68.23-28.84 68.17-51.47-.06-24.68-35.5-48.38-88.31-56.62-12.64-53.5-25.22-95.62-41.23-123.27-2.91-5.02-5.93-9.57-9.09-13.62-47.66-61.12-64.36-2.69-98.14-2.76-39.17-.08-44.15-53.69-95.22-3.22zm67.12 398.37c-3.57 0-6.47-2.9-6.47-6.47s2.9-6.47 6.47-6.47h10.52c1.38 0 2.66.44 3.7 1.17 3.77 2.1 7.46 3.33 11.01 3.42 3.54.09 7.14-.96 10.8-3.45a6.515 6.515 0 0 1 3.61-1.11l12.78-.03c3.57 0 6.46 2.9 6.46 6.47s-2.89 6.47-6.46 6.47h-10.95c-5.46 3.27-10.98 4.67-16.54 4.53-5.44-.14-10.78-1.77-16.01-4.53h-8.92zm-69.12-140.78c60.43 21.74 120.87 21.38 181.3 1.83-58.45 4.75-122.79 3.62-181.3-1.83zm208.37-.86c20.89 70.63-68.53 106.5-101.95 27.98h-22.11c-34.12 78.28-122.14 44.17-102.16-28.94-7.31-.8-14.51-1.68-21.56-2.62l-.32 1.88-.59 3.56-3.48 20.87c-30.39-6.72-13.36 71.77 14.26 64.87 4.22 12.18 7.69 22.62 11.26 32.19 36.81 98.83 190.88 104.81 226.95 6.36 3.78-10.32 6.85-21.64 11.24-35.39 25.44 4.06 46.35-73.31 15.34-67.63l-3.19-21.05-.55-3.65-.23-1.54c-7.47 1.16-15.12 2.2-22.91 3.11zM123.7 176.34l7.43-25.43c48.16 40.42 214.59 34.09 250.87 0l6.26 25.43c-42.31 44.75-219.33 38.67-264.56 0z"/>
+	</symbol>
+	<symbol id="greenCircle">
+		<circle cx="16" cy="16" r="14" fill="green"/>
+	</symbol>
+	<symbol id="rssIcon" viewBox="0 -960 960 960">
+		<path d="M200-120q-33 0-56.5-23.5T120-200q0-33 23.5-56.5T200-280q33 0 56.5 23.5T280-200q0 33-23.5 56.5T200-120Zm480 0q0-117-44-218.5T516-516q-76-76-177.5-120T120-680v-120q142 0 265 53t216 146q93 93 146 216t53 265H680Zm-240 0q0-67-25-124.5T346-346q-44-44-101.5-69T120-440v-120q92 0 171.5 34.5T431-431q60 60 94.5 139.5T560-120H440Z"/>
+	</symbol>
+</svg>
+
+	<header> 
+		<nav id=hamnav>	<!-- (A) MENU WRAPPER -->
+		<label for=hamburger>&#9776;</label><!-- (B) THE HAMBURGER -->
+			<input type=checkbox id=hamburger>
+		<div id=hamitems>	<!-- (C) MENU ITEMS -->
+			<a href="/blog" title="Home page of blog"><svg width=32 height=32 x=0 y=0 viewBox="0 0 122.88 112.07" style="enable-background:new 0 0 122.88 112.07"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#homeIcon"></use></svg></a>
+			<a href="/aux/about" title="About this blog">About</a>
+			<a href="/music" title="Music"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 104.23 122.88; fill:Navy" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#musicIcon"></use></svg></a>
+			<a href="/gallery" title="Gallery"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 122.88 90.78; fill:black" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#galleryIcon"></use></svg></a>
+			<a href="/aux/yearOverview" title="Year Overview"><svg height=32 width=32><defs><style>.cls-1{fill:#ef4136;}.cls-1,.cls-3,.cls-5{fill-rule:evenodd;}.cls-2{fill:gray;}.cls-3{fill:#e6e6e6;}.cls-4{fill:#1a1a1a;}.cls-5{fill:#c72b20;}</style></defs><title>Year Overview</title><use href="#yearOverviewIcon"></use></svg></a>
+			<a onclick="return darkLightToggle()" title="Switch between light and dark mode"><svg id="darkLightIcon" height="32" width="32" x="0px" y="0px" viewBox="0 0 122.8 122.8" style="enable-background:new 0 0 240 240"><use href="#moonIcon"></use></svg></a>
+			<a href="/aux/uses" title="Uses"><svg width=34 height=34 viewBox="0 0 122.88 121" style="vertical-align:middle; fill:DarkGreen; overflow:hidden"><use href="#usesIcon"></use></svg></a>
+			<a href="/aux/blogroll" title="Blogroll"><svg x=0 y=0 width=32 height=32 viewBox="0 0 482.136 482.135" style="enable-background:new 0 0 482.136 482.135; fill:Navy"><use href="#blogrollIcon"></use></svg></a>
+			<a href="/sitemap.html" title="Sitemap"><svg data-name="Layer 1" height=32 width=32 viewBox="0 0 113.84 122.88"><defs><style>.cls-2{fill-rule:evenodd;}</style></defs><title>Sitemap</title><use href="#sitemapIcon"></use></svg></a>
+			<a href="/aux/categories" title="Categories"><svg height=32 width=32 x="0px" y="0px" viewBox="0 0 102.78 123.1" style="enable-background:new 0 0 102.78 123.1"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;stroke:#000000;stroke-width:0.216;stroke-miterlimit:2.6131;}</style><use href="#categoriesIcon"></use></svg></a>
+			<a href="/aux/privacy-policy" title="Privacy Policy"><svg height=32 width=32 viewBox="0 0 511 512.35" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"><use href="#privacyPolicyIcon"></use></svg></a>
+			<a onclick="return googleFontToggle()" title="Disable or enable Google fonts"><svg id="GoogleFont" width=32 height=32><use href="#ballpointPenIcon"></use></svg></a>
+			<a href="https://hetrixtools.com/report/uptime/fd05b0a2d6d5494045844c9fc63c822c/" title="Uptime"><svg height=32 width=32><use href="#greenCircle"></use></svg></a>
+			<a href="/feed.xml" title="RSS Feed"><svg height=32 width=32 style="background-color:orange; fill:white"><use href="#rssIcon"></use></svg></a>
+		</div>
+		</nav>
+	</header>
+
+	<main>
+
+<div id="search">
+	<div id="search-wrapper">
+	<input type="search"
+		id="search-placeholder"
+		class="pagefind-ui__search-input"
+		placeholder="Search"
+		autocomplete="off"
+		autocapitalize="none"
+		enterkeyhint="search">
+	</div>
+</div>
+
+<script>
+let pfLoaded = false;
+
+function loadPagefindUI() {
+	if (pfLoaded) return;
+	pfLoaded = true;
+
+	const link = document.createElement("link");	// 1. Load the CSS dynamically
+	link.rel = "stylesheet";
+	link.href = "/pagefind/pagefind-ui.css";
+	document.head.appendChild(link);
+
+	const script = document.createElement("script");	// Load the JS
+	script.src = "/pagefind/pagefind-ui.js";
+	script.onload = () => {
+		const container = document.getElementById("search");
+		container.innerHTML = "";	// this removes the placeholder
+		new PagefindUI({ element: "#search", showSubResults: true, autofocus: true });
+	};
+	document.head.appendChild(script);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+	const placeholder = document.getElementById("search-placeholder");
+	if (placeholder) {
+		placeholder.addEventListener("focus", loadPagefindUI, { once: true });
+		placeholder.addEventListener("click", loadPagefindUI, { once: true });
+	}
+});
+</script>
+
+
+
+	<article>
+	<p class=dimmedColor><time datetime="2025-07-14 18:24:00">14th July 2025</time>, 11 min read</p>
+<h1>Stability Mountains for Tischer4</h1>
+<p>Original post is here <a href="https://eklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4">eklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4</a>.</p>
+<br>
+<p>This is in continuation of:</p>
+<ol>
+<li><a href="/blog/2025/06-01-stability-regions-for-bdf-and-tendlers-formulas">Stability Regions for BDF and Tendler&#x27;s Formulas</a></li>
+<li><a href="/blog/2025/06-19-stability-regions-for-tischers-formulas">Stability Regions for Tischer&#x27;s Formulas</a></li>
+</ol>
+<p>Below is the output of:</p>
+<pre><code class="language-bash">stabregion3 -f Tischer4 -o3 -r120
+</code></pre>
+<p>Tischer4:</p>
+<div id="container3d_Tischer4" class="chartarea"></div>
+<script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts-gl/dist/echarts-gl.min.js"></script>
+<script>
+
+var data2d_Tischer4 = [
+    [-0.00000000, 0.00000000, 1],
+    [0.67604110, 0.00000000, 1],
+    [-0.00000000, 0.02617997, 1],
+    [0.67573139, -0.01769465, 1],
+    [0.00000000, 0.05236094, 1],
+    [0.67479254, -0.03536437, 1],
+    [0.00000001, 0.07854777, 1],
+    [0.67319622, -0.05298159, 1],
+    [0.00000012, 0.10475284, 1],
+    [0.67089763, -0.07051341, 1],
+    [0.00000071, 0.13099898, 1],
+    [0.66783895, -0.08791897, 1],
+    [0.00000298, 0.15732182, 1],
+    [0.66395373, -0.10514703, 1],
+    [0.00000982, 0.18377136, 1],
+    [0.65917198, -0.12213386, 1],
+    [0.00002717, 0.21041279, 1],
+    [0.65342567, -0.13880172, 1],
+    [0.00006582, 0.23732671, 1],
+    [0.64665426, -0.15505828, 1],
+    [0.00014367, 0.26460885, 1],
+    [0.63881013, -0.17079698, 1],
+    [0.00028832, 0.29236932, 1],
+    [0.62986357, -0.18589864, 1],
+    [0.00054008, 0.32073148, 1],
+    [0.61980706, -0.20023428, 1],
+    [0.00095510, 0.34983041, 1],
+    [0.60865865, -0.21366900, 1],
+    [0.00160890, 0.37981093, 1],
+    [0.59646419, -0.22606690, 1],
+    [0.00259983, 0.41082517, 1],
+    [0.58329814, -0.23729669, 1],
+    [0.00405283, 0.44302943, 1],
+    [0.56926294, -0.24723759, 1],
+    [0.55448673, -0.25578528, 1],
+    [0.00612295, 0.47658032, 1],
+    [0.53911961, -0.26285728, 1],
+    [0.00899873, 0.51162998, 1],
+    [0.52332848, -0.26839741, 1],
+    [0.01290515, 0.54832023, 1],
+    [0.50729090, -0.27237903, 1],
+    [0.01810571, 0.58677576, 1],
+    [0.49118811, -0.27480659, 1],
+    [0.02490347, 0.62709612, 1],
+    [0.47519803, -0.27571547, 1],
+    [0.03364051, 0.66934694, 1],
+    [0.45948849, -0.27517004, 1],
+    [0.04469556, 0.71355052, 1],
+    [0.44421131, -0.27326015, 1],
+    [0.05847945, 0.75967617, 1],
+    [0.42949763, -0.27009633, 1],
+    [0.07542813, 0.80763110, 1],
+    [0.41545473, -0.26580417, 1],
+    [0.09599346, 0.85725213, 1],
+    [0.40216456, -0.26051842, 1],
+    [0.12063175, 0.90829921, 1],
+    [0.38968375, -0.25437718, 1],
+    [0.14979060, 0.96045101, 1],
+    [0.37804505, -0.24751675, 1],
+    [0.18389447, 1.01330324, 1],
+    [0.36725976, -0.24006730, 1],
+    [0.22332975, 1.06636981, 1],
+    [0.35732090, -0.23214960, 1],
+    [0.26842980, 1.11908700, 1],
+    [0.34820664, -0.22387283, 1],
+    [0.31946096, 1.17082047, 1],
+    [0.33988379, -0.21533335, 1],
+    [0.37660970, 1.22087490, 1],
+    [0.33231104, -0.20661437, 1],
+    [0.43997170, 1.26850576, 1],
+    [0.32544187, -0.19778621, 1],
+    [0.50954310, 1.31293304, 1],
+    [0.31922694, -0.18890707, 1],
+    [0.58521410, 1.35335609, 1],
+    [0.31361609, -0.18002414, 1],
+    [0.66676506, 1.38896946, 1],
+    [0.30855978, -0.17117477, 1],
+    [0.75386524, 1.41897900, 1],
+    [0.30401020, -0.16238778, 1],
+    [0.84607399, 1.44261802, 1],
+    [0.29992204, -0.15368471, 1],
+    [0.94284432, 1.45916297, 1],
+    [0.29625293, -0.14508092, 1],
+    [1.04352874, 1.46794835, 1],
+    [0.29296369, -0.13658669, 1],
+    [1.14738722, 1.46838058, 1],
+    [0.29001846, -0.12820814, 1],
+    [1.25359686, 1.45995058, 1],
+    [0.28738463, -0.11994795, 1],
+    [1.36126332, 1.44224474, 1],
+    [0.28503274, -0.11180612, 1],
+    [1.46943345, 1.41495421, 1],
+    [0.28293635, -0.10378047, 1],
+    [1.57710909, 1.37788243, 1],
+    [0.28107183, -0.09586714, 1],
+    [1.68326167, 1.33095057, 1],
+    [0.27941816, -0.08806094, 1],
+    [1.78684727, 1.27420114, 1],
+    [0.27795675, -0.08035566, 1],
+    [1.88682205, 1.20779947, 1],
+    [0.27667121, -0.07274433, 1],
+    [1.98215758, 1.13203324, 1],
+    [0.27554720, -0.06521942, 1],
+    [2.07185599, 1.04731006, 1],
+    [0.27457224, -0.05777294, 1],
+    [2.15496459, 0.95415319, 1],
+    [0.27373557, -0.05039662, 1],
+    [2.23058978, 0.85319540, 1],
+    [0.27302798, -0.04308198, 1],
+    [2.29791004, 0.74517127, 1],
+    [0.27244176, -0.03582037, 1],
+    [2.35618787, 0.63090793, 1],
+    [0.27197053, -0.02860304, 1],
+    [2.40478038, 0.51131443, 1],
+    [0.27160918, -0.02142120, 1],
+    [2.44314857, 0.38736995, 1],
+    [0.27135381, -0.01426599, 1],
+    [2.47086503, 0.26011098, 1],
+    [0.27120168, -0.00712855, 1],
+    [2.48762004, 0.13061777, 1],
+    [0.27115115, -0.00000000, 1],
+    [2.49322599, 0.00000000, 1],
+    [0.27120168, 0.00712855, 1],
+    [2.48762004, -0.13061777, 1],
+    [0.27135381, 0.01426599, 1],
+    [2.47086503, -0.26011098, 1],
+    [0.27160918, 0.02142120, 1],
+    [2.44314857, -0.38736995, 1],
+    [0.27197053, 0.02860304, 1],
+    [2.40478038, -0.51131443, 1],
+    [0.27244176, 0.03582037, 1],
+    [2.35618787, -0.63090793, 1],
+    [0.27302798, 0.04308198, 1],
+    [2.29791004, -0.74517127, 1],
+    [0.27373557, 0.05039662, 1],
+    [2.23058978, -0.85319540, 1],
+    [0.27457224, 0.05777294, 1],
+    [2.15496459, -0.95415319, 1],
+    [0.27554720, 0.06521942, 1],
+    [2.07185599, -1.04731006, 1],
+    [0.27667121, 0.07274433, 1],
+    [1.98215758, -1.13203324, 1],
+    [0.27795675, 0.08035566, 1],
+    [1.88682205, -1.20779947, 1],
+    [0.27941816, 0.08806094, 1],
+    [1.78684727, -1.27420114, 1],
+    [0.28107183, 0.09586714, 1],
+    [1.68326167, -1.33095057, 1],
+    [0.28293635, 0.10378047, 1],
+    [1.57710909, -1.37788243, 1],
+    [0.28503274, 0.11180612, 1],
+    [1.46943345, -1.41495421, 1],
+    [0.28738463, 0.11994795, 1],
+    [1.36126332, -1.44224474, 1],
+    [0.29001846, 0.12820814, 1],
+    [1.25359686, -1.45995058, 1],
+    [0.29296369, 0.13658669, 1],
+    [1.14738722, -1.46838058, 1],
+    [0.29625293, 0.14508092, 1],
+    [1.04352874, -1.46794835, 1],
+    [0.29992204, 0.15368471, 1],
+    [0.94284432, -1.45916297, 1],
+    [0.30401020, 0.16238778, 1],
+    [0.84607399, -1.44261802, 1],
+    [0.30855978, 0.17117477, 1],
+    [0.75386524, -1.41897900, 1],
+    [0.31361609, 0.18002414, 1],
+    [0.66676506, -1.38896946, 1],
+    [0.31922694, 0.18890707, 1],
+    [0.58521410, -1.35335609, 1],
+    [0.32544187, 0.19778621, 1],
+    [0.50954310, -1.31293304, 1],
+    [0.33231104, 0.20661437, 1],
+    [0.43997170, -1.26850576, 1],
+    [0.33988379, 0.21533335, 1],
+    [0.37660970, -1.22087490, 1],
+    [0.34820664, 0.22387283, 1],
+    [0.31946096, -1.17082047, 1],
+    [0.35732090, 0.23214960, 1],
+    [0.26842980, -1.11908700, 1],
+    [0.36725976, 0.24006730, 1],
+    [0.22332975, -1.06636981, 1],
+    [0.37804505, 0.24751675, 1],
+    [0.18389447, -1.01330324, 1],
+    [0.38968375, 0.25437718, 1],
+    [0.14979060, -0.96045101, 1],
+    [0.40216456, 0.26051842, 1],
+    [0.12063175, -0.90829921, 1],
+    [0.41545473, 0.26580417, 1],
+    [0.09599346, -0.85725213, 1],
+    [0.42949763, 0.27009633, 1],
+    [0.07542813, -0.80763110, 1],
+    [0.44421131, 0.27326015, 1],
+    [0.05847945, -0.75967617, 1],
+    [0.45948849, 0.27517004, 1],
+    [0.04469556, -0.71355052, 1],
+    [0.47519803, 0.27571547, 1],
+    [0.03364051, -0.66934694, 1],
+    [0.49118811, 0.27480659, 1],
+    [0.02490347, -0.62709612, 1],
+    [0.50729090, 0.27237903, 1],
+    [0.01810571, -0.58677576, 1],
+    [0.52332848, 0.26839741, 1],
+    [0.01290515, -0.54832023, 1],
+    [0.53911961, 0.26285728, 1],
+    [0.00899873, -0.51162998, 1],
+    [0.55448673, 0.25578528, 1],
+    [0.00612295, -0.47658032, 1],
+    [0.00405283, -0.44302943, 1],
+    [0.56926294, 0.24723759, 1],
+    [0.00259983, -0.41082517, 1],
+    [0.58329814, 0.23729669, 1],
+    [0.00160890, -0.37981093, 1],
+    [0.59646419, 0.22606690, 1],
+    [0.00095510, -0.34983041, 1],
+    [0.60865865, 0.21366900, 1],
+    [0.00054008, -0.32073148, 1],
+    [0.61980706, 0.20023428, 1],
+    [0.00028832, -0.29236932, 1],
+    [0.62986357, 0.18589864, 1],
+    [0.00014367, -0.26460885, 1],
+    [0.63881013, 0.17079698, 1],
+    [0.00006582, -0.23732671, 1],
+    [0.64665426, 0.15505828, 1],
+    [0.00002717, -0.21041279, 1],
+    [0.65342567, 0.13880172, 1],
+    [0.00000982, -0.18377136, 1],
+    [0.65917198, 0.12213386, 1],
+    [0.00000298, -0.15732182, 1],
+    [0.66395373, 0.10514703, 1],
+    [0.00000071, -0.13099898, 1],
+    [0.66783895, 0.08791897, 1],
+    [0.00000012, -0.10475284, 1],
+    [0.67089763, 0.07051341, 1],
+    [0.00000001, -0.07854777, 1],
+    [0.67319622, 0.05298159, 1],
+    [0.00000000, -0.05236094, 1],
+    [0.67479254, 0.03536437, 1],
+    [-0.00000000, -0.02617997, 1],
+    [0.67573139, 0.01769465, 1],
+];
+var data3d_Tischer4 = [
+    [-3.49051638, -1.61521864, 0.37417158],
+    [-3.49051638, -1.54179961, 0.37369324],
+    [-3.49051638, -1.46838058, 0.37316665],
+    [-3.49051638, -1.39496155, 0.37259231],
+    [-3.49051638, -1.32154252, 0.37197088],
+    [-3.49051638, -1.24812349, 0.37130313],
+    [-3.49051638, -1.17470447, 0.37059001],
+    [-3.49051638, -1.10128544, 0.36983259],
+    [-3.49051638, -1.02786641, 0.36903209],
+    [-3.49051638, -0.95444738, 0.36818983],
+    [-3.49051638, -0.88102835, 0.36730728],
+    [-3.49051638, -0.80760932, 0.36638600],
+    [-3.49051638, -0.73419029, 0.36542766],
+    [-3.49051638, -0.66077126, 0.36443402],
+    [-3.49051638, -0.58735223, 0.36340689],
+    [-3.49051638, -0.51393320, 0.36234817],
+    [-3.49051638, -0.44051417, 0.36125979],
+    [-3.49051638, -0.36709515, 0.36014371],
+    [-3.49051638, -0.29367612, 0.35900191],
+    [-3.49051638, -0.22025709, 0.35783638],
+    [-3.49051638, -0.14683806, 0.35664907],
+    [-3.49051638, -0.07341903, 0.35544194],
+    [-3.49051638, -0.00000000, 0.35421689],
+    [-3.49051638, 0.07341903, 0.35544194],
+    [-3.49051638, 0.14683806, 0.35664907],
+    [-3.49051638, 0.22025709, 0.35783638],
+    [-3.49051638, 0.29367612, 0.35900191],
+    [-3.49051638, 0.36709515, 0.36014371],
+    [-3.49051638, 0.44051417, 0.36125979],
+    [-3.49051638, 0.51393320, 0.36234817],
+    [-3.49051638, 0.58735223, 0.36340689],
+    [-3.49051638, 0.66077126, 0.36443402],
+    [-3.49051638, 0.73419029, 0.36542766],
+    [-3.49051638, 0.80760932, 0.36638600],
+    [-3.49051638, 0.88102835, 0.36730728],
+    [-3.49051638, 0.95444738, 0.36818983],
+    [-3.49051638, 1.02786641, 0.36903209],
+    [-3.49051638, 1.10128544, 0.36983259],
+    [-3.49051638, 1.17470447, 0.37059001],
+    [-3.49051638, 1.24812349, 0.37130313],
+    [-3.49051638, 1.32154252, 0.37197088],
+    [-3.49051638, 1.39496155, 0.37259231],
+    [-3.49051638, 1.46838058, 0.37316665],
+    [-3.49051638, 1.54179961, 0.37369324],
+    [-3.49051638, 1.61521864, 0.37417158],
+    [-3.34885581, -1.61521864, 0.37920178],
+    [-3.34885581, -1.54179961, 0.37869997],
+    [-3.34885581, -1.46838058, 0.37814513],
+    [-3.34885581, -1.39496155, 0.37753779],
+    [-3.34885581, -1.32154252, 0.37687866],
+    [-3.34885581, -1.24812349, 0.37616862],
+    [-3.34885581, -1.17470447, 0.37540872],
+    [-3.34885581, -1.10128544, 0.37460019],
+    [-3.34885581, -1.02786641, 0.37374442],
+    [-3.34885581, -0.95444738, 0.37284295],
+    [-3.34885581, -0.88102835, 0.37189747],
+    [-3.34885581, -0.80760932, 0.37090981],
+    [-3.34885581, -0.73419029, 0.36988191],
+    [-3.34885581, -0.66077126, 0.36881582],
+    [-3.34885581, -0.58735223, 0.36771368],
+    [-3.34885581, -0.51393320, 0.36657770],
+    [-3.34885581, -0.44051417, 0.36541013],
+    [-3.34885581, -0.36709515, 0.36421327],
+    [-3.34885581, -0.29367612, 0.36298944],
+    [-3.34885581, -0.22025709, 0.36174092],
+    [-3.34885581, -0.14683806, 0.36047002],
+    [-3.34885581, -0.07341903, 0.35917898],
+    [-3.34885581, -0.00000000, 0.35786998],
+    [-3.34885581, 0.07341903, 0.35917898],
+    [-3.34885581, 0.14683806, 0.36047002],
+    [-3.34885581, 0.22025709, 0.36174092],
+    [-3.34885581, 0.29367612, 0.36298944],
+    [-3.34885581, 0.36709515, 0.36421327],
+    [-3.34885581, 0.44051417, 0.36541013],
+    [-3.34885581, 0.51393320, 0.36657770],
+    [-3.34885581, 0.58735223, 0.36771368],
+    [-3.34885581, 0.66077126, 0.36881582],
+    [-3.34885581, 0.73419029, 0.36988191],
+    [-3.34885581, 0.80760932, 0.37090981],
+    [-3.34885581, 0.88102835, 0.37189747],
+    [-3.34885581, 0.95444738, 0.37284295],
+    [-3.34885581, 1.02786641, 0.37374442],
+    [-3.34885581, 1.10128544, 0.37460019],
+    [-3.34885581, 1.17470447, 0.37540872],
+    [-3.34885581, 1.24812349, 0.37616862],
+    [-3.34885581, 1.32154252, 0.37687866],
+    [-3.34885581, 1.39496155, 0.37753779],
+    [-3.34885581, 1.46838058, 0.37814513],
+    [-3.34885581, 1.54179961, 0.37869997],
+    [-3.34885581, 1.61521864, 0.37920178],
+    [-3.20719525, -1.61521864, 0.38450356],
+    [-3.20719525, -1.54179961, 0.38397692],
+    [-3.20719525, -1.46838058, 0.38339175],
+    [-3.20719525, -1.39496155, 0.38274860],
+    [-3.20719525, -1.32154252, 0.38204823],
+    [-3.20719525, -1.24812349, 0.38129161],
+    [-3.20719525, -1.17470447, 0.38047995],
+    [-3.20719525, -1.10128544, 0.37961463],
+    [-3.20719525, -1.02786641, 0.37869727],
+    [-3.20719525, -0.95444738, 0.37772964],
+    [-3.20719525, -0.88102835, 0.37671373],
+    [-3.20719525, -0.80760932, 0.37565166],
+    [-3.20719525, -0.73419029, 0.37454571],
+    [-3.20719525, -0.66077126, 0.37339831],
+    [-3.20719525, -0.58735223, 0.37221197],
+    [-3.20719525, -0.51393320, 0.37098928],
+    [-3.20719525, -0.44051417, 0.36973292],
+    [-3.20719525, -0.36709515, 0.36844559],
+    [-3.20719525, -0.29367612, 0.36713000],
+    [-3.20719525, -0.22025709, 0.36578885],
+    [-3.20719525, -0.14683806, 0.36442480],
+    [-3.20719525, -0.07341903, 0.36304049],
+    [-3.20719525, -0.00000000, 0.36163843],
+    [-3.20719525, 0.07341903, 0.36304049],
+    [-3.20719525, 0.14683806, 0.36442480],
+    [-3.20719525, 0.22025709, 0.36578885],
+    [-3.20719525, 0.29367612, 0.36713000],
+    [-3.20719525, 0.36709515, 0.36844559],
+    [-3.20719525, 0.44051417, 0.36973292],
+    [-3.20719525, 0.51393320, 0.37098928],
+    [-3.20719525, 0.58735223, 0.37221197],
+    [-3.20719525, 0.66077126, 0.37339831],
+    [-3.20719525, 0.73419029, 0.37454571],
+    [-3.20719525, 0.80760932, 0.37565166],
+    [-3.20719525, 0.88102835, 0.37671373],
+    [-3.20719525, 0.95444738, 0.37772964],
+    [-3.20719525, 1.02786641, 0.37869727],
+    [-3.20719525, 1.10128544, 0.37961463],
+    [-3.20719525, 1.17470447, 0.38047995],
+    [-3.20719525, 1.24812349, 0.38129161],
+    [-3.20719525, 1.32154252, 0.38204823],
+    [-3.20719525, 1.39496155, 0.38274860],
+    [-3.20719525, 1.46838058, 0.38339175],
+    [-3.20719525, 1.54179961, 0.38397692],
+    [-3.20719525, 1.61521864, 0.38450356],
+    [-3.06553468, -1.61521864, 0.39010450],
+    [-3.06553468, -1.54179961, 0.38955176],
+    [-3.06553468, -1.46838058, 0.38893410],
+    [-3.06553468, -1.39496155, 0.38825209],
+    [-3.06553468, -1.32154252, 0.38750655],
+    [-3.06553468, -1.24812349, 0.38669855],
+    [-3.06553468, -1.17470447, 0.38582944],
+    [-3.06553468, -1.10128544, 0.38490081],
+    [-3.06553468, -1.02786641, 0.38391451],
+    [-3.06553468, -0.95444738, 0.38287264],
+    [-3.06553468, -0.88102835, 0.38177749],
+    [-3.06553468, -0.80760932, 0.38063158],
+    [-3.06553468, -0.73419029, 0.37943762],
+    [-3.06553468, -0.66077126, 0.37819845],
+    [-3.06553468, -0.58735223, 0.37691706],
+    [-3.06553468, -0.51393320, 0.37559656],
+    [-3.06553468, -0.44051417, 0.37424010],
+    [-3.06553468, -0.36709515, 0.37285089],
+    [-3.06553468, -0.29367612, 0.37143214],
+    [-3.06553468, -0.22025709, 0.36998704],
+    [-3.06553468, -0.14683806, 0.36851874],
+    [-3.06553468, -0.07341903, 0.36703030],
+    [-3.06553468, -0.00000000, 0.36552466],
+    [-3.06553468, 0.07341903, 0.36703030],
+    [-3.06553468, 0.14683806, 0.36851874],
+    [-3.06553468, 0.22025709, 0.36998704],
+    [-3.06553468, 0.29367612, 0.37143214],
+    [-3.06553468, 0.36709515, 0.37285089],
+    [-3.06553468, 0.44051417, 0.37424010],
+    [-3.06553468, 0.51393320, 0.37559656],
+    [-3.06553468, 0.58735223, 0.37691706],
+    [-3.06553468, 0.66077126, 0.37819845],
+    [-3.06553468, 0.73419029, 0.37943762],
+    [-3.06553468, 0.80760932, 0.38063158],
+    [-3.06553468, 0.88102835, 0.38177749],
+    [-3.06553468, 0.95444738, 0.38287264],
+    [-3.06553468, 1.02786641, 0.38391451],
+    [-3.06553468, 1.10128544, 0.38490081],
+    [-3.06553468, 1.17470447, 0.38582944],
+    [-3.06553468, 1.24812349, 0.38669855],
+    [-3.06553468, 1.32154252, 0.38750655],
+    [-3.06553468, 1.39496155, 0.38825209],
+    [-3.06553468, 1.46838058, 0.38893410],
+    [-3.06553468, 1.54179961, 0.38955176],
+    [-3.06553468, 1.61521864, 0.39010450],
+    [-2.92387411, -1.61521864, 0.39603642],
+    [-2.92387411, -1.54179961, 0.39545646],
+    [-2.92387411, -1.46838058, 0.39480416],
+    [-2.92387411, -1.39496155, 0.39408005],
+    [-2.92387411, -1.32154252, 0.39328500],
+    [-2.92387411, -1.24812349, 0.39242020],
+    [-2.92387411, -1.17470447, 0.39148715],
+    [-2.92387411, -1.10128544, 0.39048768],
+    [-2.92387411, -1.02786641, 0.38942392],
+    [-2.92387411, -0.95444738, 0.38829831],
+    [-2.92387411, -0.88102835, 0.38711358],
+    [-2.92387411, -0.80760932, 0.38587270],
+    [-2.92387411, -0.73419029, 0.38457888],
+    [-2.92387411, -0.66077126, 0.38323553],
+    [-2.92387411, -0.58735223, 0.38184623],
+    [-2.92387411, -0.51393320, 0.38041469],
+    [-2.92387411, -0.44051417, 0.37894470],
+    [-2.92387411, -0.36709515, 0.37744009],
+    [-2.92387411, -0.29367612, 0.37590471],
+    [-2.92387411, -0.22025709, 0.37434236],
+    [-2.92387411, -0.14683806, 0.37275676],
+    [-2.92387411, -0.07341903, 0.37115152],
+    [-2.92387411, -0.00000000, 0.36953012],
+    [-2.92387411, 0.07341903, 0.37115152],
+    [-2.92387411, 0.14683806, 0.37275676],
+    [-2.92387411, 0.22025709, 0.37434236],
+    [-2.92387411, 0.29367612, 0.37590471],
+    [-2.92387411, 0.36709515, 0.37744009],
+    [-2.92387411, 0.44051417, 0.37894470],
+    [-2.92387411, 0.51393320, 0.38041469],
+    [-2.92387411, 0.58735223, 0.38184623],
+    [-2.92387411, 0.66077126, 0.38323553],
+    [-2.92387411, 0.73419029, 0.38457888],
+    [-2.92387411, 0.80760932, 0.38587270],
+    [-2.92387411, 0.88102835, 0.38711358],
+    [-2.92387411, 0.95444738, 0.38829831],
+    [-2.92387411, 1.02786641, 0.38942392],
+    [-2.92387411, 1.10128544, 0.39048768],
+    [-2.92387411, 1.17470447, 0.39148715],
+    [-2.92387411, 1.24812349, 0.39242020],
+    [-2.92387411, 1.32154252, 0.39328500],
+    [-2.92387411, 1.39496155, 0.39408005],
+    [-2.92387411, 1.46838058, 0.39480416],
+    [-2.92387411, 1.54179961, 0.39545646],
+    [-2.92387411, 1.61521864, 0.39603642],
+    [-2.78221354, -1.61521864, 0.40233621],
+    [-2.78221354, -1.54179961, 0.40172823],
+    [-2.78221354, -1.46838058, 0.40103920],
+    [-2.78221354, -1.39496155, 0.40026961],
+    [-2.78221354, -1.32154252, 0.39942034],
+    [-2.78221354, -1.24812349, 0.39849267],
+    [-2.78221354, -1.17470447, 0.39748828],
+    [-2.78221354, -1.10128544, 0.39640926],
+    [-2.78221354, -1.02786641, 0.39525806],
+    [-2.78221354, -0.95444738, 0.39403757],
+    [-2.78221354, -0.88102835, 0.39275099],
+    [-2.78221354, -0.80760932, 0.39140188],
+    [-2.78221354, -0.73419029, 0.38999408],
+    [-2.78221354, -0.66077126, 0.38853170],
+    [-2.78221354, -0.58735223, 0.38701907],
+    [-2.78221354, -0.51393320, 0.38546065],
+    [-2.78221354, -0.44051417, 0.38386105],
+    [-2.78221354, -0.36709515, 0.38222488],
+    [-2.78221354, -0.29367612, 0.38055680],
+    [-2.78221354, -0.22025709, 0.37886137],
+    [-2.78221354, -0.14683806, 0.37714304],
+    [-2.78221354, -0.07341903, 0.37540613],
+    [-2.78221354, -0.00000000, 0.37365472],
+    [-2.78221354, 0.07341903, 0.37540613],
+    [-2.78221354, 0.14683806, 0.37714304],
+    [-2.78221354, 0.22025709, 0.37886137],
+    [-2.78221354, 0.29367612, 0.38055680],
+    [-2.78221354, 0.36709515, 0.38222488],
+    [-2.78221354, 0.44051417, 0.38386105],
+    [-2.78221354, 0.51393320, 0.38546065],
+    [-2.78221354, 0.58735223, 0.38701907],
+    [-2.78221354, 0.66077126, 0.38853170],
+    [-2.78221354, 0.73419029, 0.38999408],
+    [-2.78221354, 0.80760932, 0.39140188],
+    [-2.78221354, 0.88102835, 0.39275099],
+    [-2.78221354, 0.95444738, 0.39403757],
+    [-2.78221354, 1.02786641, 0.39525806],
+    [-2.78221354, 1.10128544, 0.39640926],
+    [-2.78221354, 1.17470447, 0.39748828],
+    [-2.78221354, 1.24812349, 0.39849267],
+    [-2.78221354, 1.32154252, 0.39942034],
+    [-2.78221354, 1.39496155, 0.40026961],
+    [-2.78221354, 1.46838058, 0.40103920],
+    [-2.78221354, 1.54179961, 0.40172823],
+    [-2.78221354, 1.61521864, 0.40233621],
+    [-2.64055298, -1.61521864, 0.40904683],
+    [-2.64055298, -1.54179961, 0.40841058],
+    [-2.64055298, -1.46838058, 0.40768302],
+    [-2.64055298, -1.39496155, 0.40686454],
+    [-2.64055298, -1.32154252, 0.40595598],
+    [-2.64055298, -1.24812349, 0.40495869],
+    [-2.64055298, -1.17470447, 0.40387454],
+    [-2.64055298, -1.10128544, 0.40270587],
+    [-2.64055298, -1.02786641, 0.40145557],
+    [-2.64055298, -0.95444738, 0.40012699],
+    [-2.64055298, -0.88102835, 0.39872395],
+    [-2.64055298, -0.80760932, 0.39725073],
+    [-2.64055298, -0.73419029, 0.39571195],
+    [-2.64055298, -0.66077126, 0.39411262],
+    [-2.64055298, -0.58735223, 0.39245799],
+    [-2.64055298, -0.51393320, 0.39075354],
+    [-2.64055298, -0.44051417, 0.38900486],
+    [-2.64055298, -0.36709515, 0.38721764],
+    [-2.64055298, -0.29367612, 0.38539750],
+    [-2.64055298, -0.22025709, 0.38355002],
+    [-2.64055298, -0.14683806, 0.38168059],
+    [-2.64055298, -0.07341903, 0.37979437],
+    [-2.64055298, -0.00000000, 0.37789623],
+    [-2.64055298, 0.07341903, 0.37979437],
+    [-2.64055298, 0.14683806, 0.38168059],
+    [-2.64055298, 0.22025709, 0.38355002],
+    [-2.64055298, 0.29367612, 0.38539750],
+    [-2.64055298, 0.36709515, 0.38721764],
+    [-2.64055298, 0.44051417, 0.38900486],
+    [-2.64055298, 0.51393320, 0.39075354],
+    [-2.64055298, 0.58735223, 0.39245799],
+    [-2.64055298, 0.66077126, 0.39411262],
+    [-2.64055298, 0.73419029, 0.39571195],
+    [-2.64055298, 0.80760932, 0.39725073],
+    [-2.64055298, 0.88102835, 0.39872395],
+    [-2.64055298, 0.95444738, 0.40012699],
+    [-2.64055298, 1.02786641, 0.40145557],
+    [-2.64055298, 1.10128544, 0.40270587],
+    [-2.64055298, 1.17470447, 0.40387454],
+    [-2.64055298, 1.24812349, 0.40495869],
+    [-2.64055298, 1.32154252, 0.40595598],
+    [-2.64055298, 1.39496155, 0.40686454],
+    [-2.64055298, 1.46838058, 0.40768302],
+    [-2.64055298, 1.54179961, 0.40841058],
+    [-2.64055298, 1.61521864, 0.40904683],
+    [-2.49889241, -1.61521864, 0.41621862],
+    [-2.49889241, -1.54179961, 0.41555472],
+    [-2.49889241, -1.46838058, 0.41478738],
+    [-2.49889241, -1.39496155, 0.41391675],
+    [-2.49889241, -1.32154252, 0.41294359],
+    [-2.49889241, -1.24812349, 0.41186927],
+    [-2.49889241, -1.17470447, 0.41069580],
+    [-2.49889241, -1.10128544, 0.40942585],
+    [-2.49889241, -1.02786641, 0.40806272],
+    [-2.49889241, -0.95444738, 0.40661038],
+    [-2.49889241, -0.88102835, 0.40507338],
+    [-2.49889241, -0.80760932, 0.40345686],
+    [-2.49889241, -0.73419029, 0.40176649],
+    [-2.49889241, -0.66077126, 0.40000837],
+    [-2.49889241, -0.58735223, 0.39818896],
+    [-2.49889241, -0.51393320, 0.39631504],
+    [-2.49889241, -0.44051417, 0.39439352],
+    [-2.49889241, -0.36709515, 0.39243142],
+    [-2.49889241, -0.29367612, 0.39043570],
+    [-2.49889241, -0.22025709, 0.38841320],
+    [-2.49889241, -0.14683806, 0.38637051],
+    [-2.49889241, -0.07341903, 0.38431391],
+    [-2.49889241, -0.00000000, 0.38224926],
+    [-2.49889241, 0.07341903, 0.38431391],
+    [-2.49889241, 0.14683806, 0.38637051],
+    [-2.49889241, 0.22025709, 0.38841320],
+    [-2.49889241, 0.29367612, 0.39043570],
+    [-2.49889241, 0.36709515, 0.39243142],
+    [-2.49889241, 0.44051417, 0.39439352],
+    [-2.49889241, 0.51393320, 0.39631504],
+    [-2.49889241, 0.58735223, 0.39818896],
+    [-2.49889241, 0.66077126, 0.40000837],
+    [-2.49889241, 0.73419029, 0.40176649],
+    [-2.49889241, 0.80760932, 0.40345686],
+    [-2.49889241, 0.88102835, 0.40507338],
+    [-2.49889241, 0.95444738, 0.40661038],
+    [-2.49889241, 1.02786641, 0.40806272],
+    [-2.49889241, 1.10128544, 0.40942585],
+    [-2.49889241, 1.17470447, 0.41069580],
+    [-2.49889241, 1.24812349, 0.41186927],
+    [-2.49889241, 1.32154252, 0.41294359],
+    [-2.49889241, 1.39496155, 0.41391675],
+    [-2.49889241, 1.46838058, 0.41478738],
+    [-2.49889241, 1.54179961, 0.41555472],
+    [-2.49889241, 1.61521864, 0.41621862],
+    [-2.35723184, -1.61521864, 0.42391082],
+    [-2.35723184, -1.54179961, 0.42322128],
+    [-2.35723184, -1.46838058, 0.42241384],
+    [-2.35723184, -1.39496155, 0.42148833],
+    [-2.35723184, -1.32154252, 0.42044525],
+    [-2.35723184, -1.24812349, 0.41928591],
+    [-2.35723184, -1.17470447, 0.41801242],
+    [-2.35723184, -1.10128544, 0.41662775],
+    [-2.35723184, -1.02786641, 0.41513569],
+    [-2.35723184, -0.95444738, 0.41354089],
+    [-2.35723184, -0.88102835, 0.41184882],
+    [-2.35723184, -0.80760932, 0.41006570],
+    [-2.35723184, -0.73419029, 0.40819848],
+    [-2.35723184, -0.66077126, 0.40625469],
+    [-2.35723184, -0.58735223, 0.40424240],
+    [-2.35723184, -0.51393320, 0.40217004],
+    [-2.35723184, -0.44051417, 0.40004628],
+    [-2.35723184, -0.36709515, 0.39787990],
+    [-2.35723184, -0.29367612, 0.39567962],
+    [-2.35723184, -0.22025709, 0.39345395],
+    [-2.35723184, -0.14683806, 0.39121107],
+    [-2.35723184, -0.07341903, 0.38895868],
+    [-2.35723184, -0.00000000, 0.38670390],
+    [-2.35723184, 0.07341903, 0.38895868],
+    [-2.35723184, 0.14683806, 0.39121107],
+    [-2.35723184, 0.22025709, 0.39345395],
+    [-2.35723184, 0.29367612, 0.39567962],
+    [-2.35723184, 0.36709515, 0.39787990],
+    [-2.35723184, 0.44051417, 0.40004628],
+    [-2.35723184, 0.51393320, 0.40217004],
+    [-2.35723184, 0.58735223, 0.40424240],
+    [-2.35723184, 0.66077126, 0.40625469],
+    [-2.35723184, 0.73419029, 0.40819848],
+    [-2.35723184, 0.80760932, 0.41006570],
+    [-2.35723184, 0.88102835, 0.41184882],
+    [-2.35723184, 0.95444738, 0.41354089],
+    [-2.35723184, 1.02786641, 0.41513569],
+    [-2.35723184, 1.10128544, 0.41662775],
+    [-2.35723184, 1.17470447, 0.41801242],
+    [-2.35723184, 1.24812349, 0.41928591],
+    [-2.35723184, 1.32154252, 0.42044525],
+    [-2.35723184, 1.39496155, 0.42148833],
+    [-2.35723184, 1.46838058, 0.42241384],
+    [-2.35723184, 1.54179961, 0.42322128],
+    [-2.35723184, 1.61521864, 0.42391082],
+    [-2.21557127, -1.61521864, 0.43219344],
+    [-2.21557127, -1.54179961, 0.43148238],
+    [-2.21557127, -1.46838058, 0.43063619],
+    [-2.21557127, -1.39496155, 0.42965408],
+    [-2.21557127, -1.32154252, 0.42853616],
+    [-2.21557127, -1.24812349, 0.42728348],
+    [-2.21557127, -1.17470447, 0.42589817],
+    [-2.21557127, -1.10128544, 0.42438342],
+    [-2.21557127, -1.02786641, 0.42274353],
+    [-2.21557127, -0.95444738, 0.42098396],
+    [-2.21557127, -0.88102835, 0.41911124],
+    [-2.21557127, -0.80760932, 0.41713297],
+    [-2.21557127, -0.73419029, 0.41505770],
+    [-2.21557127, -0.66077126, 0.41289486],
+    [-2.21557127, -0.58735223, 0.41065457],
+    [-2.21557127, -0.51393320, 0.40834750],
+    [-2.21557127, -0.44051417, 0.40598466],
+    [-2.21557127, -0.36709515, 0.40357721],
+    [-2.21557127, -0.29367612, 0.40113621],
+    [-2.21557127, -0.22025709, 0.39867244],
+    [-2.21557127, -0.14683806, 0.39619618],
+    [-2.21557127, -0.07341903, 0.39371701],
+    [-2.21557127, -0.00000000, 0.39124368],
+    [-2.21557127, 0.07341903, 0.39371701],
+    [-2.21557127, 0.14683806, 0.39619618],
+    [-2.21557127, 0.22025709, 0.39867244],
+    [-2.21557127, 0.29367612, 0.40113621],
+    [-2.21557127, 0.36709515, 0.40357721],
+    [-2.21557127, 0.44051417, 0.40598466],
+    [-2.21557127, 0.51393320, 0.40834750],
+    [-2.21557127, 0.58735223, 0.41065457],
+    [-2.21557127, 0.66077126, 0.41289486],
+    [-2.21557127, 0.73419029, 0.41505770],
+    [-2.21557127, 0.80760932, 0.41713297],
+    [-2.21557127, 0.88102835, 0.41911124],
+    [-2.21557127, 0.95444738, 0.42098396],
+    [-2.21557127, 1.02786641, 0.42274353],
+    [-2.21557127, 1.10128544, 0.42438342],
+    [-2.21557127, 1.17470447, 0.42589817],
+    [-2.21557127, 1.24812349, 0.42728348],
+    [-2.21557127, 1.32154252, 0.42853616],
+    [-2.21557127, 1.39496155, 0.42965408],
+    [-2.21557127, 1.46838058, 0.43063619],
+    [-2.21557127, 1.54179961, 0.43148238],
+    [-2.21557127, 1.61521864, 0.43219344],
+    [-2.07391071, -1.61521864, 0.44114952],
+    [-2.07391071, -1.54179961, 0.44042428],
+    [-2.07391071, -1.46838058, 0.43954330],
+    [-2.07391071, -1.39496155, 0.43850483],
+    [-2.07391071, -1.32154252, 0.43730825],
+    [-2.07391071, -1.24812349, 0.43595410],
+    [-2.07391071, -1.17470447, 0.43444429],
+    [-2.07391071, -1.10128544, 0.43278212],
+    [-2.07391071, -1.02786641, 0.43097238],
+    [-2.07391071, -0.95444738, 0.42902138],
+    [-2.07391071, -0.88102835, 0.42693692],
+    [-2.07391071, -0.80760932, 0.42472828],
+    [-2.07391071, -0.73419029, 0.42240608],
+    [-2.07391071, -0.66077126, 0.41998220],
+    [-2.07391071, -0.58735223, 0.41746952],
+    [-2.07391071, -0.51393320, 0.41488172],
+    [-2.07391071, -0.44051417, 0.41223299],
+    [-2.07391071, -0.36709515, 0.40953773],
+    [-2.07391071, -0.29367612, 0.40681024],
+    [-2.07391071, -0.22025709, 0.40406437],
+    [-2.07391071, -0.14683806, 0.40131327],
+    [-2.07391071, -0.07341903, 0.39856906],
+    [-2.07391071, -0.00000000, 0.39584266],
+    [-2.07391071, 0.07341903, 0.39856906],
+    [-2.07391071, 0.14683806, 0.40131327],
+    [-2.07391071, 0.22025709, 0.40406437],
+    [-2.07391071, 0.29367612, 0.40681024],
+    [-2.07391071, 0.36709515, 0.40953773],
+    [-2.07391071, 0.44051417, 0.41223299],
+    [-2.07391071, 0.51393320, 0.41488172],
+    [-2.07391071, 0.58735223, 0.41746952],
+    [-2.07391071, 0.66077126, 0.41998220],
+    [-2.07391071, 0.73419029, 0.42240608],
+    [-2.07391071, 0.80760932, 0.42472828],
+    [-2.07391071, 0.88102835, 0.42693692],
+    [-2.07391071, 0.95444738, 0.42902138],
+    [-2.07391071, 1.02786641, 0.43097238],
+    [-2.07391071, 1.10128544, 0.43278212],
+    [-2.07391071, 1.17470447, 0.43444429],
+    [-2.07391071, 1.24812349, 0.43595410],
+    [-2.07391071, 1.32154252, 0.43730825],
+    [-2.07391071, 1.39496155, 0.43850483],
+    [-2.07391071, 1.46838058, 0.43954330],
+    [-2.07391071, 1.54179961, 0.44042428],
+    [-2.07391071, 1.61521864, 0.44114952],
+    [-1.93225014, -1.61521864, 0.45087775],
+    [-1.93225014, -1.54179961, 0.45015049],
+    [-1.93225014, -1.46838058, 0.44924284],
+    [-1.93225014, -1.39496155, 0.44815157],
+    [-1.93225014, -1.32154252, 0.44687482],
+    [-1.93225014, -1.24812349, 0.44541218],
+    [-1.93225014, -1.17470447, 0.44376497],
+    [-1.93225014, -1.10128544, 0.44193632],
+    [-1.93225014, -1.02786641, 0.43993133],
+    [-1.93225014, -0.95444738, 0.43775718],
+    [-1.93225014, -0.88102835, 0.43542310],
+    [-1.93225014, -0.80760932, 0.43294042],
+    [-1.93225014, -0.73419029, 0.43032241],
+    [-1.93225014, -0.66077126, 0.42758413],
+    [-1.93225014, -0.58735223, 0.42474218],
+    [-1.93225014, -0.51393320, 0.42181436],
+    [-1.93225014, -0.44051417, 0.41881925],
+    [-1.93225014, -0.36709515, 0.41577581],
+    [-1.93225014, -0.29367612, 0.41270283],
+    [-1.93225014, -0.22025709, 0.40961853],
+    [-1.93225014, -0.14683806, 0.40654001],
+    [-1.93225014, -0.07341903, 0.40348290],
+    [-1.93225014, -0.00000000, 0.40046098],
+    [-1.93225014, 0.07341903, 0.40348290],
+    [-1.93225014, 0.14683806, 0.40654001],
+    [-1.93225014, 0.22025709, 0.40961853],
+    [-1.93225014, 0.29367612, 0.41270283],
+    [-1.93225014, 0.36709515, 0.41577581],
+    [-1.93225014, 0.44051417, 0.41881925],
+    [-1.93225014, 0.51393320, 0.42181436],
+    [-1.93225014, 0.58735223, 0.42474218],
+    [-1.93225014, 0.66077126, 0.42758413],
+    [-1.93225014, 0.73419029, 0.43032241],
+    [-1.93225014, 0.80760932, 0.43294042],
+    [-1.93225014, 0.88102835, 0.43542310],
+    [-1.93225014, 0.95444738, 0.43775718],
+    [-1.93225014, 1.02786641, 0.43993133],
+    [-1.93225014, 1.10128544, 0.44193632],
+    [-1.93225014, 1.17470447, 0.44376497],
+    [-1.93225014, 1.24812349, 0.44541218],
+    [-1.93225014, 1.32154252, 0.44687482],
+    [-1.93225014, 1.39496155, 0.44815157],
+    [-1.93225014, 1.46838058, 0.44924284],
+    [-1.93225014, 1.54179961, 0.45015049],
+    [-1.93225014, 1.61521864, 0.45087775],
+    [-1.79058957, -1.61521864, 0.46149546],
+    [-1.79058957, -1.54179961, 0.46078548],
+    [-1.79058957, -1.46838058, 0.45986572],
+    [-1.79058957, -1.39496155, 0.45873072],
+    [-1.79058957, -1.32154252, 0.45737659],
+    [-1.79058957, -1.24812349, 0.45580126],
+    [-1.79058957, -1.17470447, 0.45400479],
+    [-1.79058957, -1.10128544, 0.45198960],
+    [-1.79058957, -1.02786641, 0.44976075],
+    [-1.79058957, -0.95444738, 0.44732607],
+    [-1.79058957, -0.88102835, 0.44469634],
+    [-1.79058957, -0.80760932, 0.44188528],
+    [-1.79058957, -0.73419029, 0.43890947],
+    [-1.79058957, -0.66077126, 0.43578819],
+    [-1.79058957, -0.58735223, 0.43254305],
+    [-1.79058957, -0.51393320, 0.42919758],
+    [-1.79058957, -0.44051417, 0.42577656],
+    [-1.79058957, -0.36709515, 0.42230542],
+    [-1.79058957, -0.29367612, 0.41880949],
+    [-1.79058957, -0.22025709, 0.41531318],
+    [-1.79058957, -0.14683806, 0.41183930],
+    [-1.79058957, -0.07341903, 0.40840840],
+    [-1.79058957, -0.00000000, 0.40503823],
+    [-1.79058957, 0.07341903, 0.40840840],
+    [-1.79058957, 0.14683806, 0.41183930],
+    [-1.79058957, 0.22025709, 0.41531318],
+    [-1.79058957, 0.29367612, 0.41880949],
+    [-1.79058957, 0.36709515, 0.42230542],
+    [-1.79058957, 0.44051417, 0.42577656],
+    [-1.79058957, 0.51393320, 0.42919758],
+    [-1.79058957, 0.58735223, 0.43254305],
+    [-1.79058957, 0.66077126, 0.43578819],
+    [-1.79058957, 0.73419029, 0.43890947],
+    [-1.79058957, 0.80760932, 0.44188528],
+    [-1.79058957, 0.88102835, 0.44469634],
+    [-1.79058957, 0.95444738, 0.44732607],
+    [-1.79058957, 1.02786641, 0.44976075],
+    [-1.79058957, 1.10128544, 0.45198960],
+    [-1.79058957, 1.17470447, 0.45400479],
+    [-1.79058957, 1.24812349, 0.45580126],
+    [-1.79058957, 1.32154252, 0.45737659],
+    [-1.79058957, 1.39496155, 0.45873072],
+    [-1.79058957, 1.46838058, 0.45986572],
+    [-1.79058957, 1.54179961, 0.46078548],
+    [-1.79058957, 1.61521864, 0.46149546],
+    [-1.64892900, -1.61521864, 0.47314181],
+    [-1.64892900, -1.54179961, 0.47247889],
+    [-1.64892900, -1.46838058, 0.47157143],
+    [-1.64892900, -1.39496155, 0.47041062],
+    [-1.64892900, -1.32154252, 0.46898941],
+    [-1.64892900, -1.24812349, 0.46730290],
+    [-1.64892900, -1.17470447, 0.46534880],
+    [-1.64892900, -1.10128544, 0.46312784],
+    [-1.64892900, -1.02786641, 0.46064420],
+    [-1.64892900, -0.95444738, 0.45790589],
+    [-1.64892900, -0.88102835, 0.45492500],
+    [-1.64892900, -0.80760932, 0.45171790],
+    [-1.64892900, -0.73419029, 0.44830525],
+    [-1.64892900, -0.66077126, 0.44471179],
+    [-1.64892900, -0.58735223, 0.44096600],
+    [-1.64892900, -0.51393320, 0.43709940],
+    [-1.64892900, -0.44051417, 0.43314574],
+    [-1.64892900, -0.36709515, 0.42913995],
+    [-1.64892900, -0.29367612, 0.42511695],
+    [-1.64892900, -0.22025709, 0.42111040],
+    [-1.64892900, -0.14683806, 0.41715150],
+    [-1.64892900, -0.07341903, 0.41326796],
+    [-1.64892900, -0.00000000, 0.40948309],
+    [-1.64892900, 0.07341903, 0.41326796],
+    [-1.64892900, 0.14683806, 0.41715150],
+    [-1.64892900, 0.22025709, 0.42111040],
+    [-1.64892900, 0.29367612, 0.42511695],
+    [-1.64892900, 0.36709515, 0.42913995],
+    [-1.64892900, 0.44051417, 0.43314574],
+    [-1.64892900, 0.51393320, 0.43709940],
+    [-1.64892900, 0.58735223, 0.44096600],
+    [-1.64892900, 0.66077126, 0.44471179],
+    [-1.64892900, 0.73419029, 0.44830525],
+    [-1.64892900, 0.80760932, 0.45171790],
+    [-1.64892900, 0.88102835, 0.45492500],
+    [-1.64892900, 0.95444738, 0.45790589],
+    [-1.64892900, 1.02786641, 0.46064420],
+    [-1.64892900, 1.10128544, 0.46312784],
+    [-1.64892900, 1.17470447, 0.46534880],
+    [-1.64892900, 1.24812349, 0.46730290],
+    [-1.64892900, 1.32154252, 0.46898941],
+    [-1.64892900, 1.39496155, 0.47041062],
+    [-1.64892900, 1.46838058, 0.47157143],
+    [-1.64892900, 1.54179961, 0.47247889],
+    [-1.64892900, 1.61521864, 0.47314181],
+    [-1.50726844, -1.61521864, 0.48598087],
+    [-1.50726844, -1.54179961, 0.48540991],
+    [-1.50726844, -1.46838058, 0.48455394],
+    [-1.50726844, -1.39496155, 0.48339923],
+    [-1.50726844, -1.32154252, 0.48193385],
+    [-1.50726844, -1.24812349, 0.48014829],
+    [-1.50726844, -1.17470447, 0.47803610],
+    [-1.50726844, -1.10128544, 0.47559461],
+    [-1.50726844, -1.02786641, 0.47282557],
+    [-1.50726844, -0.95444738, 0.46973590],
+    [-1.50726844, -0.88102835, 0.46633825],
+    [-1.50726844, -0.80760932, 0.46265148],
+    [-1.50726844, -0.73419029, 0.45870092],
+    [-1.50726844, -0.66077126, 0.45451830],
+    [-1.50726844, -0.58735223, 0.45014138],
+    [-1.50726844, -0.51393320, 0.44561310],
+    [-1.50726844, -0.44051417, 0.44098036],
+    [-1.50726844, -0.36709515, 0.43629236],
+    [-1.50726844, -0.29367612, 0.43159869],
+    [-1.50726844, -0.22025709, 0.42694720],
+    [-1.50726844, -0.14683806, 0.42238197],
+    [-1.50726844, -0.07341903, 0.41794143],
+    [-1.50726844, -0.00000000, 0.41365696],
+    [-1.50726844, 0.07341903, 0.41794143],
+    [-1.50726844, 0.14683806, 0.42238197],
+    [-1.50726844, 0.22025709, 0.42694720],
+    [-1.50726844, 0.29367612, 0.43159869],
+    [-1.50726844, 0.36709515, 0.43629236],
+    [-1.50726844, 0.44051417, 0.44098036],
+    [-1.50726844, 0.51393320, 0.44561310],
+    [-1.50726844, 0.58735223, 0.45014138],
+    [-1.50726844, 0.66077126, 0.45451830],
+    [-1.50726844, 0.73419029, 0.45870092],
+    [-1.50726844, 0.80760932, 0.46265148],
+    [-1.50726844, 0.88102835, 0.46633825],
+    [-1.50726844, 0.95444738, 0.46973590],
+    [-1.50726844, 1.02786641, 0.47282557],
+    [-1.50726844, 1.10128544, 0.47559461],
+    [-1.50726844, 1.17470447, 0.47803610],
+    [-1.50726844, 1.24812349, 0.48014829],
+    [-1.50726844, 1.32154252, 0.48193385],
+    [-1.50726844, 1.39496155, 0.48339923],
+    [-1.50726844, 1.46838058, 0.48455394],
+    [-1.50726844, 1.54179961, 0.48540991],
+    [-1.50726844, 1.61521864, 0.48598087],
+    [-1.36560787, -1.61521864, 0.50020381],
+    [-1.36560787, -1.54179961, 0.49979130],
+    [-1.36560787, -1.46838058, 0.49904788],
+    [-1.36560787, -1.39496155, 0.49795272],
+    [-1.36560787, -1.32154252, 0.49648661],
+    [-1.36560787, -1.24812349, 0.49463276],
+    [-1.36560787, -1.17470447, 0.49237773],
+    [-1.36560787, -1.10128544, 0.48971248],
+    [-1.36560787, -1.02786641, 0.48663351],
+    [-1.36560787, -0.95444738, 0.48314407],
+    [-1.36560787, -0.88102835, 0.47925534],
+    [-1.36560787, -0.80760932, 0.47498747],
+    [-1.36560787, -0.73419029, 0.47037040],
+    [-1.36560787, -0.66077126, 0.46544428],
+    [-1.36560787, -0.58735223, 0.46025923],
+    [-1.36560787, -0.51393320, 0.45487448],
+    [-1.36560787, -0.44051417, 0.44935662],
+    [-1.36560787, -0.36709515, 0.44377696],
+    [-1.36560787, -0.29367612, 0.43820834],
+    [-1.36560787, -0.22025709, 0.43272135],
+    [-1.36560787, -0.14683806, 0.42738062],
+    [-1.36560787, -0.07341903, 0.42224145],
+    [-1.36560787, -0.00000000, 0.41734728],
+    [-1.36560787, 0.07341903, 0.42224145],
+    [-1.36560787, 0.14683806, 0.42738062],
+    [-1.36560787, 0.22025709, 0.43272135],
+    [-1.36560787, 0.29367612, 0.43820834],
+    [-1.36560787, 0.36709515, 0.44377696],
+    [-1.36560787, 0.44051417, 0.44935662],
+    [-1.36560787, 0.51393320, 0.45487448],
+    [-1.36560787, 0.58735223, 0.46025923],
+    [-1.36560787, 0.66077126, 0.46544428],
+    [-1.36560787, 0.73419029, 0.47037040],
+    [-1.36560787, 0.80760932, 0.47498747],
+    [-1.36560787, 0.88102835, 0.47925534],
+    [-1.36560787, 0.95444738, 0.48314407],
+    [-1.36560787, 1.02786641, 0.48663351],
+    [-1.36560787, 1.10128544, 0.48971248],
+    [-1.36560787, 1.17470447, 0.49237773],
+    [-1.36560787, 1.24812349, 0.49463276],
+    [-1.36560787, 1.32154252, 0.49648661],
+    [-1.36560787, 1.39496155, 0.49795272],
+    [-1.36560787, 1.46838058, 0.49904788],
+    [-1.36560787, 1.54179961, 0.49979130],
+    [-1.36560787, 1.61521864, 0.50020381],
+    [-1.22394730, -1.61521864, 0.51602926],
+    [-1.22394730, -1.54179961, 0.51587180],
+    [-1.22394730, -1.46838058, 0.51533357],
+    [-1.22394730, -1.39496155, 0.51438389],
+    [-1.22394730, -1.32154252, 0.51299300],
+    [-1.22394730, -1.24812349, 0.51113300],
+    [-1.22394730, -1.17470447, 0.50877917],
+    [-1.22394730, -1.10128544, 0.50591137],
+    [-1.22394730, -1.02786641, 0.50251588],
+    [-1.22394730, -0.95444738, 0.49858732],
+    [-1.22394730, -0.88102835, 0.49413086],
+    [-1.22394730, -0.80760932, 0.48916432],
+    [-1.22394730, -0.73419029, 0.48372026],
+    [-1.22394730, -0.66077126, 0.47784747],
+    [-1.22394730, -0.58735223, 0.47161170],
+    [-1.22394730, -0.51393320, 0.46509513],
+    [-1.22394730, -0.44051417, 0.45839417],
+    [-1.22394730, -0.36709515, 0.45161552],
+    [-1.22394730, -0.29367612, 0.44487046],
+    [-1.22394730, -0.22025709, 0.43826789],
+    [-1.22394730, -0.14683806, 0.43190712],
+    [-1.22394730, -0.07341903, 0.42587129],
+    [-1.22394730, -0.00000000, 0.42022251],
+    [-1.22394730, 0.07341903, 0.42587129],
+    [-1.22394730, 0.14683806, 0.43190712],
+    [-1.22394730, 0.22025709, 0.43826789],
+    [-1.22394730, 0.29367612, 0.44487046],
+    [-1.22394730, 0.36709515, 0.45161552],
+    [-1.22394730, 0.44051417, 0.45839417],
+    [-1.22394730, 0.51393320, 0.46509513],
+    [-1.22394730, 0.58735223, 0.47161170],
+    [-1.22394730, 0.66077126, 0.47784747],
+    [-1.22394730, 0.73419029, 0.48372026],
+    [-1.22394730, 0.80760932, 0.48916432],
+    [-1.22394730, 0.88102835, 0.49413086],
+    [-1.22394730, 0.95444738, 0.49858732],
+    [-1.22394730, 1.02786641, 0.50251588],
+    [-1.22394730, 1.10128544, 0.50591137],
+    [-1.22394730, 1.17470447, 0.50877917],
+    [-1.22394730, 1.24812349, 0.51113300],
+    [-1.22394730, 1.32154252, 0.51299300],
+    [-1.22394730, 1.39496155, 0.51438389],
+    [-1.22394730, 1.46838058, 0.51533357],
+    [-1.22394730, 1.54179961, 0.51587180],
+    [-1.22394730, 1.61521864, 0.51602926],
+    [-1.08228674, -1.61521864, 0.53369972],
+    [-1.08228674, -1.54179961, 0.53393476],
+    [-1.08228674, -1.46838058, 0.53373876],
+    [-1.08228674, -1.39496155, 0.53306802],
+    [-1.08228674, -1.32154252, 0.53187811],
+    [-1.08228674, -1.24812349, 0.53012500],
+    [-1.08228674, -1.17470447, 0.52776655],
+    [-1.08228674, -1.10128544, 0.52476439],
+    [-1.08228674, -1.02786641, 0.52108639],
+    [-1.08228674, -0.95444738, 0.51670965],
+    [-1.08228674, -0.88102835, 0.51162413],
+    [-1.08228674, -0.80760932, 0.50583665],
+    [-1.08228674, -0.73419029, 0.49937533],
+    [-1.08228674, -0.66077126, 0.49229377],
+    [-1.08228674, -0.58735223, 0.48467439],
+    [-1.08228674, -0.51393320, 0.47662996],
+    [-1.08228674, -0.44051417, 0.46830210],
+    [-1.08228674, -0.36709515, 0.45985570],
+    [-1.08228674, -0.29367612, 0.45146889],
+    [-1.08228674, -0.22025709, 0.44331934],
+    [-1.08228674, -0.14683806, 0.43556890],
+    [-1.08228674, -0.07341903, 0.42834958],
+    [-1.08228674, -0.00000000, 0.42175356],
+    [-1.08228674, 0.07341903, 0.42834958],
+    [-1.08228674, 0.14683806, 0.43556890],
+    [-1.08228674, 0.22025709, 0.44331934],
+    [-1.08228674, 0.29367612, 0.45146889],
+    [-1.08228674, 0.36709515, 0.45985570],
+    [-1.08228674, 0.44051417, 0.46830210],
+    [-1.08228674, 0.51393320, 0.47662996],
+    [-1.08228674, 0.58735223, 0.48467439],
+    [-1.08228674, 0.66077126, 0.49229377],
+    [-1.08228674, 0.73419029, 0.49937533],
+    [-1.08228674, 0.80760932, 0.50583665],
+    [-1.08228674, 0.88102835, 0.51162413],
+    [-1.08228674, 0.95444738, 0.51670965],
+    [-1.08228674, 1.02786641, 0.52108639],
+    [-1.08228674, 1.10128544, 0.52476439],
+    [-1.08228674, 1.17470447, 0.52776655],
+    [-1.08228674, 1.24812349, 0.53012500],
+    [-1.08228674, 1.32154252, 0.53187811],
+    [-1.08228674, 1.39496155, 0.53306802],
+    [-1.08228674, 1.46838058, 0.53373876],
+    [-1.08228674, 1.54179961, 0.53393476],
+    [-1.08228674, 1.61521864, 0.53369972],
+    [-0.94062617, -1.61521864, 0.55347174],
+    [-0.94062617, -1.54179961, 0.55428997],
+    [-0.94062617, -1.46838058, 0.55463334],
+    [-0.94062617, -1.39496155, 0.55444189],
+    [-0.94062617, -1.32154252, 0.55365213],
+    [-0.94062617, -1.24812349, 0.55219794],
+    [-0.94062617, -1.17470447, 0.55001199],
+    [-0.94062617, -1.10128544, 0.54702780],
+    [-0.94062617, -1.02786641, 0.54318263],
+    [-0.94062617, -0.95444738, 0.53842141],
+    [-0.94062617, -0.88102835, 0.53270202],
+    [-0.94062617, -0.80760932, 0.52600193],
+    [-0.94062617, -0.73419029, 0.51832651],
+    [-0.94062617, -0.66077126, 0.50971855],
+    [-0.94062617, -0.58735223, 0.50026834],
+    [-0.94062617, -0.51393320, 0.49012228],
+    [-0.94062617, -0.44051417, 0.47948693],
+    [-0.94062617, -0.36709515, 0.46862460],
+    [-0.94062617, -0.29367612, 0.45783665],
+    [-0.94062617, -0.22025709, 0.44743457],
+    [-0.94062617, -0.14683806, 0.43770355],
+    [-0.94062617, -0.07341903, 0.42886828],
+    [-0.94062617, -0.00000000, 0.42107049],
+    [-0.94062617, 0.07341903, 0.42886828],
+    [-0.94062617, 0.14683806, 0.43770355],
+    [-0.94062617, 0.22025709, 0.44743457],
+    [-0.94062617, 0.29367612, 0.45783665],
+    [-0.94062617, 0.36709515, 0.46862460],
+    [-0.94062617, 0.44051417, 0.47948693],
+    [-0.94062617, 0.51393320, 0.49012228],
+    [-0.94062617, 0.58735223, 0.50026834],
+    [-0.94062617, 0.66077126, 0.50971855],
+    [-0.94062617, 0.73419029, 0.51832651],
+    [-0.94062617, 0.80760932, 0.52600193],
+    [-0.94062617, 0.88102835, 0.53270202],
+    [-0.94062617, 0.95444738, 0.53842141],
+    [-0.94062617, 1.02786641, 0.54318263],
+    [-0.94062617, 1.10128544, 0.54702780],
+    [-0.94062617, 1.17470447, 0.55001199],
+    [-0.94062617, 1.24812349, 0.55219794],
+    [-0.94062617, 1.32154252, 0.55365213],
+    [-0.94062617, 1.39496155, 0.55444189],
+    [-0.94062617, 1.46838058, 0.55463334],
+    [-0.94062617, 1.54179961, 0.55428997],
+    [-0.94062617, 1.61521864, 0.55347174],
+    [-0.79896560, -1.61521864, 0.57559631],
+    [-0.79896560, -1.54179961, 0.57725434],
+    [-0.79896560, -1.46838058, 0.57841134],
+    [-0.79896560, -1.39496155, 0.57898901],
+    [-0.79896560, -1.32154252, 0.57890116],
+    [-0.79896560, -1.24812349, 0.57805400],
+    [-0.79896560, -1.17470447, 0.57634687],
+    [-0.79896560, -1.10128544, 0.57367368],
+    [-0.79896560, -1.02786641, 0.56992539],
+    [-0.79896560, -0.95444738, 0.56499392],
+    [-0.79896560, -0.88102835, 0.55877809],
+    [-0.79896560, -0.80760932, 0.55119236],
+    [-0.79896560, -0.73419029, 0.54217942],
+    [-0.79896560, -0.66077126, 0.53172769],
+    [-0.79896560, -0.58735223, 0.51989456],
+    [-0.79896560, -0.51393320, 0.50683445],
+    [-0.79896560, -0.44051417, 0.49282660],
+    [-0.79896560, -0.36709515, 0.47829024],
+    [-0.79896560, -0.29367612, 0.46376805],
+    [-0.79896560, -0.22025709, 0.44986280],
+    [-0.79896560, -0.14683806, 0.43713568],
+    [-0.79896560, -0.07341903, 0.42600532],
+    [-0.79896560, -0.00000000, 0.41669106],
+    [-0.79896560, 0.07341903, 0.42600532],
+    [-0.79896560, 0.14683806, 0.43713568],
+    [-0.79896560, 0.22025709, 0.44986280],
+    [-0.79896560, 0.29367612, 0.46376805],
+    [-0.79896560, 0.36709515, 0.47829024],
+    [-0.79896560, 0.44051417, 0.49282660],
+    [-0.79896560, 0.51393320, 0.50683445],
+    [-0.79896560, 0.58735223, 0.51989456],
+    [-0.79896560, 0.66077126, 0.53172769],
+    [-0.79896560, 0.73419029, 0.54217942],
+    [-0.79896560, 0.80760932, 0.55119236],
+    [-0.79896560, 0.88102835, 0.55877809],
+    [-0.79896560, 0.95444738, 0.56499392],
+    [-0.79896560, 1.02786641, 0.56992539],
+    [-0.79896560, 1.10128544, 0.57367368],
+    [-0.79896560, 1.17470447, 0.57634687],
+    [-0.79896560, 1.24812349, 0.57805400],
+    [-0.79896560, 1.32154252, 0.57890116],
+    [-0.79896560, 1.39496155, 0.57898901],
+    [-0.79896560, 1.46838058, 0.57841134],
+    [-0.79896560, 1.54179961, 0.57725434],
+    [-0.79896560, 1.61521864, 0.57559631],
+    [-0.65730503, -1.61521864, 0.60028658],
+    [-0.65730503, -1.54179961, 0.60311671],
+    [-0.65730503, -1.46838058, 0.60545382],
+    [-0.65730503, -1.39496155, 0.60720183],
+    [-0.65730503, -1.32154252, 0.60825117],
+    [-0.65730503, -1.24812349, 0.60847776],
+    [-0.65730503, -1.17470447, 0.60774218],
+    [-0.65730503, -1.10128544, 0.60588938],
+    [-0.65730503, -1.02786641, 0.60274911],
+    [-0.65730503, -0.95444738, 0.59813757],
+    [-0.65730503, -0.88102835, 0.59186097],
+    [-0.65730503, -0.80760932, 0.58372218],
+    [-0.65730503, -0.73419029, 0.57353254],
+    [-0.65730503, -0.66077126, 0.56113236],
+    [-0.65730503, -0.58735223, 0.54642650],
+    [-0.65730503, -0.51393320, 0.52944485],
+    [-0.65730503, -0.44051417, 0.51043768],
+    [-0.65730503, -0.36709515, 0.48999881],
+    [-0.65730503, -0.29367612, 0.46915040],
+    [-0.65730503, -0.22025709, 0.44924433],
+    [-0.65730503, -0.14683806, 0.43160059],
+    [-0.65730503, -0.07341903, 0.41709343],
+    [-0.65730503, -0.00000000, 0.40600031],
+    [-0.65730503, 0.07341903, 0.41709343],
+    [-0.65730503, 0.14683806, 0.43160059],
+    [-0.65730503, 0.22025709, 0.44924433],
+    [-0.65730503, 0.29367612, 0.46915040],
+    [-0.65730503, 0.36709515, 0.48999881],
+    [-0.65730503, 0.44051417, 0.51043768],
+    [-0.65730503, 0.51393320, 0.52944485],
+    [-0.65730503, 0.58735223, 0.54642650],
+    [-0.65730503, 0.66077126, 0.56113236],
+    [-0.65730503, 0.73419029, 0.57353254],
+    [-0.65730503, 0.80760932, 0.58372218],
+    [-0.65730503, 0.88102835, 0.59186097],
+    [-0.65730503, 0.95444738, 0.59813757],
+    [-0.65730503, 1.02786641, 0.60274911],
+    [-0.65730503, 1.10128544, 0.60588938],
+    [-0.65730503, 1.17470447, 0.60774218],
+    [-0.65730503, 1.24812349, 0.60847776],
+    [-0.65730503, 1.32154252, 0.60825117],
+    [-0.65730503, 1.39496155, 0.60720183],
+    [-0.65730503, 1.46838058, 0.60545382],
+    [-0.65730503, 1.54179961, 0.60311671],
+    [-0.65730503, 1.61521864, 0.60028658],
+    [-0.51564447, -1.61521864, 0.62767082],
+    [-0.51564447, -1.54179961, 0.63208350],
+    [-0.51564447, -1.46838058, 0.63606669],
+    [-0.51564447, -1.39496155, 0.63951194],
+    [-0.51564447, -1.32154252, 0.64229132],
+    [-0.51564447, -1.24812349, 0.64425452],
+    [-0.51564447, -1.17470447, 0.64522578],
+    [-0.51564447, -1.10128544, 0.64500075],
+    [-0.51564447, -1.02786641, 0.64334325],
+    [-0.51564447, -0.95444738, 0.63998212],
+    [-0.51564447, -0.88102835, 0.63460841],
+    [-0.51564447, -0.80760932, 0.62687299],
+    [-0.51564447, -0.73419029, 0.61638504],
+    [-0.51564447, -0.66077126, 0.60271293],
+    [-0.51564447, -0.58735223, 0.58539240],
+    [-0.51564447, -0.51393320, 0.56395939],
+    [-0.51564447, -0.44051417, 0.53806513],
+    [-0.51564447, -0.36709515, 0.50784016],
+    [-0.51564447, -0.29367612, 0.47478626],
+    [-0.51564447, -0.22025709, 0.44269227],
+    [-0.51564447, -0.14683806, 0.41603459],
+    [-0.51564447, -0.07341903, 0.41044961],
+    [-0.51564447, -0.00000000, 0.41398480],
+    [-0.51564447, 0.07341903, 0.41044961],
+    [-0.51564447, 0.14683806, 0.41603459],
+    [-0.51564447, 0.22025709, 0.44269227],
+    [-0.51564447, 0.29367612, 0.47478626],
+    [-0.51564447, 0.36709515, 0.50784016],
+    [-0.51564447, 0.44051417, 0.53806513],
+    [-0.51564447, 0.51393320, 0.56395939],
+    [-0.51564447, 0.58735223, 0.58539240],
+    [-0.51564447, 0.66077126, 0.60271293],
+    [-0.51564447, 0.73419029, 0.61638504],
+    [-0.51564447, 0.80760932, 0.62687299],
+    [-0.51564447, 0.88102835, 0.63460841],
+    [-0.51564447, 0.95444738, 0.63998212],
+    [-0.51564447, 1.02786641, 0.64334325],
+    [-0.51564447, 1.10128544, 0.64500075],
+    [-0.51564447, 1.17470447, 0.64522578],
+    [-0.51564447, 1.24812349, 0.64425452],
+    [-0.51564447, 1.32154252, 0.64229132],
+    [-0.51564447, 1.39496155, 0.63951194],
+    [-0.51564447, 1.46838058, 0.63606669],
+    [-0.51564447, 1.54179961, 0.63208350],
+    [-0.51564447, 1.61521864, 0.62767082],
+    [-0.37398390, -1.61521864, 0.65773216],
+    [-0.37398390, -1.54179961, 0.66420532],
+    [-0.37398390, -1.46838058, 0.67039210],
+    [-0.37398390, -1.39496155, 0.67618387],
+    [-0.37398390, -1.32154252, 0.68144776],
+    [-0.37398390, -1.24812349, 0.68602188],
+    [-0.37398390, -1.17470447, 0.68970984],
+    [-0.37398390, -1.10128544, 0.69227436],
+    [-0.37398390, -1.02786641, 0.69343014],
+    [-0.37398390, -0.95444738, 0.69283564],
+    [-0.37398390, -0.88102835, 0.69008357],
+    [-0.37398390, -0.80760932, 0.68468912],
+    [-0.37398390, -0.73419029, 0.67607360],
+    [-0.37398390, -0.66077126, 0.66353765],
+    [-0.37398390, -0.58735223, 0.64620967],
+    [-0.37398390, -0.51393320, 0.62293255],
+    [-0.37398390, -0.44051417, 0.59198314],
+    [-0.37398390, -0.36709515, 0.55028017],
+    [-0.37398390, -0.29367612, 0.49121198],
+    [-0.37398390, -0.22025709, 0.43333689],
+    [-0.37398390, -0.14683806, 0.47025714],
+    [-0.37398390, -0.07341903, 0.48773729],
+    [-0.37398390, -0.00000000, 0.49303044],
+    [-0.37398390, 0.07341903, 0.48773729],
+    [-0.37398390, 0.14683806, 0.47025714],
+    [-0.37398390, 0.22025709, 0.43333689],
+    [-0.37398390, 0.29367612, 0.49121198],
+    [-0.37398390, 0.36709515, 0.55028017],
+    [-0.37398390, 0.44051417, 0.59198314],
+    [-0.37398390, 0.51393320, 0.62293255],
+    [-0.37398390, 0.58735223, 0.64620967],
+    [-0.37398390, 0.66077126, 0.66353765],
+    [-0.37398390, 0.73419029, 0.67607360],
+    [-0.37398390, 0.80760932, 0.68468912],
+    [-0.37398390, 0.88102835, 0.69008357],
+    [-0.37398390, 0.95444738, 0.69283564],
+    [-0.37398390, 1.02786641, 0.69343014],
+    [-0.37398390, 1.10128544, 0.69227436],
+    [-0.37398390, 1.17470447, 0.68970984],
+    [-0.37398390, 1.24812349, 0.68602188],
+    [-0.37398390, 1.32154252, 0.68144776],
+    [-0.37398390, 1.39496155, 0.67618387],
+    [-0.37398390, 1.46838058, 0.67039210],
+    [-0.37398390, 1.54179961, 0.66420532],
+    [-0.37398390, 1.61521864, 0.65773216],
+    [-0.23232333, -1.61521864, 0.69024112],
+    [-0.23232333, -1.54179961, 0.69929124],
+    [-0.23232333, -1.46838058, 0.70830007],
+    [-0.23232333, -1.39496155, 0.71717878],
+    [-0.23232333, -1.32154252, 0.72581318],
+    [-0.23232333, -1.24812349, 0.73405755],
+    [-0.23232333, -1.17470447, 0.74172719],
+    [-0.23232333, -1.10128544, 0.74858970],
+    [-0.23232333, -1.02786641, 0.75435483],
+    [-0.23232333, -0.95444738, 0.75866330],
+    [-0.23232333, -0.88102835, 0.76107510],
+    [-0.23232333, -0.80760932, 0.76105824],
+    [-0.23232333, -0.73419029, 0.75797991],
+    [-0.23232333, -0.66077126, 0.75110313],
+    [-0.23232333, -0.58735223, 0.73959536],
+    [-0.23232333, -0.51393320, 0.72256821],
+    [-0.23232333, -0.44051417, 0.69922692],
+    [-0.23232333, -0.36709515, 0.66953770],
+    [-0.23232333, -0.29367612, 0.63762082],
+    [-0.23232333, -0.22025709, 0.61996821],
+    [-0.23232333, -0.14683806, 0.62232499],
+    [-0.23232333, -0.07341903, 0.62839926],
+    [-0.23232333, -0.00000000, 0.63087873],
+    [-0.23232333, 0.07341903, 0.62839926],
+    [-0.23232333, 0.14683806, 0.62232499],
+    [-0.23232333, 0.22025709, 0.61996821],
+    [-0.23232333, 0.29367612, 0.63762082],
+    [-0.23232333, 0.36709515, 0.66953770],
+    [-0.23232333, 0.44051417, 0.69922692],
+    [-0.23232333, 0.51393320, 0.72256821],
+    [-0.23232333, 0.58735223, 0.73959536],
+    [-0.23232333, 0.66077126, 0.75110313],
+    [-0.23232333, 0.73419029, 0.75797991],
+    [-0.23232333, 0.80760932, 0.76105824],
+    [-0.23232333, 0.88102835, 0.76107510],
+    [-0.23232333, 0.95444738, 0.75866330],
+    [-0.23232333, 1.02786641, 0.75435483],
+    [-0.23232333, 1.10128544, 0.74858970],
+    [-0.23232333, 1.17470447, 0.74172719],
+    [-0.23232333, 1.24812349, 0.73405755],
+    [-0.23232333, 1.32154252, 0.72581318],
+    [-0.23232333, 1.39496155, 0.71717878],
+    [-0.23232333, 1.46838058, 0.70830007],
+    [-0.23232333, 1.54179961, 0.69929124],
+    [-0.23232333, 1.61521864, 0.69024112],
+    [-0.09066276, -1.61521864, 0.72469280],
+    [-0.09066276, -1.54179961, 0.73682457],
+    [-0.09066276, -1.46838058, 0.74927666],
+    [-0.09066276, -1.39496155, 0.76200741],
+    [-0.09066276, -1.32154252, 0.77495500],
+    [-0.09066276, -1.24812349, 0.78803107],
+    [-0.09066276, -1.17470447, 0.80111271],
+    [-0.09066276, -1.10128544, 0.81403248],
+    [-0.09066276, -1.02786641, 0.82656658],
+    [-0.09066276, -0.95444738, 0.83842139],
+    [-0.09066276, -0.88102835, 0.84921999],
+    [-0.09066276, -0.80760932, 0.85849196],
+    [-0.09066276, -0.73419029, 0.86567372],
+    [-0.09066276, -0.66077126, 0.87013342],
+    [-0.09066276, -0.58735223, 0.87124684],
+    [-0.09066276, -0.51393320, 0.86856913],
+    [-0.09066276, -0.44051417, 0.86216551],
+    [-0.09066276, -0.36709515, 0.85311428],
+    [-0.09066276, -0.29367612, 0.84384597],
+    [-0.09066276, -0.22025709, 0.83726387],
+    [-0.09066276, -0.14683806, 0.83446384],
+    [-0.09066276, -0.07341903, 0.83406917],
+    [-0.09066276, -0.00000000, 0.83419206],
+    [-0.09066276, 0.07341903, 0.83406917],
+    [-0.09066276, 0.14683806, 0.83446384],
+    [-0.09066276, 0.22025709, 0.83726387],
+    [-0.09066276, 0.29367612, 0.84384597],
+    [-0.09066276, 0.36709515, 0.85311428],
+    [-0.09066276, 0.44051417, 0.86216551],
+    [-0.09066276, 0.51393320, 0.86856913],
+    [-0.09066276, 0.58735223, 0.87124684],
+    [-0.09066276, 0.66077126, 0.87013342],
+    [-0.09066276, 0.73419029, 0.86567372],
+    [-0.09066276, 0.80760932, 0.85849196],
+    [-0.09066276, 0.88102835, 0.84921999],
+    [-0.09066276, 0.95444738, 0.83842139],
+    [-0.09066276, 1.02786641, 0.82656658],
+    [-0.09066276, 1.10128544, 0.81403248],
+    [-0.09066276, 1.17470447, 0.80111271],
+    [-0.09066276, 1.24812349, 0.78803107],
+    [-0.09066276, 1.32154252, 0.77495500],
+    [-0.09066276, 1.39496155, 0.76200741],
+    [-0.09066276, 1.46838058, 0.74927666],
+    [-0.09066276, 1.54179961, 0.73682457],
+    [-0.09066276, 1.61521864, 0.72469280],
+    [0.05099780, -1.61521864, 0.76026535],
+    [0.05099780, -1.54179961, 0.77590111],
+    [0.05099780, -1.46838058, 0.79233457],
+    [0.05099780, -1.39496155, 0.80960339],
+    [0.05099780, -1.32154252, 0.82773933],
+    [0.05099780, -1.24812349, 0.84676406],
+    [0.05099780, -1.17470447, 0.86668326],
+    [0.05099780, -1.10128544, 0.88747826],
+    [0.05099780, -1.02786641, 0.90909455],
+    [0.05099780, -0.95444738, 0.93142647],
+    [0.05099780, -0.88102835, 0.95429728],
+    [0.05099780, -0.80760932, 0.97743525],
+    [0.05099780, -0.73419029, 1.00044780],
+    [0.05099780, -0.66077126, 1.02280044],
+    [0.05099780, -0.58735223, 1.04381397],
+    [0.05099780, -0.51393320, 1.06270182],
+    [0.05099780, -0.44051417, 1.07867156],
+    [0.05099780, -0.36709515, 1.09109433],
+    [0.05099780, -0.29367612, 1.09969736],
+    [0.05099780, -0.22025709, 1.10470299],
+    [0.05099780, -0.14683806, 1.10687003],
+    [0.05099780, -0.07341903, 1.10737424],
+    [0.05099780, -0.00000000, 1.10737652],
+    [0.05099780, 0.07341903, 1.10737424],
+    [0.05099780, 0.14683806, 1.10687003],
+    [0.05099780, 0.22025709, 1.10470299],
+    [0.05099780, 0.29367612, 1.09969736],
+    [0.05099780, 0.36709515, 1.09109433],
+    [0.05099780, 0.44051417, 1.07867156],
+    [0.05099780, 0.51393320, 1.06270182],
+    [0.05099780, 0.58735223, 1.04381397],
+    [0.05099780, 0.66077126, 1.02280044],
+    [0.05099780, 0.73419029, 1.00044780],
+    [0.05099780, 0.80760932, 0.97743525],
+    [0.05099780, 0.88102835, 0.95429728],
+    [0.05099780, 0.95444738, 0.93142647],
+    [0.05099780, 1.02786641, 0.90909455],
+    [0.05099780, 1.10128544, 0.88747826],
+    [0.05099780, 1.17470447, 0.86668326],
+    [0.05099780, 1.24812349, 0.84676406],
+    [0.05099780, 1.32154252, 0.82773933],
+    [0.05099780, 1.39496155, 0.80960339],
+    [0.05099780, 1.46838058, 0.79233457],
+    [0.05099780, 1.54179961, 0.77590111],
+    [0.05099780, 1.61521864, 0.76026535],
+    [0.19265837, -1.61521864, 0.79581940],
+    [0.19265837, -1.54179961, 0.81521544],
+    [0.19265837, -1.46838058, 0.83597895],
+    [0.19265837, -1.39496155, 0.85825808],
+    [0.19265837, -1.32154252, 0.88222032],
+    [0.19265837, -1.24812349, 0.90805447],
+    [0.19265837, -1.17470447, 0.93597217],
+    [0.19265837, -1.10128544, 0.96620807],
+    [0.19265837, -1.02786641, 0.99901761],
+    [0.19265837, -0.95444738, 1.03466967],
+    [0.19265837, -0.88102835, 1.07343002],
+    [0.19265837, -0.80760932, 1.11552766],
+    [0.19265837, -0.73419029, 1.16109060],
+    [0.19265837, -0.66077126, 1.21002867],
+    [0.19265837, -0.58735223, 1.26182915],
+    [0.19265837, -0.51393320, 1.31522518],
+    [0.19265837, -0.44051417, 1.36772874],
+    [0.19265837, -0.36709515, 1.41517944],
+    [0.19265837, -0.29367612, 1.45189088],
+    [0.19265837, -0.22025709, 1.47257135],
+    [0.19265837, -0.14683806, 1.47659395],
+    [0.19265837, -0.07341903, 1.47124065],
+    [0.19265837, -0.00000000, 1.46766351],
+    [0.19265837, 0.07341903, 1.47124065],
+    [0.19265837, 0.14683806, 1.47659395],
+    [0.19265837, 0.22025709, 1.47257135],
+    [0.19265837, 0.29367612, 1.45189088],
+    [0.19265837, 0.36709515, 1.41517944],
+    [0.19265837, 0.44051417, 1.36772874],
+    [0.19265837, 0.51393320, 1.31522518],
+    [0.19265837, 0.58735223, 1.26182915],
+    [0.19265837, 0.66077126, 1.21002867],
+    [0.19265837, 0.73419029, 1.16109060],
+    [0.19265837, 0.80760932, 1.11552766],
+    [0.19265837, 0.88102835, 1.07343002],
+    [0.19265837, 0.95444738, 1.03466967],
+    [0.19265837, 1.02786641, 0.99901761],
+    [0.19265837, 1.10128544, 0.96620807],
+    [0.19265837, 1.17470447, 0.93597217],
+    [0.19265837, 1.24812349, 0.90805447],
+    [0.19265837, 1.32154252, 0.88222032],
+    [0.19265837, 1.39496155, 0.85825808],
+    [0.19265837, 1.46838058, 0.83597895],
+    [0.19265837, 1.54179961, 0.81521544],
+    [0.19265837, 1.61521864, 0.79581940],
+    [0.33431894, -1.61521864, 0.82995636],
+    [0.33431894, -1.54179961, 0.85312127],
+    [0.33431894, -1.46838058, 0.87826532],
+    [0.33431894, -1.39496155, 0.90566802],
+    [0.33431894, -1.32154252, 0.93566320],
+    [0.33431894, -1.24812349, 0.96865206],
+    [0.33431894, -1.17470447, 1.00511953],
+    [0.33431894, -1.10128544, 1.04565477],
+    [0.33431894, -1.02786641, 1.09097634],
+    [0.33431894, -0.95444738, 1.14196187],
+    [0.33431894, -0.88102835, 1.19968023],
+    [0.33431894, -0.80760932, 1.26541932],
+    [0.33431894, -0.73419029, 1.34069110],
+    [0.33431894, -0.66077126, 1.42716897],
+    [0.33431894, -0.58735223, 1.52645138],
+    [0.33431894, -0.51393320, 1.63940802],
+    [0.33431894, -0.44051417, 1.76457251],
+    [0.33431894, -0.36709515, 1.89452712],
+    [0.33431894, -0.29367612, 2.00898546],
+    [0.33431894, -0.22025709, 2.06763944],
+    [0.33431894, -0.14683806, 2.02942467],
+    [0.33431894, -0.07341903, 1.93174591],
+    [0.33431894, -0.00000000, 1.88339950],
+    [0.33431894, 0.07341903, 1.93174591],
+    [0.33431894, 0.14683806, 2.02942467],
+    [0.33431894, 0.22025709, 2.06763944],
+    [0.33431894, 0.29367612, 2.00898546],
+    [0.33431894, 0.36709515, 1.89452712],
+    [0.33431894, 0.44051417, 1.76457251],
+    [0.33431894, 0.51393320, 1.63940802],
+    [0.33431894, 0.58735223, 1.52645138],
+    [0.33431894, 0.66077126, 1.42716897],
+    [0.33431894, 0.73419029, 1.34069110],
+    [0.33431894, 0.80760932, 1.26541932],
+    [0.33431894, 0.88102835, 1.19968023],
+    [0.33431894, 0.95444738, 1.14196187],
+    [0.33431894, 1.02786641, 1.09097634],
+    [0.33431894, 1.10128544, 1.04565477],
+    [0.33431894, 1.17470447, 1.00511953],
+    [0.33431894, 1.24812349, 0.96865206],
+    [0.33431894, 1.32154252, 0.93566320],
+    [0.33431894, 1.39496155, 0.90566802],
+    [0.33431894, 1.46838058, 0.87826532],
+    [0.33431894, 1.54179961, 0.85312127],
+    [0.33431894, 1.61521864, 0.82995636],
+    [0.47597951, -1.61521864, 0.86114460],
+    [0.47597951, -1.54179961, 0.88778248],
+    [0.47597951, -1.46838058, 0.91697865],
+    [0.47597951, -1.39496155, 0.94914364],
+    [0.47597951, -1.32154252, 0.98478053],
+    [0.47597951, -1.24812349, 1.02451184],
+    [0.47597951, -1.17470447, 1.06911613],
+    [0.47597951, -1.10128544, 1.11957825],
+    [0.47597951, -1.02786641, 1.17715948],
+    [0.47597951, -0.95444738, 1.24349698],
+    [0.47597951, -0.88102835, 1.32074674],
+    [0.47597951, -0.80760932, 1.41179294],
+    [0.47597951, -0.73419029, 1.52055941],
+    [0.47597951, -0.66077126, 1.65247952],
+    [0.47597951, -0.58735223, 1.81520982],
+    [0.47597951, -0.51393320, 2.01969540],
+    [0.47597951, -0.44051417, 2.28161557],
+    [0.47597951, -0.36709515, 2.30000000],
+    [0.47597951, -0.29367612, 2.30000000],
+    [0.47597951, -0.22025709, 2.30000000],
+    [0.47597951, -0.14683806, 2.30000000],
+    [0.47597951, -0.07341903, 2.30000000],
+    [0.47597951, -0.00000000, 2.30000000],
+    [0.47597951, 0.07341903, 2.30000000],
+    [0.47597951, 0.14683806, 2.30000000],
+    [0.47597951, 0.22025709, 2.30000000],
+    [0.47597951, 0.29367612, 2.30000000],
+    [0.47597951, 0.36709515, 2.30000000],
+    [0.47597951, 0.44051417, 2.28161557],
+    [0.47597951, 0.51393320, 2.01969540],
+    [0.47597951, 0.58735223, 1.81520982],
+    [0.47597951, 0.66077126, 1.65247952],
+    [0.47597951, 0.73419029, 1.52055941],
+    [0.47597951, 0.80760932, 1.41179294],
+    [0.47597951, 0.88102835, 1.32074674],
+    [0.47597951, 0.95444738, 1.24349698],
+    [0.47597951, 1.02786641, 1.17715948],
+    [0.47597951, 1.10128544, 1.11957825],
+    [0.47597951, 1.17470447, 1.06911613],
+    [0.47597951, 1.24812349, 1.02451184],
+    [0.47597951, 1.32154252, 0.98478053],
+    [0.47597951, 1.39496155, 0.94914364],
+    [0.47597951, 1.46838058, 0.91697865],
+    [0.47597951, 1.54179961, 0.88778248],
+    [0.47597951, 1.61521864, 0.86114460],
+    [0.61764007, -1.61521864, 0.88790308],
+    [0.61764007, -1.54179961, 0.91740620],
+    [0.61764007, -1.46838058, 0.94993040],
+    [0.61764007, -1.39496155, 0.98598912],
+    [0.61764007, -1.32154252, 1.02621853],
+    [0.61764007, -1.24812349, 1.07141593],
+    [0.61764007, -1.17470447, 1.12259334],
+    [0.61764007, -1.10128544, 1.18105369],
+    [0.61764007, -1.02786641, 1.24850174],
+    [0.61764007, -0.95444738, 1.32720957],
+    [0.61764007, -0.88102835, 1.42027100],
+    [0.61764007, -0.80760932, 1.53200688],
+    [0.61764007, -0.73419029, 1.66863807],
+    [0.61764007, -0.66077126, 1.83946110],
+    [0.61764007, -0.58735223, 2.05903286],
+    [0.61764007, -0.51393320, 2.30000000],
+    [0.61764007, -0.44051417, 2.30000000],
+    [0.61764007, -0.36709515, 2.30000000],
+    [0.61764007, -0.29367612, 2.30000000],
+    [0.61764007, -0.22025709, 2.30000000],
+    [0.61764007, -0.14683806, 2.30000000],
+    [0.61764007, -0.07341903, 2.30000000],
+    [0.61764007, -0.00000000, 2.30000000],
+    [0.61764007, 0.07341903, 2.30000000],
+    [0.61764007, 0.14683806, 2.30000000],
+    [0.61764007, 0.22025709, 2.30000000],
+    [0.61764007, 0.29367612, 2.30000000],
+    [0.61764007, 0.36709515, 2.30000000],
+    [0.61764007, 0.44051417, 2.30000000],
+    [0.61764007, 0.51393320, 2.30000000],
+    [0.61764007, 0.58735223, 2.05903286],
+    [0.61764007, 0.66077126, 1.83946110],
+    [0.61764007, 0.73419029, 1.66863807],
+    [0.61764007, 0.80760932, 1.53200688],
+    [0.61764007, 0.88102835, 1.42027100],
+    [0.61764007, 0.95444738, 1.32720957],
+    [0.61764007, 1.02786641, 1.24850174],
+    [0.61764007, 1.10128544, 1.18105369],
+    [0.61764007, 1.17470447, 1.12259334],
+    [0.61764007, 1.24812349, 1.07141593],
+    [0.61764007, 1.32154252, 1.02621853],
+    [0.61764007, 1.39496155, 0.98598912],
+    [0.61764007, 1.46838058, 0.94993040],
+    [0.61764007, 1.54179961, 0.91740620],
+    [0.61764007, 1.61521864, 0.88790308],
+    [0.75930064, -1.61521864, 0.90900693],
+    [0.75930064, -1.54179961, 0.94051187],
+    [0.75930064, -1.46838058, 0.97531475],
+    [0.75930064, -1.39496155, 1.01397963],
+    [0.75930064, -1.32154252, 1.05720500],
+    [0.75930064, -1.24812349, 1.10586558],
+    [0.75930064, -1.17470447, 1.16107037],
+    [0.75930064, -1.10128544, 1.22424514],
+    [0.75930064, -1.02786641, 1.29725163],
+    [0.75930064, -0.95444738, 1.38256457],
+    [0.75930064, -0.88102835, 1.48354095],
+    [0.75930064, -0.80760932, 1.60484270],
+    [0.75930064, -0.73419029, 1.75312272],
+    [0.75930064, -0.66077126, 1.93818110],
+    [0.75930064, -0.58735223, 2.17499603],
+    [0.75930064, -0.51393320, 2.30000000],
+    [0.75930064, -0.44051417, 2.30000000],
+    [0.75930064, -0.36709515, 2.30000000],
+    [0.75930064, -0.29367612, 2.30000000],
+    [0.75930064, -0.22025709, 2.30000000],
+    [0.75930064, -0.14683806, 2.30000000],
+    [0.75930064, -0.07341903, 2.30000000],
+    [0.75930064, -0.00000000, 2.30000000],
+    [0.75930064, 0.07341903, 2.30000000],
+    [0.75930064, 0.14683806, 2.30000000],
+    [0.75930064, 0.22025709, 2.30000000],
+    [0.75930064, 0.29367612, 2.30000000],
+    [0.75930064, 0.36709515, 2.30000000],
+    [0.75930064, 0.44051417, 2.30000000],
+    [0.75930064, 0.51393320, 2.30000000],
+    [0.75930064, 0.58735223, 2.17499603],
+    [0.75930064, 0.66077126, 1.93818110],
+    [0.75930064, 0.73419029, 1.75312272],
+    [0.75930064, 0.80760932, 1.60484270],
+    [0.75930064, 0.88102835, 1.48354095],
+    [0.75930064, 0.95444738, 1.38256457],
+    [0.75930064, 1.02786641, 1.29725163],
+    [0.75930064, 1.10128544, 1.22424514],
+    [0.75930064, 1.17470447, 1.16107037],
+    [0.75930064, 1.24812349, 1.10586558],
+    [0.75930064, 1.32154252, 1.05720500],
+    [0.75930064, 1.39496155, 1.01397963],
+    [0.75930064, 1.46838058, 0.97531475],
+    [0.75930064, 1.54179961, 0.94051187],
+    [0.75930064, 1.61521864, 0.90900693],
+    [0.90096121, -1.61521864, 0.92366083],
+    [0.90096121, -1.54179961, 0.95616043],
+    [0.90096121, -1.46838058, 0.99201570],
+    [0.90096121, -1.39496155, 1.03177942],
+    [0.90096121, -1.32154252, 1.07612859],
+    [0.90096121, -1.24812349, 1.12589994],
+    [0.90096121, -1.17470447, 1.18213789],
+    [0.90096121, -1.10128544, 1.24616008],
+    [0.90096121, -1.02786641, 1.31964798],
+    [0.90096121, -0.95444738, 1.40477385],
+    [0.90096121, -0.88102835, 1.50438045],
+    [0.90096121, -0.80760932, 1.62223761],
+    [0.90096121, -0.73419029, 1.76340913],
+    [0.90096121, -0.66077126, 1.93477187],
+    [0.90096121, -0.58735223, 2.14572183],
+    [0.90096121, -0.51393320, 2.30000000],
+    [0.90096121, -0.44051417, 2.30000000],
+    [0.90096121, -0.36709515, 2.30000000],
+    [0.90096121, -0.29367612, 2.30000000],
+    [0.90096121, -0.22025709, 2.30000000],
+    [0.90096121, -0.14683806, 2.30000000],
+    [0.90096121, -0.07341903, 2.30000000],
+    [0.90096121, -0.00000000, 2.30000000],
+    [0.90096121, 0.07341903, 2.30000000],
+    [0.90096121, 0.14683806, 2.30000000],
+    [0.90096121, 0.22025709, 2.30000000],
+    [0.90096121, 0.29367612, 2.30000000],
+    [0.90096121, 0.36709515, 2.30000000],
+    [0.90096121, 0.44051417, 2.30000000],
+    [0.90096121, 0.51393320, 2.30000000],
+    [0.90096121, 0.58735223, 2.14572183],
+    [0.90096121, 0.66077126, 1.93477187],
+    [0.90096121, 0.73419029, 1.76340913],
+    [0.90096121, 0.80760932, 1.62223761],
+    [0.90096121, 0.88102835, 1.50438045],
+    [0.90096121, 0.95444738, 1.40477385],
+    [0.90096121, 1.02786641, 1.31964798],
+    [0.90096121, 1.10128544, 1.24616008],
+    [0.90096121, 1.17470447, 1.18213789],
+    [0.90096121, 1.24812349, 1.12589994],
+    [0.90096121, 1.32154252, 1.07612859],
+    [0.90096121, 1.39496155, 1.03177942],
+    [0.90096121, 1.46838058, 0.99201570],
+    [0.90096121, 1.54179961, 0.95616043],
+    [0.90096121, 1.61521864, 0.92366083],
+    [1.04262178, -1.61521864, 0.93159040],
+    [1.04262178, -1.54179961, 0.96407111],
+    [1.04262178, -1.46838058, 0.99975807],
+    [1.04262178, -1.39496155, 1.03913947],
+    [1.04262178, -1.32154252, 1.08280095],
+    [1.04262178, -1.24812349, 1.13144897],
+    [1.04262178, -1.17470447, 1.18594028],
+    [1.04262178, -1.10128544, 1.24731917],
+    [1.04262178, -1.02786641, 1.31686391],
+    [1.04262178, -0.95444738, 1.39614354],
+    [1.04262178, -0.88102835, 1.48708474],
+    [1.04262178, -0.80760932, 1.59204417],
+    [1.04262178, -0.73419029, 1.71387214],
+    [1.04262178, -0.66077126, 1.85593219],
+    [1.04262178, -0.58735223, 2.02199749],
+    [1.04262178, -0.51393320, 2.21586242],
+    [1.04262178, -0.44051417, 2.30000000],
+    [1.04262178, -0.36709515, 2.30000000],
+    [1.04262178, -0.29367612, 2.30000000],
+    [1.04262178, -0.22025709, 2.30000000],
+    [1.04262178, -0.14683806, 2.30000000],
+    [1.04262178, -0.07341903, 2.30000000],
+    [1.04262178, -0.00000000, 2.30000000],
+    [1.04262178, 0.07341903, 2.30000000],
+    [1.04262178, 0.14683806, 2.30000000],
+    [1.04262178, 0.22025709, 2.30000000],
+    [1.04262178, 0.29367612, 2.30000000],
+    [1.04262178, 0.36709515, 2.30000000],
+    [1.04262178, 0.44051417, 2.30000000],
+    [1.04262178, 0.51393320, 2.21586242],
+    [1.04262178, 0.58735223, 2.02199749],
+    [1.04262178, 0.66077126, 1.85593219],
+    [1.04262178, 0.73419029, 1.71387214],
+    [1.04262178, 0.80760932, 1.59204417],
+    [1.04262178, 0.88102835, 1.48708474],
+    [1.04262178, 0.95444738, 1.39614354],
+    [1.04262178, 1.02786641, 1.31686391],
+    [1.04262178, 1.10128544, 1.24731917],
+    [1.04262178, 1.17470447, 1.18594028],
+    [1.04262178, 1.24812349, 1.13144897],
+    [1.04262178, 1.32154252, 1.08280095],
+    [1.04262178, 1.39496155, 1.03913947],
+    [1.04262178, 1.46838058, 0.99975807],
+    [1.04262178, 1.54179961, 0.96407111],
+    [1.04262178, 1.61521864, 0.93159040],
+    [1.18428234, -1.61521864, 0.93302935],
+    [1.18428234, -1.54179961, 0.96459499],
+    [1.18428234, -1.46838058, 0.99905867],
+    [1.18428234, -1.39496155, 1.03681174],
+    [1.18428234, -1.32154252, 1.07830987],
+    [1.18428234, -1.24812349, 1.12408381],
+    [1.18428234, -1.17470447, 1.17475113],
+    [1.18428234, -1.10128544, 1.23102805],
+    [1.18428234, -1.02786641, 1.29373979],
+    [1.18428234, -0.95444738, 1.36382603],
+    [1.18428234, -0.88102835, 1.44233549],
+    [1.18428234, -0.80760932, 1.53039898],
+    [1.18428234, -0.73419029, 1.62916261],
+    [1.18428234, -0.66077126, 1.73965241],
+    [1.18428234, -0.58735223, 1.86252730],
+    [1.18428234, -0.51393320, 1.99766556],
+    [1.18428234, -0.44051417, 2.14353385],
+    [1.18428234, -0.36709515, 2.29634101],
+    [1.18428234, -0.29367612, 2.30000000],
+    [1.18428234, -0.22025709, 2.30000000],
+    [1.18428234, -0.14683806, 2.30000000],
+    [1.18428234, -0.07341903, 2.30000000],
+    [1.18428234, -0.00000000, 2.30000000],
+    [1.18428234, 0.07341903, 2.30000000],
+    [1.18428234, 0.14683806, 2.30000000],
+    [1.18428234, 0.22025709, 2.30000000],
+    [1.18428234, 0.29367612, 2.30000000],
+    [1.18428234, 0.36709515, 2.29634101],
+    [1.18428234, 0.44051417, 2.14353385],
+    [1.18428234, 0.51393320, 1.99766556],
+    [1.18428234, 0.58735223, 1.86252730],
+    [1.18428234, 0.66077126, 1.73965241],
+    [1.18428234, 0.73419029, 1.62916261],
+    [1.18428234, 0.80760932, 1.53039898],
+    [1.18428234, 0.88102835, 1.44233549],
+    [1.18428234, 0.95444738, 1.36382603],
+    [1.18428234, 1.02786641, 1.29373979],
+    [1.18428234, 1.10128544, 1.23102805],
+    [1.18428234, 1.17470447, 1.17475113],
+    [1.18428234, 1.24812349, 1.12408381],
+    [1.18428234, 1.32154252, 1.07830987],
+    [1.18428234, 1.39496155, 1.03681174],
+    [1.18428234, 1.46838058, 0.99905867],
+    [1.18428234, 1.54179961, 0.96459499],
+    [1.18428234, 1.61521864, 0.93302935],
+    [1.32594291, -1.61521864, 0.92861795],
+    [1.32594291, -1.54179961, 0.95857074],
+    [1.32594291, -1.46838058, 0.99101962],
+    [1.32594291, -1.39496155, 1.02625019],
+    [1.32594291, -1.32154252, 1.06458202],
+    [1.32594291, -1.24812349, 1.10637022],
+    [1.32594291, -1.17470447, 1.15200511],
+    [1.32594291, -1.10128544, 1.20190871],
+    [1.32594291, -1.02786641, 1.25652584],
+    [1.32594291, -0.95444738, 1.31630654],
+    [1.32594291, -0.88102835, 1.38167513],
+    [1.32594291, -0.80760932, 1.45297916],
+    [1.32594291, -0.73419029, 1.53041003],
+    [1.32594291, -0.66077126, 1.61388525],
+    [1.32594291, -0.58735223, 1.70288446],
+    [1.32594291, -0.51393320, 1.79623842],
+    [1.32594291, -0.44051417, 1.89188840],
+    [1.32594291, -0.36709515, 1.98666699],
+    [1.32594291, -0.29367612, 2.07619671],
+    [1.32594291, -0.22025709, 2.15504252],
+    [1.32594291, -0.14683806, 2.21724483],
+    [1.32594291, -0.07341903, 2.25725336],
+    [1.32594291, -0.00000000, 2.27107594],
+    [1.32594291, 0.07341903, 2.25725336],
+    [1.32594291, 0.14683806, 2.21724483],
+    [1.32594291, 0.22025709, 2.15504252],
+    [1.32594291, 0.29367612, 2.07619671],
+    [1.32594291, 0.36709515, 1.98666699],
+    [1.32594291, 0.44051417, 1.89188840],
+    [1.32594291, 0.51393320, 1.79623842],
+    [1.32594291, 0.58735223, 1.70288446],
+    [1.32594291, 0.66077126, 1.61388525],
+    [1.32594291, 0.73419029, 1.53041003],
+    [1.32594291, 0.80760932, 1.45297916],
+    [1.32594291, 0.88102835, 1.38167513],
+    [1.32594291, 0.95444738, 1.31630654],
+    [1.32594291, 1.02786641, 1.25652584],
+    [1.32594291, 1.10128544, 1.20190871],
+    [1.32594291, 1.17470447, 1.15200511],
+    [1.32594291, 1.24812349, 1.10637022],
+    [1.32594291, 1.32154252, 1.06458202],
+    [1.32594291, 1.39496155, 1.02625019],
+    [1.32594291, 1.46838058, 0.99101962],
+    [1.32594291, 1.54179961, 0.95857074],
+    [1.32594291, 1.61521864, 0.92861795],
+    [1.46760348, -1.61521864, 0.91925423],
+    [1.46760348, -1.54179961, 0.94712412],
+    [1.46760348, -1.46838058, 0.97705648],
+    [1.46760348, -1.39496155, 1.00924005],
+    [1.46760348, -1.32154252, 1.04387490],
+    [1.46760348, -1.24812349, 1.08116898],
+    [1.46760348, -1.17470447, 1.12133210],
+    [1.46760348, -1.10128544, 1.16456644],
+    [1.46760348, -1.02786641, 1.21105196],
+    [1.46760348, -0.95444738, 1.26092498],
+    [1.46760348, -0.88102835, 1.31424780],
+    [1.46760348, -0.80760932, 1.37096716],
+    [1.46760348, -0.73419029, 1.43085966],
+    [1.46760348, -0.66077126, 1.49346406],
+    [1.46760348, -0.58735223, 1.55800339],
+    [1.46760348, -0.51393320, 1.62330573],
+    [1.46760348, -0.44051417, 1.68774064],
+    [1.46760348, -0.36709515, 1.74919785],
+    [1.46760348, -0.29367612, 1.80514157],
+    [1.46760348, -0.22025709, 1.85277114],
+    [1.46760348, -0.14683806, 1.88929894],
+    [1.46760348, -0.07341903, 1.91231815],
+    [1.46760348, -0.00000000, 1.92018606],
+    [1.46760348, 0.07341903, 1.91231815],
+    [1.46760348, 0.14683806, 1.88929894],
+    [1.46760348, 0.22025709, 1.85277114],
+    [1.46760348, 0.29367612, 1.80514157],
+    [1.46760348, 0.36709515, 1.74919785],
+    [1.46760348, 0.44051417, 1.68774064],
+    [1.46760348, 0.51393320, 1.62330573],
+    [1.46760348, 0.58735223, 1.55800339],
+    [1.46760348, 0.66077126, 1.49346406],
+    [1.46760348, 0.73419029, 1.43085966],
+    [1.46760348, 0.80760932, 1.37096716],
+    [1.46760348, 0.88102835, 1.31424780],
+    [1.46760348, 0.95444738, 1.26092498],
+    [1.46760348, 1.02786641, 1.21105196],
+    [1.46760348, 1.10128544, 1.16456644],
+    [1.46760348, 1.17470447, 1.12133210],
+    [1.46760348, 1.24812349, 1.08116898],
+    [1.46760348, 1.32154252, 1.04387490],
+    [1.46760348, 1.39496155, 1.00924005],
+    [1.46760348, 1.46838058, 0.97705648],
+    [1.46760348, 1.54179961, 0.94712412],
+    [1.46760348, 1.61521864, 0.91925423],
+    [1.60926405, -1.61521864, 0.90594281],
+    [1.60926405, -1.54179961, 0.93147406],
+    [1.60926405, -1.46838058, 0.95864962],
+    [1.60926405, -1.39496155, 0.98757967],
+    [1.60926405, -1.32154252, 1.01837155],
+    [1.60926405, -1.24812349, 1.05112462],
+    [1.60926405, -1.17470447, 1.08592296],
+    [1.60926405, -1.10128544, 1.12282550],
+    [1.60926405, -1.02786641, 1.16185279],
+    [1.60926405, -0.95444738, 1.20296991],
+    [1.60926405, -0.88102835, 1.24606492],
+    [1.60926405, -0.80760932, 1.29092291],
+    [1.60926405, -0.73419029, 1.33719628],
+    [1.60926405, -0.66077126, 1.38437326],
+    [1.60926405, -0.58735223, 1.43174858],
+    [1.60926405, -0.51393320, 1.47840244],
+    [1.60926405, -0.44051417, 1.52319641],
+    [1.60926405, -0.36709515, 1.56479611],
+    [1.60926405, -0.29367612, 1.60172992],
+    [1.60926405, -0.22025709, 1.63248799],
+    [1.60926405, -0.14683806, 1.65565685],
+    [1.60926405, -0.07341903, 1.67007301],
+    [1.60926405, -0.00000000, 1.67496802],
+    [1.60926405, 0.07341903, 1.67007301],
+    [1.60926405, 0.14683806, 1.65565685],
+    [1.60926405, 0.22025709, 1.63248799],
+    [1.60926405, 0.29367612, 1.60172992],
+    [1.60926405, 0.36709515, 1.56479611],
+    [1.60926405, 0.44051417, 1.52319641],
+    [1.60926405, 0.51393320, 1.47840244],
+    [1.60926405, 0.58735223, 1.43174858],
+    [1.60926405, 0.66077126, 1.38437326],
+    [1.60926405, 0.73419029, 1.33719628],
+    [1.60926405, 0.80760932, 1.29092291],
+    [1.60926405, 0.88102835, 1.24606492],
+    [1.60926405, 0.95444738, 1.20296991],
+    [1.60926405, 1.02786641, 1.16185279],
+    [1.60926405, 1.10128544, 1.12282550],
+    [1.60926405, 1.17470447, 1.08592296],
+    [1.60926405, 1.24812349, 1.05112462],
+    [1.60926405, 1.32154252, 1.01837155],
+    [1.60926405, 1.39496155, 0.98757967],
+    [1.60926405, 1.46838058, 0.95864962],
+    [1.60926405, 1.54179961, 0.93147406],
+    [1.60926405, 1.61521864, 0.90594281],
+    [1.75092461, -1.61521864, 0.88967298],
+    [1.75092461, -1.54179961, 0.91278544],
+    [1.75092461, -1.46838058, 0.93716824],
+    [1.75092461, -1.39496155, 0.96287362],
+    [1.75092461, -1.32154252, 0.98994373],
+    [1.75092461, -1.24812349, 1.01840567],
+    [1.75092461, -1.17470447, 1.04826512],
+    [1.75092461, -1.10128544, 1.07949850],
+    [1.75092461, -1.02786641, 1.11204329],
+    [1.75092461, -0.95444738, 1.14578670],
+    [1.75092461, -0.88102835, 1.18055277],
+    [1.75092461, -0.80760932, 1.21608856],
+    [1.75092461, -0.73419029, 1.25205035],
+    [1.75092461, -0.66077126, 1.28799176],
+    [1.75092461, -0.58735223, 1.32335608],
+    [1.75092461, -0.51393320, 1.35747613],
+    [1.75092461, -0.44051417, 1.38958486],
+    [1.75092461, -0.36709515, 1.41884012],
+    [1.75092461, -0.29367612, 1.44436509],
+    [1.75092461, -0.22025709, 1.46530380],
+    [1.75092461, -0.14683806, 1.48088728],
+    [1.75092461, -0.07341903, 1.49050249],
+    [1.75092461, -0.00000000, 1.49375325],
+    [1.75092461, 0.07341903, 1.49050249],
+    [1.75092461, 0.14683806, 1.48088728],
+    [1.75092461, 0.22025709, 1.46530380],
+    [1.75092461, 0.29367612, 1.44436509],
+    [1.75092461, 0.36709515, 1.41884012],
+    [1.75092461, 0.44051417, 1.38958486],
+    [1.75092461, 0.51393320, 1.35747613],
+    [1.75092461, 0.58735223, 1.32335608],
+    [1.75092461, 0.66077126, 1.28799176],
+    [1.75092461, 0.73419029, 1.25205035],
+    [1.75092461, 0.80760932, 1.21608856],
+    [1.75092461, 0.88102835, 1.18055277],
+    [1.75092461, 0.95444738, 1.14578670],
+    [1.75092461, 1.02786641, 1.11204329],
+    [1.75092461, 1.10128544, 1.07949850],
+    [1.75092461, 1.17470447, 1.04826512],
+    [1.75092461, 1.24812349, 1.01840567],
+    [1.75092461, 1.32154252, 0.98994373],
+    [1.75092461, 1.39496155, 0.96287362],
+    [1.75092461, 1.46838058, 0.93716824],
+    [1.75092461, 1.54179961, 0.91278544],
+    [1.75092461, 1.61521864, 0.88967298],
+    [1.89258518, -1.61521864, 0.87133857],
+    [1.89258518, -1.54179961, 0.89208023],
+    [1.89258518, -1.46838058, 0.91377533],
+    [1.89258518, -1.39496155, 0.93643674],
+    [1.89258518, -1.32154252, 0.96006463],
+    [1.89258518, -1.24812349, 0.98464256],
+    [1.89258518, -1.17470447, 1.01013269],
+    [1.89258518, -1.10128544, 1.03647032],
+    [1.89258518, -1.02786641, 1.06355771],
+    [1.89258518, -0.95444738, 1.09125742],
+    [1.89258518, -0.88102835, 1.11938548],
+    [1.89258518, -0.80760932, 1.14770500],
+    [1.89258518, -0.73419029, 1.17592090],
+    [1.89258518, -0.66077126, 1.20367707],
+    [1.89258518, -0.58735223, 1.23055684],
+    [1.89258518, -0.51393320, 1.25608854],
+    [1.89258518, -0.44051417, 1.27975707],
+    [1.89258518, -0.36709515, 1.30102231],
+    [1.89258518, -0.29367612, 1.31934439],
+    [1.89258518, -0.22025709, 1.33421444],
+    [1.89258518, -0.14683806, 1.34518842],
+    [1.89258518, -0.07341903, 1.35192014],
+    [1.89258518, -0.00000000, 1.35418926],
+    [1.89258518, 0.07341903, 1.35192014],
+    [1.89258518, 0.14683806, 1.34518842],
+    [1.89258518, 0.22025709, 1.33421444],
+    [1.89258518, 0.29367612, 1.31934439],
+    [1.89258518, 0.36709515, 1.30102231],
+    [1.89258518, 0.44051417, 1.27975707],
+    [1.89258518, 0.51393320, 1.25608854],
+    [1.89258518, 0.58735223, 1.23055684],
+    [1.89258518, 0.66077126, 1.20367707],
+    [1.89258518, 0.73419029, 1.17592090],
+    [1.89258518, 0.80760932, 1.14770500],
+    [1.89258518, 0.88102835, 1.11938548],
+    [1.89258518, 0.95444738, 1.09125742],
+    [1.89258518, 1.02786641, 1.06355771],
+    [1.89258518, 1.10128544, 1.03647032],
+    [1.89258518, 1.17470447, 1.01013269],
+    [1.89258518, 1.24812349, 0.98464256],
+    [1.89258518, 1.32154252, 0.96006463],
+    [1.89258518, 1.39496155, 0.93643674],
+    [1.89258518, 1.46838058, 0.91377533],
+    [1.89258518, 1.54179961, 0.89208023],
+    [1.89258518, 1.61521864, 0.87133857],
+    [2.03424575, -1.61521864, 0.85169739],
+    [2.03424575, -1.54179961, 0.87019963],
+    [2.03424575, -1.46838058, 0.88939723],
+    [2.03424575, -1.39496155, 0.90927838],
+    [2.03424575, -1.32154252, 0.92981873],
+    [2.03424575, -1.24812349, 0.95097851],
+    [2.03424575, -1.17470447, 0.97269936],
+    [2.03424575, -1.10128544, 0.99490085],
+    [2.03424575, -1.02786641, 1.01747691],
+    [2.03424575, -0.95444738, 1.04029228],
+    [2.03424575, -0.88102835, 1.06317936],
+    [2.03424575, -0.80760932, 1.08593581],
+    [2.03424575, -0.73419029, 1.10832334],
+    [2.03424575, -0.66077126, 1.13006839],
+    [2.03424575, -0.58735223, 1.15086511],
+    [2.03424575, -0.51393320, 1.17038127],
+    [2.03424575, -0.44051417, 1.18826743],
+    [2.03424575, -0.36709515, 1.20416938],
+    [2.03424575, -0.29367612, 1.21774351],
+    [2.03424575, -0.22025709, 1.22867418],
+    [2.03424575, -0.14683806, 1.23669171],
+    [2.03424575, -0.07341903, 1.24158925],
+    [2.03424575, -0.00000000, 1.24323658],
+    [2.03424575, 0.07341903, 1.24158925],
+    [2.03424575, 0.14683806, 1.23669171],
+    [2.03424575, 0.22025709, 1.22867418],
+    [2.03424575, 0.29367612, 1.21774351],
+    [2.03424575, 0.36709515, 1.20416938],
+    [2.03424575, 0.44051417, 1.18826743],
+    [2.03424575, 0.51393320, 1.17038127],
+    [2.03424575, 0.58735223, 1.15086511],
+    [2.03424575, 0.66077126, 1.13006839],
+    [2.03424575, 0.73419029, 1.10832334],
+    [2.03424575, 0.80760932, 1.08593581],
+    [2.03424575, 0.88102835, 1.06317936],
+    [2.03424575, 0.95444738, 1.04029228],
+    [2.03424575, 1.02786641, 1.01747691],
+    [2.03424575, 1.10128544, 0.99490085],
+    [2.03424575, 1.17470447, 0.97269936],
+    [2.03424575, 1.24812349, 0.95097851],
+    [2.03424575, 1.32154252, 0.92981873],
+    [2.03424575, 1.39496155, 0.90927838],
+    [2.03424575, 1.46838058, 0.88939723],
+    [2.03424575, 1.54179961, 0.87019963],
+    [2.03424575, 1.61521864, 0.85169739],
+    [2.17590632, -1.61521864, 0.83136051],
+    [2.17590632, -1.54179961, 0.84780170],
+    [2.17590632, -1.46838058, 0.86473428],
+    [2.17590632, -1.39496155, 0.88213243],
+    [2.17590632, -1.32154252, 0.89995922],
+    [2.17590632, -1.24812349, 0.91816473],
+    [2.17590632, -1.17470447, 0.93668399],
+    [2.17590632, -1.10128544, 0.95543499],
+    [2.17590632, -1.02786641, 0.97431684],
+    [2.17590632, -0.95444738, 0.99320804],
+    [2.17590632, -0.88102835, 1.01196539],
+    [2.17590632, -0.80760932, 1.03042350],
+    [2.17590632, -0.73419029, 1.04839530],
+    [2.17590632, -0.66077126, 1.06567377],
+    [2.17590632, -0.58735223, 1.08203522],
+    [2.17590632, -0.51393320, 1.09724410],
+    [2.17590632, -0.44051417, 1.11105964],
+    [2.17590632, -0.36709515, 1.12324396],
+    [2.17590632, -0.29367612, 1.13357146],
+    [2.17590632, -0.22025709, 1.14183886],
+    [2.17590632, -0.14683806, 1.14787526],
+    [2.17590632, -0.07341903, 1.15155111],
+    [2.17590632, -0.00000000, 1.15278556],
+    [2.17590632, 0.07341903, 1.15155111],
+    [2.17590632, 0.14683806, 1.14787526],
+    [2.17590632, 0.22025709, 1.14183886],
+    [2.17590632, 0.29367612, 1.13357146],
+    [2.17590632, 0.36709515, 1.12324396],
+    [2.17590632, 0.44051417, 1.11105964],
+    [2.17590632, 0.51393320, 1.09724410],
+    [2.17590632, 0.58735223, 1.08203522],
+    [2.17590632, 0.66077126, 1.06567377],
+    [2.17590632, 0.73419029, 1.04839530],
+    [2.17590632, 0.80760932, 1.03042350],
+    [2.17590632, 0.88102835, 1.01196539],
+    [2.17590632, 0.95444738, 0.99320804],
+    [2.17590632, 1.02786641, 0.97431684],
+    [2.17590632, 1.10128544, 0.95543499],
+    [2.17590632, 1.17470447, 0.93668399],
+    [2.17590632, 1.24812349, 0.91816473],
+    [2.17590632, 1.32154252, 0.89995922],
+    [2.17590632, 1.39496155, 0.88213243],
+    [2.17590632, 1.46838058, 0.86473428],
+    [2.17590632, 1.54179961, 0.84780170],
+    [2.17590632, 1.61521864, 0.83136051],
+    [2.31756688, -1.61521864, 0.81080048],
+    [2.31756688, -1.54179961, 0.82537929],
+    [2.31756688, -1.46838058, 0.84029193],
+    [2.31756688, -1.39496155, 0.85550586],
+    [2.31756688, -1.32154252, 0.87097927],
+    [2.31756688, -1.24812349, 0.88665994],
+    [2.31756688, -1.17470447, 0.90248402],
+    [2.31756688, -1.10128544, 0.91837505],
+    [2.31756688, -1.02786641, 0.93424302],
+    [2.31756688, -0.95444738, 0.94998381],
+    [2.31756688, -0.88102835, 0.96547903],
+    [2.31756688, -0.80760932, 0.98059637],
+    [2.31756688, -0.73419029, 0.99519072],
+    [2.31756688, -0.66077126, 1.00910596],
+    [2.31756688, -0.58735223, 1.02217779],
+    [2.31756688, -0.51393320, 1.03423734],
+    [2.31756688, -0.44051417, 1.04511578],
+    [2.31756688, -0.36709515, 1.05464959],
+    [2.31756688, -0.29367612, 1.06268638],
+    [2.31756688, -0.22025709, 1.06909089],
+    [2.31756688, -0.14683806, 1.07375076],
+    [2.31756688, -0.07341903, 1.07658163],
+    [2.31756688, -0.00000000, 1.07753117],
+    [2.31756688, 0.07341903, 1.07658163],
+    [2.31756688, 0.14683806, 1.07375076],
+    [2.31756688, 0.22025709, 1.06909089],
+    [2.31756688, 0.29367612, 1.06268638],
+    [2.31756688, 0.36709515, 1.05464959],
+    [2.31756688, 0.44051417, 1.04511578],
+    [2.31756688, 0.51393320, 1.03423734],
+    [2.31756688, 0.58735223, 1.02217779],
+    [2.31756688, 0.66077126, 1.00910596],
+    [2.31756688, 0.73419029, 0.99519072],
+    [2.31756688, 0.80760932, 0.98059637],
+    [2.31756688, 0.88102835, 0.96547903],
+    [2.31756688, 0.95444738, 0.94998381],
+    [2.31756688, 1.02786641, 0.93424302],
+    [2.31756688, 1.10128544, 0.91837505],
+    [2.31756688, 1.17470447, 0.90248402],
+    [2.31756688, 1.24812349, 0.88665994],
+    [2.31756688, 1.32154252, 0.87097927],
+    [2.31756688, 1.39496155, 0.85550586],
+    [2.31756688, 1.46838058, 0.84029193],
+    [2.31756688, 1.54179961, 0.82537929],
+    [2.31756688, 1.61521864, 0.81080048],
+    [2.45922745, -1.61521864, 0.79036915],
+    [2.45922745, -1.54179961, 0.80328655],
+    [2.45922745, -1.46838058, 0.81641836],
+    [2.45922745, -1.39496155, 0.82972991],
+    [2.45922745, -1.32154252, 0.84317910],
+    [2.45922745, -1.24812349, 0.85671579],
+    [2.45922745, -1.17470447, 0.87028114],
+    [2.45922745, -1.10128544, 0.88380712],
+    [2.45922745, -1.02786641, 0.89721626],
+    [2.45922745, -0.95444738, 0.91042155],
+    [2.45922745, -0.88102835, 0.92332677],
+    [2.45922745, -0.80760932, 0.93582711],
+    [2.45922745, -0.73419029, 0.94781035],
+    [2.45922745, -0.66077126, 0.95915844],
+    [2.45922745, -0.58735223, 0.96974972],
+    [2.45922745, -0.51393320, 0.97946151],
+    [2.45922745, -0.44051417, 0.98817330],
+    [2.45922745, -0.36709515, 0.99577021],
+    [2.45922745, -0.29367612, 1.00214663],
+    [2.45922745, -0.22025709, 1.00720991],
+    [2.45922745, -0.14683806, 1.01088385],
+    [2.45922745, -0.07341903, 1.01311162],
+    [2.45922745, -0.00000000, 1.01385816],
+    [2.45922745, 0.07341903, 1.01311162],
+    [2.45922745, 0.14683806, 1.01088385],
+    [2.45922745, 0.22025709, 1.00720991],
+    [2.45922745, 0.29367612, 1.00214663],
+    [2.45922745, 0.36709515, 0.99577021],
+    [2.45922745, 0.44051417, 0.98817330],
+    [2.45922745, 0.51393320, 0.97946151],
+    [2.45922745, 0.58735223, 0.96974972],
+    [2.45922745, 0.66077126, 0.95915844],
+    [2.45922745, 0.73419029, 0.94781035],
+    [2.45922745, 0.80760932, 0.93582711],
+    [2.45922745, 0.88102835, 0.92332677],
+    [2.45922745, 0.95444738, 0.91042155],
+    [2.45922745, 1.02786641, 0.89721626],
+    [2.45922745, 1.10128544, 0.88380712],
+    [2.45922745, 1.17470447, 0.87028114],
+    [2.45922745, 1.24812349, 0.85671579],
+    [2.45922745, 1.32154252, 0.84317910],
+    [2.45922745, 1.39496155, 0.82972991],
+    [2.45922745, 1.46838058, 0.81641836],
+    [2.45922745, 1.54179961, 0.80328655],
+    [2.45922745, 1.61521864, 0.79036915],
+    [2.60088802, -1.61521864, 0.77031872],
+    [2.60088802, -1.54179961, 0.78176700],
+    [2.60088802, -1.46838058, 0.79334060],
+    [2.60088802, -1.39496155, 0.80500544],
+    [2.60088802, -1.32154252, 0.81672172],
+    [2.60088802, -1.24812349, 0.82844351],
+    [2.60088802, -1.17470447, 0.84011849],
+    [2.60088802, -1.10128544, 0.85168782],
+    [2.60088802, -1.02786641, 0.86308613],
+    [2.60088802, -0.95444738, 0.87424171],
+    [2.60088802, -0.88102835, 0.88507697],
+    [2.60088802, -0.80760932, 0.89550914],
+    [2.60088802, -0.73419029, 0.90545126],
+    [2.60088802, -0.66077126, 0.91481356],
+    [2.60088802, -0.58735223, 0.92350499],
+    [2.60088802, -0.51393320, 0.93143524],
+    [2.60088802, -0.44051417, 0.93851679],
+    [2.60088802, -0.36709515, 0.94466725],
+    [2.60088802, -0.29367612, 0.94981174],
+    [2.60088802, -0.22025709, 0.95388519],
+    [2.60088802, -0.14683806, 0.95683447],
+    [2.60088802, -0.07341903, 0.95862019],
+    [2.60088802, -0.00000000, 0.95921816],
+    [2.60088802, 0.07341903, 0.95862019],
+    [2.60088802, 0.14683806, 0.95683447],
+    [2.60088802, 0.22025709, 0.95388519],
+    [2.60088802, 0.29367612, 0.94981174],
+    [2.60088802, 0.36709515, 0.94466725],
+    [2.60088802, 0.44051417, 0.93851679],
+    [2.60088802, 0.51393320, 0.93143524],
+    [2.60088802, 0.58735223, 0.92350499],
+    [2.60088802, 0.66077126, 0.91481356],
+    [2.60088802, 0.73419029, 0.90545126],
+    [2.60088802, 0.80760932, 0.89550914],
+    [2.60088802, 0.88102835, 0.88507697],
+    [2.60088802, 0.95444738, 0.87424171],
+    [2.60088802, 1.02786641, 0.86308613],
+    [2.60088802, 1.10128544, 0.85168782],
+    [2.60088802, 1.17470447, 0.84011849],
+    [2.60088802, 1.24812349, 0.82844351],
+    [2.60088802, 1.32154252, 0.81672172],
+    [2.60088802, 1.39496155, 0.80500544],
+    [2.60088802, 1.46838058, 0.79334060],
+    [2.60088802, 1.54179961, 0.78176700],
+    [2.60088802, 1.61521864, 0.77031872],
+    [2.74254859, -1.61521864, 0.75082234],
+    [2.74254859, -1.54179961, 0.76097908],
+    [2.74254859, -1.46838058, 0.77119561],
+    [2.74254859, -1.39496155, 0.78144001],
+    [2.74254859, -1.32154252, 0.79167594],
+    [2.74254859, -1.24812349, 0.80186255],
+    [2.74254859, -1.17470447, 0.81195434],
+    [2.74254859, -1.10128544, 0.82190122],
+    [2.74254859, -1.02786641, 0.83164863],
+    [2.74254859, -0.95444738, 0.84113788],
+    [2.74254859, -0.88102835, 0.85030657],
+    [2.74254859, -0.80760932, 0.85908925],
+    [2.74254859, -0.73419029, 0.86741826],
+    [2.74254859, -0.66077126, 0.87522475],
+    [2.74254859, -0.58735223, 0.88243991],
+    [2.74254859, -0.51393320, 0.88899626],
+    [2.74254859, -0.44051417, 0.89482924],
+    [2.74254859, -0.36709515, 0.89987866],
+    [2.74254859, -0.29367612, 0.90409031],
+    [2.74254859, -0.22025709, 0.90741744],
+    [2.74254859, -0.14683806, 0.90982213],
+    [2.74254859, -0.07341903, 0.91127638],
+    [2.74254859, -0.00000000, 0.91176306],
+    [2.74254859, 0.07341903, 0.91127638],
+    [2.74254859, 0.14683806, 0.90982213],
+    [2.74254859, 0.22025709, 0.90741744],
+    [2.74254859, 0.29367612, 0.90409031],
+    [2.74254859, 0.36709515, 0.89987866],
+    [2.74254859, 0.44051417, 0.89482924],
+    [2.74254859, 0.51393320, 0.88899626],
+    [2.74254859, 0.58735223, 0.88243991],
+    [2.74254859, 0.66077126, 0.87522475],
+    [2.74254859, 0.73419029, 0.86741826],
+    [2.74254859, 0.80760932, 0.85908925],
+    [2.74254859, 0.88102835, 0.85030657],
+    [2.74254859, 0.95444738, 0.84113788],
+    [2.74254859, 1.02786641, 0.83164863],
+    [2.74254859, 1.10128544, 0.82190122],
+    [2.74254859, 1.17470447, 0.81195434],
+    [2.74254859, 1.24812349, 0.80186255],
+    [2.74254859, 1.32154252, 0.79167594],
+    [2.74254859, 1.39496155, 0.78144001],
+    [2.74254859, 1.46838058, 0.77119561],
+    [2.74254859, 1.54179961, 0.76097908],
+    [2.74254859, 1.61521864, 0.75082234],
+];
+var option3d_Tischer4 = {
+    tooltip: {},
+    visualMap: {
+        show: false,
+        dimension: 2,
+    },
+    xAxis3D: { type: 'value' },
+    yAxis3D: { type: 'value' },
+    zAxis3D: { type: 'value' },
+    grid3D: { viewControl: { projection:'perspective' } },
+    series: [
+        { type:'surface', wireframe: { show:true }, data: data3d_Tischer4 },
+        { type:'scatter3D', symbolSize:2, data: data2d_Tischer4 }
+    ]
+}
+var chartDom3d_Tischer4 = document.getElementById('container3d_Tischer4');
+var myChart3d_Tischer4 = echarts.init(chartDom3d_Tischer4);
+option3d_Tischer4 && myChart3d_Tischer4.setOption(option3d_Tischer4);
+
+
+</script>
+<p>You can rotate the graphic around any axis.</p>
+	</article>
+	</main>
+
+	<br><br>
+	<aside>
+	<p>Share via
+	<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4" title="Post on Facebook" target=_blank>Facebook</a>,
+	<a href="https://twitter.com/intent/tweet?text=Stability+Mountains+for+Tischer4%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4" title="Post on Twitter" target=_blank>Twitter/&Xopf;</a>,
+	<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4" title="Post on LinkedIn" target=_blank>LinkedIn</a>,
+	<a href="https://www.xing.com/spi/shares/new?url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4" title="Post on Xing" target=_blank>Xing</a>,
+	<a href="https://share.flipboard.com/bookmarklet/popout?v=2&amp;title=Stability+Mountains+for+Tischer4&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4" title="Post on Flipboard" target=_blank>Flipboard</a>,
+	<a href="https://reddit.com/submit?&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4&amp;title=Stability+Mountains+for+Tischer4" title="Post on Reddit" target=_blank>Reddit</a>,
+	<a href="mailto:?subject=Stability+Mountains+for+Tischer4&amp;body=https%3A%2F%2Feklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4" title="Send via e-mail">e-mail</a>,
+	<a href="whatsapp://send?text=Stability+Mountains+for+Tischer4%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2025/07-14-stability-mountains-for-tischer4" title="Post on WhatsApp">WhatsApp</a>
+	</p>
+
+	<p>
+	<br><strong><a href=/aux/categories>Categories</a>: </strong><a href=/aux/categories/#mathematics>mathematics</a>
+	<br><strong><a href=/aux/tags>Tags</a>: </strong><a href=/aux/tags/#stiff>stiff</a>, <a href=/aux/tags/#Tischer>Tischer</a>, <a href=/aux/tags/#Peter+Tischer>Peter Tischer</a>, <a href=/aux/tags/#cyclic+composite+multistep+methods>cyclic composite multistep methods</a>
+	<br><strong>Author: </strong>Elmar Klausmeier
+	</p>
+	<p><a href="/blog/2025">Index for the year 2025.</a></p>
+	<p>Blog posts with the same categories.</p>
+	<p><i>mathematics:</i></p>
+	<ol>
+		<li><a href="/blog/2011/08-14-mainframe-rehosting">2011-08-14: Mainframe Rehosting</a></li>
+		<li><a href="/blog/2013/01-07-number-of-combinations-for-german-tax-id">2013-01-07: Number of Combinations for German Tax Id</a></li>
+		<li><a href="/blog/2013/04-30-0x5f3759df-calculating-inverse-square-root">2013-04-30: 0x5f3759df - calculating inverse square root</a></li>
+		<li><a href="/blog/2013/06-01-vasily-volkov-uc-berkeley-unrolling-parallel-loops">2013-06-01: Vasily Volkov (UC Berkeley): Unrolling parallel loops</a></li>
+		<li><a href="/blog/2013/07-27-sundials-suite-of-nonlinear-and-differentialalgebraic-equation-solvers">2013-07-27: SUNDIALS (SUite of Nonlinear and DIfferential/ALgebraic equation Solvers)</a></li>
+		<li><a href="/blog/2013/08-11-design-notes-on-system-for-the-analysis-of-order-and-stepsize-changes-for-cyclic-composite-multistep-methods">2013-08-11: Design Notes on System for the Analysis of Order- and Stepsize Changes for Cyclic Composite Multistep Methods</a></li>
+		<li><a href="/blog/2013/08-21-average-size-of-web-pages-plus-prediction">2013-08-21: Average Size of Web Pages plus Prediction</a></li>
+		<li><a href="/blog/2013/09-13-torricellis-trumpet-infinite-surface-area-but-finite-volume">2013-09-13: Torricelli's Trumpet: Infinite Surface Area but Finite Volume</a></li>
+		<li><a href="/blog/2013/09-16-line-integral-of-a-vector-field">2013-09-16: Line Integral of a Vector Field</a></li>
+		<li><a href="/blog/2013/09-27-gil-kalai-on-zhangs-breakthrough-in-number-theory">2013-09-27: Gil Kalai on Zhang's Breakthrough in Number Theory</a></li>
+		<li><a href="/blog/2013/09-30-electronic-mathematical-journals">2013-09-30: Electronic Mathematical Journals</a></li>
+		<li><a href="/blog/2014/01-02-effort-estimation-using-learning-curves">2014-01-02: Effort Estimation Using Learning Curves</a></li>
+		<li><a href="/blog/2014/05-10-simple-exercises-for-a-c-programming-language-course">2014-05-10: Simple Exercises for a C Programming Language Course</a></li>
+		<li><a href="/blog/2014/07-16-day-1-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-16: Day 1, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/07-17-day-2-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-17: Day 2, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2015/02-07-announcement-11th-international-conference-on-parallel-programming-and-applied-mathematics">2015-02-07: Announcement: 11th International Conference on Parallel Programming and Applied Mathematics</a></li>
+		<li><a href="/blog/2015/03-15-on-differential-forms-2">2015-03-15: On Differential Forms</a></li>
+		<li><a href="/blog/2015/06-13-methods-of-proof-diagonalization">2015-06-13: Methods of Proof — Diagonalization</a></li>
+		<li><a href="/blog/2016/10-08-why-does-deep-and-cheap-learning-work-so-well">2016-10-08: Why does deep and cheap learning work so well?</a></li>
+		<li><a href="/blog/2017/06-05-five-value-theorem-of-nevanlinna">2017-06-05: Five-Value Theorem of Nevanlinna</a></li>
+		<li><a href="/blog/2017/11-30-optimal-product-portfolio">2017-11-30: Optimal Product Portfolio</a></li>
+		<li><a href="/blog/2020/06-30-reply-to-neural-network-back-propagation-revisited-with-ordinary-differential-equations">2020-06-30: Reply to: Neural Network Back-Propagation Revisited with Ordinary Differential Equations</a></li>
+		<li><a href="/blog/2020/10-15-online-dial-a-ride">2020-10-15: Online Dial-A-Ride</a></li>
+		<li><a href="/blog/2021/02-09-poisson-log-normal-distributed-random-numbers">2021-02-09: Poisson Log-Normal Distributed Random Numbers</a></li>
+		<li><a href="/blog/2021/07-25-diagonal-of-squared-jacobian">2021-07-25: Diagonal of Squared Jacobian</a></li>
+		<li><a href="/blog/2023/01-29-price-s-law">2023-01-29: Price's Law</a></li>
+		<li><a href="/blog/2023/06-06-theorem-of-stein-rosenberg">2023-06-06: Theorem of Stein and Rosenberg</a></li>
+		<li><a href="/blog/2023/06-07-neural-networking-training-using-stiff-ode-solvers">2023-06-07: Neural Network Training using Stiff ODE Solvers</a></li>
+		<li><a href="/blog/2023/07-01-steve-jobs-on-bicycles">2023-07-01: Steve Jobs on Bicycles</a></li>
+		<li><a href="/blog/2023/08-03-a-parsec-scale-galactic-3d-dust-map-out-to-1-25-kpc-from-the-sun">2023-08-03: A Parsec-Scale Galactic 3D Dust Map out to 1.25 kpc from the Sun</a></li>
+		<li><a href="/blog/2024/01-23-matrixpolynome">2024-01-23: Matrixpolynome</a></li>
+		<li><a href="/blog/2024/01-29-aeusseres-produkt-und-determinanten">2024-01-30: Das äußere Produkt und Determinanten</a></li>
+		<li><a href="/blog/2024/01-31-elementarsymmetrische-polynome">2024-01-31: Elementarsymmetrische Polynome</a></li>
+		<li><a href="/blog/2024/02-03-hermitesche-unitaere-und-normale-matrizen">2024-02-03: Hermitesche, unitäre und normale Matrizen</a></li>
+		<li><a href="/blog/2024/02-04-die-spur-einer-matrix">2024-02-04: Die Spur einer Matrix</a></li>
+		<li><a href="/blog/2024/02-05-stetigkeit-der-eigenwerte-in-abhaengigkeit-der-matrixkomponenten">2024-02-05: Stetigkeit der Eigenwerte in Abhängigkeit der Matrixkomponenten</a></li>
+		<li><a href="/blog/2024/02-06-holomorphe-matrixfunktionen">2024-02-06: Holomorphe Matrixfunktionen</a></li>
+		<li><a href="/blog/2024/02-07-differentiation-von-matrizen-und-determinanten">2024-02-07: Differentiation von Matrizen und Determinanten</a></li>
+		<li><a href="/blog/2024/02-08-taylorformel-fuer-vektorfunktionen">2024-02-08: Taylorformel für Vektorfunktionen</a></li>
+		<li><a href="/blog/2024/02-09-formel-von-faa-di-bruno">2024-02-09: Die Formel von Faà di Bruno</a></li>
+		<li><a href="/blog/2024/02-10-stabilitaet-und-polynome">2024-02-10: Stabilität und Polynome</a></li>
+		<li><a href="/blog/2024/06-09-projektionsmatrix-eines-raumes">2024-06-09: Projektionsmatrix eines Raumes</a></li>
+		<li><a href="/blog/2024/06-10-loesung-linearer-gleichungssysteme">2024-06-10: Lösung linearer Gleichungssysteme</a></li>
+		<li><a href="/blog/2024/06-11-konvergenzresultate-fuer-feste-schrittweiten">2024-06-11: Konvergenzresultate für feste Schrittweiten</a></li>
+		<li><a href="/blog/2024/06-17-divergenz-und-korrektoriteration-theorie-und-experimente">2024-06-17: Divergenz der Korrektoriteration: Theorie und Experimente</a></li>
+		<li><a href="/blog/2024/06-18-stabilitaetsfunktionale-und-semistabilitaetsfunktionale">2024-06-18: Stabilitätsfunktionale und Semistabilitätsfunktionale</a></li>
+		<li><a href="/blog/2024/07-01-das-fehlerverhalten-zusammengesetzter-linearer-mehrschrittformeln">2024-07-01: Das Fehlerverhalten zusammengesetzer linearer Mehrschrittformeln</a></li>
+		<li><a href="/blog/2024/08-13-recursive-generation-of-runge-kutta-formulas">2024-08-13: Recursive Generation of Runge-Kutta Formulas</a></li>
+		<li><a href="/blog/2024/09-03-directed-st-connectivity-with-few-paths-is-in-quantum-logspace">2024-09-03: Direct st-connectivity with few paths is in quantum logspace</a></li>
+		<li><a href="/blog/2024/10-08-on-the-stability-of-the-solar-system">2024-10-08: On The Stability Of The Solar System</a></li>
+		<li><a href="/blog/2025/01-07-praktische-gewinnung-zyklischer-steif-stabiler-verfahren">2025-01-07: Praktische Gewinnung zyklischer, steif-stabiler Verfahren</a></li>
+		<li><a href="/blog/2025/03-09-stiffness-in-neural-networks">2025-03-09: Stiffness in Neural Networks</a></li>
+		<li><a href="/blog/2025/03-17-difjmt-history">2025-03-17: DIFJTM history</a></li>
+		<li><a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">2025-03-24: Die verwendeten zyklischen Formeln im Programm TENDLER</a></li>
+		<li><a href="/blog/2025/04-03-a-stability-and-composite-multistep-methods">2025-04-03: A-Stability and Composite Multistep Methods</a></li>
+		<li><a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/04-04-text-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: Text: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/05-20-computing-generalized-eigenvalues-with-lapack">2025-05-20: Computing Generalized Eigenvalues with LAPACK</a></li>
+		<li><a href="/blog/2025/06-01-stability-regions-for-bdf-and-tendlers-formulas">2025-06-01: Stability Regions for BDF and Tendler's Formulas</a></li>
+		<li><a href="/blog/2025/06-19-stability-regions-for-tischers-formulas">2025-06-19: Stability Regions for Tischer's Formulas</a></li>
+		<li><a href="/blog/2025/07-06-stability-regions-for-mihelcics-formulas">2025-07-06: Stability Regions for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-09-stability-regions-for-donelson-hansen-formulas">2025-07-09: Stability Regions for Donelson and Hansen Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf1">2025-07-14: Stability Mountains for BDF1</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf2">2025-07-14: Stability Mountains for BDF2</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf3">2025-07-14: Stability Mountains for BDF3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf4">2025-07-14: Stability Mountains for BDF4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf5">2025-07-14: Stability Mountains for BDF5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf6">2025-07-14: Stability Mountains for BDF6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-donelson-hansen1-6">2025-07-14: Stability Mountains for Donelson &amp; Hansen 1-6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-mihelcics-formulas">2025-07-14: Stability Mountains for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler3">2025-07-14: Stability Mountains for Tendler3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler4">2025-07-14: Stability Mountains for Tendler4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler5">2025-07-14: Stability Mountains for Tendler5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler6">2025-07-14: Stability Mountains for Tendler6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler7">2025-07-14: Stability Mountains for Tendler7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer3">2025-07-14: Stability Mountains for Tischer3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer5">2025-07-14: Stability Mountains for Tischer5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer6">2025-07-14: Stability Mountains for Tischer6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer7">2025-07-14: Stability Mountains for Tischer7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer8">2025-07-14: Stability Mountains for Tischer8</a></li>
+		<li><a href="/blog/2025/10-06-readings-in-quantum-computing">2025-10-06: Readings in Quantum Computing</a></li>
+		<li><a href="/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren">2025-10-26: Weitere zyklische und blockimplizite lineare Mehrschritt-Verfahren</a></li>
+		<li><a href="/blog/2025/10-28-praediktor-korrektor-verfahren-und-verallgemeinerungen">2025-10-28: Prädiktor-Korrektor-Verfahren und Verallgemeinerungen</a></li>
+		<li><a href="/blog/2025/11-03-erfahrungsmaterial-mit-bisherigen-loesern">2025-11-03: Erfahrungsmaterial mit bisherigen Lösern</a></li>
+		<li><a href="/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">2025-11-16: TENDLER: 1. Grobaufbau und prinzipielle Überlegungen</a></li>
+		<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">2025-11-17: TENDLER: 2. Benutzung des Programmes</a></li>
+		<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">2025-11-18: TENDLER: 3. Der Prädiktor</a></li>
+		<li><a href="/blog/2025/11-30-tendler-4-die-korrektoriteration">2025-11-30: TENDLER: 4. Die Korrektoriteration</a></li>
+		<li><a href="/blog/2025/12-05-parasitic-roots-of-bdf-and-tendlers-formulas">2025-12-05: Parasitic roots of BDF and Tendler's formulas</a></li>
+		<li><a href="/blog/2025/12-06-parasitic-roots-of-various-cyclic-linear-multistep-methods">2025-12-06: Parasitic roots of various cyclic linear multistep methods</a></li>
+		<li><a href="/blog/2025/12-14-searching-for-tendler-like-formulas">2025-12-14: Searching for Tendler-like formulas</a></li>
+		<li><a href="/blog/2025/12-17-comparing-bdf-vs-tendler-vs-tischer">2025-12-17: Comparing BDF vs. Tendler vs. Tischer formulas</a></li>
+		<li><a href="/blog/2025/12-28-stability-regions-for-etendler-formulas">2025-12-28: Stability Regions for eTendler Formulas</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler3">2025-12-29: Stability Mountain for eTendler3</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler4">2025-12-29: Stability Mountain for eTendler4</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler5">2025-12-29: Stability Mountain for eTendler5</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler6">2025-12-29: Stability Mountain for eTendler6</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler7">2025-12-29: Stability Mountain for eTendler7</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler8">2025-12-29: Stability Mountain for eTendler8</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler9">2025-12-29: Stability Mountain for eTendler9</a></li>
+		<li><a href="/blog/2026/01-11-comparing-bdf-vs-tendler-vs-tischer-p2">2026-01-11: Comparing BDF vs. Tendler vs. Tischer formulas, #2</a></li>
+		<li><a href="/blog/2026/01-18-converting-markdown-to-springer-nature-latex-format">2026-01-18: Converting Markdown to Springer Nature LaTeX Format</a></li>
+		<li><a href="/blog/2026/01-19-computing-error-constants-in-high-precision">2026-01-19: Computing Error Constants in High Precision</a></li>
+		<li><a href="/blog/2026/01-20-tendler-like-formulas-for-stiff-odes">2026-01-20: Tendler-like Formulas for Stiff ODEs</a></li>
+		<li><a href="/blog/2026/02-01-rubin-4-th-order-method-is-neither-a-stable-nor-d-stable">2026-02-01: Rubin's 4-th Order Method is Neither A-stable Nor D-stable</a></li>
+		<li><a href="/blog/2026/02-07-searching-for-tendler-like-formulas-p2">2026-02-07: Searching for Tendler-like formulas, #2</a></li>
+		<li><a href="/blog/2026/02-17-searching-for-tendler-like-formulas-p3">2026-02-17: Searching for Tendler-like formulas, #3</a></li>
+		<li><a href="/blog/2026/02-18-stability-mountain-for-majid-suleiman-omar">2026-02-18: Stability Mountain for Majid/Suleiman/Omar</a></li>
+		<li><a href="/blog/2026/03-10-tendler-5-die-fehlerkontrolle">2026-03-10: TENDLER: 5. Die Fehlerkontrolle</a></li>
+		<li><a href="/blog/2026/04-04-tendler-6-die-schrittweiten-und-ordnungssteuerung">2026-04-04: TENDLER: 6. Die Schrittweiten- und Ordnungssteuerung</a></li>
+		<li><a href="/blog/2026/04-07-tendler-7-start-statistiken-und-schalten">2026-04-07: TENDLER: 7. Start, Statistiken und Schalten</a></li>
+		<li><a href="/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen">2026-04-12: Häufig vorkommende Test-Differentialgleichungen</a></li>
+		<li><a href="/blog/2026/04-14-das-schalten-im-programm-lsoda">2026-04-14: Das Schalten im Programm LSODA</a></li>
+		<li><a href="/blog/2026/04-15-das-schalten-im-programm-deasy">2026-04-15: Das Schalten im Programm DEASY</a></li>
+		<li><a href="/blog/2026/04-21-das-schalten-im-programm-rkf4rw">2026-04-21: Das Schalten im Programm RKF4RW</a></li>
+		<li><a href="/blog/2026/04-22-das-schalten-im-programm-nti-simple">2026-04-22: Das Schalten im Programm NTI/SIMPLE</a></li>
+		<li><a href="/blog/2026/04-23-das-schalten-im-programm-pai4">2026-04-23: Das Schalten im Programm PAI4</a></li>
+		<li><a href="/blog/2026/04-25-tendler-8-ausblick">2026-04-25: TENDLER: 8. Ausblick</a></li>
+		<li><a href="/blog/2026/04-26-texts-on-machine-learning">2026-04-26: Texts on Machine Learning</a></li>
+		<li><a href="/blog/2026/05-09-cyclic-combination-of-bdf">2026-05-09: Cyclic Combination of BDF</a></li>
+		<li><a href="/blog/2026/06-01-stability-mountain-for-runge-kutta-4">2026-06-01: Stability Mountain for Runge-Kutta 4</a></li>
+		<li><a href="/blog/2026/06-09-stability-mountain-for-fredebeul">2026-06-09: Stability Mountains for Fredebeul's Formulas</a></li>
+		<li><a href="/blog/2026/06-16-stability-mountain-for-hansen">2026-06-16: Stability Mountains for Hansen's Formulas</a></li>
+		<li><a href="/blog/2026/06-23-computing-generalized-eigenvalues-using-guptri">2026-06-23: Computing Generalized Eigenvalues using GUPTRI</a></li>
+		<li><a href="/blog/2026/10-11-stability-mountain-for-cryer">2026-10-11: Stability Mountain for Cryer's Formula</a></li>
+		<li><a href="/blog/2026/10-12-stability-regions-for-varahs-formulas">2026-10-12: Stability Regions for Varah's Formulas</a></li>
+		<li><a href="/blog/2026/10-13-stability-mountains-for-varah">2026-10-13: Stability Mountains for Varah 7-12</a></li>
+		<li><a href="/blog/2026/10-30-the-cyclic-use-of-linear-multistep-formulas-for-the-solution-of-stiff-differential-equations">2026-10-30: The Cyclic Use of Linear Multistep Formulas for the Solution of Stiff Differential Equations</a></li>
+		<li><a href="/blog/2026/11-03-stability-mountain-for-tendler-rubin-formula">2026-11-03: Stability Mountain for Tendler-Rubin's Formula</a></li>
+		<li><a href="/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator">2026-11-06: STINT: STiff ordinary differential equations INTegrator &mdash; Program and User Manual</a></li>
+		<li><a href="/blog/2026/11-28-metodos-de-discretizacao">2026-11-28: Metodos de Discretizacao</a></li>
+		<li><a href="/blog/2026/11-29-interationsverfahren-fuer-lineare-systeme-mit-anwendungen">2026-11-29: Iterationsverfahren für lineare Systeme mit Anwendungen</a></li>
+		<li><a href="/blog/2026/12-01-stability-mountain-for-explicit-implicit-euler-cycle">2026-12-01: Stability Mountain for Explicit-Implicit Euler Cycle</a></li>
+	</ol>
+	</aside>
+
+
+	<footer>
+		<p><br><br>Generated 02-Dec-26 11:55 CET (Europe/Berlin) using <a href="/blog/2021/10-31-simplified-saaze">Simplified Saaze</a><br><br>
+		</p>
+	</footer>
+
+
+<script>
+const darkLightIcon = document.querySelector("#darkLightIcon");
+function darkLightToggle(setLocal=1) {
+	if (setLocal) {
+		let dts = localStorage.getItem("dark-theme") ?? 0;
+		if (dts != 1 && dts != 0) dts = 0;	// in case the user has tampered with localStorage
+		localStorage.setItem("dark-theme", 1 - dts);
+	}
+	document.body.classList.toggle("dark-mode");
+	darkLightIcon.innerHTML = document.body.classList.contains("dark-mode") ?
+		'<use href="#brightSunIcon"></use>' : '<use href="#moonIcon"></use>';
+}
+
+const googleFontIcon = document.querySelector("#GoogleFont");
+function googleFontToggle(setLocal=1) {
+	if (setLocal) {
+		disableGoogleFonts = (disableGoogleFonts == 1) ? 0 : 1;
+		localStorage.setItem('disableGoogleFonts', disableGoogleFonts);
+		window.location.reload();
+		return;
+	}
+	googleFontIcon.innerHTML = (disableGoogleFonts == 1) ?
+		'<use href="#inkPenIcon"></use>' : '<use href="#ballpointPenIcon"></use>';
+}
+
+addEventListener('load', (event) => {
+	googleFontToggle(0);
+	let dst = localStorage.getItem("dark-theme");
+	if (dst == 1	// explicit user request
+	|| (dst == null && window.matchMedia('(prefers-color-scheme: dark)').matches )) { // as per Browser setting
+		darkLightToggle(0);
+	} else {
+		document.body.classList.remove('dark-mode');
+	}
+});
+</script>
+
+
+
+</body>
+</html>

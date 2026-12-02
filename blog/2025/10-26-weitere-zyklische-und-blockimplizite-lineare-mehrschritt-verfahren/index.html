@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<link href="data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbklEQVQ4T2OUn/2+loGRoZqR4T87AwngPwPjT4b/DK2M8nPe/yBVM8wekCGMCnPe/SfBYgylKAYk67AzMCEp2ff4N4O+KAvDtz//GXY8+M1gKcnCoCHEzDD/6k+4KhQD7iQKMDAyMjD8h7qp6OBXhgx9DoZX3/4zJOz8wrDMk4eBn52RwXvDZ9wGgExvPfUdrmBbIC/YgKojXxkOhvEzzLz0g6Hn7A/SDPj48z/Dz7//GcwlWBmc1nxkeP4VEWwYXgB6l+EnkJh75QfDpAs/GUAu0BRiYfgH9FfZoa8Ma+/8RglIDAMuvfnLcPTZb4aTz/8wHHn2B8WAEqAB6wkZgC0MQF74/ZeBwUSChcFp9UeGF8AwgQEMF+AKxNpjXxn2h/AzTAcGYi++QMQXjSu8eBh42fBEY7ouOzgdwMDeR78ZDKAJaev93wzWUiwMWsCENPsKjoRETpKmPDOBsjPQ2dXABExSdmYA5kRg0mgFAI5W3Y01yGITAAAAAElFTkSuQmCC" rel="icon" type="image/x-icon">
+
+	<link rel="canonical" href="https://eklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren">
+	<link rel="alternate" type="application/rss+xml" title="RSS" href="https://eklausmeier.goip.de/feed.xml">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Noto+Sans+Mono:wght@100..900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<script>
+	var disableGoogleFonts = localStorage.getItem('disableGoogleFonts');
+	if (disableGoogleFonts == 1) {
+		var links = document.querySelectorAll('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]');
+		for (var i=0; i<links.length; i++) links[i].parentNode.removeChild(links[i]);
+	}
+</script>
+
+	<meta name="author" content="Elmar Klausmeier">
+	<meta name="copyright" content="Elmar Klausmeier">
+	<meta name="generator" content="Simplified Saaze">
+	<meta name="twitter:site" content="@eklausmeier">
+	<meta name="twitter:creator" content="@eklausmeier">
+
+
+
+	<title>Weitere zyklische und blockimplizite lineare Mehrschritt-Verfahren - Elmar Klausmeier's Blog on Computers, Programming, and Mathematics</title>
+
+<style>
+/* CSS for Elmar Klausmeier's blog
+   09-Aug-2021: Initial revision
+   25-Aug-2021: Added transformed anchor a
+   27-Jun-2022: dark/light switcher, see https://ihuoma.hashnode.dev/darklight-mode-switcher
+   11-Jul-2022: p+ul+ol same font
+   09-Aug-2022: fixed <a...> on tablets, removed commented-out stuff
+   28-May-2023: centered content, added background color
+   16-Oct-2023: added Google fonts
+   23-Oct-2023: added pagefind dark mode
+   16-Nov-2023: added kbd
+   04-Nov-2024: centered tables, aside on the left side
+   04-Sep-2026: added pagefind placeholder from Grok AI
+*/
+
+/*@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Mono:wght@400;700&family=UnifrakturMaguntia&display=swap");*/
+
+:root { --bgSurrounding:#fffff6; --bgAcolor:white; color:black; --h1Color:DarkBlue; --liMarker:Navy; --thColor:LightBlue; --asideColor:moccasin;  --nthChild:#f2f2f2; --klmwidth:46rem;
+	--pagefind-ui-scale: 1;
+	--pagefind-ui-primary: #034ad8;
+	--pagefind-ui-text: #393939;
+	--pagefind-ui-background: #ffffff;
+	--pagefind-ui-border: #eeeeee;
+	--pagefind-ui-border-width: 2px;
+	--pagefind-ui-border-radius: 8px;
+	--pagefind-ui-font: sans-serif;
+}
+.dark-mode { --bgSurrounding:#22160B; color:white; --bgAcolor:black; --h1Color:LightBlue; --liMarker:Linen; --thColor:DarkBlue; --asideColor:Chocolate; --nthChild:#935116;
+	--pagefind-ui-primary: #eeeeee; --pagefind-ui-text: #eeeeee; --pagefind-ui-background: #152028; --pagefind-ui-border: #152028; --pagefind-ui-tag: #152028;
+}
+body {
+	background-color: var(--bgSurrounding);
+	font-family:Merriweather,Georgia,"Times New Roman",ui-serif,Cambria,Times,serif;
+	/*font-display:optional;*/
+	/*font-size: 28px;  font-weight: 400;*/
+	margin: auto;
+	width:var(--klmwidth)
+}
+h1::first-letter, h2::first-letter { font-family:UnifrakturMaguntia; color:brown }
+h1 { margin-block:0 }
+li::marker { color:var(--liMarker) }
+article { background-color: var(--bgAcolor); border-radius:8px }
+aside { background-color:var(--asideColor); border-radius:8px }
+
+a { color:inherit }
+a:hover { background-color:sandybrown }
+strong { font-weight:900 }
+.symbols { font-family:'Noto Sans Symbols 2'; font-size:36px }
+
+
+img[alt=Photo] { width:var(--klmwidth) }
+
+table { margin-left:auto; margin-right:auto }
+img { border-radius:8px; margin-left:auto; margin-right:auto; display:block }
+blockquote { font-style:italic; padding-left:0.4rem; border-left:2px solid #ccc }
+td { border:1px solid Black; border-collapse:collapse; padding:0.3rem 0.5rem 0.3rem 0.5rem }
+th { border:1px solid Black; background-color:var(--thColor); padding:0.3rem 0.5rem 0.3rem 0.5rem; position:sticky; top:0; border-radius:0.4em }
+tr:nth-child(even) { background-color:var(--nthChild); }
+
+kbd {   /* https://www.rgagnon.com/jsdetails/js-nice-effect-the-KBD-tag.html */
+	margin: 0px 0.1em;
+	padding: 0.1em 0.6em;
+	border-radius: 3px;
+	border: 1px solid rgb(204, 204, 204);
+	color: rgb(51, 51, 51);
+	line-height: 1.4;
+	font-family: Arial,Helvetica,sans-serif;
+	font-size: 16px;
+	display: inline-block;
+	box-shadow: 0px 1px 0px rgba(0,0,0,0.2), inset 0px 0px 0px 2px #ffffff;
+	background-color: rgb(247, 247, 247);
+	/*
+	-moz-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-webkit-box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffffff inset;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	*/
+	text-shadow: 0 1px 0 #fff;
+}
+
+.admonition-title { font-weight:900; text-transform:capitalize }
+.admonition-note {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Olive
+}
+.admonition-tip {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:yellow; background-color:silver
+}
+.admonition-important {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:black; background-color:yellow
+}
+.admonition-warning {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:red
+}
+.admonition-caution {
+	border-left:solid; border-left-color:black; padding-left:1em; border-radius:0.6em; color:white; background-color:Purple
+}
+
+@media screen and (min-width:50rem) {
+	main, aside { max-width:46rem }
+	h1 { font-size:3em; color:var(--h1Color) }
+	h2 { font-size:2.7em; color:var(--h1Color) }
+	h3 { font-size:2.2em; color:var(--h1Color) }
+	h4 { font-size:2em; color:var(--h1Color) }
+	p { line-height:1.7; font-size:1.3rem }
+	blockquote { line-height:1.5; font-size:1.3rem }
+	ul, ol { line-height:1.5; font-size:1.3rem }
+	li { margin-bottom:0.6rem }
+	pre { border-radius:0.4rem; overflow-x:auto; padding:1.4rem }
+	pre code { line-height:1.8; font-size:1.1rem; font-weight:400; }
+	code[class*="language-"], pre[class*="language-"] { line-height:1.5; font-size:1.15rem }
+}
+@media screen and (max-width:50rem) {
+	main, aside, header, footer { max-width:46rem; margin-left:0.3rem; margin-right:0.3rem }
+	/*body { width:100% }*/
+	h1 { font-size:2.2em; color:var(--h1Color) }
+	h2 { font-size:1.7em; color:var(--h1Color) }
+	h3 { font-size:1.4em; color:var(--h1Color) }
+	h4 { font-size:1.2em; color:var(--h1Color) }
+	p { line-height:1.5; font-size:1.0rem }
+	ul, ol { line-height:1.4; font-size:1.0rem }
+	li { margin-bottom:0.4rem }
+	pre { border-radius:0.4rem; overflow-x:auto }
+	pre code { line-height:1.3; font-size:1em }
+}
+@media screen and (max-width:46rem) {
+	body, main, aside, header, footer { max-width:45rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:34rem) {
+	body, main, aside, header, footer { max-width:33rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:24rem) {
+	body, main, aside, header, footer { max-width:23rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+@media screen and (max-width:20rem) {
+	body, main, aside, header, footer { max-width:19rem; margin-left:0.3rem; margin-right:0.3rem }
+}
+
+.dimmedColor { color:Gray }
+footer { font-family:sans-serif; color:Gray }
+.chartarea { height:600px; width:600px }
+.chartareaBig { height:1200px; width:1200px }
+
+/* Adapted from TailwindCSS 2.0 typography.min.css
+code::before { content:"`" }
+code::after { content:"`" }
+*/
+pre { background-color:#2d3748 }
+pre, code { color:#e2e8f0; font-family:"Noto Sans Mono","Courier New",monospace }
+code { color:inherit; font-weight:700; font-size:inherit }
+pre > code { font-weight:400 }
+pre code::before { content:"" }
+pre code::after{ content:"" }
+
+
+nav { border-radius:8px }
+/* Copied from W.S.Toh: https://code-boxx.com/simple-responsive-pure-css-hamburger-menu */
+#hamnav {	/* [ON BIG SCREENS] (A) WRAPPER */
+	/*width: var(--klmwidth);*/
+	background: Lightgray;
+	/* Optional */
+	position: sticky;
+	top: 0;
+}
+
+#hamitems { display:flex }	/* (B) HORIZONTAL MENU ITEMS */
+#hamitems a {
+	flex-grow: 2;
+	/*flex-basis: 0;*/
+	padding: 6px;
+	/*color: white;*/
+	text-decoration: none;
+	margin-left: 0rem;
+	text-align: left;
+	font-size:1.6rem;
+}
+/*#hamitems a:hover { background:Sandybrown }*/
+
+#hamnav label, #hamburger { display:none }	/* (C) HIDE HAMBURGER */
+
+.grid-container {	/* Holy Grail Layout */
+	display:grid;
+	grid-template-areas:
+		'header'
+		'main'
+		'aside'
+		'footer';
+	gap: 0.1rem;
+	justify-content:center;
+	text-wrap:wrap;
+	text-align:left;
+}
+
+header { grid-area:header }
+main { grid-area:main }
+aside { grid-area:aside }
+footer { grid-area:footer }
+
+@media screen and (min-width:95rem) {
+	.grid-container {
+		display: grid;
+		width: 100%;
+		grid-template-columns: 40rem 47rem;
+		grid-template-areas:
+			'header header'
+			'aside main'
+			'footer footer';
+		gap: 2rem 4rem;
+		background-color: var(--bgSurrounding);
+		padding: 0.8rem;
+	}
+}
+
+@media screen and (max-width: 50rem) {	/* [ON SMALL SCREENS] */
+	#hamitems a {	/* (A) BREAK INTO VERTICAL MENU */
+		box-sizing: border-box;
+		display: block;
+		/*width: 100%;*/
+		border-top: 1px solid #333;
+	}
+	#hamnav label {	/* (B) SHOW HAMBURGER ICON */
+		display: inline-block;
+		color: white;
+		background: DarkGreen;	/*#a02620;*/
+		font-style: normal;
+		font-size: 1.2em;
+		padding: 10px;
+	}
+	#hamitems { display:none }	/* (C) TOGGLE SHOW/HIDE MENU */
+	#hamnav input:checked ~ #hamitems { display:block }
+}
+
+
+
+#search-placeholder {
+	height: calc(56px * var(--pagefind-ui-scale));
+	padding: 0 calc(70px * var(--pagefind-ui-scale)) 0 calc(54px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-background);
+	border: var(--pagefind-ui-border-width) solid var(--pagefind-ui-border);
+	border-radius: var(--pagefind-ui-border-radius);
+	font-size: calc(17px * var(--pagefind-ui-scale));
+	font-weight: 500;
+	font-family: var(--pagefind-ui-font);
+	color: var(--pagefind-ui-text);
+	width: 100%;
+	box-sizing: border-box;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+#search-placeholder::placeholder { opacity: 0.2; color: var(--pagefind-ui-text); }
+
+#search-wrapper { position: relative; }
+#search-wrapper::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: calc(20px * var(--pagefind-ui-scale));
+	transform: translateY(-50%);
+	width: calc(18px * var(--pagefind-ui-scale));
+	height: calc(18px * var(--pagefind-ui-scale));
+	background-color: var(--pagefind-ui-text);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+	z-index: 1;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body class=grid-container>
+
+<svg style="display:none">
+	<symbol id="homeIcon">
+		<g><path class="st0" d="M61.44,0L0,60.18l14.99,7.87L61.04,19.7l46.85,48.36l14.99-7.87L61.44,0L61.44,0z M18.26,69.63L18.26,69.63 L61.5,26.38l43.11,43.25h0v0v42.43H73.12V82.09H49.49v29.97H18.26V69.63L18.26,69.63L18.26,69.63z"/></g>
+	</symbol>
+	<symbol id="musicIcon" viewBox="0 0 104.23 122.88">
+		<g><path class="st0" d="M87.9,78.04c2.74-0.48,5.33-0.4,7.6,0.13V24.82L39.05,41.03v61.95c0.03,0.34,0.05,0.69,0.05,1.03 c0,0,0,0.01,0,0.01c0,8.34-8.75,16.62-19.55,18.49C8.76,124.37,0,119.12,0,110.77c0-8.34,8.76-16.62,19.55-18.48 c4.06-0.7,7.84-0.39,10.97,0.71l0-76.26h0.47L104.04,0v85.92c0.13,0.63,0.2,1.27,0.2,1.91c0,0,0,0,0,0.01 c0,6.97-7.32,13.89-16.33,15.44c-9.02,1.56-16.33-2.83-16.33-9.8C71.57,86.51,78.88,79.59,87.9,78.04L87.9,78.04L87.9,78.04z"/></g>
+	</symbol>
+	<symbol id="galleryIcon" viewBox="0 0 122.88 90.78">
+		<g><path class="st0" d="M46.86,0.05h43.63l9.94,17.7h20.48c1.09,0,1.98,0.92,1.98,1.98v69.08c0,1.06-0.91,1.98-1.98,1.98H1.98 C0.92,90.78,0,89.89,0,88.81l0-69.08c0-1.09,0.89-1.98,1.98-1.98h9.21V11.4h11.38v6.35h12.36c2.57-5.08,5.14-10.15,7.71-15.23 C44.2-0.57,43.34,0.05,46.86,0.05L46.86,0.05z M110.07,26.5c3.26,0,5.9,2.64,5.9,5.9c0,3.26-2.64,5.9-5.9,5.9 c-3.26,0-5.9-2.64-5.9-5.9C104.18,29.14,106.82,26.5,110.07,26.5L110.07,26.5L110.07,26.5z M66.64,33.37 c9.87,0,17.88,8.01,17.88,17.88c0,9.87-8.01,17.88-17.88,17.88c-9.87,0-17.88-8.01-17.88-17.88 C48.76,41.38,56.77,33.37,66.64,33.37L66.64,33.37z M66.64,21.73c16.31,0,29.53,13.22,29.53,29.53c0,16.3-13.22,29.53-29.53,29.53 c-16.3,0-29.53-13.23-29.53-29.53C37.12,34.95,50.34,21.73,66.64,21.73L66.64,21.73z"/></g>
+	</symbol>
+	<symbol id="yearOverviewIcon" viewBox="0 0 122.88 121">
+		<path class="cls-1" d="M11.52,6.67h99.84a11.57,11.57,0,0,1,11.52,11.52V44.94H0V18.19A11.56,11.56,0,0,1,11.52,6.67Zm24.79,9.75A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Zm49.79,0a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-2" d="M111.36,121H11.52A11.57,11.57,0,0,1,0,109.48V40H122.88v69.46A11.56,11.56,0,0,1,111.36,121Z"/><path class="cls-3" d="M12.75,117.31h97.38a9.1,9.1,0,0,0,9.06-9.06V40H3.69v68.23a9.09,9.09,0,0,0,9.06,9.06Z"/><path class="cls-4" d="M39.54,100.77V66H32.29V58.42l8.6-3.69H51.47v46Zm19.46,0V91.31L73.2,76.8a28.28,28.28,0,0,0,2.27-2.52A11.27,11.27,0,0,0,76.91,72a5.21,5.21,0,0,0,.53-2.27A4.18,4.18,0,0,0,77,67.61a2.82,2.82,0,0,0-1.51-1.2A7.94,7.94,0,0,0,72.83,66H59.73V56.58q3-.69,6.73-1.26a56.19,56.19,0,0,1,8.64-.59,20.11,20.11,0,0,1,8.52,1.48A8.86,8.86,0,0,1,88,60.57a17,17,0,0,1,1.32,7.07,16.89,16.89,0,0,1-3.1,10.08A31.85,31.85,0,0,1,82.6,82l-7.87,8.06H90.59v10.69Z"/><path class="cls-5" d="M86.1,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.06,11.06,0,0,1,7.74-3.16Zm0,1.79a9.31,9.31,0,1,1-9.31,9.31,9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-5" d="M36.31,14.63a11.11,11.11,0,1,1-7.85,3.26l.11-.1a11.08,11.08,0,0,1,7.74-3.16Zm0,1.79A9.31,9.31,0,1,1,27,25.73a9.31,9.31,0,0,1,9.31-9.31Z"/><path class="cls-4" d="M80.54,4.56C80.54,2,83,0,86.1,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/><path class="cls-4" d="M30.75,4.56C30.75,2,33.24,0,36.31,0s5.56,2,5.56,4.56V25.77c0,2.51-2.48,4.56-5.56,4.56s-5.56-2-5.56-4.56V4.56Z"/>
+	</symbol>
+	<symbol id="moonIcon">
+		<g><path d="M49.06,1.27c2.17-0.45,4.34-0.77,6.48-0.98c2.2-0.21,4.38-0.31,6.53-0.29c1.21,0.01,2.18,1,2.17,2.21 c-0.01,0.93-0.6,1.72-1.42,2.03c-9.15,3.6-16.47,10.31-20.96,18.62c-4.42,8.17-6.1,17.88-4.09,27.68l0.01,0.07 c2.29,11.06,8.83,20.15,17.58,25.91c8.74,5.76,19.67,8.18,30.73,5.92l0.07-0.01c7.96-1.65,14.89-5.49,20.3-10.78 c5.6-5.47,9.56-12.48,11.33-20.16c0.27-1.18,1.45-1.91,2.62-1.64c0.89,0.21,1.53,0.93,1.67,1.78c2.64,16.2-1.35,32.07-10.06,44.71 c-8.67,12.58-22.03,21.97-38.18,25.29c-16.62,3.42-33.05-0.22-46.18-8.86C14.52,104.1,4.69,90.45,1.27,73.83 C-2.07,57.6,1.32,41.55,9.53,28.58C17.78,15.57,30.88,5.64,46.91,1.75c0.31-0.08,0.67-0.16,1.06-0.25l0.01,0l0,0L49.06,1.27 L49.06,1.27z"/></g>
+	</symbol>
+	<symbol id="brightSunIcon" viewBox="0 0 233 233">
+		<g><path d="M58.57,25.81c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8l9.88,17.1c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8L58.57,25.81L58.57,25.81z M120,51.17c19.01,0,36.21,7.7,48.67,20.16 C181.12,83.79,188.83,101,188.83,120c0,19.01-7.7,36.21-20.16,48.67c-12.46,12.46-29.66,20.16-48.67,20.16 c-19.01,0-36.21-7.7-48.67-20.16C58.88,156.21,51.17,139.01,51.17,120c0-19.01,7.7-36.21,20.16-48.67 C83.79,58.88,101,51.17,120,51.17L120,51.17z M158.27,81.73c-9.79-9.79-23.32-15.85-38.27-15.85c-14.95,0-28.48,6.06-38.27,15.85 c-9.79,9.79-15.85,23.32-15.85,38.27c0,14.95,6.06,28.48,15.85,38.27c9.79,9.79,23.32,15.85,38.27,15.85 c14.95,0,28.48-6.06,38.27-15.85c9.79-9.79,15.85-23.32,15.85-38.27C174.12,105.05,168.06,91.52,158.27,81.73L158.27,81.73z M113.88,7.71c0-4.26,3.45-7.71,7.71-7.71c4.26,0,7.71,3.45,7.71,7.71v19.75c0,4.26-3.45,7.71-7.71,7.71 c-4.26,0-7.71-3.45-7.71-7.71V7.71L113.88,7.71z M170.87,19.72c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48 l-9.88,17.1c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48L170.87,19.72L170.87,19.72z M214.19,58.57 c3.67-2.13,8.38-0.87,10.51,2.8c2.13,3.67,0.88,8.38-2.8,10.51l-17.1,9.88c-3.67,2.13-8.38,0.87-10.51-2.8 c-2.13-3.67-0.88-8.38,2.8-10.51L214.19,58.57L214.19,58.57z M232.29,113.88c4.26,0,7.71,3.45,7.71,7.71 c0,4.26-3.45,7.71-7.71,7.71h-19.75c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71H232.29L232.29,113.88z M220.28,170.87 c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83l-17.1-9.88c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83L220.28,170.87L220.28,170.87z M181.43,214.19c2.13,3.67,0.87,8.38-2.8,10.51 c-3.67,2.13-8.38,0.88-10.51-2.8l-9.88-17.1c-2.13-3.67-0.87-8.38,2.8-10.51c3.67-2.13,8.38-0.88,10.51,2.8L181.43,214.19 L181.43,214.19z M126.12,232.29c0,4.26-3.45,7.71-7.71,7.71c-4.26,0-7.71-3.45-7.71-7.71v-19.75c0-4.26,3.45-7.71,7.71-7.71 c4.26,0,7.71,3.45,7.71,7.71V232.29L126.12,232.29z M69.13,220.28c-2.11,3.67-6.8,4.94-10.48,2.83c-3.67-2.11-4.94-6.8-2.83-10.48 l9.88-17.1c2.11-3.67,6.8-4.94,10.48-2.83c3.67,2.11,4.94,6.8,2.83,10.48L69.13,220.28L69.13,220.28z M25.81,181.43 c-3.67,2.13-8.38,0.87-10.51-2.8c-2.13-3.67-0.88-8.38,2.8-10.51l17.1-9.88c3.67-2.13,8.38-0.87,10.51,2.8 c2.13,3.67,0.88,8.38-2.8,10.51L25.81,181.43L25.81,181.43z M7.71,126.12c-4.26,0-7.71-3.45-7.71-7.71c0-4.26,3.45-7.71,7.71-7.71 h19.75c4.26,0,7.71,3.45,7.71,7.71c0,4.26-3.45,7.71-7.71,7.71H7.71L7.71,126.12z M19.72,69.13c-3.67-2.11-4.94-6.8-2.83-10.48 c2.11-3.67,6.8-4.94,10.48-2.83l17.1,9.88c3.67,2.11,4.94,6.8,2.83,10.48c-2.11,3.67-6.8,4.94-10.48,2.83L19.72,69.13L19.72,69.13z"/></g>
+	</symbol>
+	<symbol id="inkPenIcon" viewBox="0 0 315 512.196">
+	<!-- shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" -->
+		<path fill="#FFCD4F" d="M315 240.051l-63.896 108.307H65.033L0 240.051 146.464 0v207.997c-18.346 6.865-22.853 30.982-8.287 45.549 10.821 10.82 28.373 10.82 39.2-.006 14.328-14.329 7.909-40.198-9.72-46.299V0L315 240.051z"/>
+		<path fill="#F5C555" d="M264.767 325.199l-13.663 23.159H65.033l-13.905-23.159z"/>
+		<path fill="#495059" d="M255.143 401.613V508.73c0 1.9-1.568 3.466-3.467 3.466H63.325a3.48 3.48 0 01-3.467-3.466V401.613h195.285z"/>
+		<path fill="#424851" d="M255.143 401.613v21.104H59.858v-21.104z"/>
+		<path fill="#495059" d="M47.965 348.358h219.071c3.724 0 6.77 3.049 6.77 6.769v39.717c0 3.72-3.05 6.769-6.77 6.769H47.965c-3.719 0-6.77-3.044-6.77-6.769v-39.717c0-3.724 3.046-6.769 6.77-6.769z"/>
+	</symbol>
+	<symbol id="ballpointPenIcon" viewBox="0 0 507 512.006">
+		  <path fill="black" d="M473.388 6.154l27.459 27.459c8.204,8.204 8.204,21.74 0,29.944l-21.574 21.574 12.092 12.092c8.36,8.36 12.54,19.373 12.54,30.381 0,11.008 -4.181,22.022 -12.54,30.382l-116.752 116.751c-2.377,2.377 -6.233,2.377 -8.61,0 -0.392,-0.392 -0.719,-0.825 -0.982,-1.285l-12.344 -12.345c-2.377,-2.377 -2.377,-6.232 0,-8.609l6.335 -6.336c2.931,-2.931 6.789,-4.397 10.641,-4.397 3.851,0 7.708,1.466 10.64,4.397l2.838 2.838 99.625 -99.623c5.981,-5.982 8.972,-13.876 8.972,-21.773 0,-7.897 -2.991,-15.79 -8.972,-21.772l-4.754 -4.753 -0.025 0.038 -0.107 0.16 -0.109 0.159 -0.111 0.158 -0.113 0.157 -0.116 0.155 -0.118 0.155 -0.12 0.153 -0.122 0.152 -0.125 0.151 -0.127 0.15 -0.129 0.148 -0.131 0.147 -0.133 0.146 -0.136 0.145 -0.138 0.143 -0.139 0.141 -355.775 355.775c-0.63,0.63 -1.362,1.093 -2.146,1.388l-105.519 50.449c-2.34,1.395 -5.413,1.087 -7.427,-0.927l-3.364 -3.364 0.009 -0.008c-1.7,-1.703 -2.293,-4.33 -1.294,-6.68l46.784 -110.042c0.292,-0.848 0.776,-1.644 1.453,-2.32l0.153 -0.148 320.186 -320.186 0.022 -0.023 35.416 -35.415c3.009,-3.009 6.97,-4.515 10.925,-4.515 1.903,0 3.806,0.349 5.605,1.045l22.412 -22.412c8.205,-8.205 21.741,-8.205 29.945,0zm-4.304 7.133l24.63 24.63c5.866,5.866 5.865,15.471 0,21.336l-20.074 20.072 -45.874 -45.875 -0.092 -0.09 20.074 -20.073c5.867,-5.867 15.47,-5.865 21.336,0zm-38.521 124.251l-310.333 310.333 -60.063 -60.063 310.333 -310.332 60.063 60.062 0 0zm-316.054 316.055l-60.064 -60.063 -34.672 81.553c1.493,0.634 14.964,13.548 16.171,16.07l0 0.001 78.565 -37.561z"/>
+	</symbol>
+	<symbol id="usesIcon" viewBox="0 0 1024 1024">
+		<path d="M864 128l-704 0C140.8 128 128 140.8 128 160l0 512C128 691.2 140.8 704 160 704l236.8 0 0 128L256 832l0 64 512 0 0-64L627.2 832l0-128 236.8 0c19.2 0 32-12.8 32-32l0-512C896 140.8 883.2 128 864 128zM864 640c0 19.2-12.8 32-32 32L192 672c-19.2 0-32-12.8-32-32L160 192c0-19.2 12.8-32 32-32l640 0c19.2 0 32 12.8 32 32L864 640z"/>
+	</symbol>
+	<symbol id="blogrollIcon">
+		<g><path d="M455.482,198.184L326.829,326.832c-35.535,35.54-93.108,35.54-128.646,0l-42.881-42.886l42.881-42.876l42.884,42.876
+			c11.845,11.822,31.064,11.846,42.886,0l128.644-128.643c11.816-11.831,11.816-31.066,0-42.9l-42.881-42.881
+			c-11.822-11.814-31.064-11.814-42.887,0l-45.928,45.936c-21.292-12.531-45.491-17.905-69.449-16.291l72.501-72.526
+			c35.535-35.521,93.136-35.521,128.644,0l42.886,42.881C491.018,105.045,491.018,162.663,455.482,198.184z M201.206,366.698
+			l-45.903,45.9c-11.845,11.846-31.064,11.817-42.881,0l-42.884-42.881c-11.845-11.821-11.845-31.041,0-42.886l128.646-128.648
+			c11.819-11.814,31.069-11.814,42.884,0l42.886,42.886l42.876-42.886l-42.876-42.881c-35.54-35.521-93.113-35.521-128.65,0
+			L26.655,283.946c-35.538,35.545-35.538,93.146,0,128.652l42.883,42.882c35.51,35.54,93.11,35.54,128.646,0l72.496-72.499
+			C246.724,384.578,222.588,379.197,201.206,366.698z"/></g>
+	</symbol>
+	<symbol id="sitemapIcon">
+		<path class="cls-2" d="M1.78,4,.18,7.55H44.23L42.61,4H23a1.17,1.17,0,0,1-1.18-1.17V0H5.05V2.81A1.17,1.17,0,0,1,3.87,4Zm67.7,95.21,2.88,22.22a1.49,1.49,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77L69.66,97h44l-1.62-3.57H92.44a1.17,1.17,0,0,1-1.18-1.17V89.44H74.52v2.81a1.17,1.17,0,0,1-1.17,1.17ZM66.87,55.49l2.89,22.22a1.48,1.48,0,0,0,1.35,1.47h35c.81,0,1.26-.78,1.36-1.5l3.73-22.19Zm1.78-5.77-1.6,3.57H111.1l-1.62-3.57H89.83a1.17,1.17,0,0,1-1.17-1.18v-2.8H71.92v2.81a1.18,1.18,0,0,1-1.18,1.17ZM25.18,62.65H58.7v6H25.18v42H58.37v6H19.18V37.71h6V62.65ZM0,9.75,2.88,32a1.5,1.5,0,0,0,1.36,1.47h35c.81,0,1.26-.78,1.36-1.5L44.36,9.75Z"/>
+	</symbol>
+	<symbol id="categoriesIcon">
+		<g><path class="st0" d="M53.79,29.73c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78S51,34.05,51,32.52S52.25,29.73,53.79,29.73 L53.79,29.73z M58.1,118.65l0.06,0h0.31c0.48-0.01,0.57-0.06,0.94-0.3l0.36-0.23c4.77-3.01,7.04-7.46,7.57-12.92 c0.56-5.8-0.8-12.77-3.26-20.4l0,0c-0.01-0.03-0.02-0.06-0.03-0.09L57.9,62.32c-0.6,0.26-1.19,0.51-1.79,0.75 c-2.35,0.98-4.77,1.71-7.24,2.22c-2.66,0.57-5.33,0.88-8.01,0.93c-5.72,0.09-11.44-1.04-17.17-3.4l-3.65,14.36 c-0.7,2.74-1.28,5.17-1.76,7.36c-0.51,2.32-0.97,4.58-1.39,6.88c-0.21,1.13-0.33,1.75-0.45,2.38c-1.33,6.85-2.74,14.15,1.09,19.9 c1.09,1.64,2.5,2.85,4.2,3.66c1.74,0.82,3.8,1.25,6.16,1.31c0.05,0,0.09,0,0.14,0h2.79V95.37c0-1.18,0.96-2.14,2.14-2.14 c1.18,0,2.14,0.96,2.14,2.14v23.28h11.49V95.37c0-1.18,0.96-2.14,2.14-2.14c1.18,0,2.14,0.96,2.14,2.14v23.28H58.1L58.1,118.65z M14.21,1.45l8.09,7.7c6-2.42,12.05-3.72,18.15-3.78c6.12-0.05,12.26,1.16,18.43,3.77l9.05-8.46c0.86-0.8,2.2-0.76,3,0.1 c0.38,0.41,0.57,0.93,0.57,1.44h0l0.11,18.06c2.46,4.3,3.92,8.31,4.53,12.07l3.63-1.18c1.12-0.36,2.32,0.25,2.69,1.37 c0.36,1.12-0.25,2.32-1.37,2.69l-4.61,1.5c0,0.1,0,0.2-0.01,0.29c-0.08,3.19-0.8,6.16-2.04,8.95l2.92,0.39 c1.17,0.15,1.99,1.22,1.84,2.39c-0.15,1.17-1.22,1.99-2.39,1.84l-4.59-0.61c-0.29,0.44-0.6,0.87-0.92,1.3 c-2.73,3.67-5.99,6.62-9.57,8.89l6.42,23.33h0c2.62,8.14,4.06,15.66,3.44,22.1c-0.49,5.13-2.25,9.56-5.69,13.05h10.46h0.11v0.01 c6.98,0,12.4,0,17.7-5.14c3.08-2.98,4.37-6.8,4.26-10.6c-0.06-2.08-0.55-4.17-1.39-6.13c-0.85-1.97-2.05-3.79-3.54-5.33 c-2.92-3.01-6.97-4.97-11.68-4.83c-1.17,0.03-2.15-0.89-2.19-2.07c-0.03-1.17,0.89-2.15,2.07-2.19c6-0.18,11.15,2.29,14.85,6.11 c1.87,1.93,3.36,4.19,4.4,6.62c1.04,2.43,1.65,5.06,1.72,7.7c0.15,4.93-1.53,9.88-5.54,13.77c-6.55,6.34-12.71,6.34-20.67,6.34 v0.01h-0.11H58.56l-0.2,0h-9.12c-0.17,0.04-0.35,0.07-0.53,0.07c-0.18,0-0.36-0.02-0.53-0.07h-14.7c-0.17,0.04-0.35,0.07-0.53,0.07 c-0.18,0-0.36-0.02-0.53-0.07h-4.4c-0.08,0-0.15,0-0.23-0.01c-2.97-0.07-5.61-0.63-7.89-1.71c-2.41-1.14-4.4-2.85-5.94-5.16 c-4.79-7.2-3.21-15.37-1.72-23.05c0.19-0.96,0.37-1.91,0.45-2.34c0.42-2.3,0.89-4.61,1.43-7.03c0.56-2.54,1.15-5.01,1.78-7.49 l3.91-15.37c-4.32-2.53-7.98-5.91-10.53-10.02C9.14,50.51,9,50.28,8.87,50.06l-3.45,0.43c-1.17,0.14-2.23-0.69-2.38-1.86 c-0.14-1.17,0.69-2.23,1.86-2.38l2.05-0.25c-1.08-2.92-1.64-6.11-1.59-9.53l-3.78-1.23c-1.12-0.36-1.73-1.57-1.37-2.69 c0.36-1.12,1.57-1.73,2.69-1.37l2.85,0.93c0.6-3.71,1.9-7.65,4.02-11.8l0.84-17.41c0.06-1.17,1.05-2.08,2.23-2.03 C13.38,0.89,13.85,1.11,14.21,1.45L14.21,1.45L14.21,1.45z M20.37,13.2l-5.73-5.45l-0.64,13.21l0,0c-0.01,0.3-0.09,0.6-0.24,0.88 c-2.16,4.13-3.41,8.01-3.89,11.6l13.38,4.34c1.12,0.36,1.73,1.57,1.37,2.69c-0.36,1.12-1.57,1.73-2.69,1.37L9.66,37.85 c0.11,2.74,0.7,5.28,1.67,7.59l11.01-1.37c1.17-0.14,2.23,0.69,2.38,1.86c0.14,1.17-0.69,2.24-1.86,2.38l-9.3,1.16 c2.23,3.2,5.31,5.85,8.89,7.87c4.01,2.26,8.65,3.72,13.5,4.28c4.29,0.5,8.72,0.28,12.99-0.71c1.64-0.4,3.28-0.91,4.92-1.53 c5.15-2.03,9.86-5.33,13.55-10.06l-7.62-1.02c-1.17-0.15-1.99-1.22-1.84-2.39c0.15-1.17,1.22-1.99,2.39-1.84l9.64,1.29 c1.18-2.28,1.93-4.68,2.16-7.24l-11.42,3.7c-1.12,0.36-2.32-0.25-2.69-1.37c-0.36-1.12,0.25-2.32,1.37-2.69l12.63-4.1 c-0.47-3.57-1.88-7.47-4.38-11.75h0c-0.18-0.31-0.29-0.68-0.29-1.07L67.28,7.11l-6.43,6.02c-0.61,0.64-1.58,0.85-2.43,0.47 c-6.02-2.74-12-4.01-17.94-3.96c-5.94,0.05-11.87,1.43-17.8,3.98l0,0C21.92,13.94,21.01,13.8,20.37,13.2L20.37,13.2z M37.54,39.46 c-1.18,0-2.14-0.96-2.14-2.14s0.96-2.14,2.14-2.14h6.61c1.18,0,2.14,0.96,2.14,2.14s-0.96,2.14-2.14,2.14h-1.2 c0.08,1.25,0.3,2.35,0.63,3.28c0.49,1.4,1.23,2.42,2.12,3.07c0.87,0.64,1.91,0.97,3.03,0.99c0.86,0.02,1.77-0.14,2.71-0.47 c1.11-0.39,2.33,0.19,2.72,1.3c0.39,1.11-0.19,2.33-1.3,2.72c-1.41,0.5-2.83,0.74-4.22,0.71c-2-0.04-3.87-0.63-5.46-1.81 c-0.79-0.59-1.51-1.31-2.13-2.17c-0.55,0.89-1.2,1.59-1.95,2.15c-2.49,1.85-5.65,1.86-9.07,1.38c-1.17-0.16-1.98-1.24-1.82-2.4 c0.16-1.17,1.24-1.98,2.4-1.82c2.44,0.34,4.61,0.41,5.93-0.58c1.2-0.9,1.98-2.8,2.09-6.35H37.54L37.54,39.46z M28.12,29.73 c1.54,0,2.78,1.25,2.78,2.78s-1.25,2.78-2.78,2.78c-1.54,0-2.78-1.25-2.78-2.78S26.58,29.73,28.12,29.73L28.12,29.73z"/></g>
+	</symbol>
+	<symbol id="privacyPolicyIcon">
+		<path d="M162.62 21.9c-5.49 5.43-10.63 12.02-15.42 19.71-17.37 27.82-30.33 69.99-39.92 123.16-56.3 10.64-91.06 34.14-89.9 58.14 1.04 21.74 28.46 38.41 69.67 49.92-2.71 8.38-2.07 9.82 1.6 20.13-30.78 12.98-62.94 52.4-88.65 86.93l100.03 67.61-35.32 64.85h384.41l-37.26-64.85L511 378.63c-29.08-40.85-64.19-75.56-86.12-84.98 4.63-12.02 5.44-14.12 1.56-20.79 41.21-11.72 68.23-28.84 68.17-51.47-.06-24.68-35.5-48.38-88.31-56.62-12.64-53.5-25.22-95.62-41.23-123.27-2.91-5.02-5.93-9.57-9.09-13.62-47.66-61.12-64.36-2.69-98.14-2.76-39.17-.08-44.15-53.69-95.22-3.22zm67.12 398.37c-3.57 0-6.47-2.9-6.47-6.47s2.9-6.47 6.47-6.47h10.52c1.38 0 2.66.44 3.7 1.17 3.77 2.1 7.46 3.33 11.01 3.42 3.54.09 7.14-.96 10.8-3.45a6.515 6.515 0 0 1 3.61-1.11l12.78-.03c3.57 0 6.46 2.9 6.46 6.47s-2.89 6.47-6.46 6.47h-10.95c-5.46 3.27-10.98 4.67-16.54 4.53-5.44-.14-10.78-1.77-16.01-4.53h-8.92zm-69.12-140.78c60.43 21.74 120.87 21.38 181.3 1.83-58.45 4.75-122.79 3.62-181.3-1.83zm208.37-.86c20.89 70.63-68.53 106.5-101.95 27.98h-22.11c-34.12 78.28-122.14 44.17-102.16-28.94-7.31-.8-14.51-1.68-21.56-2.62l-.32 1.88-.59 3.56-3.48 20.87c-30.39-6.72-13.36 71.77 14.26 64.87 4.22 12.18 7.69 22.62 11.26 32.19 36.81 98.83 190.88 104.81 226.95 6.36 3.78-10.32 6.85-21.64 11.24-35.39 25.44 4.06 46.35-73.31 15.34-67.63l-3.19-21.05-.55-3.65-.23-1.54c-7.47 1.16-15.12 2.2-22.91 3.11zM123.7 176.34l7.43-25.43c48.16 40.42 214.59 34.09 250.87 0l6.26 25.43c-42.31 44.75-219.33 38.67-264.56 0z"/>
+	</symbol>
+	<symbol id="greenCircle">
+		<circle cx="16" cy="16" r="14" fill="green"/>
+	</symbol>
+	<symbol id="rssIcon" viewBox="0 -960 960 960">
+		<path d="M200-120q-33 0-56.5-23.5T120-200q0-33 23.5-56.5T200-280q33 0 56.5 23.5T280-200q0 33-23.5 56.5T200-120Zm480 0q0-117-44-218.5T516-516q-76-76-177.5-120T120-680v-120q142 0 265 53t216 146q93 93 146 216t53 265H680Zm-240 0q0-67-25-124.5T346-346q-44-44-101.5-69T120-440v-120q92 0 171.5 34.5T431-431q60 60 94.5 139.5T560-120H440Z"/>
+	</symbol>
+</svg>
+
+	<header> 
+		<nav id=hamnav>	<!-- (A) MENU WRAPPER -->
+		<label for=hamburger>&#9776;</label><!-- (B) THE HAMBURGER -->
+			<input type=checkbox id=hamburger>
+		<div id=hamitems>	<!-- (C) MENU ITEMS -->
+			<a href="/blog" title="Home page of blog"><svg width=32 height=32 x=0 y=0 viewBox="0 0 122.88 112.07" style="enable-background:new 0 0 122.88 112.07"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#homeIcon"></use></svg></a>
+			<a href="/aux/about" title="About this blog">About</a>
+			<a href="/music" title="Music"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 104.23 122.88; fill:Navy" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#musicIcon"></use></svg></a>
+			<a href="/gallery" title="Gallery"><svg height=32 width=32 x="0px" y="0px" style="enable-background:new 0 0 122.88 90.78; fill:black" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><use href="#galleryIcon"></use></svg></a>
+			<a href="/aux/yearOverview" title="Year Overview"><svg height=32 width=32><defs><style>.cls-1{fill:#ef4136;}.cls-1,.cls-3,.cls-5{fill-rule:evenodd;}.cls-2{fill:gray;}.cls-3{fill:#e6e6e6;}.cls-4{fill:#1a1a1a;}.cls-5{fill:#c72b20;}</style></defs><title>Year Overview</title><use href="#yearOverviewIcon"></use></svg></a>
+			<a onclick="return darkLightToggle()" title="Switch between light and dark mode"><svg id="darkLightIcon" height="32" width="32" x="0px" y="0px" viewBox="0 0 122.8 122.8" style="enable-background:new 0 0 240 240"><use href="#moonIcon"></use></svg></a>
+			<a href="/aux/uses" title="Uses"><svg width=34 height=34 viewBox="0 0 122.88 121" style="vertical-align:middle; fill:DarkGreen; overflow:hidden"><use href="#usesIcon"></use></svg></a>
+			<a href="/aux/blogroll" title="Blogroll"><svg x=0 y=0 width=32 height=32 viewBox="0 0 482.136 482.135" style="enable-background:new 0 0 482.136 482.135; fill:Navy"><use href="#blogrollIcon"></use></svg></a>
+			<a href="/sitemap.html" title="Sitemap"><svg data-name="Layer 1" height=32 width=32 viewBox="0 0 113.84 122.88"><defs><style>.cls-2{fill-rule:evenodd;}</style></defs><title>Sitemap</title><use href="#sitemapIcon"></use></svg></a>
+			<a href="/aux/categories" title="Categories"><svg height=32 width=32 x="0px" y="0px" viewBox="0 0 102.78 123.1" style="enable-background:new 0 0 102.78 123.1"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;stroke:#000000;stroke-width:0.216;stroke-miterlimit:2.6131;}</style><use href="#categoriesIcon"></use></svg></a>
+			<a href="/aux/privacy-policy" title="Privacy Policy"><svg height=32 width=32 viewBox="0 0 511 512.35" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"><use href="#privacyPolicyIcon"></use></svg></a>
+			<a onclick="return googleFontToggle()" title="Disable or enable Google fonts"><svg id="GoogleFont" width=32 height=32><use href="#ballpointPenIcon"></use></svg></a>
+			<a href="https://hetrixtools.com/report/uptime/fd05b0a2d6d5494045844c9fc63c822c/" title="Uptime"><svg height=32 width=32><use href="#greenCircle"></use></svg></a>
+			<a href="/feed.xml" title="RSS Feed"><svg height=32 width=32 style="background-color:orange; fill:white"><use href="#rssIcon"></use></svg></a>
+		</div>
+		</nav>
+	</header>
+
+	<main>
+
+<div id="search">
+	<div id="search-wrapper">
+	<input type="search"
+		id="search-placeholder"
+		class="pagefind-ui__search-input"
+		placeholder="Search"
+		autocomplete="off"
+		autocapitalize="none"
+		enterkeyhint="search">
+	</div>
+</div>
+
+<script>
+let pfLoaded = false;
+
+function loadPagefindUI() {
+	if (pfLoaded) return;
+	pfLoaded = true;
+
+	const link = document.createElement("link");	// 1. Load the CSS dynamically
+	link.rel = "stylesheet";
+	link.href = "/pagefind/pagefind-ui.css";
+	document.head.appendChild(link);
+
+	const script = document.createElement("script");	// Load the JS
+	script.src = "/pagefind/pagefind-ui.js";
+	script.onload = () => {
+		const container = document.getElementById("search");
+		container.innerHTML = "";	// this removes the placeholder
+		new PagefindUI({ element: "#search", showSubResults: true, autofocus: true });
+	};
+	document.head.appendChild(script);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+	const placeholder = document.getElementById("search-placeholder");
+	if (placeholder) {
+		placeholder.addEventListener("focus", loadPagefindUI, { once: true });
+		placeholder.addEventListener("click", loadPagefindUI, { once: true });
+	}
+});
+</script>
+
+
+
+	<article>
+	<p class=dimmedColor><time datetime="2025-10-26 12:45:00">26th October 2025</time>, 18 min read</p>
+<h1>Weitere zyklische und blockimplizite lineare Mehrschritt-Verfahren</h1>
+<p>Original post is here <a href="https://eklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren">eklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren</a>.</p>
+<br>
+<ul>
+<li><a href="#DonelsonHansenFormeln">1. Die zyklischen Formeln von Donelson und Hansen</a></li>
+<li><a href="#DonelsonHansenFehlerfaktoren">2. Die Fehlerfaktoren der Verfahren von Donelson und Hansen</a></li>
+<li><a href="#MihelcicVerfahren">3. Mihelčić Verfahren der Ordnung 4</a></li>
+<li><a href="#VerfahrenMit2terAbleitung">4. Steif-stabile Verfahren mit 2.ter Ableitung</a></li>
+<li><a href="#Rubin">5. Blockimplizite Verfahren von Rubin</a></li>
+<li><a href="#SloateBickart">6. Blockimplizite Verfahren von Sloate/Bickart</a></li>
+<li><a href="#BickartPicel">7. Blockimplizite Verfahren von Bickart/Picel</a></li>
+</ul>
+<p>Zum Vergleich mit den zyklischen Formeln von J.M. Tendler, sollen auch noch
+weitere Formeln angegeben werden, die entweder auf zyklischen Formeln,
+Verfahren mit Ableitungen, oder blockimpliziten Formeln beruhen.
+Sie haben die Eigenschaft, daß bei niedrigen Ordnungen ihre Koeffizienten
+noch vergleichsweise klein sind und ganz sind.
+Allerdings wurden diese hier vorgestellten Formeln noch nicht in einem
+schlagkräftigen Programm eingebaut, wenn man einmal in gewissen Umfange von
+den Formeln von W.H. Enright absieht.
+Dies liegt z.T. darin, daß sich zu den günstigen Eigenschaften dieser
+Formeln auch gewisse Nachteile hinzugesellt haben.</p>
+<h2>1. Die zyklischen Formeln von Donelson und Hansen<a id=DonelsonHansenFormeln></a></h2>
+<blockquote>
+<p>Aufgrund der numerischen Untersuchungen läßt sich vermuten, daß
+kein Donelson-Hansensches $(k=3, M=2)$-zyklisches Verfahren
+existiert, das in der ganzen linken Halbebene stabil ist.</p>
+<p>Matija Mihelčić (1977)</p>
+</blockquote>
+<p>Es seien nun noch die Formeln von Donelson/Hansen (1971)
+angegeben</p>
+<p>Donelson III, John und Hansen, Eldon:
+&quot;<a href="https://doi.org/10.1137/0708018">Cyclic Composite Multistep Predictor-Corrector Methods</a>&quot;,
+SIAM Journal on Numerical Analysis, Vol 8, 1971, pp.137—157</p>
+<p>Da die Koeffizienten der Verfahren ganzzahlig und betragsmässig
+vergleichsweise “klein” sind, eignen sie sich gut für Untersuchungs-
+und Experimentierzwecke.
+Die Verfahren sind <em>nicht</em> für steife Differentialgleichungen gedacht und
+auch nicht geeignet.</p>
+<p>Ohne Berücksichtigung eines Prädiktors haben die Verfahren einen sehr
+kleinen Stabilitätsbereich,
+siehe Mihelčić (1977) und Albrecht (1979).</p>
+<ol>
+<li>Matija Mihelčić (Mihelcic): “<a href="https://juser.fz-juelich.de/record/842879/files/J%C3%BCl_1438_Mihelcic.pdf">Fast <em>A</em>-stabile Donelson-Hansensche
+zyklische Verfahren zur numerischen Integration von
+&#x27;stiff&#x27;-Differentialgleichungssystemen</a>”,
+Angewandte Informatik, 1977, Vol 19, Heft 7, pp.299—305, <a href="/pdf/J%C3%BCl_1438_Mihelcic.pdf">Kopie</a></li>
+<li>Albrecht, Peter: “<a href="https://juser.fz-juelich.de/record/842404/files/J%C3%BCl_1274_Albrecht.pdf?version=1">Numerische Behandlung gewöhnlicher Differentialgleichungen</a>”,
+Jül-1274, Februar 1976, Berichte der Kernforschungsanlage Jülich, Institut für Festkörperforschung,
+<a href="/pdf/J%C3%BCl_1274_Albrecht.pdf">Kopie</a></li>
+<li>Albrecht, Peter: “<a href="https://www.amazon.de/numerische-Behandlung-gew%C3%B6hnlicher-Differentialgleichungen-Ber%C3%BCcksichtigung/dp/3112728440?__mk_de_DE">Die numerische Behandlung gewöhnlicher
+Differentialgleichungen — Eine Einführung unter besonderer
+Berücksichtigung zyklischer Verfahren</a>”, Carl Hanser Verlag, München
+Wien, 1979, <em>xi</em>+193 S.</li>
+</ol>
+<p>Biographisch:</p>
+<ol>
+<li><a href="https://www.legacy.com/us/obituaries/tennessean/name/john-donelson-obituary?id=23638989">John Donelson III</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Eldon_Hansen">Eldon Hansen</a></li>
+<li><a href="https://hrcak.srce.hr/file/413565">Matija (Miško) Mihelčić</a> (1935—2011)</li>
+<li><a href="https://www.genealogy.math.ndsu.nodak.edu/id.php?id=23871">Peter Albrecht</a></li>
+</ol>
+<p><strong>1.</strong> Die beiden folgenden Verfahren benötigen $k=3$ Startwerte, konvergieren
+jedoch mit der Ordnung $p=2k-1$, bzw. der Ordnung $p=2k$.
+Hier ist bei beiden Verfahren das <a href="/blog/2025/01-07-praktische-gewinnung-zyklischer-steif-stabiler-verfahren#Aequilibrierung">Äquilibrierungsmaß</a> $\mu\approx p/2$.
+Zum Zwecke der weiteren Referierung seien diese beiden Verfahren mit
+DH1 und DH2 bezeichnet.</p>
+<p>DH1 Ordnung 5.</p>
+<div class=math>
+$$
+\begin{array}{r|rrr}
+p=5 & 1 & 2 & 3\cr
+\hline
+-2 &   0 &     0 &   0\cr
+-1 & -57 &  1083 &   0\cr
+0  &  24 &  -456 &   0\cr
+1  &  33 & -1347 & -57\cr
+2  &   0 &   720 &  24\cr
+3  &   0 &     0 &  33\cr
+\hline
+-2 &  -1 &     0 &   0\cr
+-1 &  24 &  -350 &   0\cr
+0  &  57 & -1347 &  -1\cr
+1  &  10 &   456 &  24\cr
+2  &   0 &   251 &  57\cr
+3  &   0 &     0 &  10\cr
+\end{array}
+$$
+</div>
+<p>DH2 Ordnung 6.</p>
+<div class=math>
+$$
+\begin{array}{r|rrr}
+p=6 & 1 & 2 & 3\cr
+\hline
+-2 &  -11 &    0 &    0\cr
+-1 &   27 &  188 &    0\cr
+ 0 &  -27 &  -36 &   25\cr
+ 1 &   11 & -252 &  -63\cr
+ 2 &    0 &  100 &   -9\cr
+ 3 &    0 &    0 &   47\cr
+\hline
+-2 &    3 &    0 &    0\cr
+-1 &   27 &  -60 &    0\cr
+ 0 &   27 & -252 &   -9\cr
+ 1 &    3 &   36 &   -9\cr
+ 2 &    0 &   36 &   63\cr
+ 3 &    0 &    0 &   15\cr
+\end{array}
+$$
+</div>
+<p>Für das obige zyklische Verfahren DH1 der Ordnung $p=5$ erhält man das
+charakteristische Polynom</p>
+<div class=math>
+$$
+    \det Q(\mu,0) = \det\left(A_0+A_1\mu\right) = 784 080\mu^2(\mu-1).
+$$
+</div>
+<p>DH2 hat das charakteristische Polynom mit den Nebenwurzeln</p>
+<div class=math>
+$$
+    \det Q(\mu,0) = (\mu-1)(51700\mu^2 + 32680\mu), \qquad
+    \mu_{2,3}\approx-0.16\pm i0.949,
+$$
+</div>
+<p>welche auf der Peripherie des Einheitskreises liegen.
+DH2 ist damit nur schwach stabil.</p>
+<p><strong>2.</strong> Für die nächsten beiden Verfahren beträgt die Anzahl der
+Startwerte $\kappa=3$,
+die Verfahren konvergieren erneut jeweils mit der Ordnung $p=2\kappa-1$ und
+der Ordnung $p=2\kappa$.
+Dabei ist das linke Verfahren sogar lediglich zweistufig mit
+$\mu\approx p/2$ und für das Verfahren 6.ter Ordnung ist $\mu\approx p+3$.
+Die Verfahren seien im weiteren mit DH3 und DH4 bezeichnet.</p>
+<p>DH3 Ordnung 5.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=5 & 1 & 2\cr
+\hline
+-2 &    0 &    0\cr
+-1 &  -57 &   31\cr
+ 0 &   24 &  -12\cr
+ 1 &   33 &  -39\cr
+ 2 &    0 &   20\cr
+\hline
+-2 &   -1 &    0\cr
+-1 &   24 &  -10\cr
+ 0 &   57 &  -39\cr
+ 1 &   10 &   12\cr
+ 2 &    0 &    7\cr
+\end{array}
+$$
+</div>
+<p>DH4 Ordnung 6.</p>
+<div class=math>
+$$
+\begin{array}{r|rrr}
+p=6 & 1 & 2 & 3\cr
+\hline
+-2 &   0 &     0 &    0\cr
+-1 & -57 &   136 &    0\cr
+0  &  24 &  -117 & -283\cr
+1  &  33 &  -144 & -306\cr
+2  &   0 &   125 &  531\cr
+3  &   0 &     0 &   58\cr
+\hline
+-2 &  -1 &     0 &   0\cr
+-1 &  24 &   -45 &   0\cr
+0  &  57 &  -144 &  84\cr
+1  &  10 &   117 & 531\cr
+2  &   0 &    42 & 306\cr
+3  &   0 &     0 &   9\cr
+\end{array}
+$$
+</div>
+<p>Das charakteristische Polynom für das zweistufige, zyklische Verfahren
+DH3 der Ordnung $p=5$ ist</p>
+<div class=math>
+$$
+    \det Q(\mu,0) = \det\left(A_1\mu + A_2\mu^2\right)
+    = -660(\mu-1)(\mu+1/11)\mu^2,
+$$
+</div>
+<p>während das dreistufige, zyklische Verfahren DH4 der Ordnung $p=6$, rechts
+daneben, das charakteristische Polynom besitzt</p>
+<div class=math>
+$$
+    \det Q(\mu,0) = \det\left(A_0+A_1\mu\right)
+        = (\mu-1)\cdot(239 250\mu-10 830)\cdot\mu.
+$$
+</div>
+<p><strong>3.</strong> Für die obigen 4 zyklischen Verfahren schlagen Donelson III und Hansen die
+folgende Prädiktorformel vor:</p>
+<div class=math>
+$$
+\eqalign{
+      & -47y_{n-3}-192y_{n-2}+108y_{n-1}+128y_n+3y^0_{n+1}\cr
+    = & 12z_{n-3}+144z_{n-2}+216z_{n-1}+48z_n\cr
+}
+$$
+</div>
+<p>und zwar für jede Stufe.
+Das Äquilibrierungsmaß $\mu$ für den Prädiktor beträgt $\mu=72$.</p>
+<p>Entgegen den Verfahren von <a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">J.M. Tendler</a> liegt hier
+ein anders Vorzeichenverhalten innerhalb der Stufen zugrunde.
+Das nachfolgende Verfahren DH5 mit $\kappa=4$ Startwerten konvergiert mit
+der Ordnung $p=2\kappa-1=7$.
+Hierzu sind allerdings jetzt $4$ Stufen nötig.
+Das Äquilibrierungsmaß $\mu$ beträgt hier ungefähr $\mu\approx p+2$.</p>
+<p>Als Prädiktor für die beiden Verfahren DH5 und DH6 wird vorgeschlagen</p>
+<div class=math>
+$$
+\eqalign{
+      & -131y_{n-4}-1150y_{n-3}-600y_{n-2}+1400y_{n-1}+475y_n+6y^0_{n+1}\cr
+    = & 30z_{n-4}+600z_{n-3}+1500z_{n-2}+1200z_{n-1}+150z_n,
+}
+$$
+</div>
+<p>welcher ein äußerst schlechtes Äquilibrierungsmaß von $\mu=250$ aufweist.</p>
+<p><strong>4.</strong> Die beiden Verfahren DH5 und DH6 der Ordnung 7 sind wie untenstehend.</p>
+<p>DH5 Ordnung 7.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrr}
+p=7 & 1 & 2 & 3 & 4\cr
+\hline
+-3 &     0 &      0 &      0 &      0\cr
+-2 & -1360 &  13409 &      0 &      0\cr
+-1 & -1350 &  30384 &   3653 &      0\cr
+ 0 &  2160 & -55026 & -22752 &   4550\cr
+ 1 &   550 &   2224 & -45792 &  14160\cr
+ 2 &     0 &   9009 &  49888 & -14850\cr
+ 3 &     0 &      0 &  15003 &  -5360\cr
+ 4 &     0 &      0 &      0 &   1500\cr
+\hline
+-3 &    -9 &      0 &      0 &      0\cr
+-2 &   456 &  -3585 &      0 &      0\cr
+-1 &  2376 & -32904 &  -1182 &      0\cr
+ 0 &  1656 & -19008 &   1440 &  -1191\cr
+ 1 &   141 &  16008 &  49032 & -12456\cr
+ 2 &     0 &   2529 &  42144 & -13176\cr
+ 3 &     0 &      0 &   3906 &    744\cr
+ 4 &     0 &      0 &      0 &    459\cr
+\end{array}
+$$
+</div>
+<p>Das letzte zyklische Verfahren DH6 mit $\kappa=4$ Startwerten konvergiert
+mit der Ordnung $p=2\kappa-1=7$, nicht mit der Konvergenzordnung 8.
+Das Äquilibrierungsmaß ist hier $\mu\approx p+2=9$.</p>
+<p>DH6 Ordnung 7.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrr}
+p=7 & 1 & 2 & 3 & 4\cr
+\hline
+-3&&     0 &      0 &             0 &         0\cr
+-2&& -1360 &   4603 &             0 &         0\cr
+-1&& -1350 &   1008 &  -3 455 657 &         0\cr
+ 0&&  2160 & -28242 & -28 102 272 &   59 160\cr
+ 1&&   550 &  15728 &  -5 942 052 &  175 440\cr
+ 2&&     0 &   6903 &  31 623 488 & -201 690\cr
+ 3&&     0 &      0 &   5 876 493 &  -55 920\cr
+ 4&&     0 &      0 &             0 &   23 010\cr
+\hline
+-3&&    -9 &      0 &             0 &         0\cr
+-2&&   456 &  -1293 &             0 &         0\cr
+-1&&  2376 &  -8136 &      789 744 &         0\cr
+ 0&&  1656 &   9936 &  15 276 816 &   15 543\cr
+ 1&&   141 &  16968 &  40 314 888 & -159 048\cr
+ 2&&     0 &   1845 &  20 558 640 & -156 168\cr
+ 3&&     0 &      0 &   1 449 972 &   20 232\cr
+ 4&&     0 &      0 &             0 &    6 867\cr
+\end{array}
+$$
+</div>
+<p><strong>5.</strong> Für DH1 erhält man als Linkseigenvektor zu $\rho(1)=A_1+A_0$ und die
+daraus sich ergebenden Werte</p>
+<div class=math>
+$$
+    v^\top=\pmatrix{-2609\cr -91\cr 640\cr},\qquad
+    w=\pmatrix{1\cr 1\cr 1\cr},\qquad
+    C={v{\mskip 3mu}\gamma\over vA_1w}=-{509\over11 616}\approx-0.043 818 871.
+$$
+</div>
+<p><strong>6.</strong> Für das Verfahren DH2, welches die Bedingung der
+<a href="/blog/2024/07-01-das-fehlerverhalten-zusammengesetzter-linearer-mehrschrittformeln/#annulliertedominanz">annullierten Dominanz</a>
+erfüllt, ergibt sich</p>
+<div class=math>
+$$
+    v^\top=\pmatrix{-12\cr -1\cr 4\cr},\qquad
+    w=\pmatrix{1\cr 1\cr 1\cr},\qquad
+    v{\mskip 3mu}\gamma=0,\qquad vA_1w=-80\ne0.
+$$
+</div>
+<p><strong>7.</strong> Für das zweistufige Verfahren DH3 ergeben sich die Größen</p>
+<div class=math>
+$$
+    v^\top=\pmatrix{-1\cr 3\cr},\qquad w=\pmatrix{1\cr 1\cr},\qquad
+    C={v{\mskip 3mu}\gamma\over v\cdot(2A_2+A_1)\cdot w}={1\over135}=0.0\overline{074}.
+$$
+</div>
+<p><strong>8.</strong> Für DH4, das zweite Verfahren, welches die Bedingung der annullierten
+Dominanz erfüllt, berechnet man</p>
+<div class=math>
+$$
+    v^\top=\pmatrix{42\cr -1\cr 5\cr},\qquad
+    w=\pmatrix{1\cr 1\cr 1\cr},\qquad
+    v{\mskip 3mu}\gamma=0,\qquad vA_1w=2820\ne0.
+$$
+</div>
+<p><strong>9.</strong> Für das vierstufige, zyklische Verfahren DH5 der Konvergenzordnung 7 erhält
+man nach kurzer Rechnung</p>
+<div class=math>
+$$
+    v^\top = \pmatrix{
+        -2 073 934/1 095 201\cr
+        -1 511 965/18 618 417\cr
+        4 675 885/16 549 704\cr
+        1\cr},\quad
+    w = \pmatrix{1\cr 1\cr 1\cr 1\cr},\quad
+    C = {v{\mskip 3mu}\gamma\over vA_1w} = {2 863 497 872\over384 928 404 525}
+      \approx 0.007 439 040.
+$$
+</div>
+<p><strong>10.</strong> Schließlich für das letzte vierstufige, zyklische Verfahren DH6 der
+Konvergenzordnung 7 berechnet man die Werte</p>
+<div class=math>
+$$
+    v^\top = \pmatrix{
+        -1 017 998 489 477\cr
+        -218 843 111 075\cr
+        462 575 385/2\cr
+        30 644 021 405\cr},\quad
+    w = \pmatrix{1\cr 1\cr 1\cr 1\cr},\quad
+    C = {v{\mskip 3mu}\gamma\over vA_1w} = {94 574 078\over123 560 938 751 985}
+      \approx0.765 404 334\cdot10^{-6}.
+$$
+</div>
+<p>Versehentlich wurde dieses Verfahren bei
+Donelson III, John und Hansen, Eldon,
+&quot;<a href="https://doi.org/10.1137/0708018">Cyclic Composite Multistep Predictor-Corrector Methods</a>&quot;,
+SIAM Journal on Numerical Analysis, Vol 8, 1971, pp.137—157
+auch als Verfahren der Konvergenzordnung $p=8$ angegeben.
+Allerdings erkennt man, daß die Henricische Fehlerkonstante sehr klein ist.</p>
+<h2>2. Die Fehlerfaktoren der Verfahren von Donelson und Hansen<a id=DonelsonHansenFehlerfaktoren></a></h2>
+<p>Für die oben angegebenen zyklischen Formeln von <a href="https://doi.org/10.1137/0708018">Donelson III und Hansen</a>
+werden in unskalierter Form die Fehlerfaktoren aufgeführt.
+Bei allen Verfahren haben immer alle Stufen die gleich hohe
+Konsistenzordnung, außer bei dem Verfahren DH2, wo die erste Stufe eine
+um eins höhere Konsistenzordnung besitzt.
+In den nachstehenden Tabellen bezeichnet $p$ die Konvergenzordnung des
+Gesamtzyklus und $q$ bezeichnet die Konsistenzordnung.
+Es ist also $c_{q+1}\ne0$, aber $c_{q-i}=0$, für $i=0,\ldots,q$.
+Somit</p>
+<div class=math>
+$$
+    \alpha_ky(t_{n+k})+\alpha_{k-1}y(t_{n+k-1})+\cdots+\alpha_0y(t_n)=
+    h\left[\beta_k\dot y(t_{n+k})+\cdots+\dot y(t_n)\right]
+       +c_{q+1}h^{p+1}+{\cal O}(h^{q+2}).
+$$
+</div>
+<p>Bei den beiden Verfahren DH2 und DH3 ist die Bedingung der annullierten
+Dominanz erfüllt.
+Erneut ist somit $c_{q+1}$ die erste nichtverschwindende
+Komponente des Matrix-Vektor-Produktes aus Konsistenzmatrix $C_{q+2,k+\ell}$
+und den Koeffizienten $(\alpha,\beta)^\top$ des Verfahrens
+skaliert mit der entsprechenden Fakultät $(q!)$.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrrr}
+          & \hbox{DH1} & \hbox{DH2} & \hbox{DH3} & \hbox{DH4} & \hbox{DH5} & \hbox{DH6}\cr
+          & p=5 & p=6 & p=6 & p=5 & p=7 & p=7\cr
+          & q=5 & q=5 & q=5 & q=5 & q=7 & q=7\cr
+\hline
+c_{1,q+1} & \displaystyle{-{11\over60}} &  0^{1)}     &
+ \displaystyle{-{11\over60}} & \displaystyle{-{11\over60}} & \displaystyle{-{15\over28}}    & \displaystyle{-{15\over28}}\cr
+c_{2,q+1} & \displaystyle{-{601\over60}} & \displaystyle{-{8\over5}} &
+ \displaystyle{-{29\over20}}  & \displaystyle{-{17\over60}} & \displaystyle{-{3057\over140}} & \displaystyle{-{1569\over140}}\cr
+c_{3,q+1} & -{11\over60} & -{2\over5}  &
+ {5\over4}     & *            & \displaystyle{-{636\over35}}   & \displaystyle{-{165 057\over70}}\cr
+c_{4,q+1} & *            & *           &
+ *             & *            & \displaystyle{-{165\over28}}   & \displaystyle{-{2241\over28}}\cr
+\end{array}
+$$
+</div>
+<p>wobei</p>
+<div class=math>
+$$
+{}^{1)} \quad c_{16}=0, \hbox{ aber } c_{17}=-3/140
+$$
+</div>
+<p>Es folgen nun die Fehlerkonstanten der 6 zyklischen Formeln von Donelson und
+Hansen, wobei stufenweise mit
+dem führenden Koeffizienten $\alpha_{ii}$ skaliert wurde.
+Die Werte sind auf sechs Stellen gerundet.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrrr}
+          & \hbox{DH1} & \hbox{DH2} & \hbox{DH3} & \hbox{DH4} & \hbox{DH5} & \hbox{DH6}\cr
+          & p=5 & p=6 & p=6 & p=5 & p=7 & p=7\cr
+          & q=5 & q=5 & q=5 & q=5 & q=7 & q=7\cr
+\hline
+{c_{1,q+1}/\alpha_{11}} & -0.00\overline5 &  0^{1)}     &
+ -0.00\overline5 & -0.00\overline5     & -0.974 026E-3 & -0.974 026E-3 \cr
+{c_{2,q+1}/\alpha_{22}} & -0.013 912     & -0.016      &
+ -0.011 6       & -0.014 1\overline4 & -2.423 767E-3 & -1.623 518E-3\cr
+{c_{3,q+1}/\alpha_{33}} & -0.00\overline5 & -0.008 511 &
+ 0.021 552      & *                   & -1.211 186E-3 & -0.401 252E-6\cr
+{c_{4,q+1}/\alpha_{44}} & *               & *           &
+ *               & *                   & -3.928 571E-3 & -3.478 301E-3\cr
+\end{array}
+$$
+</div>
+<p>wobei</p>
+<div class=math>
+$$
+^{1)}\quad c_{16}=0, \hbox{ aber } c_{17}=-3/140,
+ \hbox{ also } c_{17}/\alpha_{11}\approx0.001 948
+$$
+</div>
+<p>Die Fehlerkonstanten der zyklischen Verfahren, wobei stufenweise mit
+$\sigma_i(1)$, für $i=1,\ldots,4$, skaliert wird, also stufenweise die
+Fehlerkonstante von Henrici gebildet wird, lauten:</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrrr}
+          & \hbox{DH1} & \hbox{DH2} & \hbox{DH3} & \hbox{DH4} & \hbox{DH5} & \hbox{DH6}\cr
+          & p=5 & p=6 & p=6 & p=5 & p=7 & p=7\cr
+          & q=5 & q=5 & q=5 & q=5 & q=7 & q=7\cr
+\hline
+{c_{1,q+1}/\sigma_1(1)} & -0.002 \overline{037} &  0^{1)}         &
+ -0.002 \overline{037}  & -0.002 \overline{037} & -0.115 955E-3 & -0.115 955E-3 \cr
+{c_{2,q+1}/\sigma_2(1)} & -0.010 118            &  0.00\overline6 &
+ -0.048 \overline3      & -0.009 \overline4     & 0.590 793E-3  & -0.580 080E-3\cr
+{c_{3,q+1}/\sigma_3(1)} & -0.002 \overline{037} & -0.00\overline6 &
+ 0.001 344              & *                      & -0.190 596E-3 & -30.0\overline{79}E-6\cr
+{c_{4,q+1}/\sigma_4(1)} & *                      & *               &
+ *                       & *                      & 0.230 010E-3        & 0.263 570E-3\cr
+\end{array}
+$$
+</div>
+<p>wobei</p>
+<div class=math>
+$$
+{}^{1)} \quad c_{16}=0, \hbox{ aber } c_{17}=-3/140,
+ \hbox{ also } c_{17}/\sigma_1(1)\approx0.357 143E-3
+$$
+</div>
+<h2>3. Mihelčić Verfahren der Ordnung 4<a id=MihelcicVerfahren></a></h2>
+<p>Schließlich sei auch noch das für steife Differentialgleichungen
+geeignete zyklische Verfahren von
+Mihelčić (1977) angegeben.
+Im Gegensatz zu den Formeln von <a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">Tendler</a>,
+welche $p$ Startwerte benötigen zur Erreichung der Ordnung $p$,
+genügen nun lediglich $p-1$, also hier 3 Startwerte.
+Das Verfahren ist $A_\infty^{0.066}[21^\circ]$- und
+$S_\infty^{0.066}[2.8]$-stabil, aber nicht $A_\infty^0[\alpha]$-
+bzw. $S_\infty^0[\delta]$-stabil.
+Das Äquilibrierungsmaß beträgt hier $\mu\approx p+2$.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=4 & 1 & 2\cr
+\hline
+-2 &   127 &         0\cr
+-1 &   816 &  -42 598\cr
+ 0 & -1143 &   36 576\cr
+ 1 &   200 & -120 978\cr
+ 2 &     0 &  127 000\cr
+\hline
+-2 &     0 &         0\cr
+-1 &  -653 &   21 015\cr
+ 0 &  -326 &   10 527\cr
+ 1 &   109 &   94 929\cr
+ 2 &     0 &   49 149\cr
+\end{array}
+$$
+</div>
+<p>Bei dem steif-stabilen zyklischen Verfahren von Mihelčić der
+Konvergenzordnung $p=4$ lauten die Fehlerfaktoren</p>
+<div class=math>
+$$
+c_{1,5}=-{49\over3}, \qquad  {c_{1,5}\over\alpha_{11}}=-0.08\overline{16}, \qquad {c_{1,5}\over\sigma_1(1)}\approx0.018 774,
+$$
+</div>
+<div class=math>
+$$
+c_{2,5}=-{8767\over2}, \qquad {c_{2,5}\over\alpha_{22}}\approx-0.034 516, \qquad {c_{2,5}\over\sigma_2(1)}\approx-0.024 960.
+$$
+</div>
+<p>Der Linkseigenvektor zu $\rho(1)$ und die sich hieraus
+ableitenden Größen sind</p>
+<div class=math>
+$$
+    v^\top=\pmatrix{161\cr 1\cr},\qquad w=\pmatrix{1\cr 1\cr},\qquad
+    C={v{\mskip 3mu}\gamma\over v\cdot(2A_2+A_1)\cdot w}=-{42 079\over106 650}
+     \approx-0.394 552 274.
+$$
+</div>
+<p>Das charakteristische Polynom $\det Q(\mu,0)$ ist proportional zu</p>
+<div class=math>
+$$
+    (\mu-1)\mu(100000\mu^2-7601\mu-21299),
+$$
+</div>
+<p>das Verfahren also stark $D$-stabil, mit den Nebenwurzeln
+$\mu_2\approx-0.425$ und $\mu_3\approx0.501$.
+Es ist</p>
+<div class=math>
+$$
+    \det Q(\mu,\infty) = (5357241\mu^2-241)\mu^2,
+$$
+</div>
+<p>also w.o. angegeben $\mu\approx\pm0.066$ oder $\mu=0$.</p>
+<h2>4. Steif-stabile Verfahren mit 2.ter Ableitung<a id=VerfahrenMit2terAbleitung></a></h2>
+<p><strong>1.</strong> Ausgangspunkt seien Verfahrensvorschriften der speziellen Form</p>
+<div class=math>
+$$
+    \alpha y_{n+1} = \alpha y_n + h \sum_{i=0}^k \beta_i \dot y_{n+1-i}
+        + h^2\gamma_0\ddot y_{n+1},
+$$
+</div>
+<p>also implizite Verfahren mit einem Vorkommen der zweiten Ableitung.
+Die Koeffizienten $\beta,\ldots,\beta_k,\gamma_0$ seien nun so
+bestimmt, daß das Verfahren die Konsistenzordnung $p=k+2$ hat.
+<a href="https://link.springer.com/chapter/10.1007/978-1-4684-2100-2_8">Wayne Howard Enright (1974)</a> gibt hier die folgenden Werte an:</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrrrr}
+k & 1 & 2 & 3 & 4 & 5 & 6 & 7\cr
+\hline
+\alpha   &  6 & 48 & 1080 & 5760 & 604800 & 1451520 & 190 512 000\cr
+\gamma_0 & -1 & -6 & -190 & -540 & -51780 & -115500 & -14 260 260\cr
+\hline
+\beta_0  &  4 & 29 &  614 & 3133 & 317731 &  741063 & 94 933 242\cr
+\beta_1  &  2 & 20 &  513 & 3008 & 340440 &  869688 & 120 440 355\cr
+\beta_2  &    & -1 &  -54 & -492 & -76260 & -248814 & -42 097 545\cr
+\beta_3  &    &    &    7 &  128 &  29840 &  130096 & 27 564 775\cr
+\beta_4  &    &    &      &  -17 &  -7935 &  -51939 & -14 684 250\cr
+\beta_5  &    &    &      &      &    984 &   12888 & 5 467 833\cr
+\beta_6  &    &    &      &      &        &   -1462 & -1 240 855\cr
+\beta_7  &    &    &      &      &        &         & 128 445\cr
+\end{array}
+$$
+</div>
+<p>Biographisch:
+<a href="https://www.genealogy.math.ndsu.nodak.edu/id.php?id=67146">Wayne Howard Enright</a>,
+<a href="https://www.researchgate.net/profile/Wh-Enright">ResearchGate</a>.</p>
+<p><strong>2.</strong> Diese Formeln sind $A_\infty^r[\alpha]$- und $S_\infty^r[\delta]$-stabil,
+dabei aber $r&gt;0$ und $\alpha&lt;90^\circ$ ist.
+Die Implizitheit der Verfahren führt zu einem Gleichungssystem der Form</p>
+<div class=math>
+$$
+    y = h\beta_0f(y) + h^2\gamma_0f_y(y)\cdot f(y) + \psi \in \mathbb{R}^n.
+$$
+</div>
+<p>Lösung dieser Gleichung mit der Newton-Raphson Iteration ergäbe die
+Iterationsmatrix $\widehat W$, die zudem noch von der Iterationsstufe
+abhängig wäre, zu</p>
+<div class=math>
+$$
+    \hat w_{ik} = \delta_{ik} - h\beta_0{\partial f_i\over\partial y_k}
+        -h^2\gamma_0 \sum_{\nu=1}^n \left(
+        {\partial^2f_i\over\partial y_\nu\partial y_k}f_\nu +
+        {\partial f_i\over\partial y_\nu}{\partial f_\nu\over\partial y_k}\right).
+$$
+</div>
+<p>Es wären also die $n^3$ zweiten Ableitungen
+$\partial^2f_i/\partial y_\nu\partial y_k$ ($1\le i,k,\nu\le n$)
+bereitzustellen.
+Zur Vermeidung dieses Aufwandes setzt man diese $n^3$ Elemente sämtlich zu
+Null in der Hoffnung, daß die Konvergenzeigenschaften nicht wesentlich
+beeinträchtigt werden.
+Man erhält die Iterationsmatrix bei der Newton-Kantorovich Iteration dann zu</p>
+<div class=math>
+$$
+    W = I - h\beta_0f_y - h^2\gamma_0(f_y)^2,
+$$
+</div>
+<p>Gefahr ist: Ändert sich $f_{yy}$ stark, so wird hiervon auch stark das
+Verfahren beeinflußt.
+Bei Differentialgleichungen, wo die $y$-Werte untereinander stark gekoppelt
+sind, konnte man tatsächlich beobachten, daß Verfahren mit Ableitungen und
+obiger Iterationsmatrix in ihrer Effizienz und Brauchbarkeit gemindert werden.</p>
+<p><strong>3.</strong> Ein weiteres Problem ist, daß $J=f_y$ dünn besetzt sein kann, aber $J^2$ nicht.
+Eine mögliche Abhilfe ist, wenn man $W$ aufspaltet in</p>
+<div class=math>
+$$
+    -\gamma_0(hJ-rI)(hJ-\overline rI), \qquad r\in\mathbb{C}
+$$
+</div>
+<p>und dann komplexe Arithmetik anwendet.
+Wählt man allerdings $\gamma_0=-(\beta_0/2)^2$, so wird $r$ reell, also</p>
+<div class=math>
+$$
+    W = I - h\beta_0J - (h\beta_0/2)^2J^2 = \left(I-h\beta_0J/2\right)^2.
+$$
+</div>
+<p>Dies führt zu neuen Formeln, welche noch die Konsistenzordnung $p=k+1$ haben
+und ebenfalls $A_\infty^r[\alpha]$- und $S_\infty^r[\delta]$-stabil sind.
+Diese werden hier dargestellt in der Form</p>
+<div class=math>
+$$
+    \alpha y_{n+1} = \alpha y_n + h\sum_{i=0}^k (\lambda_i+z\lambda_i^*)\dot y_{n+1-i}
+        - \left(\lambda_0+z\lambda_0^*\over2\right)^2h^2\ddot y_{n+1}
+$$
+</div>
+<p>und lauten</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrrr}
+k & 1 & 2 & 3 & 4 & 5 & 6\cr
+\hline
+\alpha      &  1 &  9 &  2904 &  45000 &  27 027 360 & 62 233 920\cr
+z   & \surd2 & \surd6 & \surd5 & \surd1419 & \surd5118 & \surd117573\cr
+\hline
+\lambda_0   &  2 & 12 &  3168 &  43200 &  23 673 600 & 50 803 200\cr
+\lambda_0^* & -1 & -3 &   792 &    600 &      164 400 & 70 560\cr
+\lambda_1   & -1 &  2 &  -257 &   2114 &     -785 937 & 1 231 883\cr
+\lambda_1^* &  1 & -1 &   144 &     72 &      -14 400 & 4 800\cr
+\lambda_2   &    & -5 &  1096 & -19983 &   4 832 338 & -8 768 304\cr
+\lambda_2^* &    &  4 &  -648 &   -384 &       90 000 & -34 560\cr
+\lambda_3   &    &    & -1103 &  23118 & -12 498 342 & 26 900 856\cr
+\lambda_3^* &    &    &  1296 &    864 &     -240 000 & 108 000\cr
+\lambda_4   &    &    &       & -12449 &  17 339 838 & -46 204 784\cr
+\lambda_4^* &    &    &       &  -1152 &      360 000 & -192 000\cr
+\lambda_5   &    &    &       &        &  -5 534 137 & 47 587 581\cr
+\lambda_5^* &    &    &       &        &     -360 000 & 216 000\cr
+\lambda_6   &    &    &       &        &               & -9 316 512\cr
+\lambda_6^* &    &    &       &        &               & 172 800\cr
+\end{array}
+$$
+</div>
+<h2>5. Blockimplizite Verfahren von Rubin<a id=Rubin></a></h2>
+<p><a href="/blog/2025/04-03-a-stability-and-composite-multistep-methods">William Benjamin Rubin (1973)</a> stellte die folgenden
+6 blockimpliziten 2-Schrittverfahren vor.
+<a href="/pdf/RubinDiss1973.pdf">Kopie: RubinDiss1973.pdf</a>.
+<del>Das Verfahren vierter Ordnung ist dabei von Harry M. Sloate zuerst angegeben worden.</del></p>
+<p>Die beiden Verfahren R1 und R2 sind $A$-stabil mit Linkseigenvektoren $(7,3)$, $(-37,1863,0)$ und Henricischen
+Fehlerkonstanten von $-1/90$, $-37/5985$ sind wie untenstehend.</p>
+<p>R1. Dieses Verfahren ist <em>nicht</em> <em>D</em>-stabil und damit nicht <em>A</em>-stabil.
+Siehe <a href="/blog/2026/02-01-rubin-4-th-order-method-is-neither-a-stable-nor-d-stable">Rubin&#x27;s 4-th Order Method is Neither A-stable Nor D-stable</a>.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=4 && 1 & 2\cr%R4A
+\hline
+-1 && 0 & 56\cr
+ 0 && 24 & -72\cr
+ 1 && -24 & 0\cr
+ 2 && 0 & 16\cr
+\hline
+-1 && 1 & -21\cr
+ 0 && -13 & -39\cr
+ 1 && -13 & 33\cr
+ 2 && 1 & 3\cr
+\hline
+30\alpha_{ii}c_{5i} && -11 & 39\cr
+\end{array}
+$$
+</div>
+<p>R2. Dieses Verfahren ist nicht <em>D</em>-stabil.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=5 && 1 & 2 & 3\cr%R5A
+\hline
+-1 &&   53280 & 2960 & -3060\cr
+ 0 && -149040 & -8280 & 400\cr
+ 1 && 95760 & 0 & 0\cr
+ 2 && 0 & 5320 & 0\cr
+ 3 && 0 & 0 & 2660\cr
+\hline
+-1 && -21101 & -1091 & 967\cr
+ 0 && -1786 & -646 & 4142\cr
+ 1 && 80184 & 7824 & 1272\cr
+ 2 && -17686 & 1574 & 3842\cr
+ 3 && 2869 & 19 & 817\cr
+\hline
+2\alpha_{ii}c_{6i} && -3461 & -111 & 15\cr
+\end{array}
+$$
+</div>
+<p>R3. Dieses Verfahren ist nicht <em>D</em>-stabil.
+Es hat Linkseigenvektor $(0,0,0,21,-8)$ und $C_7^H=2035/24192$.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=7 && 1 & 2 & 3 & 4 & 5\cr%R7A
+\hline
+-1 && 60 480 & 0 & -83 160 & -3 592 512 & 31 752 000\cr
+ 0 && -181 440 & -3 780 & -280 000 & -12 096 000 & -63 129 024\cr
+ 1 && 120 960 & 0 & 0 & 0 & 0\cr
+ 2 && 0 & 3 780 & 0 & 0 & 0\cr
+ 3 && 0 & 0 & 363 160 & 0 & 0\cr
+ 4 && 0 & 0 & 0 & 15 688 512 & 0\cr
+ 5 && 0 & 0 & 0 & 0 & 31 377 024\cr
+\hline
+-1 && -20 813 & -37 & 21 543 & 1 000 955 & -10 734 025\cr
+ 0 && -14 856 & 1 398 & 233 496 & 9 545 400 & -19 553 640\cr
+ 1 && 140 439 & 4 863 & 362 667 & 17 560 575 & 54 547 275\cr
+ 2 && -70 016 & 1 328 & 404 352 & 13 251 200 & 21 814 400\cr
+ 3 && 34 809 & 33 & 160 437 & 19 119 825 & 27 147 525\cr
+ 4 && -10 488 & -30 & -10 776 & 6 052 680 & 41 821 800\cr
+ 5 && 1 405 & 5 & 921 & -184 075 & 10 089 785\cr
+\hline
+2\alpha_{ii}c_{8i} && -2077 & -10 & -217 & 81 675 & -1 435 225\cr
+\end{array}
+$$
+</div>
+<p>R4. Nicht <em>D</em>-stabil.
+Es hat Linkseigenvektoren $(0,0,649,-155)$, $(0,0,9,-5)$ und
+$C_6^H=-8/945$, $C_7^H=?$ sind die beiden Verfahren R4 und R5.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=6 && 1 & 2 & 3 & 4\cr%R6A
+\hline
+-1 && 720 & -67680 & -4230 & 186912\cr
+ 0 && -7200 & -714240 & -44640 & -304200\cr
+ 1 && 6480 & 0 & 0 & 0\cr
+ 2 && 0 & 781920 & 0 & 0\cr
+ 3 && 0 & 0 & 48870 & 0\cr
+ 4 && 0 & 0 & 0 & 117288\cr
+\hline
+-1 && -359 & 13637 & 479 & -61655\cr
+ 0 && 2153 & 362461 & 25267 & -148735\cr
+ 1 && 4998 & 952926 & 50802 & 270390\cr
+ 2 && -1402 & 318046 & 54562 & -10\cr
+ 3 && 433 & -16819 & 20567 & 189265\cr
+ 4 && -63 & 1269 & -837 & 32985\cr
+\hline
+42\alpha_{ii}c_{7i} && 1651 & 2879 & 9377 & 70315\cr
+\end{array}
+$$
+</div>
+<p>R5. Doppelwurzel der 1.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=7 && 1 & 2 & 3 & 4\cr%R7B
+\hline
+-1 && -24390 & -800 & -1755 & 4608\cr
+ 0 && -53280 & -7830 & -2560 & -12375\cr
+ 1 && 77670 & 0 & 0 & 0\cr
+ 2 && 0 & 8630 & 0 & 0\cr
+ 3 && 0 & 0 & 4315 & 0\cr
+ 4 && 0 & 0 & 0 & 7767\cr
+\hline
+-1 && 6589 & 168 & 498 & -1520\cr
+ 0 && 58528 & 4053 & 3600 & -2150\cr
+ 1 && 41608 & 10488 & 3720 & 13600\cr
+ 2 && -5752 & 3528 & 5280 & 2600\cr
+ 3 && 1223 & -192 & 1650 & 11600\cr
+ 4 && -136 & 15 & -48 & 2330\cr
+\hline
+84\alpha_{ii}c_{8i} && 4357 & -195 & 624 & -4400\cr
+\end{array}
+$$
+</div>
+<p>R6. Fast $A$-stabil mit Linkseigenvektor $(0,0,-2510782677,737536625)$ und
+$C_6^H=-8/945$.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=6 && 1 & 2 & 3 & 4\cr%R6B
+\hline
+-1 && -3 529 798 560 & -17 279 332 000 & -22 318 068 240 & -80 345 045 664\cr
+ 0 && 3 964 033 440 & 18 389 043 360 & 23 601 172 000 & 84 964 219 200\cr
+ 1 && -434 234 880 & 0 & 0 & 0\cr
+ 2 && 0 & -1 109 711 360 & 0 & 0\cr
+ 3 && 0 & 0 & -1 283 103 760 & 0\cr
+ 4 && 0 & 0 & 0 & -4 619 173 536\cr
+\hline
+-1 && 1 172 485 179 & 5 712 109 779 & 7 385 920 983 & 26 502 706 035\cr
+ 0 && 3 305 843 699 & 16 704 113 739 & 21 563 247 183 & 78 182 632 235\cr
+ 1 && -2 264 282 846 & -10 981 264 206 & -13 763 304 822 & -51 094 037 390\cr
+ 2 && 1 259 302 434 & 5 364 552 114 & 6 074 978 058 & 24 429 713 010\cr
+ 3 && -447 285 581 & -2 063 589 621 & -3 234 606 417 & -16 222 055 765\cr
+ 4 && 69 500 795 & 323 987 475 & 442 521 975 & 69 393 395\cr
+\hline
+42\alpha_{ii}c_{7i} && -2 197 148 & -10 417 250 295 & -13 688 098 827 & -46 508 859 415\cr
+\end{array}
+$$
+</div>
+<h2>6. Blockimplizite Verfahren von Sloate/Bickart<a id=SloateBickart></a></h2>
+<p>Das erste der beiden nachstehenden zusammengesetzten linearen Mehrschrittverfahren
+von <a href="https://dl.acm.org/doi/pdf/10.1145/321738.321740">Sloate/Bickart (1973)</a>
+ist $A$-stabil, allerdings <em>nicht</em> $A_\infty^0$-stabil.
+Das erste Verfahren BS1 erfüllt die Bedingung der annullierten Dominanz.</p>
+<p><a href="https://www.legacy.com/us/obituaries/coloradocommunitymedia/name/theodore-bickart-obituary?id=53536695">Theodore A. Bickart</a>.</p>
+<p>BS1.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=4 && 1 & 2\cr
+\hline
+0 && -3 & 2\cr
+1 &&  0 & -4\cr
+2 &&  3 & 2\cr
+\hline
+0 &&  1 & -1\cr
+1 &&  4 & 0\cr
+2 &&  1 & 1\cr
+\hline
+6\alpha_{ii}c_{4i} && 0 & -1\cr
+\end{array}
+$$
+</div>
+<p>BS2. Nicht <em>D</em>-stabil, damit nicht <em>A</em>-stabil.
+Siehe Table III in <a href="https://dl.acm.org/doi/pdf/10.1145/321738.321740">Sloate/Bickart (1973)</a>.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=4 && 1 & 2\cr
+\hline
+-1 && 112 & -1512\cr
+ 0 && -72 & -1272\cr
+ 1 && -72 &  3216\cr
+ 2 &&  32 &  -432\cr
+\hline
+-1 &&  -39 & 433\cr
+ 0 && -117 & 2795\cr
+ 1 &&   27 &  851\cr
+ 2 &&    9 & -215\cr
+\hline
+30\alpha_{ii}c_{5i} && 45 & 421\cr
+\end{array}
+$$
+</div>
+<p>Die Linkseigenvektoren sind $(1,0)$, $(213,-5)$.</p>
+<p>Das untere Verfahren mit der Henricischen Fehlerkonstante $-1/90$ erfüllt
+dabei die zwei Bedingungen:</p>
+<p><strong>(1)</strong> Die Nullstellen
+von $\det(B_0+B_1\mu)=0$ haben gleichen Betrag (Null war bei Wahrung der
+$A$-Stabilität nicht zu erreichen).
+Dies erfüllt man durch die Forderung</p>
+<div class=math>
+$$
+    \beta_{22}\beta_{11} - \beta_{20}\beta_{12} = 0,
+$$
+</div>
+<p>wobei</p>
+<div class=math>
+$$
+    B_0 = \pmatrix{\beta_{1,-1}&\beta_{10}\cr \beta_{2,-1}&\beta_{20}\cr}, \qquad
+    B_1 = \pmatrix{\beta_{11}&\beta_{12}\cr \beta_{21}&\beta_{22}\cr}.
+$$
+</div>
+<p><strong>(2)</strong> Die Quadratsumme der $\alpha$-Werte der ersten Stufe
+$\alpha_{12}^2+\alpha_{11}^2+\alpha_{10}^2+\alpha_{1,-1}^2$ wurde in
+Abhängigkeit von $\alpha_{11}$, und entsprechend wurde die Quadratsumme der
+$\alpha$-Werte der zweiten Stufe in Abhängigkeit von $\alpha_{22}$ minimiert.
+Dies könnte man als quasi-Gaußsches Äquilibrierungsmaß bezeichnen.</p>
+<h2>7. Blockimplizite Verfahren von Bickart/Picel<a id=BickartPicel></a></h2>
+<p>Die folgenden 9 blockimpliziten linearen Verfahren von
+<a href="https://doi.org/10.1007/BF01951938">Bickart/Picel (1973)</a> sind $A_\infty^0[\alpha]$-stabil.
+Es ist immer $p=\ell$.</p>
+<p>BP2.</p>
+<div class=math>
+$$
+\begin{array}{r|rr}
+p=2 & 1 & 2\cr%BP2
+\hline
+0 & -1 & 1\cr
+1 &  0 & -4\cr
+2 &  1 & 3\cr
+\hline
+0 &  0 & 0\cr
+1 &  2 & 0\cr
+2 &  0 & 2\cr
+\hline
+3\alpha_{ii}c_{3i} & 1 & -2\cr
+\end{array}
+$$
+</div>
+<p>BP3.</p>
+<div class=math>
+$$
+\begin{array}{r|rrr}
+p=3 & 1 & 2 & 3\cr%BP3
+\hline
+0 & -2 &  1 & -2\cr
+1 & -3 & -6 & 9\cr
+2 &  6 &  3 & -18\cr
+3 & -1 &  2 & 11\cr
+\hline
+0 &  0 &  0 & 0\cr
+1 &  6 &  0 & 0\cr
+2 &  0 &  6 & 0\cr
+3 &  0 &  0 & 6\cr
+\hline
+2\alpha_{ii}c_{4i} & -1 & 1 & -3\cr
+\end{array}
+$$
+</div>
+<p>BP4.</p>
+<div class=math>
+$$
+\begin{array}{r|rrr}
+p=4 & 1 & 2 & 3 & 4\cr%BP4
+\hline
+0 & -6 & 2 & -2 & 6\cr
+1 & -20 & -16 & 12 & -32\cr
+2 &  36 & 0 & -36 & 72\cr
+3 & -12 & 16 & 20 & -96\cr
+4 &   2 & -2 & 6 & 50\cr
+\hline
+0 & 0 & 0 & 0 & 0\cr
+1 & 24 & 0 & 0 & 0\cr
+2 & 0 & 24 & 0 & 0\cr
+3 & 0 & 0 & 24 & 0\cr
+4 & 0 & 0 & 0 & 24\cr
+\hline
+5\alpha_{ii}c_{5i} & 6 & -4 & 6 & -24\cr
+\end{array}
+$$
+</div>
+<p>Die Linkseigenvektoren sind $v_2=(1,0)$, $v_3=(3,0,1)$, $v_4=(2,-1,2,0)$.
+Die Henricischen Fehlerkonstanten sind $C_2^H=1/3$, $C_3^H=-3/8$,
+$C_4^H=14/45$.</p>
+<p>BP5.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrr}
+p=5 & 1 & 2 & 3 & 4 & 5\cr%BP5
+\hline
+0 & -24 & 6 & -4 & 6 & -24\cr
+1 & -130 & -60 & 30 & -40 & 150\cr
+2 & 240 & -40 & -120 & 120 & -400\cr
+3 & -120 & 120 & 40 & -240 & 600\cr
+4 & 40 & -30 & 60 & 130 & -600\cr
+5 & -6 & 4 & -6 & 24 & 274\cr
+\hline
+0 & 0 & 0 & 0 & 0 & 0\cr
+1 & 120 & 0 & 0 & 0 & 0\cr
+2 & 0 & 120 & 0 & 0 & 0\cr
+3 & 0 & 0 & 120 & 0 & 0\cr
+4 & 0 & 0 & 0 & 120 & 0\cr
+5 & 0 & 0 & 0 & 0 & 120\cr
+\hline
+\alpha_{ii}c_{6i} & -4 & 2 & -2 & 4 & -20\cr
+\end{array}
+$$
+</div>
+<p>BP6.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrrr}
+p=6 & 1 & 2 & 3 & 4 & 5 & 6\cr%BP6
+\hline
+0 & -120 & 24 & -12 & 12 & -24 & 120\cr
+1 & -924 & -288 & 108 & -96 & 180 & -864\cr
+2 & 1800 & -420 & -540 & 360 & -600 & 2700\cr
+3 & -1200 & 960 & 0 & -960 & 1200 & -4800\cr
+4 & 600 & -360 & 540 & 420 & -1800 & 5400\cr
+5 & -180 & 96 & -108 & 288 & 924 & -4320\cr
+6 & 24 & -12 & 12 & -24 & 120 & 1764\cr
+\hline
+0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+1 & 720 & 0 & 0 & 0 & 0 & 0\cr
+2 & 0 & 720 & 0 & 0 & 0 & 0\cr
+3 & 0 & 0 & 720 & 0 & 0 & 0\cr
+4 & 0 & 0 & 0 & 720 & 0 & 0\cr
+5 & 0 & 0 & 0 & 0 & 720 & 0\cr
+6 & 0 & 0 & 0 & 0 & 0 & 720\cr
+\hline
+7\alpha_{ii}c_{7i} & 120 & -48 & 36 & -48 & 120 & -720\cr
+\end{array}
+$$
+</div>
+<p>Die Linkseigenvektoren sind $v_5=(17,-14,24,-2,19/5)$,
+$v_6=(11,-14,26,-14,11,0)$.
+Die Henricischen Fehlerkonstanten sind $C_5^H=-95/288$, $C_6^H=41/140$.</p>
+<p>BP7.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrrrr}
+p=7 & 1 & 2 & 3 & 4 & 5 & 6 & 7\cr%BP7
+\hline
+0 & -720 & 120 & -48 & 36 & -48 & 120 & -720\cr
+1 & -7308 & -1680 & 504 & -336 & 420 & -1008 & 5880\cr
+2 & 15120 & -3948 & -3024 & 1512 & -1680 & 3780 & -21168\cr
+3 & -12600 & 8400 & -1260 & -5040 & 4200 & -8400 & 44100\cr
+4 & 8400 & -4200 & 5040 & 1260 & -8400 & 12600 & -58800\cr
+5 & -3780 & 1680 & -1512 & 3024 & 3948 & -15120 & 52920\cr
+6 & 1008 & -420 & 336 & -504 & 1680 & 7308 & -35280\cr
+7 & -120 & 48 & -36 & 48 & -120 & 720 & 13068\cr
+\hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+1 & 5040 & 0 & 0 & 0 & 0 & 0 & 0\cr
+2 & 0 & 5040 & 0 & 0 & 0 & 0 & 0\cr
+3 & 0 & 0 & 5040 & 0 & 0 & 0 & 0\cr
+4 & 0 & 0 & 0 & 5040 & 0 & 0 & 0\cr
+5 & 0 & 0 & 0 & 0 & 5040 & 0 & 0\cr
+6 & 0 & 0 & 0 & 0 & 0 & 5040 & 0\cr
+7 & 0 & 0 & 0 & 0 & 0 & 0 & 5040\cr
+\hline
+\alpha_{ii}c_{8i} & -90 & 30 & -18 & 18 & -30 & 90 & -630\cr
+\end{array}
+$$
+</div>
+<p>Der Linkseigenvektor ist $v_7=(631,-1032,2091,-1664,1221,-120,751/7)$.
+Die Henricische Fehlerkonstante ist $C_7^H=-5257/17280$.</p>
+<p>BP8.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrrrrr}
+p=8 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\cr%BP8
+\hline
+0 & -5040 & 720 & -240 & 144 & -144 & 240 & -720 & 5040\cr
+1 & -64224 & -11520 & 2880 & -1536 & 1440 & -2304 & 6720 & -46080\cr
+2 & 141120 & -38304 & -20160 & 8064 & -6720 & 10080 & -28224 & 188160\cr
+3 & -141120 & 80640 & -18144 & -32256 & 20160 & -26880 & 70560 & -451584\cr
+4 & 117600 & -50400 & 50400 & 0 & -50400 & 50400 & -117600 & 705600\cr
+5 & -70560 & 26880 & -20160 & 32256 & 18144 & -80640 & 141120 & -752640\cr
+6 & 28224 & -10080 & 6720 & -8064 & 20160 & 38304 & -141120 & 564480\cr
+7 & -6720 & 2304 & -1440 & 1536 & -2880 & 11520 & 64224 & -322560\cr
+8 & 720 & -240 & 144 & -144 & 240 & -720 & 5040 & 109584\cr
+\hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+1 & 40320 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+2 & 0 & 40320 & 0 & 0 & 0 & 0 & 0 & 0\cr
+3 & 0 & 0 & 40320 & 0 & 0 & 0 & 0 & 0\cr
+4 & 0 & 0 & 0 & 40320 & 0 & 0 & 0 & 0\cr
+5 & 0 & 0 & 0 & 0 & 40320 & 0 & 0 & 0\cr
+6 & 0 & 0 & 0 & 0 & 0 & 40320 & 0 & 0\cr
+7 & 0 & 0 & 0 & 0 & 0 & 0 & 40320 & 0\cr
+8 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 40320\cr
+\hline
+\alpha_{ii}c_{9i} & 560 & -160 & 80 & -64 & 80 & -160 & 560 & -4480\cr
+\end{array}
+$$
+</div>
+<p>Es ist $v_8=(460,-954,2196,-2459,2196,-954,460,0)$ und $C_8^H=3956/14175$.</p>
+<p>BP9.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrrrrrr}
+p=9 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\cr%BP9
+\hline
+0 & -40320 & 5040 & -1440 & 720 & -576 & 720 & -1440 & 5040 & -40320\cr
+1 & -623376 & -90720 & 19440 & -8640 & 6480 & -7776 & 15120 & -51840 & 408240\cr
+2 & 1451520 & -396576 & -155520 & 51840 & -34560 & 38880 & -72576 & 241920 & -1866240\cr
+3 & -1693440 & 846720 & -223776 & -241920 & 120960 & -120960 & 211680 & -677376 & 5080320\cr
+4 & 1693440 & -635040 & 544320 & -72576 & -362880 & 272160 & -423360 & 1270080 & -9144576\cr
+5 & -1270080 & 423360 & -272160 & 362880 & 72576 & -544320 & 635040 & -1693440 & 11430720\cr
+6 & 677376 & -211680 & 120960 & -120960 & 241920 & 223776 & -846720 & 1693440 & -10160640\cr
+7 & -241920 & 72576 & -38880 & 34560 & -51840 & 155520 & 396576 & -1451520 & 6531840\cr
+8 & 51840 & -15120 & 7776 & -6480 & 8640 & -19440 & 90720 & 623376 & -3265920\cr
+9 & -5040 & 1440 & -720 & 576 & -720 & 1440 & -5040 & 40320 & 1026576\cr
+\hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+1 & 362880 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+2 & 0 & 362880 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+3 & 0 & 0 & 362880 & 0 & 0 & 0 & 0 & 0 & 0\cr
+4 & 0 & 0 & 0 & 362880 & 0 & 0 & 0 & 0 & 0\cr
+5 & 0 & 0 & 0 & 0 & 362880 & 0 & 0 & 0 & 0\cr
+6 & 0 & 0 & 0 & 0 & 0 & 362880 & 0 & 0 & 0\cr
+7 & 0 & 0 & 0 & 0 & 0 & 0 & 362880 & 0 & 0\cr
+8 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 362880 & 0\cr
+9 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 362880\cr
+\hline
+\alpha_{ii}c_{10i} & -4032 & 1008 & -432 & 288 & -288 & 432 & -1008 & 4032 & -36288\cr
+\end{array}
+$$
+</div>
+<p>Es ist $v_9=(20727,-50886,129666,-177102,182880,-110322,51966,-4986,2857)$
+und die Henricische Fehlerkonstante ist $C_9^H=-25713/89600$.</p>
+<p>BP10.</p>
+<div class=math>
+$$
+\begin{array}{r|rrrrrrrrrr}
+p=10 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\cr%BP10
+\hline
+ 0 & -362880 & 40320 & -10080 & 4320 & -2880 & 2880 & -4320 & 10080 & -40320 & 362880\cr
+ 1 & -6636960 & -806400 & 151200 & -57600 & 36000 & -34560 & 50400 & -115200 & 453600 & -4032000\cr
+ 2 & 16329600 & -4419360 & -1360800 & 388800 & -216000 & 194400 & -272160 & 604800 & -2332800 & 20412000\cr
+ 3 & -21772800 & 9676800 & -2756160 & -2073600 & 864000 & -691200 & 907200 & -1935360 & 7257600 & -62208000\cr
+ 4 & 25401600 & -8467200 & 6350400 & -1330560 & -3024000 & 1814400 & -2116800 & 4233600 & -15240960 & 127008000\cr
+ 5 & -22861440 & 6773760 & -3810240 & 4354560 & 0 & -4354560 & 3810240 & -6773760 & 22861440 & -182891520\cr
+ 6 & 15240960 & -4233600 & 2116800 & -1814400 & 3024000 & 1330560 & -6350400 & 8467200 & -25401600 & 190512000\cr
+ 7 & -7257600 & 1935360 & -907200 & 691200 & -864000 & 2073600 & 2756160 & -9676800 & 21772800 & -145152000\cr
+ 8 & 2332800 & -604800 & 272160 & -194400 & 216000 & -388800 & 1360800 & 4419360 & -16329600 & 81648000\cr
+ 9 & -453600 & 115200 & -50400 & 34560 & -36000 & 57600 & -151200 & 806400 & 6636960 & -36288000\cr
+10 & 40320 & -10080 & 4320 & -2880 & 2880 & -4320 & 10080 & -40320 & 362880 & 10628640\cr
+\hline
+ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+ 1 & 3628800 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+ 2 & 0 & 3628800 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+ 3 & 0 & 0 & 3628800 & 0 & 0 & 0 & 0 & 0 & 0 & 0\cr
+ 4 & 0 & 0 & 0 & 3628800 & 0 & 0 & 0 & 0 & 0 & 0\cr
+ 5 & 0 & 0 & 0 & 0 & 3628800 & 0 & 0 & 0 & 0 & 0\cr
+ 6 & 0 & 0 & 0 & 0 & 0 & 3628800 & 0 & 0 & 0 & 0\cr
+ 7 & 0 & 0 & 0 & 0 & 0 & 0 & 3628800 & 0 & 0 & 0\cr
+ 8 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 3628800 & 0 & 0\cr
+ 9 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 3628800 & 0\cr
+10 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 3628800\cr
+\hline
+11\alpha_{ii}c_{11i} & 362880 & -80640 & 30240 & -17280 & 14400 & -17280 & 30240 & -80640 & 362880 & -3628800\cr
+\end{array}
+$$
+</div>
+<p>Es ist $v_{10} = (809,-2338,6668,-11014,67822/5,-11014,6668,-2338,809,0)$
+und die Henricische Fehlerkonstante ist $C_{10}^H=80335/299376$.</p>
+	</article>
+	</main>
+
+	<br><br>
+	<aside>
+	<p>Share via
+	<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren" title="Post on Facebook" target=_blank>Facebook</a>,
+	<a href="https://twitter.com/intent/tweet?text=Weitere+zyklische+und+blockimplizite+lineare+Mehrschritt-Verfahren%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren" title="Post on Twitter" target=_blank>Twitter/&Xopf;</a>,
+	<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren" title="Post on LinkedIn" target=_blank>LinkedIn</a>,
+	<a href="https://www.xing.com/spi/shares/new?url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren" title="Post on Xing" target=_blank>Xing</a>,
+	<a href="https://share.flipboard.com/bookmarklet/popout?v=2&amp;title=Weitere+zyklische+und+blockimplizite+lineare+Mehrschritt-Verfahren&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren" title="Post on Flipboard" target=_blank>Flipboard</a>,
+	<a href="https://reddit.com/submit?&amp;url=https%3A%2F%2Feklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren&amp;title=Weitere+zyklische+und+blockimplizite+lineare+Mehrschritt-Verfahren" title="Post on Reddit" target=_blank>Reddit</a>,
+	<a href="mailto:?subject=Weitere+zyklische+und+blockimplizite+lineare+Mehrschritt-Verfahren&amp;body=https%3A%2F%2Feklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren" title="Send via e-mail">e-mail</a>,
+	<a href="whatsapp://send?text=Weitere+zyklische+und+blockimplizite+lineare+Mehrschritt-Verfahren%0Ahttps%3A%2F%2Feklausmeier.goip.de/blog/2025/10-26-weitere-zyklische-und-blockimplizite-lineare-mehrschritt-verfahren" title="Post on WhatsApp">WhatsApp</a>
+	</p>
+
+	<p>
+	<br><strong><a href=/aux/categories>Categories</a>: </strong><a href=/aux/categories/#mathematics>mathematics</a>
+	<br><strong><a href=/aux/tags>Tags</a>: </strong><a href=/aux/tags/#Gew%C3%B6hnliche+Differentialgleichungen>Gewöhnliche Differentialgleichungen</a>, <a href=/aux/tags/#blockimplizite+Verfahren>blockimplizite Verfahren</a>, <a href=/aux/tags/#Mihelcic>Mihelcic</a>, <a href=/aux/tags/#Rubin>Rubin</a>, <a href=/aux/tags/#Tendler>Tendler</a>, <a href=/aux/tags/#Sloate>Sloate</a>, <a href=/aux/tags/#Picel>Picel</a>, <a href=/aux/tags/#Bickart>Bickart</a>
+	<br><strong>Author: </strong>Elmar Klausmeier
+	</p>
+	<p><a href="/blog/2025">Index for the year 2025.</a></p>
+	<p>Blog posts with the same categories.</p>
+	<p><i>mathematics:</i></p>
+	<ol>
+		<li><a href="/blog/2011/08-14-mainframe-rehosting">2011-08-14: Mainframe Rehosting</a></li>
+		<li><a href="/blog/2013/01-07-number-of-combinations-for-german-tax-id">2013-01-07: Number of Combinations for German Tax Id</a></li>
+		<li><a href="/blog/2013/04-30-0x5f3759df-calculating-inverse-square-root">2013-04-30: 0x5f3759df - calculating inverse square root</a></li>
+		<li><a href="/blog/2013/06-01-vasily-volkov-uc-berkeley-unrolling-parallel-loops">2013-06-01: Vasily Volkov (UC Berkeley): Unrolling parallel loops</a></li>
+		<li><a href="/blog/2013/07-27-sundials-suite-of-nonlinear-and-differentialalgebraic-equation-solvers">2013-07-27: SUNDIALS (SUite of Nonlinear and DIfferential/ALgebraic equation Solvers)</a></li>
+		<li><a href="/blog/2013/08-11-design-notes-on-system-for-the-analysis-of-order-and-stepsize-changes-for-cyclic-composite-multistep-methods">2013-08-11: Design Notes on System for the Analysis of Order- and Stepsize Changes for Cyclic Composite Multistep Methods</a></li>
+		<li><a href="/blog/2013/08-21-average-size-of-web-pages-plus-prediction">2013-08-21: Average Size of Web Pages plus Prediction</a></li>
+		<li><a href="/blog/2013/09-13-torricellis-trumpet-infinite-surface-area-but-finite-volume">2013-09-13: Torricelli's Trumpet: Infinite Surface Area but Finite Volume</a></li>
+		<li><a href="/blog/2013/09-16-line-integral-of-a-vector-field">2013-09-16: Line Integral of a Vector Field</a></li>
+		<li><a href="/blog/2013/09-27-gil-kalai-on-zhangs-breakthrough-in-number-theory">2013-09-27: Gil Kalai on Zhang's Breakthrough in Number Theory</a></li>
+		<li><a href="/blog/2013/09-30-electronic-mathematical-journals">2013-09-30: Electronic Mathematical Journals</a></li>
+		<li><a href="/blog/2014/01-02-effort-estimation-using-learning-curves">2014-01-02: Effort Estimation Using Learning Curves</a></li>
+		<li><a href="/blog/2014/05-10-simple-exercises-for-a-c-programming-language-course">2014-05-10: Simple Exercises for a C Programming Language Course</a></li>
+		<li><a href="/blog/2014/07-16-day-1-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-16: Day 1, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2014/07-17-day-2-workshop-programming-of-heterogeneous-systems-in-physics">2014-07-17: Day 2, Workshop Programming of Heterogeneous Systems in Physics</a></li>
+		<li><a href="/blog/2015/02-07-announcement-11th-international-conference-on-parallel-programming-and-applied-mathematics">2015-02-07: Announcement: 11th International Conference on Parallel Programming and Applied Mathematics</a></li>
+		<li><a href="/blog/2015/03-15-on-differential-forms-2">2015-03-15: On Differential Forms</a></li>
+		<li><a href="/blog/2015/06-13-methods-of-proof-diagonalization">2015-06-13: Methods of Proof — Diagonalization</a></li>
+		<li><a href="/blog/2016/10-08-why-does-deep-and-cheap-learning-work-so-well">2016-10-08: Why does deep and cheap learning work so well?</a></li>
+		<li><a href="/blog/2017/06-05-five-value-theorem-of-nevanlinna">2017-06-05: Five-Value Theorem of Nevanlinna</a></li>
+		<li><a href="/blog/2017/11-30-optimal-product-portfolio">2017-11-30: Optimal Product Portfolio</a></li>
+		<li><a href="/blog/2020/06-30-reply-to-neural-network-back-propagation-revisited-with-ordinary-differential-equations">2020-06-30: Reply to: Neural Network Back-Propagation Revisited with Ordinary Differential Equations</a></li>
+		<li><a href="/blog/2020/10-15-online-dial-a-ride">2020-10-15: Online Dial-A-Ride</a></li>
+		<li><a href="/blog/2021/02-09-poisson-log-normal-distributed-random-numbers">2021-02-09: Poisson Log-Normal Distributed Random Numbers</a></li>
+		<li><a href="/blog/2021/07-25-diagonal-of-squared-jacobian">2021-07-25: Diagonal of Squared Jacobian</a></li>
+		<li><a href="/blog/2023/01-29-price-s-law">2023-01-29: Price's Law</a></li>
+		<li><a href="/blog/2023/06-06-theorem-of-stein-rosenberg">2023-06-06: Theorem of Stein and Rosenberg</a></li>
+		<li><a href="/blog/2023/06-07-neural-networking-training-using-stiff-ode-solvers">2023-06-07: Neural Network Training using Stiff ODE Solvers</a></li>
+		<li><a href="/blog/2023/07-01-steve-jobs-on-bicycles">2023-07-01: Steve Jobs on Bicycles</a></li>
+		<li><a href="/blog/2023/08-03-a-parsec-scale-galactic-3d-dust-map-out-to-1-25-kpc-from-the-sun">2023-08-03: A Parsec-Scale Galactic 3D Dust Map out to 1.25 kpc from the Sun</a></li>
+		<li><a href="/blog/2024/01-23-matrixpolynome">2024-01-23: Matrixpolynome</a></li>
+		<li><a href="/blog/2024/01-29-aeusseres-produkt-und-determinanten">2024-01-30: Das äußere Produkt und Determinanten</a></li>
+		<li><a href="/blog/2024/01-31-elementarsymmetrische-polynome">2024-01-31: Elementarsymmetrische Polynome</a></li>
+		<li><a href="/blog/2024/02-03-hermitesche-unitaere-und-normale-matrizen">2024-02-03: Hermitesche, unitäre und normale Matrizen</a></li>
+		<li><a href="/blog/2024/02-04-die-spur-einer-matrix">2024-02-04: Die Spur einer Matrix</a></li>
+		<li><a href="/blog/2024/02-05-stetigkeit-der-eigenwerte-in-abhaengigkeit-der-matrixkomponenten">2024-02-05: Stetigkeit der Eigenwerte in Abhängigkeit der Matrixkomponenten</a></li>
+		<li><a href="/blog/2024/02-06-holomorphe-matrixfunktionen">2024-02-06: Holomorphe Matrixfunktionen</a></li>
+		<li><a href="/blog/2024/02-07-differentiation-von-matrizen-und-determinanten">2024-02-07: Differentiation von Matrizen und Determinanten</a></li>
+		<li><a href="/blog/2024/02-08-taylorformel-fuer-vektorfunktionen">2024-02-08: Taylorformel für Vektorfunktionen</a></li>
+		<li><a href="/blog/2024/02-09-formel-von-faa-di-bruno">2024-02-09: Die Formel von Faà di Bruno</a></li>
+		<li><a href="/blog/2024/02-10-stabilitaet-und-polynome">2024-02-10: Stabilität und Polynome</a></li>
+		<li><a href="/blog/2024/06-09-projektionsmatrix-eines-raumes">2024-06-09: Projektionsmatrix eines Raumes</a></li>
+		<li><a href="/blog/2024/06-10-loesung-linearer-gleichungssysteme">2024-06-10: Lösung linearer Gleichungssysteme</a></li>
+		<li><a href="/blog/2024/06-11-konvergenzresultate-fuer-feste-schrittweiten">2024-06-11: Konvergenzresultate für feste Schrittweiten</a></li>
+		<li><a href="/blog/2024/06-17-divergenz-und-korrektoriteration-theorie-und-experimente">2024-06-17: Divergenz der Korrektoriteration: Theorie und Experimente</a></li>
+		<li><a href="/blog/2024/06-18-stabilitaetsfunktionale-und-semistabilitaetsfunktionale">2024-06-18: Stabilitätsfunktionale und Semistabilitätsfunktionale</a></li>
+		<li><a href="/blog/2024/07-01-das-fehlerverhalten-zusammengesetzter-linearer-mehrschrittformeln">2024-07-01: Das Fehlerverhalten zusammengesetzer linearer Mehrschrittformeln</a></li>
+		<li><a href="/blog/2024/08-13-recursive-generation-of-runge-kutta-formulas">2024-08-13: Recursive Generation of Runge-Kutta Formulas</a></li>
+		<li><a href="/blog/2024/09-03-directed-st-connectivity-with-few-paths-is-in-quantum-logspace">2024-09-03: Direct st-connectivity with few paths is in quantum logspace</a></li>
+		<li><a href="/blog/2024/10-08-on-the-stability-of-the-solar-system">2024-10-08: On The Stability Of The Solar System</a></li>
+		<li><a href="/blog/2025/01-07-praktische-gewinnung-zyklischer-steif-stabiler-verfahren">2025-01-07: Praktische Gewinnung zyklischer, steif-stabiler Verfahren</a></li>
+		<li><a href="/blog/2025/03-09-stiffness-in-neural-networks">2025-03-09: Stiffness in Neural Networks</a></li>
+		<li><a href="/blog/2025/03-17-difjmt-history">2025-03-17: DIFJTM history</a></li>
+		<li><a href="/blog/2025/03-24-die-verwendeten-zyklischen-formeln-im-programm-tendler">2025-03-24: Die verwendeten zyklischen Formeln im Programm TENDLER</a></li>
+		<li><a href="/blog/2025/04-03-a-stability-and-composite-multistep-methods">2025-04-03: A-Stability and Composite Multistep Methods</a></li>
+		<li><a href="/blog/2025/04-04-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/04-04-text-a-stiffly-stable-integration-process-using-cyclic-composite-methods">2025-04-04: Text: A Stiffly Stable Integration Process Using Cyclic Composite Methods</a></li>
+		<li><a href="/blog/2025/05-20-computing-generalized-eigenvalues-with-lapack">2025-05-20: Computing Generalized Eigenvalues with LAPACK</a></li>
+		<li><a href="/blog/2025/06-01-stability-regions-for-bdf-and-tendlers-formulas">2025-06-01: Stability Regions for BDF and Tendler's Formulas</a></li>
+		<li><a href="/blog/2025/06-19-stability-regions-for-tischers-formulas">2025-06-19: Stability Regions for Tischer's Formulas</a></li>
+		<li><a href="/blog/2025/07-06-stability-regions-for-mihelcics-formulas">2025-07-06: Stability Regions for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-09-stability-regions-for-donelson-hansen-formulas">2025-07-09: Stability Regions for Donelson and Hansen Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf1">2025-07-14: Stability Mountains for BDF1</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf2">2025-07-14: Stability Mountains for BDF2</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf3">2025-07-14: Stability Mountains for BDF3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf4">2025-07-14: Stability Mountains for BDF4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf5">2025-07-14: Stability Mountains for BDF5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-bdf6">2025-07-14: Stability Mountains for BDF6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-donelson-hansen1-6">2025-07-14: Stability Mountains for Donelson &amp; Hansen 1-6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-mihelcics-formulas">2025-07-14: Stability Mountains for Mihelčić's Formulas</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler3">2025-07-14: Stability Mountains for Tendler3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler4">2025-07-14: Stability Mountains for Tendler4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler5">2025-07-14: Stability Mountains for Tendler5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler6">2025-07-14: Stability Mountains for Tendler6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tendler7">2025-07-14: Stability Mountains for Tendler7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer3">2025-07-14: Stability Mountains for Tischer3</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer4">2025-07-14: Stability Mountains for Tischer4</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer5">2025-07-14: Stability Mountains for Tischer5</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer6">2025-07-14: Stability Mountains for Tischer6</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer7">2025-07-14: Stability Mountains for Tischer7</a></li>
+		<li><a href="/blog/2025/07-14-stability-mountains-for-tischer8">2025-07-14: Stability Mountains for Tischer8</a></li>
+		<li><a href="/blog/2025/10-06-readings-in-quantum-computing">2025-10-06: Readings in Quantum Computing</a></li>
+		<li><a href="/blog/2025/10-28-praediktor-korrektor-verfahren-und-verallgemeinerungen">2025-10-28: Prädiktor-Korrektor-Verfahren und Verallgemeinerungen</a></li>
+		<li><a href="/blog/2025/11-03-erfahrungsmaterial-mit-bisherigen-loesern">2025-11-03: Erfahrungsmaterial mit bisherigen Lösern</a></li>
+		<li><a href="/blog/2025/11-16-tendler-1-grobaufbau-und-prinzipielle-ueberlegungen">2025-11-16: TENDLER: 1. Grobaufbau und prinzipielle Überlegungen</a></li>
+		<li><a href="/blog/2025/11-17-tendler-2-benutzung-des-programms">2025-11-17: TENDLER: 2. Benutzung des Programmes</a></li>
+		<li><a href="/blog/2025/11-18-tendler-3-der-praediktor">2025-11-18: TENDLER: 3. Der Prädiktor</a></li>
+		<li><a href="/blog/2025/11-30-tendler-4-die-korrektoriteration">2025-11-30: TENDLER: 4. Die Korrektoriteration</a></li>
+		<li><a href="/blog/2025/12-05-parasitic-roots-of-bdf-and-tendlers-formulas">2025-12-05: Parasitic roots of BDF and Tendler's formulas</a></li>
+		<li><a href="/blog/2025/12-06-parasitic-roots-of-various-cyclic-linear-multistep-methods">2025-12-06: Parasitic roots of various cyclic linear multistep methods</a></li>
+		<li><a href="/blog/2025/12-14-searching-for-tendler-like-formulas">2025-12-14: Searching for Tendler-like formulas</a></li>
+		<li><a href="/blog/2025/12-17-comparing-bdf-vs-tendler-vs-tischer">2025-12-17: Comparing BDF vs. Tendler vs. Tischer formulas</a></li>
+		<li><a href="/blog/2025/12-28-stability-regions-for-etendler-formulas">2025-12-28: Stability Regions for eTendler Formulas</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler3">2025-12-29: Stability Mountain for eTendler3</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler4">2025-12-29: Stability Mountain for eTendler4</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler5">2025-12-29: Stability Mountain for eTendler5</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler6">2025-12-29: Stability Mountain for eTendler6</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler7">2025-12-29: Stability Mountain for eTendler7</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler8">2025-12-29: Stability Mountain for eTendler8</a></li>
+		<li><a href="/blog/2025/12-29-stability-mountain-for-etendler9">2025-12-29: Stability Mountain for eTendler9</a></li>
+		<li><a href="/blog/2026/01-11-comparing-bdf-vs-tendler-vs-tischer-p2">2026-01-11: Comparing BDF vs. Tendler vs. Tischer formulas, #2</a></li>
+		<li><a href="/blog/2026/01-18-converting-markdown-to-springer-nature-latex-format">2026-01-18: Converting Markdown to Springer Nature LaTeX Format</a></li>
+		<li><a href="/blog/2026/01-19-computing-error-constants-in-high-precision">2026-01-19: Computing Error Constants in High Precision</a></li>
+		<li><a href="/blog/2026/01-20-tendler-like-formulas-for-stiff-odes">2026-01-20: Tendler-like Formulas for Stiff ODEs</a></li>
+		<li><a href="/blog/2026/02-01-rubin-4-th-order-method-is-neither-a-stable-nor-d-stable">2026-02-01: Rubin's 4-th Order Method is Neither A-stable Nor D-stable</a></li>
+		<li><a href="/blog/2026/02-07-searching-for-tendler-like-formulas-p2">2026-02-07: Searching for Tendler-like formulas, #2</a></li>
+		<li><a href="/blog/2026/02-17-searching-for-tendler-like-formulas-p3">2026-02-17: Searching for Tendler-like formulas, #3</a></li>
+		<li><a href="/blog/2026/02-18-stability-mountain-for-majid-suleiman-omar">2026-02-18: Stability Mountain for Majid/Suleiman/Omar</a></li>
+		<li><a href="/blog/2026/03-10-tendler-5-die-fehlerkontrolle">2026-03-10: TENDLER: 5. Die Fehlerkontrolle</a></li>
+		<li><a href="/blog/2026/04-04-tendler-6-die-schrittweiten-und-ordnungssteuerung">2026-04-04: TENDLER: 6. Die Schrittweiten- und Ordnungssteuerung</a></li>
+		<li><a href="/blog/2026/04-07-tendler-7-start-statistiken-und-schalten">2026-04-07: TENDLER: 7. Start, Statistiken und Schalten</a></li>
+		<li><a href="/blog/2026/04-12-haeufig-vorkommende-test-differentialgleichungen">2026-04-12: Häufig vorkommende Test-Differentialgleichungen</a></li>
+		<li><a href="/blog/2026/04-14-das-schalten-im-programm-lsoda">2026-04-14: Das Schalten im Programm LSODA</a></li>
+		<li><a href="/blog/2026/04-15-das-schalten-im-programm-deasy">2026-04-15: Das Schalten im Programm DEASY</a></li>
+		<li><a href="/blog/2026/04-21-das-schalten-im-programm-rkf4rw">2026-04-21: Das Schalten im Programm RKF4RW</a></li>
+		<li><a href="/blog/2026/04-22-das-schalten-im-programm-nti-simple">2026-04-22: Das Schalten im Programm NTI/SIMPLE</a></li>
+		<li><a href="/blog/2026/04-23-das-schalten-im-programm-pai4">2026-04-23: Das Schalten im Programm PAI4</a></li>
+		<li><a href="/blog/2026/04-25-tendler-8-ausblick">2026-04-25: TENDLER: 8. Ausblick</a></li>
+		<li><a href="/blog/2026/04-26-texts-on-machine-learning">2026-04-26: Texts on Machine Learning</a></li>
+		<li><a href="/blog/2026/05-09-cyclic-combination-of-bdf">2026-05-09: Cyclic Combination of BDF</a></li>
+		<li><a href="/blog/2026/06-01-stability-mountain-for-runge-kutta-4">2026-06-01: Stability Mountain for Runge-Kutta 4</a></li>
+		<li><a href="/blog/2026/06-09-stability-mountain-for-fredebeul">2026-06-09: Stability Mountains for Fredebeul's Formulas</a></li>
+		<li><a href="/blog/2026/06-16-stability-mountain-for-hansen">2026-06-16: Stability Mountains for Hansen's Formulas</a></li>
+		<li><a href="/blog/2026/06-23-computing-generalized-eigenvalues-using-guptri">2026-06-23: Computing Generalized Eigenvalues using GUPTRI</a></li>
+		<li><a href="/blog/2026/10-11-stability-mountain-for-cryer">2026-10-11: Stability Mountain for Cryer's Formula</a></li>
+		<li><a href="/blog/2026/10-12-stability-regions-for-varahs-formulas">2026-10-12: Stability Regions for Varah's Formulas</a></li>
+		<li><a href="/blog/2026/10-13-stability-mountains-for-varah">2026-10-13: Stability Mountains for Varah 7-12</a></li>
+		<li><a href="/blog/2026/10-30-the-cyclic-use-of-linear-multistep-formulas-for-the-solution-of-stiff-differential-equations">2026-10-30: The Cyclic Use of Linear Multistep Formulas for the Solution of Stiff Differential Equations</a></li>
+		<li><a href="/blog/2026/11-03-stability-mountain-for-tendler-rubin-formula">2026-11-03: Stability Mountain for Tendler-Rubin's Formula</a></li>
+		<li><a href="/blog/2026/11-06-stint-stiff-ordinary-differential-equations-integrator">2026-11-06: STINT: STiff ordinary differential equations INTegrator &mdash; Program and User Manual</a></li>
+		<li><a href="/blog/2026/11-28-metodos-de-discretizacao">2026-11-28: Metodos de Discretizacao</a></li>
+		<li><a href="/blog/2026/11-29-interationsverfahren-fuer-lineare-systeme-mit-anwendungen">2026-11-29: Iterationsverfahren für lineare Systeme mit Anwendungen</a></li>
+		<li><a href="/blog/2026/12-01-stability-mountain-for-explicit-implicit-euler-cycle">2026-12-01: Stability Mountain for Explicit-Implicit Euler Cycle</a></li>
+	</ol>
+	</aside>
+
+
+	<footer>
+		<p><br><br>Generated 02-Dec-26 11:55 CET (Europe/Berlin) using <a href="/blog/2021/10-31-simplified-saaze">Simplified Saaze</a><br><br>
+		</p>
+	</footer>
+
+
+<script>
+const darkLightIcon = document.querySelector("#darkLightIcon");
+function darkLightToggle(setLocal=1) {
+	if (setLocal) {
+		let dts = localStorage.getItem("dark-theme") ?? 0;
+		if (dts != 1 && dts != 0) dts = 0;	// in case the user has tampered with localStorage
+		localStorage.setItem("dark-theme", 1 - dts);
+	}
+	document.body.classList.toggle("dark-mode");
+	darkLightIcon.innerHTML = document.body.classList.contains("dark-mode") ?
+		'<use href="#brightSunIcon"></use>' : '<use href="#moonIcon"></use>';
+}
+
+const googleFontIcon = document.querySelector("#GoogleFont");
+function googleFontToggle(setLocal=1) {
+	if (setLocal) {
+		disableGoogleFonts = (disableGoogleFonts == 1) ? 0 : 1;
+		localStorage.setItem('disableGoogleFonts', disableGoogleFonts);
+		window.location.reload();
+		return;
+	}
+	googleFontIcon.innerHTML = (disableGoogleFonts == 1) ?
+		'<use href="#inkPenIcon"></use>' : '<use href="#ballpointPenIcon"></use>';
+}
+
+addEventListener('load', (event) => {
+	googleFontToggle(0);
+	let dst = localStorage.getItem("dark-theme");
+	if (dst == 1	// explicit user request
+	|| (dst == null && window.matchMedia('(prefers-color-scheme: dark)').matches )) { // as per Browser setting
+		darkLightToggle(0);
+	} else {
+		document.body.classList.remove('dark-mode');
+	}
+});
+</script>
+
+	<script>
+		window.MathJax = {
+			tex: {
+				inlineMath: {'[+]': [['$', '$']]}
+			},
+			options: {
+				// 1. Shut down the rendering hooks
+				enableEnrichment: false,
+				enableExplorer: false,
+				enableSpeech: false,
+				
+				// 2. Shut down the menu engine's permission to boot the worker
+				menuOptions: {
+					settings: {
+						enrich: false
+					}
+				}
+			}
+		};
+	</script>
+	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+
+
+</body>
+</html>
